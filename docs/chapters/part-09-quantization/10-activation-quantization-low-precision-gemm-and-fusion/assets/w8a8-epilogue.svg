@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 425" role="img" aria-labelledby="title desc">
+  <title id="title">W8A8 的动态输入量化与两种输出路径</title>
+  <desc id="desc">先按 token 取 amax，产生激活 scale 和 INT8 码。未融合路径写出 INT32 点积再做输出缩放和 bias。融合路径在同一个 GEMM kernel 中完成这部分 epilogue。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#526a7b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="423" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="36" y="44" font-size="24" font-weight="700">W8A8：两条路径共用输入量化，输出端做消融</text>
+    <rect x="36" y="66" width="968" height="68" rx="12" fill="#eef4f8" stroke="#b7cbd9"/>
+    <text x="57" y="94" font-size="16" font-weight="700">动态 per-token 量化</text>
+    <text x="57" y="118" font-size="15" fill="#475e71">A16 激活 → 沿 K 做 amax → 计算 FP32 scale → 舍入为 INT8 码</text>
+    <rect x="36" y="155" width="458" height="217" rx="14" fill="#fff" stroke="#dbb48c"/>
+    <rect x="546" y="155" width="458" height="217" rx="14" fill="#fff" stroke="#9ec0d7"/>
+    <text x="56" y="185" font-size="18" fill="#975014" font-weight="700">分离 · INT8 dot、输出缩放</text>
+    <text x="566" y="185" font-size="18" fill="#15547d" font-weight="700">融合 · GEMM 与 epilogue</text>
+    <g stroke-width="1" stroke="#d6b88f" fill="#fff0dd">
+      <rect x="55" y="211" width="104" height="63" rx="8"/>
+      <rect x="182" y="211" width="164" height="63" rx="8"/>
+      <rect x="370" y="211" width="105" height="63" rx="8"/>
+    </g>
+    <path d="M160 243h19" fill="none" stroke="#526a7b" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M347 243h19" fill="none" stroke="#526a7b" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <rect x="566" y="209" width="419" height="68" rx="9" fill="#e7f3fc" stroke="#8eb8d3" stroke-dasharray="5 4"/>
+    <path d="M690 246h25" fill="none" stroke="#526a7b" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <g text-anchor="middle" font-size="14">
+      <text x="107" y="237" font-weight="700">INT8 dot</text><text x="107" y="257">I32 累加</text>
+      <text x="264" y="237" font-weight="700">写出 I32 [M,N]</text><text x="264" y="257">全局内存中间张量</text>
+      <text x="423" y="237" font-weight="700">后处理</text><text x="423" y="257">scale + bias</text>
+      <text x="630" y="250" font-weight="700">I32 累加 tile</text>
+      <text x="842" y="250" font-weight="700">转 FP32、乘 scale、加 bias</text>
+    </g>
+    <text x="56" y="312" font-size="15" fill="#475e71">可分别量 dot 和后处理，再测整条链。</text>
+    <text x="566" y="312" font-size="15" fill="#475e71">累加值在 tile 内消费，写最终 FP16 输出。</text>
+    <text x="56" y="338" font-size="15" fill="#475e71">中间矩阵先写一次，随后被读一次。</text>
+    <text x="566" y="338" font-size="15" fill="#475e71">对融合 kernel 测整体时间。</text>
+    <text x="36" y="402" font-size="15" fill="#475e71">两条路径都先生成 qA 和激活 scale。CUDA 样例对照的变量是输出端是否融合。</text>
+  </g>
+</svg>

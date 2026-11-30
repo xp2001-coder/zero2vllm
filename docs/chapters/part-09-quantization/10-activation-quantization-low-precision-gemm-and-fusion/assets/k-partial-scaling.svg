@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 372" role="img" aria-labelledby="title desc">
+  <title id="title">沿 K 的两组整数部分和必须分别缩放</title>
+  <desc id="desc">第一组整数部分和为16129，scale乘积为1。第二组为负16129，乘积为2。尾组为零。各自缩放再求和为负16129，而只求整数和会得到零。</desc>
+  <rect x="1" y="1" width="1038" height="370" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="34" y="43" font-size="24" font-weight="700">沿 K 换了 scale，整数部分和要分开恢复</text>
+    <text x="34" y="73" font-size="15" fill="#475e71">一个输出位置，K = 5，权重组长 G = 2，激活 scale 固定为 1。</text>
+    <rect x="35" y="98" width="367" height="151" rx="13" fill="#e7f3fc" stroke="#84b8d8"/>
+    <rect x="418" y="98" width="367" height="151" rx="13" fill="#fff0df" stroke="#d9a46f"/>
+    <rect x="801" y="98" width="204" height="151" rx="13" fill="#eff3f6" stroke="#b9c8d3"/>
+    <g font-size="17" font-weight="700">
+      <text x="55" y="129" fill="#15547d">第 0 组 · k ∈ [0, 2)</text>
+      <text x="438" y="129" fill="#97531a">第 1 组 · k ∈ [2, 4)</text>
+      <text x="820" y="129" fill="#475e71">尾组 · [4, 5)</text>
+    </g>
+    <g font-size="16">
+      <text x="55" y="161">整数部分和 P₀ = 16129</text>
+      <text x="438" y="161">整数部分和 P₁ = −16129</text>
+      <text x="820" y="161">P₂ = 0</text>
+      <text x="55" y="192">scale 乘积 = 1</text>
+      <text x="438" y="192">scale 乘积 = 2</text>
+      <text x="820" y="192">scale 乘积 = 1</text>
+      <text x="55" y="224" font-weight="700">缩放后 = 16129</text>
+      <text x="438" y="224" font-weight="700">缩放后 = −32258</text>
+      <text x="820" y="224" font-weight="700">缩放后 = 0</text>
+    </g>
+    <rect x="35" y="275" width="970" height="68" rx="10" fill="#e6f5ed" stroke="#8cbba7"/>
+    <text x="56" y="303" font-size="17" font-weight="700">各段缩放再求和：16129 − 32258 + 0 = −16129</text>
+    <text x="56" y="329" font-size="15" fill="#475e71">如果先把原始整数部分和相加，会提前抵消成 0，丢掉两组的比例关系。</text>
+  </g>
+</svg>

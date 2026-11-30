@@ -51,6 +51,8 @@
 
 9.9 用 `python -m scripts.experiments.lesson0909` 对照原始 A16、显式 DQ 和分块 DQ，输出 32 组 CPU 正确性和片段工作量。 [实验手册](../docs/chapters/part-09-quantization/09-weight-only-gemv-gemm-and-tuning/lab.md)
 
+9.10 用 `python -m scripts.experiments.lesson0910` 跑 W8A8 共同分段、整数及稠密参考、静态/动态激活和逐 token 调度。 [实验手册](../docs/chapters/part-09-quantization/10-activation-quantization-low-precision-gemm-and-fusion/lab.md)
+
 13.1：`python -m scripts.experiments.lesson1301`分析6组合成请求轨迹，支持自定义输入和SLO阈值；保留失败/未完成请求并检查声明的GPU预算。只做离线统计，不模拟GPU或估算稳态容量，见[实验手册](../docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/lab.md)。
 
 13.2：`python -m scripts.experiments.lesson1302`运行8组协议案例及客户端门限回放；`--input`审计单份同schema记录，结构错误/契约问题使用不同退出码。见[实验手册](../docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/lab.md)。

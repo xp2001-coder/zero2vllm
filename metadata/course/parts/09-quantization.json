@@ -117,12 +117,12 @@
       "id": "9.10",
       "title": "激活量化、低精度 GEMM 与融合",
       "topics": "INT8 W8A8 优先；FP8/W4A8/FP4 条件化路径；statistics/Q/GEMM/scale/DQ/epilogue 分项计时；Norm/Act+Quant 等融合",
-      "exercise": "Low Precision GEMM Report：未融合分项与融合总耗时、正确性、资源与负载边界",
-      "hardware": "GPU；CPU 数值参考",
+      "exercise": "12 组 CPU 整数部分和对照、token-local 调度、单卡 W8A8 epilogue 消融与分项报告",
+      "hardware": "CPU 数值已核验；A100/C500 执行与分项计时待实测",
       "status": "partial",
       "reading": "docs/chapters/part-09-quantization/10-activation-quantization-low-precision-gemm-and-fusion/README.md",
       "guide": "docs/chapters/part-09-quantization/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "9.11",
@@ -171,6 +171,6 @@
   ],
   "teaching_focus": "v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依次扩展 INT8 W8A8、硬件相关路径与 KV；9.7—9.10、9.13—9.14 为教学重点。",
   "readme_note": "每节维护 Quantized Model Passport，区分算法、数值契约、checkpoint、repack、kernel 与运行时证据。CPU 小矩阵 → 少量层 → Qwen3-8B；CNN/MQBench 为经典支线。见 [Part 9 v1.0 总设计](docs/chapters/part-09-quantization/design.md)。",
-  "curriculum_note": "四个 Module：A 9.1—9.3 基础；B 9.4—9.6 算法与模型生产；C 9.7—9.10 格式/打包/算子；D 9.11—9.14 动态状态与系统。\n\n9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。9.6 已提供正文、框架对照、checkpoint 预检及 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出待验收。9.7 已提供 GPTQ/AWQ 非方阵布局、零点与分组的 CPU 对照及两份公开 Qwen 产物的证据。9.8 保留半字节 INT4 路径，新增 n-bit 小端文件、黄金字节、非对齐行与 AWQ/GPTQ-direct 双向 Repack，GPU 布局由源码案例承接。9.9 已提供 W4/W8 的 32 组 CPU 正确性对照、Triton W4A16 样例与双平台分派追踪，GPU 时延和 profiling 待实测。见[总设计](part-09-quantization/design.md)。",
+  "curriculum_note": "四个 Module：A 9.1—9.3 基础；B 9.4—9.6 算法与模型生产；C 9.7—9.10 格式/打包/算子；D 9.11—9.14 动态状态与系统。\n\n9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。9.6 已提供正文、框架对照、checkpoint 预检及 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出待验收。9.7 已提供 GPTQ/AWQ 非方阵布局、零点与分组的 CPU 对照及两份公开 Qwen 产物的证据。9.8 保留半字节 INT4 路径，新增 n-bit 小端文件、黄金字节、非对齐行与 AWQ/GPTQ-direct 双向 Repack，GPU 布局由源码案例承接。9.9 已提供 W4/W8 的 32 组 CPU 正确性对照、Triton W4A16 样例与双平台分派追踪，GPU 时延和 profiling 待实测。9.10 已提供 W8A8 共同分段与 12 组 CPU 对照、Triton epilogue 消融和 FP8/FP4 平台阅读路线。见[总设计](part-09-quantization/design.md)。",
   "directory": "docs/chapters/part-09-quantization"
 }

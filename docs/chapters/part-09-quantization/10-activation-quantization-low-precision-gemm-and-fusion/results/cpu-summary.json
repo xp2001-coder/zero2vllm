@@ -1,0 +1,1118 @@
+{
+  "schema_version": 1,
+  "scope": "CPU arithmetic and logical intermediate counts. Device timing is a separate experiment.",
+  "seed": 110,
+  "fixture": {
+    "m": 4,
+    "k": 7,
+    "n": 5,
+    "inputs": [
+      [
+        0.625,
+        0.828125,
+        0.09375,
+        -0.5,
+        -0.234375,
+        0.03125,
+        0.640625
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.3125,
+        0.3125,
+        -0.015625,
+        -0.34375,
+        5.0,
+        -0.453125,
+        -0.203125
+      ],
+      [
+        0.078125,
+        -0.296875,
+        -1.0,
+        0.0625,
+        -0.4375,
+        -0.953125,
+        0.84375
+      ]
+    ],
+    "weights": [
+      [
+        0.046875,
+        0.890625,
+        -0.515625,
+        0.140625,
+        0.421875
+      ],
+      [
+        1.34375,
+        -0.40625,
+        1.046875,
+        0.65625,
+        1.25
+      ],
+      [
+        -1.203125,
+        0.671875,
+        0.15625,
+        0.5,
+        -0.25
+      ],
+      [
+        1.46875,
+        -1.34375,
+        -1.046875,
+        0.546875,
+        -1.1875
+      ],
+      [
+        -0.90625,
+        0.265625,
+        1.015625,
+        -1.453125,
+        0.609375
+      ],
+      [
+        0.1875,
+        0.859375,
+        1.140625,
+        -0.578125,
+        -0.390625
+      ],
+      [
+        -0.359375,
+        -0.0625,
+        -0.046875,
+        0.515625,
+        -1.078125
+      ]
+    ],
+    "calibration": [
+      [
+        0.5,
+        -0.25,
+        0.125,
+        -0.5,
+        0.25,
+        0.0,
+        0.25
+      ]
+    ],
+    "bias": [
+      0.25,
+      -0.5,
+      0.125,
+      0.0,
+      0.5
+    ]
+  },
+  "reference_atol": 1e-12,
+  "scaling_witness": {
+    "k_intervals": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "activation_codes": [
+      127,
+      0,
+      -127,
+      0,
+      0
+    ],
+    "weight_codes": [
+      127,
+      0,
+      127,
+      0,
+      0
+    ],
+    "activation_scale": 1.0,
+    "weight_scales": [
+      1.0,
+      2.0,
+      1.0
+    ],
+    "integer_partials": [
+      16129,
+      -16129,
+      0
+    ],
+    "wrong_sum_then_scale": 0.0,
+    "correct_scale_then_sum": -16129.0,
+    "correct_bias_half_and_relu": 0.0
+  },
+  "int32_safe_worst_case_terms_for_signed_127": 133144,
+  "cases": [
+    {
+      "activation_mode": "dynamic_token",
+      "activation_group_size": 7,
+      "weight_group_size": 7,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        112903
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582
+        ],
+        [
+          1.0
+        ],
+        [
+          0.03937007874015748
+        ],
+        [
+          0.007874015748031496
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 3
+      },
+      "first_output_integer_partials": [
+        3731
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 8.881784197001252e-16,
+      "quantized_vs_original_max_abs": 0.02185489234259741,
+      "output": [
+        [
+          0.531359499242436,
+          0.3851840652900056,
+          0.986536209888826,
+          1.0473616464811055,
+          1.527647211544423
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -4.3605035960071925,
+          1.0596131192262384,
+          5.211456266662533,
+          -7.0372368869737745,
+          4.899296298592597
+        ],
+        [
+          1.0669233213466427,
+          -2.058196803893608,
+          -2.02068188511377,
+          0.9773389546779094,
+          -0.47580445160890317
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": {
+        "partial_sums_exact": true,
+        "activation_scales_exact": true,
+        "max_output_abs_difference": 0.0,
+        "peak_activation_code_elements": 7
+      }
+    },
+    {
+      "activation_mode": "dynamic_token",
+      "activation_group_size": 7,
+      "weight_group_size": 7,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        112903
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582
+        ],
+        [
+          1.0
+        ],
+        [
+          0.03937007874015748
+        ],
+        [
+          0.007874015748031496
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 3
+      },
+      "first_output_integer_partials": [
+        3731
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 2.220446049250313e-16,
+      "quantized_vs_original_max_abs": 0.02185489234259741,
+      "output": [
+        [
+          0.531359499242436,
+          0.3851840652900056,
+          0.986536209888826,
+          1.0473616464811055,
+          1.527647211544423
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0596131192262384,
+          5.211456266662533,
+          0.0,
+          4.899296298592597
+        ],
+        [
+          1.0669233213466427,
+          0.0,
+          0.0,
+          0.9773389546779094,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": {
+        "partial_sums_exact": true,
+        "activation_scales_exact": true,
+        "max_output_abs_difference": 0.0,
+        "peak_activation_code_elements": 7
+      }
+    },
+    {
+      "activation_mode": "dynamic_token_block",
+      "activation_group_size": 3,
+      "weight_group_size": 7,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        48387,
+        48387,
+        16129
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582,
+          0.003937007874015748,
+          0.005044291338582677
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0024606299212598425,
+          0.03937007874015748,
+          0.0015994094488188976
+        ],
+        [
+          0.007874015748031496,
+          0.007504921259842519,
+          0.006643700787401575
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 10
+      },
+      "first_output_integer_partials": [
+        13660,
+        -11321,
+        -3937
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 1.7763568394002505e-15,
+      "quantized_vs_original_max_abs": 0.028163889335591108,
+      "output": [
+        [
+          0.5349849322745521,
+          0.3809325157712816,
+          0.9815052237526349,
+          1.0521253630397887,
+          1.522959663106826
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -4.343911690753068,
+          1.0488163183357617,
+          5.208157893366567,
+          -7.04984299861178,
+          4.905605295585591
+        ],
+        [
+          1.0569718776156303,
+          -2.0531264470732067,
+          -2.0123116413225013,
+          0.9683422311180561,
+          -0.4700210025420051
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "dynamic_token_block",
+      "activation_group_size": 3,
+      "weight_group_size": 7,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        48387,
+        48387,
+        16129
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582,
+          0.003937007874015748,
+          0.005044291338582677
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0024606299212598425,
+          0.03937007874015748,
+          0.0015994094488188976
+        ],
+        [
+          0.007874015748031496,
+          0.007504921259842519,
+          0.006643700787401575
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 10
+      },
+      "first_output_integer_partials": [
+        13660,
+        -11321,
+        -3937
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 8.881784197001252e-16,
+      "quantized_vs_original_max_abs": 0.028163889335591108,
+      "output": [
+        [
+          0.5349849322745521,
+          0.3809325157712816,
+          0.9815052237526349,
+          1.0521253630397887,
+          1.522959663106826
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0488163183357617,
+          5.208157893366567,
+          0.0,
+          4.905605295585591
+        ],
+        [
+          1.0569718776156303,
+          0.0,
+          0.0,
+          0.9683422311180561,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "static_tensor",
+      "activation_group_size": null,
+      "weight_group_size": 7,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        112903
+      ],
+      "activation_scales": [
+        [
+          0.003937007874015748
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 7,
+        "endpoint_codes": 8
+      },
+      "first_output_integer_partials": [
+        -2514
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 2.220446049250313e-16,
+      "quantized_vs_original_max_abs": 6.536910447844333,
+      "output": [
+        [
+          0.13553420856841714,
+          0.4119821052142104,
+          0.708006541013082,
+          0.7500319688139377,
+          1.2109476718953438
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -0.2639122465744932,
+          -0.14179718984437972,
+          0.65033528504557,
+          -0.5182653334056668,
+          2.137229524459049
+        ],
+        [
+          0.6738512539525079,
+          -1.3103823082646164,
+          -1.4044021056792113,
+          0.7853487894475789,
+          -0.3989242978485956
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "static_tensor",
+      "activation_group_size": null,
+      "weight_group_size": 7,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        112903
+      ],
+      "activation_scales": [
+        [
+          0.003937007874015748
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 7,
+        "endpoint_codes": 8
+      },
+      "first_output_integer_partials": [
+        -2514
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 1.1102230246251565e-16,
+      "quantized_vs_original_max_abs": 4.56890299620443,
+      "output": [
+        [
+          0.13553420856841714,
+          0.4119821052142104,
+          0.708006541013082,
+          0.7500319688139377,
+          1.2109476718953438
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.65033528504557,
+          0.0,
+          2.137229524459049
+        ],
+        [
+          0.6738512539525079,
+          0.0,
+          0.0,
+          0.7853487894475789,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "dynamic_token",
+      "activation_group_size": 7,
+      "weight_group_size": 4,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        64516,
+        48387
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582
+        ],
+        [
+          1.0
+        ],
+        [
+          0.03937007874015748
+        ],
+        [
+          0.007874015748031496
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 3
+      },
+      "first_output_integer_partials": [
+        3881,
+        -198
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 8.881784197001252e-16,
+      "quantized_vs_original_max_abs": 0.03726395148102846,
+      "output": [
+        [
+          0.533458179221046,
+          0.3870557091700121,
+          0.9770375971416003,
+          1.0526492610602407,
+          1.530429406561938
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -4.3819905139810285,
+          1.0549243598487197,
+          5.206496256742514,
+          -7.034737506975014,
+          4.90181020987042
+        ],
+        [
+          1.069750139500279,
+          -2.0579759284518566,
+          -2.0237741412982824,
+          0.9784200818401637,
+          -0.4754508571517144
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": {
+        "partial_sums_exact": true,
+        "activation_scales_exact": true,
+        "max_output_abs_difference": 0.0,
+        "peak_activation_code_elements": 7
+      }
+    },
+    {
+      "activation_mode": "dynamic_token",
+      "activation_group_size": 7,
+      "weight_group_size": 4,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        64516,
+        48387
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582
+        ],
+        [
+          1.0
+        ],
+        [
+          0.03937007874015748
+        ],
+        [
+          0.007874015748031496
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 3
+      },
+      "first_output_integer_partials": [
+        3881,
+        -198
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 8.881784197001252e-16,
+      "quantized_vs_original_max_abs": 0.024368803620419932,
+      "output": [
+        [
+          0.533458179221046,
+          0.3870557091700121,
+          0.9770375971416003,
+          1.0526492610602407,
+          1.530429406561938
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0549243598487197,
+          5.206496256742514,
+          0.0,
+          4.90181020987042
+        ],
+        [
+          1.069750139500279,
+          0.0,
+          0.0,
+          0.9784200818401637,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": {
+        "partial_sums_exact": true,
+        "activation_scales_exact": true,
+        "max_output_abs_difference": 0.0,
+        "peak_activation_code_elements": 7
+      }
+    },
+    {
+      "activation_mode": "dynamic_token_block",
+      "activation_group_size": 3,
+      "weight_group_size": 4,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        48387,
+        16129,
+        32258,
+        16129
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582,
+          0.003937007874015748,
+          0.005044291338582677
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0024606299212598425,
+          0.03937007874015748,
+          0.0015994094488188976
+        ],
+        [
+          0.007874015748031496,
+          0.007504921259842519,
+          0.006643700787401575
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 10
+      },
+      "first_output_integer_partials": [
+        13660,
+        -16129,
+        7828,
+        -6350
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 4.440892098500626e-16,
+      "quantized_vs_original_max_abs": 0.030649237568006527,
+      "output": [
+        [
+          0.5370919980121212,
+          0.3828066118046298,
+          0.9720148453968783,
+          1.0574098897221234,
+          1.5257441437734436
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -4.365409416365708,
+          1.0441113475000388,
+          5.203167609948501,
+          -7.047326362719132,
+          4.9080906438180065
+        ],
+        [
+          1.059776959397669,
+          -2.0529067371611305,
+          -2.0154155225302635,
+          0.9694277176640291,
+          -0.4696574178304608
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "dynamic_token_block",
+      "activation_group_size": 3,
+      "weight_group_size": 4,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        48387,
+        16129,
+        32258,
+        16129
+      ],
+      "activation_scales": [
+        [
+          0.006520669291338582,
+          0.003937007874015748,
+          0.005044291338582677
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0024606299212598425,
+          0.03937007874015748,
+          0.0015994094488188976
+        ],
+        [
+          0.007874015748031496,
+          0.007504921259842519,
+          0.006643700787401575
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 0,
+        "endpoint_codes": 10
+      },
+      "first_output_integer_partials": [
+        13660,
+        -16129,
+        7828,
+        -6350
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 2.220446049250313e-16,
+      "quantized_vs_original_max_abs": 0.030649237568006527,
+      "output": [
+        [
+          0.5370919980121212,
+          0.3828066118046298,
+          0.9720148453968783,
+          1.0574098897221234,
+          1.5257441437734436
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0441113475000388,
+          5.203167609948501,
+          0.0,
+          4.9080906438180065
+        ],
+        [
+          1.059776959397669,
+          0.0,
+          0.0,
+          0.9694277176640291,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "static_tensor",
+      "activation_group_size": null,
+      "weight_group_size": 4,
+      "epilogue": "bias",
+      "k_intervals": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        64516,
+        48387
+      ],
+      "activation_scales": [
+        [
+          0.003937007874015748
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 7,
+        "endpoint_codes": 8
+      },
+      "first_output_integer_partials": [
+        -3385,
+        1478
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 2.220446049250313e-16,
+      "quantized_vs_original_max_abs": 6.539402562203562,
+      "output": [
+        [
+          0.1373990560481121,
+          0.41349287386074773,
+          0.700750589001178,
+          0.7536982105214209,
+          1.2130920043090088
+        ],
+        [
+          0.25,
+          -0.5,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          -0.2665792206584414,
+          -0.1436920686341373,
+          0.6454043376836753,
+          -0.5157732190464381,
+          2.135341426932854
+        ],
+        [
+          0.6762944463388927,
+          -1.3099904481058962,
+          -1.4055413579577158,
+          0.7853386175522352,
+          -0.398677750480501
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    },
+    {
+      "activation_mode": "static_tensor",
+      "activation_group_size": null,
+      "weight_group_size": 4,
+      "epilogue": "bias_relu",
+      "k_intervals": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "signed_int32_worst_case_per_interval": [
+        64516,
+        48387
+      ],
+      "activation_scales": [
+        [
+          0.003937007874015748
+        ]
+      ],
+      "activation_counts": {
+        "elements": 28,
+        "range_exceedances": 7,
+        "endpoint_codes": 8
+      },
+      "first_output_integer_partials": [
+        -3385,
+        1478
+      ],
+      "integer_vs_reconstructed_dense_max_abs": 2.220446049250313e-16,
+      "quantized_vs_original_max_abs": 4.573833943566324,
+      "output": [
+        [
+          0.1373990560481121,
+          0.41349287386074773,
+          0.700750589001178,
+          0.7536982105214209,
+          1.2130920043090088
+        ],
+        [
+          0.25,
+          0.0,
+          0.125,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.6454043376836753,
+          0.0,
+          2.135341426932854
+        ],
+        [
+          0.6762944463388927,
+          0.0,
+          0.0,
+          0.7853386175522352,
+          0.0
+        ]
+      ],
+      "materialized_activation_code_elements": 28,
+      "token_local_quantization": null
+    }
+  ],
+  "verification_passed": true
+}

@@ -52,6 +52,8 @@
 
 9.9 用 `python -m unittest tests.quantization.test_weight_only -v` 验证 W4/W8 尾块、符号和零点、A16 舍入以及三路径数值。
 
+9.10 用 `python -m unittest tests.quantization.test_low_precision_gemm -v` 核对 K 共同分段、整数部分和、输出 epilogue、全零行和逐 token 调度。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。
