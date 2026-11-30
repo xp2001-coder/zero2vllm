@@ -201,7 +201,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 9.3 | [Calibration、Observer 与误差测量](part-09-quantization/03-calibration-observers-and-error-measurement/README.md) | 20 个 CPU 案例、校准协议与 Passport、7 张中文图、16 组练习及 PyTorch Observer 对照 | CPU；可选 PyTorch Observer 核验，真实模型与 GPU 另验收 | ✅ |
 | 9.4 | [量化算法与误差控制](part-09-quantization/04-quantization-algorithms-and-error-control/README.md) | 23 个 CPU 案例、GPTQ 核心参考与受控对照、8 张中文图、18 组练习及 PyTorch 数学核验 | CPU；可选 PyTorch 数学核验，完整算法框架/模型与 GPU 另验收 | ✅ |
 | 9.5 | [Activation Quantization 与混合精度策略](part-09-quantization/05-activation-quantization-and-mixed-precision/README.md) | 同 W8 的三种 A8 契约、整数部分和、逐层敏感度图、27 种联合策略、约束与留出验证、12 道练习 | CPU 标准库已验证；可选 PyTorch 数学示例，A100/C500 待独立实测 | ✅ |
-| 9.6 | [量化框架、导出流程与生态](part-09-quantization/06-quantization-frameworks-and-export/README.md) | Framework Matrix，以及 LightCompress 与 LLM Compressor 各一条真实 export 记录 | CPU 检查；GPU 生产/加载 | 📋 |
+| 9.6 | [量化框架、导出流程与生态](part-09-quantization/06-quantization-frameworks-and-export/README.md) | 框架对照、checkpoint 预检、公开 W4A16 产物核对和 LLM Compressor W8A8 CPU 导出；LightCompress 完整导出待验收 | CPU 预检与小模型导出；LightCompress 完整导出需要 Linux/CUDA | 🧩 |
 | 9.7 | [Checkpoint Format 与 Quantized Weight ABI](part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md) | 真实 checkpoint 检查器与至少两种格式的非方阵布局/元数据分析 | CPU；真实 checkpoint | 📋 |
 | 9.8 | [位打包、序列化与 Repack](part-09-quantization/08-bit-packing-serialization-and-repack/README.md) | 沿用现有 CPU INT4 实验；扩展 n-bit、序列化与 repack，提交字节级黄金测试 | CPU 必做；GPU 在 9.9 扩展 | 🧩 |
 | 9.9 | [Weight-only GEMV / GEMM 与调优](part-09-quantization/09-weight-only-gemv-gemm-and-tuning/README.md) | 三基线正确性、形状扫描、逐项 profiling 消融与 W4A16 Kernel Optimization Report | CPU 参考；A100/C500 分开实测 | 🧩 |
@@ -213,7 +213,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 四个 Module：A 9.1—9.3 基础；B 9.4—9.6 算法与模型生产；C 9.7—9.10 格式/打包/算子；D 9.11—9.14 动态状态与系统。
 
-9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。现有 CPU INT4 打包实验归入 9.8，其通过不代表 9.8 整节或 GPU 路径完成。见[总设计](part-09-quantization/design.md)。
+9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。9.6 已提供正文、框架对照、checkpoint 预检及 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出待验收。现有 CPU INT4 打包实验归入 9.8，其通过不代表 9.8 整节或 GPU 路径完成。见[总设计](part-09-quantization/design.md)。
 
 源码与资料：[量化与硬件矩阵](https://docs.vllm.ai/en/stable/features/quantization/) · [vLLM 量化方法与配置接口](https://github.com/vllm-project/vllm/blob/main/vllm/model_executor/layers/quantization/base_config.py) · [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py) · [Triton 矩阵乘教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html) · [Marlin 量化内核实现](https://github.com/IST-DASLab/marlin) · [Quantized KV Cache](https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/) · [量化方法注册表](https://github.com/vllm-project/vllm/blob/main/vllm/model_executor/layers/quantization/__init__.py) · [Online Quantization](https://docs.vllm.ai/en/stable/features/quantization/online/) · [LLM Compressor](https://docs.vllm.ai/en/stable/features/quantization/llm_compressor/)。
 

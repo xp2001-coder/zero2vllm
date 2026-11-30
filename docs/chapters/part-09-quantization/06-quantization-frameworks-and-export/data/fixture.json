@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "config": {
+    "architectures": ["TeachingLinear"],
+    "model_type": "zero2vllm_demo",
+    "quantization_config": {
+      "quant_method": "zero2vllm-demo",
+      "format": "teaching-packed-int4-v1",
+      "quantization_status": "compressed",
+      "config_groups": {
+        "group_0": {
+          "targets": ["Linear"],
+          "weights": {
+            "num_bits": 4,
+            "type": "int",
+            "symmetric": true,
+            "strategy": "group",
+            "group_size": 4,
+            "dynamic": false
+          },
+          "input_activations": null
+        }
+      },
+      "ignore": []
+    }
+  },
+  "tensors": {
+    "linear.weight_packed": {
+      "dtype": "I32",
+      "shape": [2, 1],
+      "payload_hex": "7654321089abcdef"
+    },
+    "linear.weight_scale": {
+      "dtype": "F16",
+      "shape": [2, 2],
+      "payload_hex": "003800340040003c"
+    },
+    "linear.weight_shape": {
+      "dtype": "I64",
+      "shape": [2],
+      "payload_hex": "02000000000000000800000000000000"
+    }
+  },
+  "contract": {
+    "schema_version": 1,
+    "provenance": {
+      "framework": "zero2vllm fixture writer",
+      "framework_revision": "lesson-9.6-fixture-v1",
+      "algorithm": "illustrative codes; no quantizer was run",
+      "scheme": "W4A16 (declared teaching example)"
+    },
+    "config_key": "quantization_config",
+    "quantization": {
+      "quant_method": "zero2vllm-demo",
+      "format": "teaching-packed-int4-v1"
+    },
+    "roles": [
+      {"role": "packed weight", "tensor": "linear.weight_packed", "dtype": "I32", "shape": [2, 1]},
+      {"role": "weight scale", "tensor": "linear.weight_scale", "dtype": "F16", "shape": [2, 2]},
+      {"role": "logical shape vector", "tensor": "linear.weight_shape", "dtype": "I64", "shape": [2]}
+    ]
+  }
+}

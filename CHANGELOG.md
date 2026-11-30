@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.6 量化框架与导出流程。包含 checkpoint 预检、公开 W4A16 产物核对、LLM Compressor W8A8 CPU 导出和 LightCompress 固定版本的 CUDA 复现路线。 [9.6 正文](docs/chapters/part-09-quantization/06-quantization-frameworks-and-export/README.md)
+
 - 完成 9.5 的激活量化与混合精度 CPU 课程。固定 W8 对照三种 A8 scale，展示整数部分和、逐层敏感度、27 种策略的预算选择和留出集误差，配套 12 道练习。 [9.5 正文](docs/chapters/part-09-quantization/05-activation-quantization-and-mixed-precision/README.md)
 
 - 新增模型架构解读专题。首篇以 DeepSeek-V4.1-Flash 为例，讲解 CED、CSA2、FP4 KV 和有界回放，附字节核算实验、中文示意图和 vLLM / DeepInfer 阅读路径。 [专题目录](docs/topics/model-architectures/README.md)

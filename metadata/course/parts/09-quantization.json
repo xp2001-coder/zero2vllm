@@ -73,12 +73,12 @@
       "id": "9.6",
       "title": "量化框架、导出流程与生态",
       "topics": "MQBench/PPQ、LightCompress、AutoRound、LLM Compressor、ModelOpt；算法/导出格式解耦；两条独立生产路径",
-      "exercise": "Framework Matrix，以及 LightCompress 与 LLM Compressor 各一条真实 export 记录",
-      "hardware": "CPU 检查；GPU 生产/加载",
-      "status": "planned",
+      "exercise": "框架对照、checkpoint 预检、公开 W4A16 产物核对和 LLM Compressor W8A8 CPU 导出；LightCompress 完整导出待验收",
+      "hardware": "CPU 预检与小模型导出；LightCompress 完整导出需要 Linux/CUDA",
+      "status": "partial",
       "reading": "docs/chapters/part-09-quantization/06-quantization-frameworks-and-export/README.md",
       "guide": "docs/chapters/part-09-quantization/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "9.7",
@@ -171,6 +171,6 @@
   ],
   "teaching_focus": "v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依次扩展 INT8 W8A8、硬件相关路径与 KV；9.7—9.10、9.13—9.14 为教学重点。",
   "readme_note": "每节维护 Quantized Model Passport，区分算法、数值契约、checkpoint、repack、kernel 与运行时证据。CPU 小矩阵 → 少量层 → Qwen3-8B；CNN/MQBench 为经典支线。见 [Part 9 v1.0 总设计](docs/chapters/part-09-quantization/design.md)。",
-  "curriculum_note": "四个 Module：A 9.1—9.3 基础；B 9.4—9.6 算法与模型生产；C 9.7—9.10 格式/打包/算子；D 9.11—9.14 动态状态与系统。\n\n9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。现有 CPU INT4 打包实验归入 9.8，其通过不代表 9.8 整节或 GPU 路径完成。见[总设计](part-09-quantization/design.md)。",
+  "curriculum_note": "四个 Module：A 9.1—9.3 基础；B 9.4—9.6 算法与模型生产；C 9.7—9.10 格式/打包/算子；D 9.11—9.14 动态状态与系统。\n\n9.1 已交付术语分层、含 zero-point 的 Q/DQ/RQ、Passport 与固定源码实验。9.2 已交付数值表示、非方阵张量契约、尾组与 effective bpw 的 CPU 课程。9.3 已交付校准协议、Observer、受控对照与误差测量的 CPU 课程。9.4 已交付误差控制推导、GPTQ 核心参考和缩放/舍入的 CPU 对照。9.5 已交付激活 scale 与整数部分和、逐层敏感度以及 27 种策略的内存/误差预算对照。9.6 已提供正文、框架对照、checkpoint 预检及 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出待验收。现有 CPU INT4 打包实验归入 9.8，其通过不代表 9.8 整节或 GPU 路径完成。见[总设计](part-09-quantization/design.md)。",
   "directory": "docs/chapters/part-09-quantization"
 }

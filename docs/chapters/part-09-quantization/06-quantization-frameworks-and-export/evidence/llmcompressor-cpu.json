@@ -1,0 +1,180 @@
+{
+  "date": "2026-11-30",
+  "evidence": "observed_export",
+  "exports": {
+    "baseline": {
+      "files": {
+        "config.json": 742,
+        "generation_config.json": 226,
+        "model.safetensors": 54824,
+        "tokenizer.json": 2453,
+        "tokenizer_config.json": 229
+      },
+      "int8_weight_count": 0,
+      "quantization_config": null,
+      "tensor_count": 12,
+      "tensor_examples": {
+        "lm_head.weight": {
+          "data_offsets": [
+            0,
+            8192
+          ],
+          "dtype": "F32",
+          "shape": [
+            64,
+            32
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight": {
+          "data_offsets": [
+            47360,
+            51456
+          ],
+          "dtype": "F32",
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "weight_scale_count": 0
+    },
+    "compressed": {
+      "files": {
+        "config.json": 1774,
+        "generation_config.json": 226,
+        "model.safetensors": 28928,
+        "recipe.yaml": 216,
+        "tokenizer.json": 2453,
+        "tokenizer_config.json": 229
+      },
+      "int8_weight_count": 7,
+      "quantization_config": {
+        "config_groups": {
+          "group_0": {
+            "format": "int-quantized",
+            "input_activations": {
+              "dynamic": true,
+              "group_size": null,
+              "num_bits": 8,
+              "strategy": "token",
+              "symmetric": true,
+              "type": "int"
+            },
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "dynamic": false,
+              "group_size": null,
+              "num_bits": 8,
+              "observer": "memoryless_minmax",
+              "strategy": "channel",
+              "symmetric": true,
+              "type": "int"
+            }
+          }
+        },
+        "format": "int-quantized",
+        "global_compression_ratio": null,
+        "ignore": [
+          "lm_head"
+        ],
+        "kv_cache_scheme": null,
+        "moe_sparsity_config": null,
+        "quant_method": "compressed-tensors",
+        "quantization_status": "compressed",
+        "sparsity_config": {},
+        "transform_config": {},
+        "version": "0.20.1"
+      },
+      "tensor_count": 19,
+      "tensor_examples": {
+        "lm_head.weight": {
+          "data_offsets": [
+            0,
+            8192
+          ],
+          "dtype": "F32",
+          "shape": [
+            64,
+            32
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight": {
+          "data_offsets": [
+            25472,
+            26496
+          ],
+          "dtype": "I8",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight_scale": {
+          "data_offsets": [
+            17472,
+            17600
+          ],
+          "dtype": "F32",
+          "shape": [
+            32,
+            1
+          ]
+        }
+      },
+      "weight_scale_count": 7
+    }
+  },
+  "framework_versions": {
+    "compressed-tensors": "0.20.1",
+    "llmcompressor": "0.15.0",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.15.0"
+  },
+  "host": {
+    "device": "cpu",
+    "os": "Windows",
+    "python": "3.12.10"
+  },
+  "model": {
+    "architecture": "LlamaForCausalLM",
+    "attention_heads": 4,
+    "calibration_examples": 0,
+    "hidden_size": 32,
+    "intermediate_size": 64,
+    "kv_heads": 2,
+    "layers": 1,
+    "seed": 96,
+    "vocab_size": 64,
+    "weights": "synthetic seeded random initialization"
+  },
+  "producer": {
+    "ignore": [
+      "lm_head"
+    ],
+    "modifier": "QuantizationModifier",
+    "pipeline": "datafree",
+    "scheme": "W8A8",
+    "targets": [
+      "Linear"
+    ]
+  },
+  "validation_scope": {
+    "export_exit_code": 0,
+    "observed": [
+      "files",
+      "config",
+      "safetensors tensor names, shapes and dtypes"
+    ],
+    "unmeasured": [
+      "model quality",
+      "model inference",
+      "vLLM loading",
+      "GPU performance"
+    ]
+  }
+}

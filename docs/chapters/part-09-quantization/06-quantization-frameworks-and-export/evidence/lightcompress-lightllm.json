@@ -1,0 +1,136 @@
+{
+  "lightcompress_revision": "86f564ddb1d6548b228c67a10509a4ed7264345c",
+  "observed_public_checkpoint": {
+    "source_kind": "public upstream-linked historical LightLLM export",
+    "producer_target": "save_lightllm",
+    "provenance_url": "https://github.com/ModelTC/LightCompress/blob/86f564ddb1d6548b228c67a10509a4ed7264345c/README.md",
+    "repository": "Dongz/llama31-405b-quant",
+    "revision": "a2f0d2b3e8c185b79c79b59abe83bf1403796394",
+    "directory": "awq_w4a16g128/real_quant_model",
+    "config_url": "https://huggingface.co/Dongz/llama31-405b-quant/resolve/a2f0d2b3e8c185b79c79b59abe83bf1403796394/awq_w4a16g128/real_quant_model/config.json",
+    "index_url": "https://huggingface.co/Dongz/llama31-405b-quant/resolve/a2f0d2b3e8c185b79c79b59abe83bf1403796394/awq_w4a16g128/real_quant_model/model.safetensors.index.json",
+    "config_fields": {
+      "model_type": "llama",
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "hidden_size": 16384,
+      "torch_dtype": "bfloat16"
+    },
+    "present_quantization_keys": [],
+    "weight_index": {
+      "shards": 47,
+      "tensor_keys": 2901,
+      "total_size_bytes": 219278114816
+    },
+    "header_read": {
+      "url": "https://huggingface.co/Dongz/llama31-405b-quant/resolve/a2f0d2b3e8c185b79c79b59abe83bf1403796394/awq_w4a16g128/real_quant_model/model-00001-of-00047.safetensors",
+      "requested_bytes": [
+        0,
+        65535
+      ],
+      "http_status": 206,
+      "returned_bytes": 65536,
+      "header_size_bytes": 1840,
+      "header_sha256": "53384f00b50c3c251613f6241b6e73afdfdc8dbac349e7f40917052a543b6552"
+    },
+    "selected_tensors": {
+      "model.layers.0.self_attn.q_proj.scales": {
+        "shard": "model-00001-of-00047.safetensors",
+        "dtype": "BF16",
+        "shape": [
+          16384,
+          128
+        ],
+        "data_offsets": [
+          4965007360,
+          4969201664
+        ]
+      },
+      "model.layers.0.self_attn.q_proj.weight": {
+        "shard": "model-00001-of-00047.safetensors",
+        "dtype": "I32",
+        "shape": [
+          16384,
+          2048
+        ],
+        "data_offsets": [
+          591790080,
+          726007808
+        ]
+      },
+      "model.layers.0.self_attn.q_proj.zeros": {
+        "shard": "model-00001-of-00047.safetensors",
+        "dtype": "I32",
+        "shape": [
+          2048,
+          128
+        ],
+        "data_offsets": [
+          726007808,
+          727056384
+        ]
+      }
+    }
+  },
+  "executed_metadata_writer": {
+    "source_kind": "pinned upstream Python function executed with stand-ins",
+    "source_url": "https://github.com/ModelTC/LightCompress/blob/86f564ddb1d6548b228c67a10509a4ed7264345c/llmc/utils/export_vllm.py",
+    "source_sha256": "ff32c71a9ba89f11607d8d846c7d06921e0f2dc71afaf4d2fbd0a710dcb35057",
+    "function": "update_vllm_quant_config",
+    "input_config_json": {
+      "model_type": "llama",
+      "quantization_config": {
+        "placeholder": true
+      }
+    },
+    "input_quant_weight": {
+      "bit": 4,
+      "symmetric": true,
+      "granularity": "per_group",
+      "group_size": 128,
+      "need_pack": true
+    },
+    "stub_skip_layer_name": [
+      "lm_head"
+    ],
+    "output_config_json": {
+      "model_type": "llama",
+      "compression_config": {
+        "config_groups": {
+          "group_0": {
+            "targets": [
+              "Linear"
+            ],
+            "input_activations": null,
+            "weights": {
+              "dynamic": false,
+              "group_size": 128,
+              "num_bits": 4,
+              "observer": "minmax",
+              "observer_kwargs": {},
+              "strategy": "group",
+              "symmetric": true,
+              "type": "int"
+            }
+          }
+        },
+        "format": "pack-quantized",
+        "ignore": [
+          "lm_head"
+        ],
+        "quant_method": "compressed-tensors"
+      }
+    }
+  },
+  "scope": {
+    "public_header_range_verified": true,
+    "whole_weight_shard_downloaded": false,
+    "public_save_vllm_artifact_verified": false,
+    "upstream_metadata_writer_executed": true,
+    "lightcompress_full_export_executed": false,
+    "vllm_model_load_executed": false,
+    "gpu_inference_executed": false
+  },
+  "observation_date": "2026-11-30"
+}

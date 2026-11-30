@@ -1,0 +1,78 @@
+{
+  "model": "RedHatAI/Qwen3-8B-quantized.w4a16",
+  "revision": "32527053243a382bc56e941c964fc516a5014d39",
+  "source_kind": "publisher_artifact_metadata",
+  "reproduced_export": false,
+  "loaded_model": false,
+  "config_group_size": 128,
+  "recipe_group_size": 128,
+  "model_card_group_size": 64,
+  "quantization_format": "pack-quantized",
+  "quant_method": "compressed-tensors",
+  "weight_strategy": "group",
+  "weight_symmetric": false,
+  "example_shard_members": {
+    "model.layers.0.self_attn.q_proj.weight_packed": "model-00001-of-00002.safetensors",
+    "model.layers.0.self_attn.q_proj.weight_scale": "model-00001-of-00002.safetensors",
+    "model.layers.0.self_attn.q_proj.weight_shape": "model-00001-of-00002.safetensors",
+    "model.layers.0.self_attn.q_proj.weight_zero_point": "model-00001-of-00002.safetensors"
+  },
+  "sha256": {
+    "config.json": "3459882f6c4cec4adc93a4f9a2d3cc3927962d7784cb6e09b030b6398eda05c8",
+    "recipe.yaml": "a34236f81f69f7f259cc1d8ed295618d4e0447fc8c8952c6e599d52384cfeaf0",
+    "model.safetensors.index.json": "4b4d4f3d845d17c27aa8f31e750ed90ff4dea4de502444ce039975e942fb06cb",
+    "README.md": "d80c75f0b4f0e1aedee06feff5ad9117cfbb79b0838c12560e9c84ca3af2225d"
+  },
+  "bounded_safetensors_headers": {
+    "model-00001-of-00002.safetensors": {
+      "header_bytes": 133768,
+      "full_file_bytes": 4853957200,
+      "tensors": {
+        "model.layers.0.self_attn.q_proj.weight_packed": {
+          "dtype": "I32",
+          "shape": [
+            4096,
+            512
+          ],
+          "data_offsets": [
+            86659008,
+            95047616
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight_scale": {
+          "dtype": "BF16",
+          "shape": [
+            4096,
+            32
+          ],
+          "data_offsets": [
+            4747383232,
+            4747645376
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight_shape": {
+          "dtype": "I64",
+          "shape": [
+            2
+          ],
+          "data_offsets": [
+            80,
+            96
+          ]
+        },
+        "model.layers.0.self_attn.q_proj.weight_zero_point": {
+          "dtype": "I32",
+          "shape": [
+            512,
+            32
+          ],
+          "data_offsets": [
+            95047616,
+            95113152
+          ]
+        }
+      }
+    }
+  },
+  "observation_date": "2026-11-30"
+}

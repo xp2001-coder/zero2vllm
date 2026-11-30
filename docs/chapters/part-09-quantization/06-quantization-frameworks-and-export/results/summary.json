@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "verification_scope": "Local config, optional shard index, and safetensors headers only.",
+  "config": {
+    "sha256": "4d3bd659f7accf8ef72689115ac76fc204a424fbeb846f3ed225c21213777f34",
+    "architectures": [
+      "TeachingLinear"
+    ],
+    "model_type": "zero2vllm_demo",
+    "quantization_declarations": {
+      "quantization_config": {
+        "quant_method": "zero2vllm-demo",
+        "format": "teaching-packed-int4-v1",
+        "quantization_status": "compressed",
+        "config_groups": {
+          "group_0": {
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "num_bits": 4,
+              "type": "int",
+              "symmetric": true,
+              "strategy": "group",
+              "group_size": 4,
+              "dynamic": false
+            },
+            "input_activations": null
+          }
+        },
+        "ignore": []
+      }
+    }
+  },
+  "container": "safetensors",
+  "index_sha256": null,
+  "shards": {
+    "model.safetensors": {
+      "header_sha256": "32d9ca914aa0327b174ec0b1122bb6cae3f77bb61ee491d506c4983ddd0d1ee4",
+      "header_bytes": 224,
+      "payload_bytes": 32,
+      "file_bytes": 264
+    }
+  },
+  "inventory": {
+    "linear.weight_packed": {
+      "shard": "model.safetensors",
+      "shape": [
+        2,
+        1
+      ],
+      "dtype": "I32",
+      "data_offsets": [
+        0,
+        8
+      ],
+      "payload_bytes": 8
+    },
+    "linear.weight_scale": {
+      "shard": "model.safetensors",
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "F16",
+      "data_offsets": [
+        8,
+        16
+      ],
+      "payload_bytes": 8
+    },
+    "linear.weight_shape": {
+      "shard": "model.safetensors",
+      "shape": [
+        2
+      ],
+      "dtype": "I64",
+      "data_offsets": [
+        16,
+        32
+      ],
+      "payload_bytes": 16
+    }
+  },
+  "contract": {
+    "status": "matched",
+    "producer_declarations": {
+      "framework": "zero2vllm fixture writer",
+      "framework_revision": "lesson-9.6-fixture-v1",
+      "algorithm": "illustrative codes; no quantizer was run",
+      "scheme": "W4A16 (declared teaching example)"
+    },
+    "config_key": "quantization_config",
+    "quantization_mismatches": [],
+    "roles": [
+      {
+        "expected": {
+          "role": "packed weight",
+          "tensor": "linear.weight_packed",
+          "dtype": "I32",
+          "shape": [
+            2,
+            1
+          ]
+        },
+        "observed": {
+          "shard": "model.safetensors",
+          "shape": [
+            2,
+            1
+          ],
+          "dtype": "I32",
+          "data_offsets": [
+            0,
+            8
+          ],
+          "payload_bytes": 8
+        },
+        "issues": []
+      },
+      {
+        "expected": {
+          "role": "weight scale",
+          "tensor": "linear.weight_scale",
+          "dtype": "F16",
+          "shape": [
+            2,
+            2
+          ]
+        },
+        "observed": {
+          "shard": "model.safetensors",
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "F16",
+          "data_offsets": [
+            8,
+            16
+          ],
+          "payload_bytes": 8
+        },
+        "issues": []
+      },
+      {
+        "expected": {
+          "role": "logical shape vector",
+          "tensor": "linear.weight_shape",
+          "dtype": "I64",
+          "shape": [
+            2
+          ]
+        },
+        "observed": {
+          "shard": "model.safetensors",
+          "shape": [
+            2
+          ],
+          "dtype": "I64",
+          "data_offsets": [
+            16,
+            32
+          ],
+          "payload_bytes": 16
+        },
+        "issues": []
+      }
+    ]
+  },
+  "weight_values_read": false,
+  "runtime_validated": false,
+  "source_kind": "teaching_fixture",
+  "fixture_sha256": "95d6150c7417da39a0a013355762e5ad3866b284a5f3c28b7ba25df8d8acaf82"
+}
