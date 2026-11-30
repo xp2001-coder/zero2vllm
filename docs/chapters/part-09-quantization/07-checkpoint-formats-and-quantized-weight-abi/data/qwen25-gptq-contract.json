@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "config_key": "quantization_config",
+  "quantization": {
+    "quant_method": "gptq"
+  },
+  "roles": [
+    {
+      "role": "packed weight",
+      "tensor": "model.layers.0.self_attn.k_proj.qweight",
+      "dtype": "I32",
+      "shape": [
+        448,
+        512
+      ]
+    },
+    {
+      "role": "packed zero point",
+      "tensor": "model.layers.0.self_attn.k_proj.qzeros",
+      "dtype": "I32",
+      "shape": [
+        28,
+        64
+      ]
+    },
+    {
+      "role": "group scale",
+      "tensor": "model.layers.0.self_attn.k_proj.scales",
+      "dtype": "F16",
+      "shape": [
+        28,
+        512
+      ]
+    },
+    {
+      "role": "input group map",
+      "tensor": "model.layers.0.self_attn.k_proj.g_idx",
+      "dtype": "I32",
+      "shape": [
+        3584
+      ]
+    },
+    {
+      "role": "bias",
+      "tensor": "model.layers.0.self_attn.k_proj.bias",
+      "dtype": "F16",
+      "shape": [
+        512
+      ]
+    }
+  ]
+}

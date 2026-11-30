@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "observation_date": "2026-11-30",
+  "scope": "Publisher configs and indexes plus HTTP 206 ranges covering safetensors size prefixes and JSON headers. Tensor payload, exports, and runtime were not tested.",
+  "projection": "model.layers.0.self_attn.k_proj",
+  "artifacts": [
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+      "revision": "e9c932ac1893a49ae0fc497ad6e1e86e2e39af20",
+      "config": {
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4/blob/e9c932ac1893a49ae0fc497ad6e1e86e2e39af20/config.json",
+        "sha256": "b369e58aa34e19e76ea67455c6386c60f220e5cf57068ebd0b6a6449b41853d5",
+        "architecture": {
+          "hidden_size": 3584,
+          "num_attention_heads": 28,
+          "num_key_value_heads": 4
+        },
+        "quantization_config": {
+          "batch_size": 1,
+          "bits": 4,
+          "block_name_to_quantize": null,
+          "cache_block_outputs": true,
+          "damp_percent": 0.01,
+          "dataset": null,
+          "desc_act": false,
+          "exllama_config": {
+            "version": 1
+          },
+          "group_size": 128,
+          "max_input_length": null,
+          "model_seqlen": null,
+          "module_name_preceding_first_block": null,
+          "modules_in_block_to_quantize": null,
+          "pad_token_id": null,
+          "quant_method": "gptq",
+          "sym": true,
+          "tokenizer": null,
+          "true_sequential": true,
+          "use_cuda_fp16": false,
+          "use_exllama": true
+        }
+      },
+      "index": {
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4/blob/e9c932ac1893a49ae0fc497ad6e1e86e2e39af20/model.safetensors.index.json",
+        "sha256": "a6ac80547c7291a7e64f14e299f75263d30383e0737a881517eb0083255aca7d",
+        "selected_weight_map": {
+          "model.layers.0.self_attn.k_proj.bias": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.g_idx": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.qweight": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.qzeros": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.scales": "model-00001-of-00002.safetensors"
+        }
+      },
+      "safetensors_headers": {
+        "model-00001-of-00002.safetensors": {
+          "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4/blob/e9c932ac1893a49ae0fc497ad6e1e86e2e39af20/model-00001-of-00002.safetensors",
+          "file_bytes": 3999234216,
+          "header_bytes": 88224,
+          "header_sha256": "3ca8e5e6bb86b703bf06aabd650e479508a51a0a28c721409bcac835a73e8a04",
+          "ranges": [
+            [
+              0,
+              7
+            ],
+            [
+              8,
+              88231
+            ]
+          ],
+          "tensors": {
+            "model.layers.0.self_attn.k_proj.bias": {
+              "dtype": "F16",
+              "shape": [
+                512
+              ],
+              "data_offsets": [
+                3915460608,
+                3915461632
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.g_idx": {
+              "dtype": "I32",
+              "shape": [
+                3584
+              ],
+              "data_offsets": [
+                102743040,
+                102757376
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.qweight": {
+              "dtype": "I32",
+              "shape": [
+                448,
+                512
+              ],
+              "data_offsets": [
+                102757376,
+                103674880
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.qzeros": {
+              "dtype": "I32",
+              "shape": [
+                28,
+                64
+              ],
+              "data_offsets": [
+                103674880,
+                103682048
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.scales": {
+              "dtype": "F16",
+              "shape": [
+                28,
+                512
+              ],
+              "data_offsets": [
+                3915461632,
+                3915490304
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+      "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "config": {
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ/blob/b25037543e9394b818fdfca67ab2a00ecc7dd641/config.json",
+        "sha256": "ec0c1f5f875ad8bc1f78c5140c22dbdde1b55478442ad358e7a4d9ecf947a327",
+        "architecture": {
+          "hidden_size": 3584,
+          "num_attention_heads": 28,
+          "num_key_value_heads": 4
+        },
+        "quantization_config": {
+          "bits": 4,
+          "group_size": 128,
+          "modules_to_not_convert": null,
+          "quant_method": "awq",
+          "version": "gemm",
+          "zero_point": true
+        }
+      },
+      "index": {
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ/blob/b25037543e9394b818fdfca67ab2a00ecc7dd641/model.safetensors.index.json",
+        "sha256": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36",
+        "selected_weight_map": {
+          "model.layers.0.self_attn.k_proj.qweight": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.qzeros": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.scales": "model-00001-of-00002.safetensors",
+          "model.layers.0.self_attn.k_proj.bias": "model-00001-of-00002.safetensors"
+        }
+      },
+      "safetensors_headers": {
+        "model-00001-of-00002.safetensors": {
+          "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ/blob/b25037543e9394b818fdfca67ab2a00ecc7dd641/model-00001-of-00002.safetensors",
+          "file_bytes": 3996422976,
+          "header_bytes": 70456,
+          "header_sha256": "83ed28bb429afb564603e6828c4571fc717065083ea4616d85dec56b62ebe454",
+          "ranges": [
+            [
+              0,
+              7
+            ],
+            [
+              8,
+              70463
+            ]
+          ],
+          "tensors": {
+            "model.layers.0.self_attn.k_proj.qweight": {
+              "dtype": "I32",
+              "shape": [
+                3584,
+                64
+              ],
+              "data_offsets": [
+                102638592,
+                103556096
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.qzeros": {
+              "dtype": "I32",
+              "shape": [
+                28,
+                64
+              ],
+              "data_offsets": [
+                103556096,
+                103563264
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.scales": {
+              "dtype": "F16",
+              "shape": [
+                28,
+                512
+              ],
+              "data_offsets": [
+                3911592960,
+                3911621632
+              ]
+            },
+            "model.layers.0.self_attn.k_proj.bias": {
+              "dtype": "F16",
+              "shape": [
+                512
+              ],
+              "data_offsets": [
+                3911591936,
+                3911592960
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

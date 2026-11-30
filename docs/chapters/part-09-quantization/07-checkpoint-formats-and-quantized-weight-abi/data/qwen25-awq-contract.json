@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "config_key": "quantization_config",
+  "quantization": {
+    "quant_method": "awq"
+  },
+  "roles": [
+    {
+      "role": "packed weight",
+      "tensor": "model.layers.0.self_attn.k_proj.qweight",
+      "dtype": "I32",
+      "shape": [
+        3584,
+        64
+      ]
+    },
+    {
+      "role": "packed zero point",
+      "tensor": "model.layers.0.self_attn.k_proj.qzeros",
+      "dtype": "I32",
+      "shape": [
+        28,
+        64
+      ]
+    },
+    {
+      "role": "group scale",
+      "tensor": "model.layers.0.self_attn.k_proj.scales",
+      "dtype": "F16",
+      "shape": [
+        28,
+        512
+      ]
+    },
+    {
+      "role": "bias",
+      "tensor": "model.layers.0.self_attn.k_proj.bias",
+      "dtype": "F16",
+      "shape": [
+        512
+      ]
+    }
+  ]
+}

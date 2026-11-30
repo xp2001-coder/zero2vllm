@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "experiment": "cpu_int4_checkpoint_abi",
+  "scope": "Synthetic tensor encoding and decoding with a float64 reference Linear.",
+  "logical_shape_N_K": [
+    16,
+    32
+  ],
+  "group_size": 8,
+  "asymmetric_fixture": {
+    "code": "(n+k)%16",
+    "scale": "(1+g+n%4)/16",
+    "zero_point": "4+(g+n)%8",
+    "activation_nonzero_entries_by_row": [
+      [
+        [
+          0,
+          1.0
+        ]
+      ],
+      [
+        [
+          1,
+          1.0
+        ],
+        [
+          3,
+          -1.0
+        ],
+        [
+          23,
+          0.25
+        ]
+      ]
+    ],
+    "linear_reference_output": [
+      [
+        -0.25,
+        -0.5,
+        -0.75,
+        -1.0,
+        -0.25,
+        -0.5,
+        -0.75,
+        -1.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      [
+        -0.078125,
+        -0.1875,
+        -0.296875,
+        -0.40625,
+        -0.078125,
+        -0.1875,
+        0.328125,
+        0.34375,
+        0.296875,
+        -0.6875,
+        -0.921875,
+        -1.15625,
+        -0.453125,
+        1.3125,
+        2.703125,
+        -0.40625
+      ]
+    ]
+  },
+  "awq_slot_to_logical_channel": [
+    0,
+    2,
+    4,
+    6,
+    1,
+    3,
+    5,
+    7
+  ],
+  "profiles": {
+    "gptq-direct": {
+      "tensors": {
+        "qweight": {
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "I32"
+        },
+        "qzeros": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "I32"
+        },
+        "scales": {
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "F16"
+        },
+        "g_idx": {
+          "shape": [
+            32
+          ],
+          "dtype": "I32"
+        }
+      },
+      "modeled_bytes_by_tensor": {
+        "qweight": 256,
+        "qzeros": 32,
+        "scales": 128,
+        "g_idx": 128
+      },
+      "modeled_payload_bytes": 544,
+      "examples": {
+        "qweight[0,0]": {
+          "hex": "0x76543210",
+          "signed_i32": 1985229328,
+          "little_endian_bytes": "10 32 54 76"
+        },
+        "qzeros[0,0]": {
+          "hex": "0xBA987654",
+          "signed_i32": -1164413356,
+          "little_endian_bytes": "54 76 98 ba"
+        },
+        "qweight[0,8]": {
+          "hex": "0xFEDCBA98",
+          "signed_i32": -19088744,
+          "little_endian_bytes": "98 ba dc fe"
+        }
+      },
+      "logical_roundtrip_exact": true,
+      "weight_max_abs_error": 0.0,
+      "linear_max_abs_error": 0.0
+    },
+    "gptq-v1-minus-one": {
+      "tensors": {
+        "qweight": {
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "I32"
+        },
+        "qzeros": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "I32"
+        },
+        "scales": {
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "F16"
+        },
+        "g_idx": {
+          "shape": [
+            32
+          ],
+          "dtype": "I32"
+        }
+      },
+      "modeled_bytes_by_tensor": {
+        "qweight": 256,
+        "qzeros": 32,
+        "scales": 128,
+        "g_idx": 128
+      },
+      "modeled_payload_bytes": 544,
+      "examples": {
+        "qweight[0,0]": {
+          "hex": "0x76543210",
+          "signed_i32": 1985229328,
+          "little_endian_bytes": "10 32 54 76"
+        },
+        "qzeros[0,0]": {
+          "hex": "0xA9876543",
+          "signed_i32": -1450744509,
+          "little_endian_bytes": "43 65 87 a9"
+        },
+        "qweight[0,8]": {
+          "hex": "0xFEDCBA98",
+          "signed_i32": -19088744,
+          "little_endian_bytes": "98 ba dc fe"
+        }
+      },
+      "logical_roundtrip_exact": true,
+      "weight_max_abs_error": 0.0,
+      "linear_max_abs_error": 0.0
+    },
+    "awq-gemm": {
+      "tensors": {
+        "qweight": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "I32"
+        },
+        "qzeros": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "I32"
+        },
+        "scales": {
+          "shape": [
+            4,
+            16
+          ],
+          "dtype": "F16"
+        },
+        "g_idx": null
+      },
+      "modeled_bytes_by_tensor": {
+        "qweight": 256,
+        "qzeros": 32,
+        "scales": 128,
+        "g_idx": 0
+      },
+      "modeled_payload_bytes": 416,
+      "examples": {
+        "qweight[0,0]": {
+          "hex": "0x75316420",
+          "signed_i32": 1966171168,
+          "little_endian_bytes": "20 64 31 75"
+        },
+        "qzeros[0,0]": {
+          "hex": "0xB975A864",
+          "signed_i32": -1183471516,
+          "little_endian_bytes": "64 a8 75 b9"
+        },
+        "qweight[0,1]": {
+          "hex": "0xFDB9ECA8",
+          "signed_i32": -38146904,
+          "little_endian_bytes": "a8 ec b9 fd"
+        }
+      },
+      "logical_roundtrip_exact": true,
+      "weight_max_abs_error": 0.0,
+      "linear_max_abs_error": 0.0
+    }
+  },
+  "fault_linear_max_abs_errors": {
+    "legacy_read_as_direct": 0.25,
+    "awq_first_weight_word_written_in_plain_order": 0.5625,
+    "noncontiguous_g_idx_replaced_by_k_div_G": 2.078125
+  },
+  "noncontiguous_g_idx": {
+    "group_map": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "qweight_unchanged": true,
+    "logical_roundtrip_exact": true,
+    "weight_at_n0_k1_contiguous": -0.1875,
+    "weight_at_n0_k1_noncontiguous": -0.5
+  },
+  "symmetric_midpoint_z8_narrow_range_roundtrip_exact": true,
+  "verification_passed": true
+}

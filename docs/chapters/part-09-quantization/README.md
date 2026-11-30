@@ -35,7 +35,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 | 9.4 | [量化算法与误差控制](04-quantization-algorithms-and-error-control/README.md) | 23 个 CPU 案例、GPTQ 核心参考与受控对照、8 张中文图、18 组练习及 PyTorch 数学核验 | ✅ | 完整课程 |
 | 9.5 | [Activation Quantization 与混合精度策略](05-activation-quantization-and-mixed-precision/README.md) | 同 W8 的三种 A8 契约、整数部分和、逐层敏感度图、27 种联合策略、约束与留出验证、12 道练习 | ✅ | 完整课程 |
 | 9.6 | [量化框架、导出流程与生态](06-quantization-frameworks-and-export/README.md) | 框架对照、checkpoint 预检、公开 W4A16 产物核对和 LLM Compressor W8A8 CPU 导出；LightCompress 完整导出待验收 | 🧩 | 完整课程 |
-| 9.7 | [Checkpoint Format 与 Quantized Weight ABI](07-checkpoint-formats-and-quantized-weight-abi/README.md) | 真实 checkpoint 检查器与至少两种格式的非方阵布局/元数据分析 | 📋 | 教学骨架 |
+| 9.7 | [Checkpoint Format 与 Quantized Weight ABI](07-checkpoint-formats-and-quantized-weight-abi/README.md) | 同一 INT4 Linear 的三种编码与三组故障注入、Qwen GPTQ/AWQ 非方阵投影的公开文件头核对 | ✅ | 完整课程 |
 | 9.8 | [位打包、序列化与 Repack](08-bit-packing-serialization-and-repack/README.md) | 沿用现有 CPU INT4 实验；扩展 n-bit、序列化与 repack，提交字节级黄金测试 | 🧩 | 教学骨架 |
 | 9.9 | [Weight-only GEMV / GEMM 与调优](09-weight-only-gemv-gemm-and-tuning/README.md) | 三基线正确性、形状扫描、逐项 profiling 消融与 W4A16 Kernel Optimization Report | 🧩 | 教学骨架 |
 | 9.10 | [激活量化、低精度 GEMM 与融合](10-activation-quantization-low-precision-gemm-and-fusion/README.md) | Low Precision GEMM Report：未融合分项与融合总耗时、正确性、资源与负载边界 | 🧩 | 教学骨架 |

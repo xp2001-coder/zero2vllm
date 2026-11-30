@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.7 Checkpoint Format 与 Quantized Weight ABI。比较两份官方 Qwen INT4 非方阵投影，加入中文图解、CPU 黄金 word、Linear 对照和十道可复算练习。 [9.7 正文](docs/chapters/part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md)
+
 - 新增 9.6 量化框架与导出流程。包含 checkpoint 预检、公开 W4A16 产物核对、LLM Compressor W8A8 CPU 导出和 LightCompress 固定版本的 CUDA 复现路线。 [9.6 正文](docs/chapters/part-09-quantization/06-quantization-frameworks-and-export/README.md)
 
 - 完成 9.5 的激活量化与混合精度 CPU 课程。固定 W8 对照三种 A8 scale，展示整数部分和、逐层敏感度、27 种策略的预算选择和留出集误差，配套 12 道练习。 [9.5 正文](docs/chapters/part-09-quantization/05-activation-quantization-and-mixed-precision/README.md)

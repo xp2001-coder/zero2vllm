@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 342" role="img" aria-labelledby="title desc">
+  <title id="title">从四组磁盘张量还原一个权重元素</title>
+  <desc id="desc">给定输入 k 与输出 n，先定位 qweight 的 word 与位槽；用 g_idx 或 floor(k/G) 确定组 g，再读同一组和输出的 scale 与 zero-point，还原为 s 乘以 q 减 z。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#516c80"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="340" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="40" font-size="23" font-weight="700">读一个 W[n, k]，先找位槽，再找分组参数</text>
+    <g fill="none" stroke="#516c80" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M175 164h30v-60h28"/><path d="M175 164h30v63h28"/>
+      <path d="M494 104h238v58h48"/><path d="M494 227h34"/>
+      <path d="M723 227h29v-30h28"/>
+    </g>
+    <rect x="36" y="131" width="139" height="66" rx="11" fill="#eaf0f5" stroke="#a9bfd0"/>
+    <rect x="235" y="69" width="259" height="70" rx="11" fill="#e3f3ff" stroke="#72adce"/>
+    <rect x="235" y="191" width="259" height="72" rx="11" fill="#fff0df" stroke="#d9a46f"/>
+    <rect x="530" y="191" width="193" height="72" rx="11" fill="#fff0df" stroke="#d9a46f"/>
+    <rect x="783" y="129" width="219" height="105" rx="11" fill="#e5f5ec" stroke="#86b8a2"/>
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="700">
+        <text x="105" y="158">逻辑坐标</text>
+        <text x="365" y="96">qweight · 取码</text>
+        <text x="365" y="218">分组 · 查 g</text>
+        <text x="626" y="218">scales 与 qzeros</text>
+        <text x="892" y="164">恢复权重</text>
+      </g>
+      <g font-size="15">
+        <text x="105" y="182">输出 n，输入 k</text>
+        <text x="365" y="121">按格式找 word 与 nibble 槽</text>
+        <text x="365" y="244">g_idx[k] 或 ⌊k / G⌋</text>
+        <text x="626" y="244">读 [g, n]，解码 z</text>
+        <text x="892" y="201" font-size="21">s × (q − z)</text>
+      </g>
+    </g>
+    <text x="36" y="307" font-size="15" fill="#475e71">同一 word 可以配不同的 g_idx。整数码保持不变时，组参数仍能改变 Linear 输出。</text>
+  </g>
+</svg>

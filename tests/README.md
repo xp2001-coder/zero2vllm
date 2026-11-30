@@ -46,6 +46,8 @@
 
 9.6 用 `python -m unittest tests.quantization.test_export_audit -v` 验证 safetensors 文件头、分片索引、配置字段、张量角色与契约不匹配时的报告。
 
+9.7 用 `python -m unittest tests.quantization.test_checkpoint_abi -v` 验证非方阵打包、黄金 word、零点范围、非连续分组、Linear 输出和故障注入。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

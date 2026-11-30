@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" role="img" aria-labelledby="title desc">
+  <title id="title">非方阵 INT4 权重在两种格式中的打包方向</title>
+  <desc id="desc">逻辑矩阵的纵轴是输入 K、横轴是输出 N。GPTQ 把同一输出的八个连续输入码沿 K 打入一个 word，AWQ GEMM 把同一输入的八个输出码沿 N 交错打入一个 word。</desc>
+  <defs>
+    <pattern id="grid" width="22" height="16.5" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V16.5" fill="none" stroke="#aebdc9"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#536b80"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="358" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="40" font-size="23" font-weight="700">同一个 INT4 Linear，两条打包轴</text>
+    <rect x="36" y="63" width="448" height="267" rx="14" fill="#fff" stroke="#b6cfe3"/>
+    <rect x="556" y="63" width="448" height="267" rx="14" fill="#fff" stroke="#e3c4a4"/>
+    <text x="60" y="96" font-size="18" fill="#15547d" font-weight="700">GPTQ · 沿输入轴 K 打包</text>
+    <text x="580" y="96" font-size="18" fill="#9a4a14" font-weight="700">AWQ GEMM · 沿输出轴 N 打包</text>
+    <g font-size="14" fill="#3e566a">
+      <text x="81" y="128">输出 N →</text><text x="56" y="161">K ↓</text>
+      <text x="601" y="128">输出 N →</text><text x="576" y="161">K ↓</text>
+    </g>
+    <rect x="84" y="143" width="176" height="132" fill="#edf3f8"/>
+    <rect x="84" y="143" width="22" height="132" fill="#a9d9fb"/>
+    <rect width="176" height="132" transform="translate(84 143)" fill="url(#grid)" stroke="#aebdc9"/>
+    <rect x="604" y="143" width="176" height="132" fill="#f3f1ee"/>
+    <rect x="604" y="143" width="176" height="16.5" fill="#ffd19f"/>
+    <rect width="176" height="132" transform="translate(604 143)" fill="url(#grid)" stroke="#aebdc9"/>
+    <path d="M82 280h26" stroke="#2776a5" stroke-width="2"/>
+    <path d="M604 137h176" stroke="#c37533" stroke-width="2"/>
+    <path d="M270 201h44" stroke="#536b80" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M790 201h44" stroke="#536b80" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="323" y="167" width="140" height="66" rx="10" fill="#e3f3ff" stroke="#6faccf"/>
+    <rect x="843" y="167" width="140" height="66" rx="10" fill="#fff0df" stroke="#d8a06d"/>
+    <g text-anchor="middle">
+      <text x="393" y="193" font-size="15" font-weight="700">一个 I32 word</text>
+      <text x="913" y="193" font-size="15" font-weight="700">一个 I32 word</text>
+      <text x="393" y="216" font-size="14">八个输入码</text>
+      <text x="913" y="216" font-size="14">八个输出码</text>
+    </g>
+    <text x="60" y="311" font-size="16">磁盘 qweight · [K / 8, N] = [4, 16]</text>
+    <text x="580" y="311" font-size="16">磁盘 qweight · [K, N / 8] = [32, 2]</text>
+    <text x="520" y="348" font-size="12" fill="#526a7b" text-anchor="middle">逻辑权重为 PyTorch Linear 的 [N, K] = [16, 32]。每个网格显示一块 8 × 8 的逻辑码。</text>
+  </g>
+</svg>
