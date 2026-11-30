@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 405" role="img" aria-labelledby="title desc">
+  <title id="title">分页读取时合并全局 softmax 统计</title>
+  <desc id="desc">示例页长四，因果上界七。第一页位置零至三，第二页位置四至六有效，位置七被屏蔽。各页保存局部最大分数、归一化和及加权分子，按新的全局最大分数对两页同时换基准后合并。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#526a7b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="403" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="43" font-size="24" font-weight="700">跨页合并 softmax 时，先把两页换到同一个最大值</text>
+    <text x="35" y="73" font-size="15" fill="#475e71">B = 4，读取位置 [0, 7)。位置 7 即使已写入，也被当前 query 屏蔽。</text>
+    <rect x="35" y="98" width="303" height="166" rx="13" fill="#e7f3fc" stroke="#90b9d4"/>
+    <rect x="354" y="98" width="303" height="166" rx="13" fill="#fff1dd" stroke="#d9a76d"/>
+    <rect x="701" y="98" width="304" height="166" rx="13" fill="#e6f5ed" stroke="#92c3ad"/>
+    <path d="M659 178h34" fill="none" stroke="#526a7b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g font-size="17" font-weight="700">
+      <text x="56" y="132" fill="#15547d">页 0 · 位置 0, 1, 2, 3</text>
+      <text x="375" y="132" fill="#97531a">页 1 · 位置 4, 5, 6</text>
+      <text x="722" y="132" fill="#1f6148">更新全局状态</text>
+    </g>
+    <g font-size="16">
+      <text x="56" y="170">页内最大值 m₀、指数和 ℓ₀</text>
+      <text x="56" y="203">值向量加权分子 u₀</text>
+      <text x="375" y="170">页内最大值 m₁、指数和 ℓ₁</text>
+      <text x="375" y="203">值向量加权分子 u₁</text>
+      <text x="722" y="168">m = max(m₀, m₁)</text>
+      <text x="722" y="199">α₀ = exp(m₀ − m)</text>
+      <text x="722" y="230">α₁ = exp(m₁ − m)</text>
+    </g>
+    <rect x="35" y="290" width="970" height="83" rx="11" fill="#eef4f8" stroke="#a9bfce"/>
+    <text x="57" y="323" font-size="17" font-weight="700">归一化分母 ℓ = α₀ℓ₀ + α₁ℓ₁，输出分子 u = α₀u₀ + α₁u₁</text>
+    <text x="57" y="351" font-size="15" fill="#475e71">所有可见页合并完毕后输出 u / ℓ。已屏蔽的槽既不参与最大值，也不参与分子或分母。</text>
+  </g>
+</svg>

@@ -54,6 +54,8 @@
 
 9.10 用 `python -m unittest tests.quantization.test_low_precision_gemm -v` 核对 K 共同分段、整数部分和、输出 epilogue、全零行和逐 token 调度。
 
+9.11 用 `python -m unittest tests.quantization.test_kv_cache -v` 检查独立 K/V scale、页尾、稳定 softmax、GQA、追加一致性和容量。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

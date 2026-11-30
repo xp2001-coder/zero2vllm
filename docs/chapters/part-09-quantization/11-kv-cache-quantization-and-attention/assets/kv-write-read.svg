@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 399" role="img" aria-labelledby="title desc">
+  <title id="title">KV Cache 量化的写入和 Attention 读取</title>
+  <desc id="desc">每个 token 和 KV head 的 K 与 V 各自量化并带独立 FP32 scale。Attention 读出可见位置，K scale 在 softmax 之前作用于分数，V scale 只作用于加权分子。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#526a7b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="397" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="43" font-size="24" font-weight="700">写入时保存两份 scale，读取时分别作用在 QK 与 PV</text>
+    <rect x="35" y="70" width="282" height="249" rx="14" fill="#ffffff" stroke="#a2c2da"/>
+    <rect x="361" y="70" width="292" height="249" rx="14" fill="#ffffff" stroke="#b7c9d8"/>
+    <rect x="697" y="70" width="308" height="249" rx="14" fill="#ffffff" stroke="#a5c9b7"/>
+    <path d="M318 188h36" fill="none" stroke="#526a7b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M654 188h36" fill="none" stroke="#526a7b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g font-size="17" font-weight="700">
+      <text x="54" y="105" fill="#15547d">写入 · 一个 token 的 KV</text>
+      <text x="380" y="105" fill="#475e71">缓存 · 由 slot 定位页与偏移</text>
+      <text x="716" y="105" fill="#1f6148">读取 · 当前 query 的 Attention</text>
+    </g>
+    <rect x="54" y="129" width="244" height="53" rx="8" fill="#e7f3fc" stroke="#94bfda"/>
+    <rect x="54" y="201" width="244" height="53" rx="8" fill="#fff0df" stroke="#e0b68f"/>
+    <g font-size="16">
+      <text x="70" y="160">K 向量 → 整数码与 sK</text>
+      <text x="70" y="232">V 向量 → 整数码与 sV</text>
+      <text x="380" y="150">该 (slot, KV head) 的记录</text>
+    </g>
+    <g stroke="#a7bfce">
+      <rect x="380" y="169" width="75" height="52" rx="6" fill="#e7f3fc"/>
+      <rect x="458" y="169" width="47" height="52" rx="6" fill="#d2e9fa"/>
+      <rect x="508" y="169" width="75" height="52" rx="6" fill="#fff0df"/>
+      <rect x="586" y="169" width="47" height="52" rx="6" fill="#ffe4c5"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="700">
+      <text x="417" y="201">K 码</text><text x="481" y="201">sK</text>
+      <text x="545" y="201">V 码</text><text x="609" y="201">sV</text>
+    </g>
+    <rect x="716" y="129" width="270" height="53" rx="8" fill="#e7f3fc" stroke="#94bfda"/>
+    <rect x="716" y="201" width="270" height="53" rx="8" fill="#fff0df" stroke="#e0b68f"/>
+    <text x="732" y="160" font-size="16">QK 乘 sK，再做 softmax</text>
+    <text x="732" y="232" font-size="16">按概率累加 sV × V 码</text>
+    <g font-size="14" fill="#475e71">
+      <text x="54" y="289">按 KV head 独立统计两条向量。</text>
+      <text x="380" y="253">scale 和码跟随同一个有效位置。</text>
+      <text x="380" y="282">尾部空槽由序列长度屏蔽。</text>
+      <text x="716" y="289">sV 只进入输出分子。</text>
+    </g>
+    <text x="35" y="365" font-size="15" fill="#475e71">图示按逻辑字段理解。真实缓存的轴顺序、打包与地址来自具体 backend。</text>
+  </g>
+</svg>

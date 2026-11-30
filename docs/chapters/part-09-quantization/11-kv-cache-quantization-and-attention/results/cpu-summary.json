@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "scope": "CPU GQA and analytical cache storage. No device benchmark or model generation.",
+  "seed": 111,
+  "fixture": {
+    "block_size": 8,
+    "kv_heads": 2,
+    "query_heads": 4,
+    "head_dim": 8,
+    "tokens_appended": 65,
+    "query": [
+      [
+        0.9375,
+        0.0625,
+        -1.5625,
+        -0.1875,
+        1.875,
+        1.9375,
+        0.25,
+        -0.1875
+      ],
+      [
+        -0.5625,
+        -0.625,
+        -0.625,
+        1.6875,
+        -1.125,
+        -0.8125,
+        -0.3125,
+        0.25
+      ],
+      [
+        1.9375,
+        1.375,
+        0.9375,
+        1.0625,
+        -0.3125,
+        0.875,
+        -0.8125,
+        1.5
+      ],
+      [
+        -1.0625,
+        0.125,
+        1.4375,
+        -0.25,
+        1.3125,
+        0.125,
+        1.3125,
+        -0.4375
+      ]
+    ]
+  },
+  "reference_atol": 1e-12,
+  "scale_placement_witness": {
+    "query": [
+      [
+        1
+      ]
+    ],
+    "keys": [
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          2
+        ]
+      ]
+    ],
+    "values": [
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          3
+        ]
+      ]
+    ],
+    "correct_output": 2.4621171572600096,
+    "independent_float_output": 2.46211715726001,
+    "wrong_ignore_key_scale_before_softmax": 2.0,
+    "wrong_use_first_value_scale_for_both_tokens": 1.0
+  },
+  "cases": [
+    {
+      "mode": "float",
+      "append_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          17,
+          33
+        ],
+        [
+          33,
+          65
+        ]
+      ],
+      "earlier_output_unchanged_after_append": true,
+      "resident_storage": {
+        "valid_tokens": 65,
+        "pages": 9,
+        "allocated_tokens": 72,
+        "tail_tokens": 7,
+        "bytes_per_token": 64,
+        "valid_code_bytes": 0,
+        "valid_scale_bytes": 0,
+        "valid_float_bytes": 4160,
+        "allocated_code_bytes": 0,
+        "allocated_scale_bytes": 0,
+        "allocated_float_bytes": 4608,
+        "valid_bytes": 4160,
+        "allocated_bytes": 4608,
+        "baseline_bytes_per_token": 64,
+        "baseline_valid_bytes": 4160,
+        "baseline_allocated_bytes": 4608
+      },
+      "prefixes": [
+        {
+          "exclusive_cutoff": 1,
+          "online_vs_dense_reconstructed_max_abs": 0.0,
+          "output_vs_float_cache_max_abs": 0.0,
+          "output_head_0": [
+            -0.34375,
+            0.96875,
+            0.5,
+            1.0,
+            -1.0625,
+            -1.0625,
+            -0.375,
+            1.84375
+          ]
+        },
+        {
+          "exclusive_cutoff": 7,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 1.6653345369377348e-16,
+          "output_head_0": [
+            0.3763949655825319,
+            -0.5142823261293697,
+            0.2970310372180269,
+            -0.1556785481912677,
+            0.27778561572300253,
+            -1.2306066456740288,
+            -0.28670283233035987,
+            -0.5799863732898491
+          ]
+        },
+        {
+          "exclusive_cutoff": 8,
+          "online_vs_dense_reconstructed_max_abs": 1.3877787807814457e-16,
+          "output_vs_float_cache_max_abs": 1.3877787807814457e-16,
+          "output_head_0": [
+            0.5160763709631112,
+            -0.7593764094024489,
+            0.5903014374094557,
+            0.1133031070293717,
+            0.33219823477143134,
+            -1.153222379615404,
+            -0.5279358523839912,
+            -0.45857979434288565
+          ]
+        },
+        {
+          "exclusive_cutoff": 9,
+          "online_vs_dense_reconstructed_max_abs": 1.3877787807814457e-16,
+          "output_vs_float_cache_max_abs": 1.3877787807814457e-16,
+          "output_head_0": [
+            0.09881871164416306,
+            -0.5974780014946024,
+            0.24832806779813202,
+            0.3861225046495502,
+            -0.04149555659533842,
+            -1.05429809499668,
+            -0.3517047487065097,
+            -0.33881630324368606
+          ]
+        },
+        {
+          "exclusive_cutoff": 17,
+          "online_vs_dense_reconstructed_max_abs": 2.220446049250313e-16,
+          "output_vs_float_cache_max_abs": 2.220446049250313e-16,
+          "output_head_0": [
+            0.5528932969371859,
+            -0.3340551111888987,
+            0.26861287954800234,
+            0.00875877431006772,
+            0.2081654766215809,
+            -0.35574286431724045,
+            -0.35446187179555283,
+            -0.24114939921481554
+          ]
+        },
+        {
+          "exclusive_cutoff": 33,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 1.1102230246251565e-16,
+          "output_head_0": [
+            0.5592669268205861,
+            -0.21115888814369385,
+            0.17305396922497343,
+            0.05355491345328581,
+            0.11802909102280114,
+            -0.2304424348154951,
+            -0.1872216860271132,
+            -0.2304527247014978
+          ]
+        },
+        {
+          "exclusive_cutoff": 65,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 1.1102230246251565e-16,
+          "output_head_0": [
+            0.43386211984827777,
+            0.12768694817565335,
+            0.09153519988774372,
+            0.09471489645241589,
+            0.09981762895838837,
+            -0.22936532260135423,
+            -0.26795494271333176,
+            -0.011273551617290666
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "key_int8",
+      "append_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          17,
+          33
+        ],
+        [
+          33,
+          65
+        ]
+      ],
+      "earlier_output_unchanged_after_append": true,
+      "resident_storage": {
+        "valid_tokens": 65,
+        "pages": 9,
+        "allocated_tokens": 72,
+        "tail_tokens": 7,
+        "bytes_per_token": 56,
+        "valid_code_bytes": 1040,
+        "valid_scale_bytes": 520,
+        "valid_float_bytes": 2080,
+        "allocated_code_bytes": 1152,
+        "allocated_scale_bytes": 576,
+        "allocated_float_bytes": 2304,
+        "valid_bytes": 3640,
+        "allocated_bytes": 4032,
+        "baseline_bytes_per_token": 64,
+        "baseline_valid_bytes": 4160,
+        "baseline_allocated_bytes": 4608
+      },
+      "prefixes": [
+        {
+          "exclusive_cutoff": 1,
+          "online_vs_dense_reconstructed_max_abs": 0.0,
+          "output_vs_float_cache_max_abs": 0.0,
+          "output_head_0": [
+            -0.34375,
+            0.96875,
+            0.5,
+            1.0,
+            -1.0625,
+            -1.0625,
+            -0.375,
+            1.84375
+          ]
+        },
+        {
+          "exclusive_cutoff": 7,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 0.0030866598441874338,
+          "output_head_0": [
+            0.3752006610156843,
+            -0.5134446091121291,
+            0.2975173446569579,
+            -0.1567103453779021,
+            0.27544280520773273,
+            -1.2309282794691367,
+            -0.28797810795954465,
+            -0.5798549458756368
+          ]
+        },
+        {
+          "exclusive_cutoff": 8,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.00290600075634756,
+          "output_head_0": [
+            0.5153829296908371,
+            -0.7592004602289766,
+            0.5913226816211604,
+            0.11301697871217085,
+            0.33037455580769887,
+            -1.1533252107915934,
+            -0.5295000992639859,
+            -0.4582148550154169
+          ]
+        },
+        {
+          "exclusive_cutoff": 9,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.002874465989759989,
+          "output_head_0": [
+            0.09823538874286822,
+            -0.5973283149428485,
+            0.24915849047503308,
+            0.38589514163293775,
+            -0.043007961037574656,
+            -1.0543797803669734,
+            -0.3529871232810645,
+            -0.3385123062425984
+          ]
+        },
+        {
+          "exclusive_cutoff": 17,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.0025258697759307433,
+          "output_head_0": [
+            0.5537619362475439,
+            -0.3344086187358443,
+            0.26967725147428073,
+            0.00786762851982944,
+            0.20745639755952328,
+            -0.3557141663535154,
+            -0.35502642065922335,
+            -0.24160787951637483
+          ]
+        },
+        {
+          "exclusive_cutoff": 33,
+          "online_vs_dense_reconstructed_max_abs": 1.1449174941446927e-16,
+          "output_vs_float_cache_max_abs": 0.0017535873860165824,
+          "output_head_0": [
+            0.5600336759719451,
+            -0.21088966491747377,
+            0.17373273080674823,
+            0.05345873741162536,
+            0.11756699534232246,
+            -0.2304846618959804,
+            -0.18739974989794642,
+            -0.2301657042450408
+          ]
+        },
+        {
+          "exclusive_cutoff": 65,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 0.0011365369629917077,
+          "output_head_0": [
+            0.4344571128877047,
+            0.1283061115250495,
+            0.09106939064487957,
+            0.0939596030302289,
+            0.09868109199539667,
+            -0.22975924528938113,
+            -0.2686657850272766,
+            -0.01056954091063689
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "value_int8",
+      "append_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          17,
+          33
+        ],
+        [
+          33,
+          65
+        ]
+      ],
+      "earlier_output_unchanged_after_append": true,
+      "resident_storage": {
+        "valid_tokens": 65,
+        "pages": 9,
+        "allocated_tokens": 72,
+        "tail_tokens": 7,
+        "bytes_per_token": 56,
+        "valid_code_bytes": 1040,
+        "valid_scale_bytes": 520,
+        "valid_float_bytes": 2080,
+        "allocated_code_bytes": 1152,
+        "allocated_scale_bytes": 576,
+        "allocated_float_bytes": 2304,
+        "valid_bytes": 3640,
+        "allocated_bytes": 4032,
+        "baseline_bytes_per_token": 64,
+        "baseline_valid_bytes": 4160,
+        "baseline_allocated_bytes": 4608
+      },
+      "prefixes": [
+        {
+          "exclusive_cutoff": 1,
+          "online_vs_dense_reconstructed_max_abs": 0.0,
+          "output_vs_float_cache_max_abs": 0.0068897828459739685,
+          "output_head_0": [
+            -0.3484251871705055,
+            0.9726869808509946,
+            0.4936023484915495,
+            1.0017224131152034,
+            -1.059793277643621,
+            -1.059793277643621,
+            -0.3774606194347143,
+            1.8437499487772584
+          ]
+        },
+        {
+          "exclusive_cutoff": 7,
+          "online_vs_dense_reconstructed_max_abs": 2.220446049250313e-16,
+          "output_vs_float_cache_max_abs": 0.004085160597747883,
+          "output_head_0": [
+            0.37600116268432004,
+            -0.5152479483267799,
+            0.2954172805527874,
+            -0.15641961412276756,
+            0.2808507709639351,
+            -1.2319007712287564,
+            -0.2872980888703379,
+            -0.5759321988321396
+          ]
+        },
+        {
+          "exclusive_cutoff": 8,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.0041695171198987135,
+          "output_head_0": [
+            0.5146486394427103,
+            -0.76009098973229,
+            0.5889655865007712,
+            0.11188453862692278,
+            0.3355406568937111,
+            -1.1553530120330735,
+            -0.5280048498400118,
+            -0.4550542951307515
+          ]
+        },
+        {
+          "exclusive_cutoff": 9,
+          "online_vs_dense_reconstructed_max_abs": 1.3877787807814457e-16,
+          "output_vs_float_cache_max_abs": 0.0036896050099584077,
+          "output_head_0": [
+            0.0976434365301953,
+            -0.5974571185548057,
+            0.24609721303530616,
+            0.3847372145451037,
+            -0.0395272697050811,
+            -1.056313041112188,
+            -0.35250118698099026,
+            -0.3360882062342215
+          ]
+        },
+        {
+          "exclusive_cutoff": 17,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.002257443963291861,
+          "output_head_0": [
+            0.5520992461676997,
+            -0.33396394510422966,
+            0.2675664992229295,
+            0.008632279491519073,
+            0.20944819688157568,
+            -0.3561258781262499,
+            -0.3553745286006138,
+            -0.2414431513306804
+          ]
+        },
+        {
+          "exclusive_cutoff": 33,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 0.0020527316408108787,
+          "output_head_0": [
+            0.5586859886109714,
+            -0.2114902732909549,
+            0.1721514173948705,
+            0.05372208933912872,
+            0.11799757565873994,
+            -0.23059001533642534,
+            -0.18765171229947794,
+            -0.2303417304812874
+          ]
+        },
+        {
+          "exclusive_cutoff": 65,
+          "online_vs_dense_reconstructed_max_abs": 1.3877787807814457e-16,
+          "output_vs_float_cache_max_abs": 0.0017489513093771197,
+          "output_head_0": [
+            0.43295253984240256,
+            0.12744959103651818,
+            0.09120625473668925,
+            0.09450277823612104,
+            0.10017343198445282,
+            -0.22929542193915023,
+            -0.2678961610858751,
+            -0.011610510280717964
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "kv_int8",
+      "append_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          17,
+          33
+        ],
+        [
+          33,
+          65
+        ]
+      ],
+      "earlier_output_unchanged_after_append": true,
+      "resident_storage": {
+        "valid_tokens": 65,
+        "pages": 9,
+        "allocated_tokens": 72,
+        "tail_tokens": 7,
+        "bytes_per_token": 48,
+        "valid_code_bytes": 2080,
+        "valid_scale_bytes": 1040,
+        "valid_float_bytes": 0,
+        "allocated_code_bytes": 2304,
+        "allocated_scale_bytes": 1152,
+        "allocated_float_bytes": 0,
+        "valid_bytes": 3120,
+        "allocated_bytes": 3456,
+        "baseline_bytes_per_token": 64,
+        "baseline_valid_bytes": 4160,
+        "baseline_allocated_bytes": 4608
+      },
+      "prefixes": [
+        {
+          "exclusive_cutoff": 1,
+          "online_vs_dense_reconstructed_max_abs": 0.0,
+          "output_vs_float_cache_max_abs": 0.0068897828459739685,
+          "output_head_0": [
+            -0.3484251871705055,
+            0.9726869808509946,
+            0.4936023484915495,
+            1.0017224131152034,
+            -1.059793277643621,
+            -1.059793277643621,
+            -0.3774606194347143,
+            1.8437499487772584
+          ]
+        },
+        {
+          "exclusive_cutoff": 7,
+          "online_vs_dense_reconstructed_max_abs": 2.220446049250313e-16,
+          "output_vs_float_cache_max_abs": 0.0041842008865083935,
+          "output_head_0": [
+            0.37481046999296325,
+            -0.5144073851324339,
+            0.2959042296520126,
+            -0.15744827776592615,
+            0.2785119334046631,
+            -1.2322218214556353,
+            -0.2885761774828215,
+            -0.5758021724033408
+          ]
+        },
+        {
+          "exclusive_cutoff": 8,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.004301362079853377,
+          "output_head_0": [
+            0.5139560049249005,
+            -0.7599121558095296,
+            0.5899879480770084,
+            0.1115995734129303,
+            0.3337208503448883,
+            -1.1554571255523347,
+            -0.5295703137383747,
+            -0.4546916306280793
+          ]
+        },
+        {
+          "exclusive_cutoff": 9,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.0035648834977320965,
+          "output_head_0": [
+            0.09706078529260538,
+            -0.5973050353136721,
+            0.24692852869477463,
+            0.38451080996574316,
+            -0.04103652761978666,
+            -1.056395778613575,
+            -0.3537845851658987,
+            -0.33578610570150946
+          ]
+        },
+        {
+          "exclusive_cutoff": 17,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 0.003285697094347839,
+          "output_head_0": [
+            0.5529692635257748,
+            -0.3343157645540065,
+            0.2686325154235587,
+            0.007740028726279846,
+            0.20874500244312436,
+            -0.3560960784835375,
+            -0.3559378496043209,
+            -0.2419026066388369
+          ]
+        },
+        {
+          "exclusive_cutoff": 33,
+          "online_vs_dense_reconstructed_max_abs": 1.1102230246251565e-16,
+          "output_vs_float_cache_max_abs": 0.0025760128564558116,
+          "output_head_0": [
+            0.5594554215458432,
+            -0.21122002489882538,
+            0.17282956290578322,
+            0.05362650874959632,
+            0.11753630932658664,
+            -0.2306309755713815,
+            -0.18782590923469986,
+            -0.2300546106999102
+          ]
+        },
+        {
+          "exclusive_cutoff": 65,
+          "online_vs_dense_reconstructed_max_abs": 1.6653345369377348e-16,
+          "output_vs_float_cache_max_abs": 0.00209018851360665,
+          "output_head_0": [
+            0.4335479659686972,
+            0.12806961788021007,
+            0.09074084620833474,
+            0.09374576400169346,
+            0.09903801293923664,
+            -0.229690716810061,
+            -0.2686048575166006,
+            -0.010906084492526268
+          ]
+        }
+      ]
+    }
+  ],
+  "capacity_model": {
+    "geometry": {
+      "layers": 36,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "block_size": 16
+    },
+    "kv_budget_bytes": 2147483648,
+    "scope": "Independent full-length sequences, all layers uniform and fully resident. No prefix sharing, workspace, allocator reserve or scheduler limits.",
+    "cases": [
+      {
+        "tokens": 4096,
+        "allocated_tokens": 4096,
+        "tail_tokens": 0,
+        "a16_bytes_per_token": 147456,
+        "int8_bytes_per_token_with_fp32_scales": 76032,
+        "a16_allocated_bytes": 603979776,
+        "int8_allocated_bytes": 311427072,
+        "a16_sequences_at_budget": 3,
+        "int8_sequences_at_budget": 6
+      },
+      {
+        "tokens": 4097,
+        "allocated_tokens": 4112,
+        "tail_tokens": 15,
+        "a16_bytes_per_token": 147456,
+        "int8_bytes_per_token_with_fp32_scales": 76032,
+        "a16_allocated_bytes": 606339072,
+        "int8_allocated_bytes": 312643584,
+        "a16_sequences_at_budget": 3,
+        "int8_sequences_at_budget": 6
+      },
+      {
+        "tokens": 8192,
+        "allocated_tokens": 8192,
+        "tail_tokens": 0,
+        "a16_bytes_per_token": 147456,
+        "int8_bytes_per_token_with_fp32_scales": 76032,
+        "a16_allocated_bytes": 1207959552,
+        "int8_allocated_bytes": 622854144,
+        "a16_sequences_at_budget": 1,
+        "int8_sequences_at_budget": 3
+      }
+    ]
+  },
+  "verification_passed": true
+}
