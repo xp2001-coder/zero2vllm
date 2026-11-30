@@ -37,7 +37,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 | 9.6 | [量化框架、导出流程与生态](06-quantization-frameworks-and-export/README.md) | 框架对照、checkpoint 预检、公开 W4A16 产物核对和 LLM Compressor W8A8 CPU 导出；LightCompress 完整导出待验收 | 🧩 | 完整课程 |
 | 9.7 | [Checkpoint Format 与 Quantized Weight ABI](07-checkpoint-formats-and-quantized-weight-abi/README.md) | 同一 INT4 Linear 的三种编码与三组故障注入、Qwen GPTQ/AWQ 非方阵投影的公开文件头核对 | ✅ | 完整课程 |
 | 9.8 | [位打包、序列化与 Repack](08-bit-packing-serialization-and-repack/README.md) | 重建跨 word 黄金字节、行边界与尾部、AWQ/GPTQ-direct 双向 Repack 和 Linear 故障对照 | ✅ | 完整课程 |
-| 9.9 | [Weight-only GEMV / GEMM 与调优](09-weight-only-gemv-gemm-and-tuning/README.md) | 三基线正确性、形状扫描、逐项 profiling 消融与 W4A16 Kernel Optimization Report | 🧩 | 教学骨架 |
+| 9.9 | [Weight-only GEMV / GEMM 与调优](09-weight-only-gemv-gemm-and-tuning/README.md) | CPU W4/W8 三基线、M 扫描与工作量核算；用单卡 Triton 样例、源码分派和报告完成 GPU 消融 | 🧩 | 完整课程 |
 | 9.10 | [激活量化、低精度 GEMM 与融合](10-activation-quantization-low-precision-gemm-and-fusion/README.md) | Low Precision GEMM Report：未融合分项与融合总耗时、正确性、资源与负载边界 | 🧩 | 教学骨架 |
 | 9.11 | [KV Cache 量化与 Attention 协同](11-kv-cache-quantization-and-attention/README.md) | KV 容量/并发/写读开销/Attention 延迟/质量报告，prefill 与 decode 分开 | 📋 | 教学骨架 |
 | 9.12 | [MoE、并行切分与量化](12-moe-parallel-sharding-and-quantization/README.md) | Distributed Quantization Contract 与 MoE 案例；CPU 切分重组、单卡计算、多卡扩展分开验收 | 📋 | 教学骨架 |

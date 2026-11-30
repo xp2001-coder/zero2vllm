@@ -46,6 +46,7 @@
 | [9.6 量化框架与导出流程](chapters/part-09-quantization/06-quantization-frameworks-and-export/README.md) | 生产工具与消费端对照、checkpoint 预检、实际 W8A8 CPU 导出与公开 W4A16 证据 |
 | [9.7 Checkpoint Format 与 Quantized Weight ABI](chapters/part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md) | GPTQ/AWQ 非方阵、打包轴与零点 ABI、两份公开产物与 CPU 故障注入 |
 | [9.8 位打包、序列化与 Repack](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/README.md) | 跨 word 整数码、小端字节、尾部对齐、AWQ 到 GPTQ-direct 的可逆转换 |
+| [9.9 Weight-only GEMV / GEMM](chapters/part-09-quantization/09-weight-only-gemv-gemm-and-tuning/README.md) | W4/W8 三基线、M 扫描、Triton 样例与 A100/C500 分派追踪 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.9 Weight-only GEMV / GEMM 课程，包含三基线 CPU 对照、可选 Triton W4A16 示例、A100/C500 分派源码和调优报告。 [9.9 正文](docs/chapters/part-09-quantization/09-weight-only-gemv-gemm-and-tuning/README.md)
+
 - 新增 9.8 位打包、序列化与 Repack，覆盖跨 word 的 INT3/5/6/7、小端黄金文件、非对齐行及 AWQ/GPTQ-direct 双向转换。 [9.8 正文](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/README.md)
 
 - 新增 9.7 Checkpoint Format 与 Quantized Weight ABI。比较两份官方 Qwen INT4 非方阵投影，加入中文图解、CPU 黄金 word、Linear 对照和十道可复算练习。 [9.7 正文](docs/chapters/part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md)

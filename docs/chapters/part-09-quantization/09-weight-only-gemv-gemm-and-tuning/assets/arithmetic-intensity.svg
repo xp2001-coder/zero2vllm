@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 444" role="img" aria-labelledby="title desc">
+  <title id="title">M 增大时三种权重格式的理想运算强度</title>
+  <desc id="desc">K 与 N 都为 4096。假设权重和量化元数据仅从所分析的存储层读一次，并计入 A16 输入与输出。W4A16 曲线在 W8A16 和密集 A16 之上，曲线只表示解析模型中的 FLOP 每字节。</desc>
+  <rect x="1" y="1" width="1038" height="442" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="36" y="43" font-size="24" font-weight="700">随着 M 增大，同一份权重被更多激活行复用</text>
+    <text x="36" y="73" font-size="15" fill="#475e71">K = N = 4096，G = 128。解析模型仅计一次权重读取，以及 A16 输入和输出。</text>
+    <rect x="79" y="90" width="700" height="292" rx="10" fill="#fff" stroke="#b9ccda"/>
+    <g font-size="13" fill="#475e71">
+    <path d="M127 332.5H760" stroke="#d9e4ec"/>
+    <text x="109" y="337.5" text-anchor="end">1</text>
+    <path d="M127 286.4H760" stroke="#d9e4ec"/>
+    <text x="109" y="291.4" text-anchor="end">4</text>
+    <path d="M127 240.3H760" stroke="#d9e4ec"/>
+    <text x="109" y="245.3" text-anchor="end">16</text>
+    <path d="M127 194.2H760" stroke="#d9e4ec"/>
+    <text x="109" y="199.2" text-anchor="end">64</text>
+    <path d="M127 148.1H760" stroke="#d9e4ec"/>
+    <text x="109" y="153.1" text-anchor="end">256</text>
+    <path d="M127 102.0H760" stroke="#d9e4ec"/>
+    <text x="109" y="107.0" text-anchor="end">1024</text>
+      <path d="M127 102V344H760" fill="none" stroke="#536b80" stroke-width="1.4"/>
+    <text x="127" y="366" text-anchor="middle">1</text>
+    <text x="285.25" y="366" text-anchor="middle">4</text>
+    <text x="443.5" y="366" text-anchor="middle">16</text>
+    <text x="601.75" y="366" text-anchor="middle">64</text>
+    <text x="760" y="366" text-anchor="middle">256</text>
+    </g>
+    <polyline points="127.0,288.0 285.3,242.1 443.5,196.7 601.8,153.4 760.0,116.5" fill="none" stroke="#1574b4" stroke-width="3"/>
+    <circle cx="127.0" cy="288.0" r="4.7" fill="#1574b4" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="285.3" cy="242.1" r="4.7" fill="#1574b4" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="443.5" cy="196.7" r="4.7" fill="#1574b4" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="601.8" cy="153.4" r="4.7" fill="#1574b4" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="760.0" cy="116.5" r="4.7" fill="#1574b4" stroke="#fff" stroke-width="1.4"/>
+    <polyline points="127.0,310.2 285.3,264.2 443.5,218.5 601.8,173.9 760.0,133.1" fill="none" stroke="#b96617" stroke-width="3"/>
+    <circle cx="127.0" cy="310.2" r="4.7" fill="#b96617" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="285.3" cy="264.2" r="4.7" fill="#b96617" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="443.5" cy="218.5" r="4.7" fill="#b96617" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="601.8" cy="173.9" r="4.7" fill="#b96617" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="760.0" cy="133.1" r="4.7" fill="#b96617" stroke="#fff" stroke-width="1.4"/>
+    <polyline points="127.0,332.5 285.3,286.4 443.5,240.5 601.8,195.2 760.0,152.0" fill="none" stroke="#516779" stroke-width="3"/>
+    <circle cx="127.0" cy="332.5" r="4.7" fill="#516779" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="285.3" cy="286.4" r="4.7" fill="#516779" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="443.5" cy="240.5" r="4.7" fill="#516779" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="601.8" cy="195.2" r="4.7" fill="#516779" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="760.0" cy="152.0" r="4.7" fill="#516779" stroke="#fff" stroke-width="1.4"/>
+    <path d="M799 136h32" stroke="#1574b4" stroke-width="3"/><circle cx="815" cy="136" r="4.5" fill="#1574b4"/>
+    <text x="841" y="142" font-size="17" font-weight="700">W4A16</text>
+    <path d="M799 174h32" stroke="#b96617" stroke-width="3"/><circle cx="815" cy="174" r="4.5" fill="#b96617"/>
+    <text x="841" y="180" font-size="17" font-weight="700">W8A16</text>
+    <path d="M799 212h32" stroke="#516779" stroke-width="3"/><circle cx="815" cy="212" r="4.5" fill="#516779"/>
+    <text x="841" y="218" font-size="17" font-weight="700">密集 A16</text>
+    <text x="799" y="286" font-size="14" fill="#475e71">纵轴：FLOP / B（对数）</text>
+    <text x="799" y="315" font-size="14" fill="#475e71">横轴：激活行数 M（对数）</text>
+    <text x="36" y="416" font-size="15" fill="#475e71">图中没有延迟数据。缓存命中、解包、寄存器占用与调度仍需实测。</text>
+  </g>
+</svg>

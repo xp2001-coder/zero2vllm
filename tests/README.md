@@ -50,6 +50,8 @@
 
 9.8 用 `python -m unittest tests.quantization.test_bitstream tests.quantization.test_repack -v` 检查小端黄金值、不完整容器、padding、可逆整数槽移动和 zero-point 故障。
 
+9.9 用 `python -m unittest tests.quantization.test_weight_only -v` 验证 W4/W8 尾块、符号和零点、A16 舍入以及三路径数值。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

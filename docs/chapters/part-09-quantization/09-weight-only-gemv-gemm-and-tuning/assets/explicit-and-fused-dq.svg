@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 395" role="img" aria-labelledby="title desc">
+  <title id="title">同一低比特权重的显式反量化与融合两条路径</title>
+  <desc id="desc">每次显式反量化会在设备全局内存物化稠密 A16 权重，再交给 GEMM。融合路径在计算 tile 内解包、应用零点与 scale，直接用 A16 片段乘加。两条路径都使用同一量化码和元数据。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#566e81"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="393" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="36" y="43" font-size="24" font-weight="700">同一份权重：整张反量化，或只展开当前 tile</text>
+    <rect x="36" y="63" width="968" height="42" rx="10" fill="#eef4f8" stroke="#b4c8d7"/>
+    <text x="520" y="90" text-anchor="middle" font-size="16">设备内存 · 低比特权重 q、分组 scale、zero-point、A16 激活</text>
+    <rect x="36" y="127" width="458" height="216" rx="14" fill="#fff" stroke="#d6b28c"/>
+    <rect x="546" y="127" width="458" height="216" rx="14" fill="#fff" stroke="#9cc0d9"/>
+    <g font-size="17" font-weight="700">
+      <text x="56" y="157" fill="#975014">显式 DQ + GEMM</text>
+      <text x="567" y="157" fill="#155a88">融合读权重、解包、反量化与乘加</text>
+    </g>
+    <rect x="58" y="184" width="103" height="64" rx="8" fill="#fff0df" stroke="#deb788"/>
+    <rect x="184" y="184" width="160" height="64" rx="8" fill="#ffefd9" stroke="#deb788"/>
+    <rect x="368" y="184" width="103" height="64" rx="8" fill="#eaf4ef" stroke="#b2cfbf"/>
+    <rect x="565" y="177" width="421" height="90" rx="10" fill="#e6f3fc" stroke="#90b9d3" stroke-dasharray="5 4"/>
+    <path d="M162 216h19" fill="none" stroke="#566e81" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M345 216h19" fill="none" stroke="#566e81" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M685 225h27" fill="none" stroke="#566e81" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <path d="M840 225h27" fill="none" stroke="#566e81" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <g text-anchor="middle" font-size="14">
+      <text x="110" y="213" font-weight="700">DQ kernel</text><text x="110" y="233">展开并缩放</text>
+      <text x="264" y="213" font-weight="700">写稠密 A16 权重</text><text x="264" y="233">全局内存中间张量</text>
+      <text x="420" y="213" font-weight="700">GEMM</text><text x="420" y="233">读稠密权重</text>
+      <text x="775" y="199" fill="#435e74">计算 tile 内的片段</text>
+      <text x="623" y="229" font-weight="700">读入 packed q</text>
+      <text x="776" y="229" font-weight="700">解包并计算 s(q−z)</text>
+      <text x="923" y="229" font-weight="700">A16 乘加</text>
+    </g>
+    <text x="58" y="304" font-size="15" fill="#475e71">DQ 先完成，再用稠密权重做矩阵乘。</text>
+    <text x="567" y="304" font-size="15" fill="#475e71">每个 tile 生产并消费 A16 权重片段。</text>
+    <text x="36" y="373" font-size="15" fill="#475e71">W4 和 W8 描述这里的存储位宽。图中乘法两侧使用 A16，累加精度由后端或实验明确指定。</text>
+  </g>
+</svg>
