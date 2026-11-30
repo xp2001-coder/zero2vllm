@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 395" role="img" aria-labelledby="title desc">
+  <title id="title">量化权重按 N 切分与按 K 切分</title>
+  <desc id="desc">W 的逻辑形状为七乘十三，量化组长三，沿 K 分组，沿 N 打包。N 切在五和九，重打包并切元数据后拼接。K 切在三和六，保留原组并求和。K 切在四会跨过原组，教学参考拒绝。</desc>
+  <defs>
+    <pattern id="grid" width="20" height="16" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V16" fill="none" stroke="#9eb2c3"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1038" height="393" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="43" font-size="24" font-weight="700">TP 按逻辑轴切分，打包 word 与量化组有各自的边界</text>
+    <text x="35" y="73" font-size="15" fill="#475e71">教学矩阵 W[K,N] = [7,13]。沿 K 每 3 项一组，沿 N 每 8 个 INT4 槽一个 word。</text>
+    <rect x="35" y="99" width="472" height="252" rx="14" fill="#fff" stroke="#a7c6db"/>
+    <rect x="533" y="99" width="472" height="252" rx="14" fill="#fff" stroke="#dcb28b"/>
+    <text x="56" y="130" font-size="17" font-weight="700" fill="#15547d">列并行 · 切 N，拼接输出</text>
+    <text x="554" y="130" font-size="17" font-weight="700" fill="#97531a">行并行 · 切 K，累加输出</text>
+    <text x="75" y="159" font-size="14" fill="#526a7b">输出通道 N →</text>
+    <text x="566" y="159" font-size="14" fill="#526a7b">输出通道 N →</text>
+    <g transform="translate(76 175)">
+      <rect width="100" height="112" fill="#bddef3"/>
+      <rect x="100" width="80" height="112" fill="#c9eddf"/>
+      <rect x="180" width="80" height="112" fill="#ffddb6"/>
+      <rect width="260" height="112" fill="url(#grid)" stroke="#9eb2c3"/>
+      <path d="M100 0V112M180 0V112" stroke="#375e7a" stroke-width="2"/>
+      <path d="M160 0V112" stroke="#986624" stroke-width="2" stroke-dasharray="5 4"/>
+    </g>
+    <g transform="translate(568 175)">
+      <rect width="260" height="48" fill="#bddef3"/>
+      <rect y="48" width="260" height="48" fill="#c9eddf"/>
+      <rect y="96" width="260" height="16" fill="#ffddb6"/>
+      <rect width="260" height="112" fill="url(#grid)" stroke="#9eb2c3"/>
+      <path d="M0 48H260M0 96H260" stroke="#375e7a" stroke-width="2"/>
+      <path d="M0 64H260" stroke="#b74638" stroke-width="2" stroke-dasharray="5 4"/>
+    </g>
+    <g font-size="14">
+      <text x="352" y="194">N 切点 5、9</text>
+      <text x="352" y="220" fill="#81511d">N=8：word 边界</text>
+      <text x="352" y="252">拆槽后重新打包</text>
+      <text x="840" y="194">K 切点 3、6</text>
+      <text x="840" y="220" fill="#aa3e2f">虚线 K=4 会切开组</text>
+      <text x="840" y="252">尾组保留 1 行</text>
+      <text x="56" y="321" fill="#40596c">同步切 scale 与 zero-point 的输出列。</text>
+      <text x="554" y="321" fill="#40596c">保留源组参数，部分输出相加后加一次 bias。</text>
+    </g>
+    <text x="35" y="374" font-size="14" fill="#526a7b">图中展示的是逻辑权重坐标。磁盘 tensor 的实际轴、字宽与偏移由格式决定。</text>
+  </g>
+</svg>

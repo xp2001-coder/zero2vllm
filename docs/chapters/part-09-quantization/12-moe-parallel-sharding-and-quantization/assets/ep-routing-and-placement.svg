@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" role="img" aria-labelledby="title desc">
+  <title id="title">专家放置同时影响跨 rank 路由与 rank 负载</title>
+  <desc id="desc">固定五个 token 的 top-2 路由，专家负载四、四、二、零。在两种放置下输出一致。第一种四条跨 rank、最忙 rank 六行，第二种两条跨 rank、最忙 rank 八行。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#526a7b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="408" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="35" y="43" font-size="24" font-weight="700">EP：同一套路由，换放置就会换通信量和负载</text>
+    <g font-size="15" text-anchor="middle">
+      <rect x="35" y="65" width="202" height="63" rx="9" fill="#e7f3fc" stroke="#94bfda"/>
+      <rect x="272" y="65" width="218" height="63" rx="9" fill="#eef4f8" stroke="#a9bfd0"/>
+      <rect x="525" y="65" width="218" height="63" rx="9" fill="#fff0df" stroke="#deb187"/>
+      <rect x="778" y="65" width="227" height="63" rx="9" fill="#e6f5ed" stroke="#99c7b2"/>
+      <text x="136" y="91" font-weight="700">Router · 5 token × top-2</text><text x="136" y="113">保留 10 条路由</text>
+      <text x="381" y="91" font-weight="700">Dispatch · 找专家 owner</text><text x="381" y="113">保留 token ID 与权重</text>
+      <text x="634" y="91" font-weight="700">Grouped Linear / GEMM</text><text x="634" y="113">专家行数 4、4、2、0</text>
+      <text x="892" y="91" font-weight="700">Combine · 还原顺序</text><text x="892" y="113">按原 token 加权求和</text>
+    </g>
+    <path d="M239 96h27" fill="none" stroke="#526a7b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M492 96h27" fill="none" stroke="#526a7b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M745 96h27" fill="none" stroke="#526a7b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="35" y="156" width="467" height="175" rx="13" fill="#fff" stroke="#a5c6dc"/>
+    <rect x="538" y="156" width="467" height="175" rx="13" fill="#fff" stroke="#dcb489"/>
+    <g font-size="17" font-weight="700">
+      <text x="56" y="188" fill="#15547d">放置 A · 热专家分布在两个 rank</text>
+      <text x="559" y="188" fill="#97531a">放置 B · 两个热专家在同一 rank</text>
+    </g>
+    <g font-size="16">
+      <text x="56" y="225">rank 0：专家 0 / 3，共 4 行</text>
+      <text x="56" y="254">rank 1：专家 1 / 2，共 6 行</text>
+      <text x="559" y="225">rank 0：专家 0 / 1，共 8 行</text>
+      <text x="559" y="254">rank 1：专家 2 / 3，共 2 行</text>
+      <text x="56" y="296" font-weight="700">跨 rank 4 条，最忙 rank 6 行</text>
+      <text x="559" y="296" font-weight="700">跨 rank 2 条，最忙 rank 8 行</text>
+    </g>
+    <text x="35" y="373" font-size="15" fill="#475e71">逻辑专家与路由权重保持不变，合并输出一致。跨 rank 路由数是逻辑计数，实际线上字节另测。</text>
+  </g>
+</svg>

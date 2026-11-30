@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.12 MoE、并行切分与量化，包含 W4 TP、EP 放置和混合精度 CPU 对照、A100/C500 路径与切分契约。 [9.12 正文](docs/chapters/part-09-quantization/12-moe-parallel-sharding-and-quantization/README.md)
+
 - 新增 9.11 KV Cache 量化与 Attention，覆盖量化写读、在线 softmax、容量核算、单卡对照和固定 token 长上下文探针。 [9.11 正文](docs/chapters/part-09-quantization/11-kv-cache-quantization-and-attention/README.md)
 
 - 新增 9.10 激活量化、低精度 GEMM 与融合，包含 W8A8 K 部分和、12 组 CPU 对照、Triton epilogue 消融样例和分项报告。 [9.10 正文](docs/chapters/part-09-quantization/10-activation-quantization-low-precision-gemm-and-fusion/README.md)

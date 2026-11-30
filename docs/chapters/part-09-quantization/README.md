@@ -40,7 +40,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 | 9.9 | [Weight-only GEMV / GEMM 与调优](09-weight-only-gemv-gemm-and-tuning/README.md) | CPU W4/W8 三基线、M 扫描与工作量核算；用单卡 Triton 样例、源码分派和报告完成 GPU 消融 | 🧩 | 完整课程 |
 | 9.10 | [激活量化、低精度 GEMM 与融合](10-activation-quantization-low-precision-gemm-and-fusion/README.md) | 12 组 CPU 整数部分和对照、token-local 调度、单卡 W8A8 epilogue 消融与分项报告 | 🧩 | 完整课程 |
 | 9.11 | [KV Cache 量化与 Attention 协同](11-kv-cache-quantization-and-attention/README.md) | 分页 GQA、K/V 独立量化与因果截止的 28 组 CPU 对照、容量计算与单卡长上下文实验记录 | 🧩 | 完整课程 |
-| 9.12 | [MoE、并行切分与量化](12-moe-parallel-sharding-and-quantization/README.md) | Distributed Quantization Contract 与 MoE 案例；CPU 切分重组、单卡计算、多卡扩展分开验收 | 📋 | 教学骨架 |
+| 9.12 | [MoE、并行切分与量化](12-moe-parallel-sharding-and-quantization/README.md) | W4 TP 重组、固定路由 EP 放置与同预算专家精度消融、Distributed Quantization Contract | 🧩 | 完整课程 |
 | 9.13 | [量化路径接入 vLLM](13-integrating-quantization-into-vllm/README.md) | 层→模型→离线→在线四级记录，以及 config→loader→repack→backend→kernel 的证据链 | 🧩 | 教学骨架 |
 | 9.14 | [从算子收益到端到端推理加速](14-from-kernel-gains-to-end-to-end-acceleration/README.md) | A100/C500 独立端到端报告与 Algorithm→Format→Kernel→Runtime 系统图 | 🧩 | 教学骨架 |
 

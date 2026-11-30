@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "scope": "CPU tensor sharding and logical expert placement. No collectives or device timing.",
+  "reference_atol": 1e-12,
+  "tensor_parallel": {
+    "weight_shape_k_n": [
+      7,
+      13
+    ],
+    "group_size": 3,
+    "base_packed_code_bytes": 56,
+    "aligned_n_cut_8_packed_code_bytes": 56,
+    "column": {
+      "cuts": [
+        5,
+        9
+      ],
+      "local_output_widths": [
+        5,
+        4,
+        4
+      ],
+      "sum_packed_code_bytes": 84,
+      "rank_1_first_word": "0x00000eca",
+      "rank_1_group_1_scale": [
+        0.1875,
+        0.25,
+        0.3125,
+        0.125
+      ],
+      "rank_1_group_1_zero_point": [
+        14,
+        0,
+        2,
+        4
+      ],
+      "max_abs_difference": 0.0
+    },
+    "row": {
+      "cuts": [
+        3,
+        6
+      ],
+      "local_input_widths": [
+        3,
+        3,
+        1
+      ],
+      "sum_packed_code_bytes": 56,
+      "bias_n0": 0.25,
+      "partials_n0": [
+        -0.4375,
+        -0.0625,
+        -0.375
+      ],
+      "result_n0": -0.625,
+      "wrong_bias_per_rank_output_n0": -0.125,
+      "max_abs_difference": 0.0,
+      "cross_group_cut": {
+        "cut": 4,
+        "rejected": true,
+        "message": "K cuts must align with the original quantization group boundaries"
+      }
+    }
+  },
+  "expert_placement": {
+    "input": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        -1,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "expert_weights": [
+      [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "routes": [
+      [
+        [
+          1,
+          0.25
+        ],
+        [
+          0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      [
+        [
+          2,
+          0.375
+        ],
+        [
+          0,
+          0.625
+        ]
+      ],
+      [
+        [
+          1,
+          0.25
+        ],
+        [
+          2,
+          0.75
+        ]
+      ],
+      [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ]
+      ]
+    ],
+    "token_owners": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "placements": [
+      {
+        "expert_owners": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "output": [
+          [
+            2.25,
+            2.75
+          ],
+          [
+            0.0,
+            1.5
+          ],
+          [
+            4.875,
+            -1.125
+          ],
+          [
+            0.25,
+            -1.0
+          ],
+          [
+            -3.0,
+            1.0
+          ]
+        ],
+        "expert_loads": [
+          4,
+          4,
+          2,
+          0
+        ],
+        "rank_loads": [
+          4,
+          6
+        ],
+        "dispatch_counts": [
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "remote_route_count": 4,
+        "max_abs_difference": 0.0,
+        "nominal_remote_dispatch_bytes": 16,
+        "nominal_remote_return_bytes": 16
+      },
+      {
+        "expert_owners": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "output": [
+          [
+            2.25,
+            2.75
+          ],
+          [
+            0.0,
+            1.5
+          ],
+          [
+            4.875,
+            -1.125
+          ],
+          [
+            0.25,
+            -1.0
+          ],
+          [
+            -3.0,
+            1.0
+          ]
+        ],
+        "expert_loads": [
+          4,
+          4,
+          2,
+          0
+        ],
+        "rank_loads": [
+          8,
+          2
+        ],
+        "dispatch_counts": [
+          [
+            6,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "remote_route_count": 2,
+        "max_abs_difference": 0.0,
+        "nominal_remote_dispatch_bytes": 8,
+        "nominal_remote_return_bytes": 8
+      }
+    ],
+    "nominal_tile_m": 4,
+    "expert_tile_rows": [
+      4,
+      4,
+      4,
+      0
+    ],
+    "route_rows": 10
+  },
+  "mixed_precision": {
+    "seed": 112,
+    "weight_shape_k_n": [
+      7,
+      5
+    ],
+    "group_size": 4,
+    "expert_weight_gains": [
+      1,
+      1,
+      6,
+      1
+    ],
+    "fixed_routes": [
+      [
+        [
+          1,
+          0.25
+        ],
+        [
+          0,
+          0.75
+        ]
+      ],
+      [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      [
+        [
+          2,
+          0.375
+        ],
+        [
+          0,
+          0.625
+        ]
+      ],
+      [
+        [
+          1,
+          0.25
+        ],
+        [
+          2,
+          0.75
+        ]
+      ],
+      [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ]
+      ]
+    ],
+    "expert_loads": [
+      4,
+      4,
+      2,
+      0
+    ],
+    "policies": [
+      {
+        "bits_by_expert": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "modeled_weight_payload_bytes": 152,
+        "fixed_route_mse_vs_float": 0.05348907348670764,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      },
+      {
+        "bits_by_expert": [
+          8,
+          4,
+          4,
+          4
+        ],
+        "modeled_weight_payload_bytes": 169,
+        "fixed_route_mse_vs_float": 0.051337836586989455,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      },
+      {
+        "bits_by_expert": [
+          4,
+          8,
+          4,
+          4
+        ],
+        "modeled_weight_payload_bytes": 169,
+        "fixed_route_mse_vs_float": 0.049022420281313685,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      },
+      {
+        "bits_by_expert": [
+          4,
+          4,
+          8,
+          4
+        ],
+        "modeled_weight_payload_bytes": 169,
+        "fixed_route_mse_vs_float": 0.006748993983776473,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      },
+      {
+        "bits_by_expert": [
+          4,
+          4,
+          4,
+          8
+        ],
+        "modeled_weight_payload_bytes": 169,
+        "fixed_route_mse_vs_float": 0.05348907348670764,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      },
+      {
+        "bits_by_expert": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "modeled_weight_payload_bytes": 220,
+        "fixed_route_mse_vs_float": 0.0002229243739149922,
+        "grouped_vs_same_quantized_dense_max_abs": 0.0
+      }
+    ]
+  },
+  "verification_passed": true
+}
