@@ -1,0 +1,11 @@
+# 模型架构解读
+
+[文档导航](../../README.md) · [课程目录](../../chapters/README.md)
+
+从一个具体 checkpoint 出发，追踪模型结构如何改变推理。阅读时依次核对模型配置、Prefill 与 Decode 的计算路径、运行时保存的状态、数值格式和后端实现。每篇附带可以在 CPU 上复算的例子。
+
+| 专题 | 要回答的问题 | 前置阅读 |
+| --- | --- | --- |
+| [DeepSeek-V4.1-Flash](deepseek-v41-flash/README.md) | 40 层如何共享全局 KV？890 B/token 怎样算出？这对 vLLM、DeepInfer 和分离部署意味着什么？ | [1.3 KV Cache](../../chapters/part-01-inference/03-kv-cache/README.md) · [1.5 模型结构](../../chapters/part-01-inference/05-model-structures/README.md) |
+
+第一次读模型论文，可以从本专题的层配置表和字节账本开始。想继续追源码，可以接着读 [3.3 模型执行与 Attention 后端](../../chapters/part-03-vllm/03-model-execution-and-attention-backends/README.md)。做容量规划时，再把状态和阶段边界带入 [Part 13 分离部署](../../chapters/part-13-disaggregation/README.md)。

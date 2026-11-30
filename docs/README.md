@@ -5,6 +5,7 @@
 | 分区 | 内容 |
 | --- | --- |
 | [chapters/](chapters/README.md) | 19 篇、135 节；正文、实验、示例、输入数据和结果按节就近存放 |
+| [topics/model-architectures/](topics/model-architectures/README.md) | 真实模型专题，从结构与配置读到缓存、算子、运行时。首篇为 DeepSeek-V4.1-Flash |
 | [platforms/](platforms/README.md) | CPU / NVIDIA A100 / 沐曦 C500 的环境与验证约定 |
 | [engineering/](engineering/README.md) | 架构、实验规范、开发路线 |
 | [references/](references/README.md) | 官方来源、特性地图、专题导读 |
