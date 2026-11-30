@@ -33,7 +33,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 | 9.2 | [数值表示、量化公式与张量契约](02-numerical-representations-and-tensor-contracts/README.md) | 20 个 CPU 案例、两份参数 Passport、7 张中文图、16 组练习与 512 个 FP8 位模式对照 | ✅ | 完整课程 |
 | 9.3 | [Calibration、Observer 与误差测量](03-calibration-observers-and-error-measurement/README.md) | 20 个 CPU 案例、校准协议与 Passport、7 张中文图、16 组练习及 PyTorch Observer 对照 | ✅ | 完整课程 |
 | 9.4 | [量化算法与误差控制](04-quantization-algorithms-and-error-control/README.md) | 23 个 CPU 案例、GPTQ 核心参考与受控对照、8 张中文图、18 组练习及 PyTorch 数学核验 | ✅ | 完整课程 |
-| 9.5 | [Activation Quantization 与混合精度策略](05-activation-quantization-and-mixed-precision/README.md) | per-token INT8 参考、敏感度图、精度分配表与固定质量/固定内存对照 | 🧩 | 教学骨架 |
+| 9.5 | [Activation Quantization 与混合精度策略](05-activation-quantization-and-mixed-precision/README.md) | 同 W8 的三种 A8 契约、整数部分和、逐层敏感度图、27 种联合策略、约束与留出验证、12 道练习 | ✅ | 完整课程 |
 | 9.6 | [量化框架、导出流程与生态](06-quantization-frameworks-and-export/README.md) | Framework Matrix，以及 LightCompress 与 LLM Compressor 各一条真实 export 记录 | 📋 | 教学骨架 |
 | 9.7 | [Checkpoint Format 与 Quantized Weight ABI](07-checkpoint-formats-and-quantized-weight-abi/README.md) | 真实 checkpoint 检查器与至少两种格式的非方阵布局/元数据分析 | 📋 | 教学骨架 |
 | 9.8 | [位打包、序列化与 Repack](08-bit-packing-serialization-and-repack/README.md) | 沿用现有 CPU INT4 实验；扩展 n-bit、序列化与 repack，提交字节级黄金测试 | 🧩 | 教学骨架 |

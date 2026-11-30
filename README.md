@@ -33,7 +33,7 @@
 
 **模型架构解读**从真实模型出发，追踪架构如何影响计算、缓存和算子。首篇用 CPU 实验复算 DeepSeek-V4.1-Flash 的 890 B/token 全局 KV，并对照 vLLM 与 DeepInfer 的实现。 [专题目录](docs/topics/model-architectures/README.md) · [DeepSeek-V4.1-Flash](docs/topics/model-architectures/deepseek-v41-flash/README.md)
 
-> **课程建设中。** Part 1 的 1.1—1.6 已提供完整正文、CPU 代码、操作命令、练习答案和统一检查入口；另有 INT4 Linear 实验、7 篇专题导读和双后端配置模板。2.1—2.7 的模型构建、真实权重加载、请求生命周期、迭代调度、CPU 张量分页、前缀共享与 HTTP 流式服务已完成 CPU 验证，3.1—3.5 已提供固定版本源码阅读、调度/KV 与执行张量实验、Runner 演进、配置解析及 CPU 静态核验。9.1 已提供含 zero-point 的量化/反量化/重量化、模型 Passport、6 张中文图与 17 个 CPU 案例。9.2 进一步提供非方阵分组 Q/DQ、FP8/FP4 表示、尾组补零与有效位宽计算，含 20 个 CPU 案例和 7 张中文图。9.3 已补充校准协议、Observer、有效 token 预算及权重/层/任务误差对照。9.4 已补充量化误差控制推导、GPTQ 核心参考、缩放/旋转与 STE 实验。13.1已提供PD适用边界正文、2张中文示意图、6组合成请求轨迹、SLO分析器与9组练习。13.2进一步补齐P/D测量合同、客户端门限回放、8组协议审计和10组练习。第13篇面向工程师，12节覆盖P/D性能建模、SLO配比、Mooncake/KV系统、Dynamo与llm-d控制面，以及生产运维验收。全部 135 节已有独立目录；后续引擎功能逐节推进，A100/C500 的 GPU 实验尚待实机验证。
+> **课程建设中。** Part 1 的 1.1—1.6 已提供完整正文、CPU 代码、操作命令、练习答案和统一检查入口；另有 INT4 Linear 实验、7 篇专题导读和双后端配置模板。2.1—2.7 的模型构建、真实权重加载、请求生命周期、迭代调度、CPU 张量分页、前缀共享与 HTTP 流式服务已完成 CPU 验证，3.1—3.5 已提供固定版本源码阅读、调度/KV 与执行张量实验、Runner 演进、配置解析及 CPU 静态核验。9.1 已提供含 zero-point 的量化/反量化/重量化、模型 Passport、6 张中文图与 17 个 CPU 案例。9.2 进一步提供非方阵分组 Q/DQ、FP8/FP4 表示、尾组补零与有效位宽计算，含 20 个 CPU 案例和 7 张中文图。9.3 已补充校准协议、Observer、有效 token 预算及权重/层/任务误差对照。9.4 已补充量化误差控制推导、GPTQ 核心参考、缩放/旋转与 STE 实验。9.5 已交付 INT8 激活量化、整数部分和及 27 种混合精度策略的 CPU 对照。13.1已提供PD适用边界正文、2张中文示意图、6组合成请求轨迹、SLO分析器与9组练习。13.2进一步补齐P/D测量合同、客户端门限回放、8组协议审计和10组练习。第13篇面向工程师，12节覆盖P/D性能建模、SLO配比、Mooncake/KV系统、Dynamo与llm-d控制面，以及生产运维验收。全部 135 节已有独立目录；后续引擎功能逐节推进，A100/C500 的 GPU 实验尚待实机验证。
 
 ## 第一次来，从这里开始
 
@@ -385,7 +385,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 9.2 [数值表示、量化公式与张量契约](docs/chapters/part-09-quantization/02-numerical-representations-and-tensor-contracts/README.md) | INT2/3/4/8 与 E4M3FN/E5M2/E2M1；MX/NV 块缩放；含 zero-point 的分组 Q/DQ、非方阵/尾组/scale 精度；effective bpw | ✅ |
 | 9.3 [Calibration、Observer 与误差测量](docs/chapters/part-09-quantization/03-calibration-observers-and-error-measurement/README.md) | Calibration Protocol、有效 token/mask 与独立评测；MinMax/EMA/Histogram/Percentile/MSE 搜索；权重/层/block/任务误差与输入主干 | ✅ |
 | 9.4 [量化算法与误差控制](docs/chapters/part-09-quantization/04-quantization-algorithms-and-error-control/README.md) | RTN/裁剪/舍入目标；GPTQ 的 Hessian、补偿、Cholesky、damping 与分组；AWQ 启发式缩放、rotation、FakeQuant/STE 与 PTQ/QAT | ✅ |
-| 9.5 [Activation Quantization 与混合精度策略](docs/chapters/part-09-quantization/05-activation-quantization-and-mixed-precision/README.md) | 静态/动态激活 scale、per-token/per-block、outlier 与变换；层/通道/专家敏感度；W4A16→INT8 W8A8→条件化 FP8/W4A8/FP4 | 🧩 |
+| 9.5 [Activation Quantization 与混合精度策略](docs/chapters/part-09-quantization/05-activation-quantization-and-mixed-precision/README.md) | 静态/动态激活 scale、per-token/per-block、outlier 与变换；层/通道/专家敏感度；W4A16→INT8 W8A8→条件化 FP8/W4A8/FP4 | ✅ |
 | 9.6 [量化框架、导出流程与生态](docs/chapters/part-09-quantization/06-quantization-frameworks-and-export/README.md) | MQBench/PPQ、LightCompress、AutoRound、LLM Compressor、ModelOpt；算法/导出格式解耦；两条独立生产路径 | 📋 |
 | 9.7 [Checkpoint Format 与 Quantized Weight ABI](docs/chapters/part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md) | GPTQ/AWQ/compressed-tensors/GGUF；qweight/qzeros/scales/g_idx；shape/dtype/axis/stride；容器、磁盘契约与执行契约 | 📋 |
 | 9.8 [位打包、序列化与 Repack](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/README.md) | INT4 byte/word packing；INT3/5/6/7 bit-stream/padding/block-word；序列化/读取；repack/逆变换；字节序、奇数尾部与非对齐 | 🧩 |

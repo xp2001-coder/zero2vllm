@@ -40,6 +40,7 @@ jobs:
       - run: python -m scripts.experiments.lesson0902
       - run: python -m scripts.experiments.lesson0903
       - run: python -m scripts.experiments.lesson0904
+      - run: python -m scripts.experiments.lesson0905
       - run: python -m scripts.experiments.lesson1301
       - run: python -m scripts.experiments.lesson1302
       - run: python docs/chapters/part-09-quantization/04-quantization-algorithms-and-error-control/examples/walk_rounding.py
@@ -82,6 +83,7 @@ jobs:
       - run: python -m scripts.experiments.lesson0902 --torch-check
       - run: python -m scripts.experiments.lesson0903 --torch-check
       - run: python -m scripts.experiments.lesson0904 --torch-check
+      - run: python docs/chapters/part-09-quantization/05-activation-quantization-and-mixed-precision/examples/torch_epilogue.py
       - run: python -m scripts.experiments.lesson0201
       - run: python -m unittest tests.modeling.test_packed_attention -v
       - run: python -m scripts.experiments.lesson0303

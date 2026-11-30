@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-labelledby="title desc">
+  <title id="title">逐层置换的输出误差</title>
+  <desc id="desc">选择集的输出 NMSE。仅该层量化成 W4，其余保持 FP16。层 0 为 0.361%，层 1 为 0.355%，层 2 为 0.784%。</desc>
+  <rect x="0" y="0" width="920" height="380" fill="#fff"/>
+  <rect x="12" y="12" width="896" height="356" rx="16" fill="#fff" stroke="#cbd9e6"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="45" y="57" fill="#153047" font-size="27" font-weight="700">逐层置换的输出误差</text>
+    <text x="45" y="89" fill="#486579" font-size="17">每次只将一层置换为 W4 · 其余权重保持 FP16</text>
+    <g stroke="#e1eaf2" stroke-width="1">
+      <path d="M230 115V301 M365 115V301 M500 115V301 M635 115V301 M770 115V301"/>
+    </g>
+    <g fill="#153047" font-size="19" font-weight="600" text-anchor="end">
+      <text x="195" y="150">层 0</text>
+      <text x="195" y="212">层 1</text>
+      <text x="195" y="274">层 2</text>
+    </g>
+    <rect x="230" y="128" width="243.36" height="32" rx="5" fill="#448dbe"/>
+    <rect x="230" y="190" width="239.43" height="32" rx="5" fill="#448dbe"/>
+    <rect x="230" y="252" width="528.95" height="32" rx="5" fill="#d18538"/>
+    <g fill="#153047" font-size="16" font-weight="600">
+      <text x="486" y="150">0.361%</text>
+      <text x="482" y="212">0.355%</text>
+      <text x="772" y="274">0.784%</text>
+    </g>
+    <g fill="#486579" font-size="15" text-anchor="middle">
+      <text x="230" y="324">0%</text>
+      <text x="365" y="324">0.2%</text>
+      <text x="500" y="324">0.4%</text>
+      <text x="635" y="324">0.6%</text>
+      <text x="770" y="324">0.8%</text>
+      <text x="500" y="349">选择集输出 NMSE</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "lesson-9.5-activation-and-precision",
+  "scope": "CPU synthetic reference",
+  "sections": {
+    "provenance": {
+      "model": {
+        "expected": null,
+        "observed": "Small synthetic Linear and three-layer Linear/ReLU network",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "model_revision": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "tokenizer_revision": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "quantization_framework": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "framework_revision": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "algorithm": {
+        "expected": null,
+        "observed": "Symmetric amax RTN with static-tensor and dynamic row/K-block A8 grids",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "calibration_dataset": {
+        "expected": null,
+        "observed": {
+          "fixture_sha256": "af1eb4bb74ffaa557b2a9846d0533f0cdceb1ed4192ac6781bd034c6e942023b"
+        },
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "calibration_samples": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "token_budget": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "sequence_length": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "seed": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      }
+    },
+    "numerical": {
+      "weight_representation": {
+        "expected": null,
+        "observed": "W4 [-7,7], W8 [-127,127], or binary16",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "activation_representation": {
+        "expected": null,
+        "observed": "[-127,127] for W8A8; binary16 endpoints in W4A16; float64 in mixed-weight network",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "kv_representation": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "symmetry": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "group_size": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "group_axis": {
+        "expected": null,
+        "observed": "K along axis 1 of X[M,K] and axis 0 of W[K,N]",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "scale_dtype": {
+        "expected": null,
+        "observed": "float64 A; float32 W",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "scale_granularity": {
+        "expected": null,
+        "observed": "Static tensor / dynamic token / dynamic token K-block A; per-output W",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "zero_point": {
+        "expected": null,
+        "observed": 0,
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "rounding": {
+        "expected": null,
+        "observed": "nearest to even",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "clipping": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "saturation": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      }
+    },
+    "execution": {
+      "checkpoint_format": {
+        "expected": null,
+        "observed": null,
+        "status": "not_applicable",
+        "evidence": [],
+        "note": "Offline math reference"
+      },
+      "format_version": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "qweight_shape": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "qweight_dtype": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "scale_shape": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "zero_point_shape": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "g_idx": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "packing": {
+        "expected": null,
+        "observed": null,
+        "status": "not_applicable",
+        "evidence": [],
+        "note": "Offline math reference"
+      },
+      "on_disk_layout": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "repack": {
+        "expected": null,
+        "observed": null,
+        "status": "not_applicable",
+        "evidence": [],
+        "note": "Offline math reference"
+      },
+      "in_memory_layout": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "activation_dtype": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "multiply_dtype": {
+        "expected": null,
+        "observed": "Python integers in W8A8; float64 in W4A16 and policy comparison",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "accumulator_dtype": {
+        "expected": null,
+        "observed": "Unbounded Python integer K-partials in W8A8; float64 final reduction",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "output_dtype": {
+        "expected": null,
+        "observed": "float64",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "runtime": {
+        "expected": null,
+        "observed": "Offline CPU reference, unpacked codes, no kernel launch",
+        "status": "verified",
+        "evidence": [
+          "summary.json"
+        ],
+        "note": ""
+      },
+      "quant_method": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "linear_backend": {
+        "expected": null,
+        "observed": null,
+        "status": "not_applicable",
+        "evidence": [],
+        "note": "Offline math reference"
+      },
+      "actual_kernel": {
+        "expected": null,
+        "observed": null,
+        "status": "not_applicable",
+        "evidence": [],
+        "note": "Offline math reference"
+      }
+    },
+    "validation": {
+      "hardware": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "driver": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "device_runtime": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "framework": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "correctness": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "model_quality": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "model_memory": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "kv_memory": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "prefill": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "decode": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "ttft": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "tpot": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "throughput": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "goodput": {
+        "expected": null,
+        "observed": null,
+        "status": "unknown",
+        "evidence": [],
+        "note": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,2037 @@
+{
+  "schema_version": 1,
+  "fixture_sha256": "af1eb4bb74ffaa557b2a9846d0533f0cdceb1ed4192ac6781bd034c6e942023b",
+  "gpu_validated": false,
+  "real_model_evaluated": false,
+  "activation_comparison": {
+    "comparison_scope": "All W8A8 modes share exactly one symmetric per-output W8 grid.",
+    "reference": "Original FP32 input values promoted to float64 for arithmetic.",
+    "w4a16_execution": "A and restored W rounded to IEEE binary16, multiplied and summed in Python float64.",
+    "w8a8_execution": "Python integer partial sums, each multiplied by its own A scale and W scale.",
+    "zero_point": 0,
+    "block_size": 2,
+    "calibration_rows": 2,
+    "weight_int4": {
+      "shape": [
+        5,
+        3
+      ],
+      "axis": 0,
+      "group_size": 5,
+      "bits": 4,
+      "scheme": "symmetric",
+      "scale_dtype": "float32",
+      "pad_to_group": false,
+      "q": [
+        [
+          6,
+          2,
+          -3
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          -7,
+          1,
+          3
+        ],
+        [
+          2,
+          -4,
+          1
+        ],
+        [
+          0,
+          7,
+          -4
+        ]
+      ],
+      "scales": [
+        [
+          0.12857142090797424,
+          0.13428571820259094,
+          0.14999999105930328
+        ]
+      ],
+      "zero_points": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "physical_shape": [
+        5,
+        3
+      ],
+      "parameter_shape": [
+        1,
+        3
+      ],
+      "integer_range": [
+        -7,
+        7
+      ],
+      "rounding": "round_ties_to_even_before_adding_zero_point",
+      "input_dtype": "FP32 values",
+      "reference_arithmetic": "Python float64",
+      "storage": "Unpacked Python integers; not a checkpoint"
+    },
+    "weight_int8": {
+      "shape": [
+        5,
+        3
+      ],
+      "axis": 0,
+      "group_size": 5,
+      "bits": 8,
+      "scheme": "symmetric",
+      "scale_dtype": "float32",
+      "pad_to_group": false,
+      "q": [
+        [
+          113,
+          36,
+          -60
+        ],
+        [
+          44,
+          89,
+          127
+        ],
+        [
+          -127,
+          15,
+          60
+        ],
+        [
+          31,
+          -72,
+          18
+        ],
+        [
+          6,
+          127,
+          -74
+        ]
+      ],
+      "scales": [
+        [
+          0.007086614146828651,
+          0.007401574868708849,
+          0.008267716504633427
+        ]
+      ],
+      "zero_points": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "physical_shape": [
+        5,
+        3
+      ],
+      "parameter_shape": [
+        1,
+        3
+      ],
+      "integer_range": [
+        -127,
+        127
+      ],
+      "rounding": "round_ties_to_even_before_adding_zero_point",
+      "input_dtype": "FP32 values",
+      "reference_arithmetic": "Python float64",
+      "storage": "Unpacked Python integers; not a checkpoint"
+    },
+    "splits": {
+      "in_distribution": {
+        "input": [
+          [
+            0.14000000059604645,
+            0.05000000074505806,
+            -0.3199999928474426,
+            0.27000001072883606,
+            0.4300000071525574
+          ],
+          [
+            0.6100000143051147,
+            -0.3799999952316284,
+            0.5299999713897705,
+            -0.029999999329447746,
+            -0.5699999928474426
+          ]
+        ],
+        "reference_output": [
+          [
+            0.4920999903693797,
+            0.29670001218020947,
+            -0.39930000561922796
+          ],
+          [
+            -0.13619994134753993,
+            -0.5476999930061397,
+            -0.09579999461844596
+          ]
+        ],
+        "w8_reference_output": [
+          [
+            0.49329920769415386,
+            0.2950267767163213,
+            -0.398586611432984
+          ],
+          [
+            -0.1378346060129896,
+            -0.5487527506236163,
+            -0.09441734304106017
+          ]
+        ],
+        "methods": {
+          "w4a16": {
+            "output": [
+              [
+                0.47831688821315765,
+                0.2872653305530548,
+                -0.3720289170742035
+              ],
+              [
+                -0.11162730306386948,
+                -0.5396172404289246,
+                -0.09738437458872795
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 0.0016943550942200025,
+              "mse": 0.00028239251570333373,
+              "max_abs": 0.02727108854502447,
+              "reference_energy": 0.8173371375676886,
+              "nmse": 0.0020730186068165573,
+              "cosine": 0.9995222361222341,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "w8a16": {
+            "output": [
+              [
+                0.4933432266116142,
+                0.2949526757001877,
+                -0.3986262083053589
+              ],
+              [
+                -0.13763828575611115,
+                -0.5485862046480179,
+                -0.09436513856053352
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 9.965841567394111e-06,
+              "mse": 1.6609735945656852e-06,
+              "max_abs": 0.0017473364800217883,
+              "reference_energy": 0.8173371375676886,
+              "nmse": 1.2193060989558645e-05,
+              "cosine": 0.9999940103542101,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "static_tensor": {
+            "output": [
+              [
+                0.49600719016661327,
+                0.2974617175581887,
+                -0.40596441041648856
+              ],
+              [
+                -0.13816107580746254,
+                -0.5449773747818618,
+                -0.09374418713915066
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  8889
+                ],
+                [
+                  5104
+                ],
+                [
+                  -6236
+                ]
+              ],
+              [
+                [
+                  -2476
+                ],
+                [
+                  -9351
+                ],
+                [
+                  -1440
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                18,
+                6,
+                -41,
+                34,
+                55
+              ],
+              [
+                77,
+                -48,
+                67,
+                -4,
+                -72
+              ]
+            ],
+            "scales": [
+              [
+                0.007874015748031496
+              ]
+            ],
+            "scale_shape": [
+              1,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 0
+            },
+            "restored_activations": [
+              [
+                0.14173228346456693,
+                0.047244094488188976,
+                -0.3228346456692913,
+                0.26771653543307083,
+                0.4330708661417323
+              ],
+              [
+                0.6062992125984252,
+                -0.3779527559055118,
+                0.5275590551181102,
+                -0.031496062992125984,
+                -0.5669291338582677
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 6.878909000147412e-05,
+              "mse": 6.8789090001474125e-06,
+              "max_abs": 0.003700801706689516,
+              "reference_energy": 1.50549998291582,
+              "nmse": 4.5691857045554324e-05,
+              "cosine": 0.9999811615069013,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 7.574573939708726e-05,
+              "mse": 1.2624289899514543e-05,
+              "max_abs": 0.0066644047972606035,
+              "reference_energy": 0.8173371375676886,
+              "nmse": 9.267380119603864e-05,
+              "cosine": 0.9999625715485615,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 8.250720795702381e-05,
+              "mse": 1.3751201326170635e-05,
+              "max_abs": 0.0073777989835045465,
+              "reference_energy": 0.8182987887036047,
+              "nmse": 0.00010082772832614893,
+              "cosine": 0.9999562002270955,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token": {
+            "output": [
+              [
+                0.4942773949351884,
+                0.29458559868055983,
+                -0.3978653098664792
+              ],
+              [
+                -0.13598208464650804,
+                -0.5506830111577172,
+                -0.09351959388392511
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  20600
+                ],
+                [
+                  11755
+                ],
+                [
+                  -14213
+                ]
+              ],
+              [
+                [
+                  -3995
+                ],
+                [
+                  -15490
+                ],
+                [
+                  -2355
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                41,
+                15,
+                -95,
+                80,
+                127
+              ],
+              [
+                127,
+                -79,
+                110,
+                -6,
+                -119
+              ]
+            ],
+            "scales": [
+              [
+                0.0033858268279728927
+              ],
+              [
+                0.004803149718937911
+              ]
+            ],
+            "scale_shape": [
+              2,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 2
+            },
+            "restored_activations": [
+              [
+                0.1388188999468886,
+                0.05078740241959339,
+                -0.3216535486574248,
+                0.2708661462378314,
+                0.4300000071525574
+              ],
+              [
+                0.6100000143051147,
+                -0.379448827796095,
+                0.5283464690831703,
+                -0.028818898313627467,
+                -0.5715748165536114
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 1.2412362412178163e-05,
+              "mse": 1.2412362412178164e-06,
+              "max_abs": 0.0016535558099821657,
+              "reference_energy": 1.50549998291582,
+              "nmse": 8.24467788311639e-06,
+              "cosine": 0.9999959176341523,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 2.5416273338489343e-05,
+              "mse": 4.2360455564148906e-06,
+              "max_abs": 0.0029830181515775323,
+              "reference_energy": 0.8173371375676886,
+              "nmse": 3.1096437651329004e-05,
+              "cosine": 0.9999856786686139,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 9.635458979518514e-06,
+              "mse": 1.6059098299197523e-06,
+              "max_abs": 0.0019302605341009471,
+              "reference_energy": 0.8182987887036047,
+              "nmse": 1.1774988686936165e-05,
+              "cosine": 0.9999945819118228,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token_block": {
+            "output": [
+              [
+                0.49308995342914475,
+                0.29497724719409835,
+                -0.3990585904291927
+              ],
+              [
+                -0.13748976538693247,
+                -0.5488092918230966,
+                -0.09372143686709417
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  16331,
+                  19446,
+                  762
+                ],
+                [
+                  8577,
+                  -9609,
+                  16129
+                ],
+                [
+                  -1905,
+                  -5694,
+                  -9398
+                ]
+              ],
+              [
+                [
+                  10875,
+                  -16346,
+                  -762
+                ],
+                [
+                  -2459,
+                  2409,
+                  -16129
+                ],
+                [
+                  -17653,
+                  7494,
+                  9398
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              32258,
+              32258,
+              16129
+            ],
+            "codes": [
+              [
+                127,
+                45,
+                -127,
+                107,
+                127
+              ],
+              [
+                127,
+                -79,
+                127,
+                -7,
+                -127
+              ]
+            ],
+            "scales": [
+              [
+                0.0011023622094176887,
+                0.0025196849830507293,
+                0.0033858268279728927
+              ],
+              [
+                0.004803149718937911,
+                0.004173228121179295,
+                0.004488188920058604
+              ]
+            ],
+            "scale_shape": [
+              2,
+              3
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 6
+            },
+            "restored_activations": [
+              [
+                0.14000000059604645,
+                0.04960629942379599,
+                -0.3199999928474426,
+                0.26960629318642804,
+                0.4300000071525574
+              ],
+              [
+                0.6100000143051147,
+                -0.379448827796095,
+                0.5299999713897705,
+                -0.029212596848255064,
+                -0.5699999928474426
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 1.2338024429441763e-06,
+              "mse": 1.2338024429441764e-07,
+              "max_abs": 0.0007874024811926825,
+              "reference_energy": 1.50549998291582,
+              "nmse": 8.195300278612918e-07,
+              "cosine": 0.9999996184932286,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 1.1220819594651054e-05,
+              "mse": 1.870136599108509e-06,
+              "max_abs": 0.002078557751351795,
+              "reference_energy": 0.8173371375676886,
+              "nmse": 1.3728508199251856e-05,
+              "cosine": 0.9999933043660165,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 8.754020614404745e-07,
+              "mse": 1.459003435734124e-07,
+              "max_abs": 0.0006959061739660044,
+              "reference_energy": 0.8182987887036047,
+              "nmse": 1.0697829124583405e-06,
+              "cosine": 0.9999994651995284,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          }
+        }
+      },
+      "range_shift": {
+        "input": [
+          [
+            2.4000000953674316,
+            0.5099999904632568,
+            -1.5,
+            0.2199999988079071,
+            0.4000000059604645
+          ],
+          [
+            -0.8399999737739563,
+            1.7000000476837158,
+            0.10999999940395355,
+            -0.4099999964237213,
+            -0.5
+          ]
+        ],
+        "reference_output": [
+          [
+            3.492500066757203,
+            1.0790000710487373,
+            -1.6255000902414318
+          ],
+          [
+            -0.3541999653160568,
+            0.6546000615596788,
+            2.503499960839746
+          ]
+        ],
+        "w8_reference_output": [
+          [
+            3.4962520288663113,
+            1.0676772001784254,
+            -1.6111299764038334
+          ],
+          [
+            -0.35291334732017665,
+            0.6567417745277977,
+            2.501149634276377
+          ]
+        ],
+        "methods": {
+          "w4a16": {
+            "output": [
+              [
+                3.38931804895401,
+                1.0432064533233643,
+                -1.426810473203659
+              ],
+              [
+                -0.4151962995529175,
+                0.680910050868988,
+                2.450801730155945
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 0.05859514763141931,
+              "mse": 0.009765857938569886,
+              "max_abs": 0.19868961703777277,
+              "reference_energy": 22.825519322945592,
+              "nmse": 0.0025670893530346066,
+              "cosine": 0.999305984721671,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "w8a16": {
+            "output": [
+              [
+                3.496303364634514,
+                1.067308783531189,
+                -1.6117394268512726
+              ],
+              [
+                -0.3527655005455017,
+                0.656811885535717,
+                2.5009890496730804
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 0.0003537616648646351,
+              "mse": 5.896027747743918e-05,
+              "max_abs": 0.013760663390159245,
+              "reference_energy": 22.825519322945592,
+              "nmse": 1.549851549309603e-05,
+              "cosine": 0.9999929360898715,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "static_tensor": {
+            "output": [
+              [
+                1.9258850445956226,
+                0.7525711518081682,
+                -0.6676018327166597
+              ],
+              [
+                -0.5734577447791973,
+                0.19098394365951887,
+                1.7700074334210885
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  34514
+                ],
+                [
+                  12913
+                ],
+                [
+                  -10255
+                ]
+              ],
+              [
+                [
+                  -10277
+                ],
+                [
+                  3277
+                ],
+                [
+                  27189
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                127,
+                65,
+                -127,
+                28,
+                51
+              ],
+              [
+                -107,
+                127,
+                14,
+                -52,
+                -64
+              ]
+            ],
+            "scales": [
+              [
+                0.007874015748031496
+              ]
+            ],
+            "scale_shape": [
+              1,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 3,
+              "endpoint_codes": 3
+            },
+            "restored_activations": [
+              [
+                1.0,
+                0.5118110236220472,
+                -1.0,
+                0.2204724409448819,
+                0.4015748031496063
+              ],
+              [
+                -0.84251968503937,
+                1.0,
+                0.11023622047244094,
+                -0.4094488188976378,
+                -0.5039370078740157
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 2.7000285253878036,
+              "mse": 0.27000285253878037,
+              "max_abs": 1.4000000953674316,
+              "reference_energy": 12.504300567281259,
+              "nmse": 0.21592799300207927,
+              "cosine": 0.9490537035752,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 4.279432705158822,
+              "mse": 0.713238784193137,
+              "max_abs": 1.5666150221615804,
+              "reference_energy": 22.825519322945592,
+              "nmse": 0.18748457130860885,
+              "cosine": 0.9770467173681261,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 4.255728751073902,
+              "mse": 0.7092881251789837,
+              "max_abs": 1.5703669842706887,
+              "reference_energy": 22.771059736167164,
+              "nmse": 0.18689199362621445,
+              "cosine": 0.977090331955274,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token": {
+            "output": [
+              [
+                3.491301508328506,
+                1.0620502717096048,
+                -1.6044318266409539
+              ],
+              [
+                -0.35382851626352374,
+                0.6626216376984149,
+                2.497716286186786
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  26070
+                ],
+                [
+                  7593
+                ],
+                [
+                  -10269
+                ]
+              ],
+              [
+                [
+                  -3730
+                ],
+                [
+                  6688
+                ],
+                [
+                  22569
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                127,
+                27,
+                -79,
+                12,
+                21
+              ],
+              [
+                -63,
+                127,
+                8,
+                -31,
+                -37
+              ]
+            ],
+            "scales": [
+              [
+                0.01889763854620025
+              ],
+              [
+                0.013385827147115873
+              ]
+            ],
+            "scale_shape": [
+              2,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 2
+            },
+            "restored_activations": [
+              [
+                2.4000000953674316,
+                0.5102362407474067,
+                -1.4929134451498196,
+                0.226771662554403,
+                0.3968504094702052
+              ],
+              [
+                -0.8433071102683,
+                1.7000000476837158,
+                0.10708661717692698,
+                -0.41496064156059204,
+                -0.4952756044432873
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 0.0001724033231316566,
+              "mse": 1.7240332313165657e-05,
+              "max_abs": 0.007086554850180393,
+              "reference_energy": 12.504300567281259,
+              "nmse": 1.3787522317143188e-05,
+              "cosine": 0.9999933100054387,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 0.0008305385217225472,
+              "mse": 0.00013842308695375787,
+              "max_abs": 0.021068263600477977,
+              "reference_energy": 22.825519322945592,
+              "nmse": 3.638640199032141e-05,
+              "cosine": 0.9999859163642643,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 0.00014823339203876585,
+              "mse": 2.4705565339794308e-05,
+              "max_abs": 0.006698149762879524,
+              "reference_energy": 22.771059736167164,
+              "nmse": 6.509727424030576e-06,
+              "cosine": 0.9999981690302995,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token_block": {
+            "output": [
+              [
+                3.497294384504625,
+                1.0654829727733848,
+                -1.61022570411902
+              ],
+              [
+                -0.3553490618006204,
+                0.6558343397738902,
+                2.5026730018818264
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  15539,
+                  16718,
+                  762
+                ],
+                [
+                  6975,
+                  -3273,
+                  16129
+                ],
+                [
+                  -4191,
+                  -7278,
+                  -9398
+                ]
+              ],
+              [
+                [
+                  -1531,
+                  -8255,
+                  -762
+                ],
+                [
+                  9035,
+                  9654,
+                  -16129
+                ],
+                [
+                  19909,
+                  -246,
+                  9398
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              32258,
+              32258,
+              16129
+            ],
+            "codes": [
+              [
+                127,
+                27,
+                -127,
+                19,
+                127
+              ],
+              [
+                -63,
+                127,
+                34,
+                -127,
+                -127
+              ]
+            ],
+            "scales": [
+              [
+                0.01889763854620025,
+                0.011811023622047244,
+                0.00314960634614539
+              ],
+              [
+                0.013385827147115873,
+                0.003228346428533239,
+                0.003937007874015748
+              ]
+            ],
+            "scale_shape": [
+              2,
+              3
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 6
+            },
+            "restored_activations": [
+              [
+                2.4000000953674316,
+                0.5102362407474067,
+                -1.5,
+                0.22440944881889763,
+                0.4000000059604645
+              ],
+              [
+                -0.8433071102683,
+                1.7000000476837158,
+                0.10976377857013012,
+                -0.4099999964237213,
+                -0.5
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 3.0492015670737168e-05,
+              "mse": 3.0492015670737167e-06,
+              "max_abs": 0.004409450010990523,
+              "reference_energy": 12.504300567281259,
+              "nmse": 2.4385222913245183e-06,
+              "cosine": 0.9999988286776963,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 0.00044253202642430907,
+              "mse": 7.375533773738484e-05,
+              "max_abs": 0.015274386122411832,
+              "reference_energy": 22.825519322945592,
+              "nmse": 1.9387599474218715e-05,
+              "cosine": 0.9999908185084966,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 1.5795639271012815e-05,
+              "mse": 2.6326065451688026e-06,
+              "max_abs": 0.0024357144804437736,
+              "reference_energy": 22.771059736167164,
+              "nmse": 6.936716803708823e-07,
+              "cosine": 0.9999996680849631,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          }
+        }
+      },
+      "same_row_outlier": {
+        "input": [
+          [
+            12.0,
+            0.012000000104308128,
+            0.25999999046325684,
+            -0.3499999940395355,
+            0.07000000029802322
+          ],
+          [
+            0.14000000059604645,
+            0.05000000074505806,
+            -0.3199999928474426,
+            0.27000001072883606,
+            0.4300000071525574
+          ]
+        ],
+        "reference_output": [
+          [
+            9.295520159571916,
+            3.527820114866197,
+            -5.952600007606298
+          ],
+          [
+            0.4920999903693797,
+            0.29670001218020947,
+            -0.39930000561922796
+          ]
+        ],
+        "w8_reference_output": [
+          [
+            9.305277140627162,
+            3.4865710506178917,
+            -5.906092895300522
+          ],
+          [
+            0.49329920769415386,
+            0.2950267767163213,
+            -0.398586611432984
+          ]
+        ],
+        "methods": {
+          "w4a16": {
+            "output": [
+              [
+                8.936911197379231,
+                3.5194705240428448,
+                -5.36435804516077
+              ],
+              [
+                0.47831688821315765,
+                0.2872653305530548,
+                -0.3720289170742035
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 0.47572140920648276,
+              "mse": 0.0792869015344138,
+              "max_abs": 0.5882419624455277,
+              "reference_energy": 134.77529044265376,
+              "nmse": 0.0035297375924327906,
+              "cosine": 0.999489478549358,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "w8a16": {
+            "output": [
+              [
+                9.305183462798595,
+                3.4853660948574543,
+                -5.906464494764805
+              ],
+              [
+                0.4933432266116142,
+                0.2949526757001877,
+                -0.3986262083053589
+              ]
+            ],
+            "output_error": {
+              "elements": 6,
+              "sse": 0.004029261613249679,
+              "mse": 0.0006715436022082798,
+              "max_abs": 0.04613551284149331,
+              "reference_energy": 134.77529044265376,
+              "nmse": 2.9896144909174656e-05,
+              "cosine": 0.9999880774682438,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "static_tensor": {
+            "output": [
+              [
+                0.4987413956248385,
+                0.5569247987825335,
+                -0.4455452894307966
+              ],
+              [
+                0.49600719016661327,
+                0.2974617175581887,
+                -0.40596441041648856
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  8938
+                ],
+                [
+                  9556
+                ],
+                [
+                  -6844
+                ]
+              ],
+              [
+                [
+                  8889
+                ],
+                [
+                  5104
+                ],
+                [
+                  -6236
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                127,
+                2,
+                33,
+                -44,
+                9
+              ],
+              [
+                18,
+                6,
+                -41,
+                34,
+                55
+              ]
+            ],
+            "scales": [
+              [
+                0.007874015748031496
+              ]
+            ],
+            "scale_shape": [
+              1,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 1,
+              "endpoint_codes": 1
+            },
+            "restored_activations": [
+              [
+                1.0,
+                0.015748031496062992,
+                0.25984251968503935,
+                -0.3464566929133858,
+                0.07086614173228346
+              ],
+              [
+                0.14173228346456693,
+                0.047244094488188976,
+                -0.3228346456692913,
+                0.26771653543307083,
+                0.4330708661417323
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 121.00006065323443,
+              "mse": 12.100006065323443,
+              "max_abs": 11.0,
+              "reference_energy": 144.57744399852132,
+              "nmse": 0.8369221180481788,
+              "cosine": 0.8325815215529729,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 116.53724753063382,
+              "mse": 19.42287458843897,
+              "max_abs": 8.796778763947078,
+              "reference_energy": 134.77529044265376,
+              "nmse": 0.8646781405395663,
+              "cosine": 0.7489652628441121,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 115.95554683888999,
+              "mse": 19.32592447314833,
+              "max_abs": 8.806535745002323,
+              "reference_energy": 134.1155498369094,
+              "nmse": 0.8645943515117912,
+              "cosine": 0.7477995934907554,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token": {
+            "output": [
+              [
+                9.27531771608225,
+                3.519186589544214,
+                -5.926195030313307
+              ],
+              [
+                0.4942773949351884,
+                0.29458559868055983,
+                -0.3978653098664792
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  13852
+                ],
+                [
+                  5032
+                ],
+                [
+                  -7586
+                ]
+              ],
+              [
+                [
+                  20600
+                ],
+                [
+                  11755
+                ],
+                [
+                  -14213
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              80645
+            ],
+            "codes": [
+              [
+                127,
+                0,
+                3,
+                -4,
+                1
+              ],
+              [
+                41,
+                15,
+                -95,
+                80,
+                127
+              ]
+            ],
+            "scales": [
+              [
+                0.09448818897637795
+              ],
+              [
+                0.0033858268279728927
+              ]
+            ],
+            "scale_shape": [
+              2,
+              1
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 2
+            },
+            "restored_activations": [
+              [
+                12.0,
+                0.0,
+                0.28346456692913385,
+                -0.3779527559055118,
+                0.09448818897637795
+              ],
+              [
+                0.1388188999468886,
+                0.05078740241959339,
+                -0.3216535486574248,
+                0.2708661462378314,
+                0.4300000071525574
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 0.0020811140695862337,
+              "mse": 0.00020811140695862338,
+              "max_abs": 0.027952761865976283,
+              "reference_energy": 144.57744399852132,
+              "nmse": 1.439445885907015e-05,
+              "cosine": 0.9999928124761499,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 0.0011911694952754872,
+              "mse": 0.00019852824921258122,
+              "max_abs": 0.02640497729299085,
+              "reference_energy": 134.77529044265376,
+              "nmse": 8.838189043134166e-06,
+              "cosine": 0.9999994603048217,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 0.002367108094876509,
+              "mse": 0.0003945180158127515,
+              "max_abs": 0.032615538926322074,
+              "reference_energy": 134.1155498369094,
+              "nmse": 1.7649766173683962e-05,
+              "cosine": 0.999991228704661,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          },
+          "dynamic_token_block": {
+            "output": [
+              [
+                9.302385797410176,
+                3.478561264947664,
+                -5.91916161375645
+              ],
+              [
+                0.49308995342914475,
+                0.29497724719409835,
+                -0.3990585904291927
+              ]
+            ],
+            "partials": [
+              [
+                [
+                  14351,
+                  -15875,
+                  762
+                ],
+                [
+                  4572,
+                  10554,
+                  16129
+                ],
+                [
+                  -7620,
+                  3354,
+                  -9398
+                ]
+              ],
+              [
+                [
+                  16331,
+                  19446,
+                  762
+                ],
+                [
+                  8577,
+                  -9609,
+                  16129
+                ],
+                [
+                  -1905,
+                  -5694,
+                  -9398
+                ]
+              ]
+            ],
+            "k_bounds": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "accumulator_bound_per_group": [
+              32258,
+              32258,
+              16129
+            ],
+            "codes": [
+              [
+                127,
+                0,
+                94,
+                -127,
+                127
+              ],
+              [
+                127,
+                45,
+                -127,
+                107,
+                127
+              ]
+            ],
+            "scales": [
+              [
+                0.09448818897637795,
+                0.0027559054648782326,
+                0.0005511811047088443
+              ],
+              [
+                0.0011023622094176887,
+                0.0025196849830507293,
+                0.0033858268279728927
+              ]
+            ],
+            "scale_shape": [
+              2,
+              3
+            ],
+            "activation_counts": {
+              "elements": 10,
+              "range_exceedances": 0,
+              "endpoint_codes": 6
+            },
+            "restored_activations": [
+              [
+                12.0,
+                0.0,
+                0.2590551136985539,
+                -0.3499999940395355,
+                0.07000000029802322
+              ],
+              [
+                0.14000000059604645,
+                0.04960629942379599,
+                -0.3199999928474426,
+                0.26960629318642804,
+                0.4300000071525574
+              ]
+            ],
+            "activation_error": {
+              "elements": 10,
+              "sse": 0.00014520280883743392,
+              "mse": 1.4520280883743392e-05,
+              "max_abs": 0.012000000104308128,
+              "reference_energy": 144.57744399852132,
+              "nmse": 1.0043254661420007e-06,
+              "cosine": 0.9999994978404235,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error": {
+              "elements": 6,
+              "sse": 0.0035957036888313513,
+              "mse": 0.0005992839481385586,
+              "max_abs": 0.049258849918533354,
+              "reference_energy": 134.77529044265376,
+              "nmse": 2.6679250157960566e-05,
+              "cosine": 0.9999892415849154,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            },
+            "output_error_at_fixed_w8": {
+              "elements": 6,
+              "sse": 0.00024357693885557218,
+              "mse": 4.05961564759287e-05,
+              "max_abs": 0.013068718455928163,
+              "reference_energy": 134.1155498369094,
+              "nmse": 1.816172242158145e-06,
+              "cosine": 0.9999991061916544,
+              "undefined_policy": "NMSE null if reference energy=0; cosine null if either norm=0; no epsilon added"
+            }
+          }
+        }
+      }
+    }
+  },
+  "mixed_precision": {
+    "layers": 3,
+    "selection_rows": 5,
+    "held_out_rows": 4,
+    "scope": "Weights vary. All activations use float64 arithmetic. Cost includes each packed logical weight buffer and FP32 scales only.",
+    "sensitivity": [
+      {
+        "layer": 0,
+        "weight_shape": [
+          8,
+          8
+        ],
+        "one_layer_selection_nmse": {
+          "4": 0.00360531856302249,
+          "8": 1.2226199735333138e-05
+        }
+      },
+      {
+        "layer": 1,
+        "weight_shape": [
+          8,
+          6
+        ],
+        "one_layer_selection_nmse": {
+          "4": 0.0035470885193040792,
+          "8": 1.4136018200232122e-05
+        }
+      },
+      {
+        "layer": 2,
+        "weight_shape": [
+          6,
+          4
+        ],
+        "one_layer_selection_nmse": {
+          "4": 0.007836297835939586,
+          "8": 8.058396290559955e-06
+        }
+      }
+    ],
+    "all_w4": {
+      "bits": [
+        4,
+        4,
+        4
+      ],
+      "weight_value_bytes": 68,
+      "weight_scale_bytes": 72,
+      "logical_bytes": 140,
+      "selection_nmse": 0.01195537880437151,
+      "held_out_nmse": 0.02748385784281129
+    },
+    "all_w8": {
+      "bits": [
+        8,
+        8,
+        8
+      ],
+      "weight_value_bytes": 136,
+      "weight_scale_bytes": 72,
+      "logical_bytes": 208,
+      "selection_nmse": 2.1360382741181226e-05,
+      "held_out_nmse": 1.85366592371764e-05
+    },
+    "all_fp16": {
+      "bits": [
+        16,
+        16,
+        16
+      ],
+      "weight_value_bytes": 272,
+      "weight_scale_bytes": 0,
+      "logical_bytes": 272,
+      "selection_nmse": 2.0691971646373932e-07,
+      "held_out_nmse": 2.76773184730082e-07
+    },
+    "all_w4_additive_proxy_nmse": 0.014988291078833227,
+    "max_bytes": 180,
+    "max_nmse": 0.006,
+    "fixed_memory": {
+      "bits": [
+        4,
+        8,
+        8
+      ],
+      "weight_value_bytes": 104,
+      "weight_scale_bytes": 72,
+      "logical_bytes": 176,
+      "selection_nmse": 0.0037789843717141287,
+      "held_out_nmse": 0.006837635238562942
+    },
+    "fixed_quality": {
+      "bits": [
+        4,
+        4,
+        8
+      ],
+      "weight_value_bytes": 80,
+      "weight_scale_bytes": 72,
+      "logical_bytes": 152,
+      "selection_nmse": 0.004128088199968207,
+      "held_out_nmse": 0.012649804582600177
+    },
+    "policies": [
+      {
+        "bits": [
+          4,
+          4,
+          4
+        ],
+        "weight_value_bytes": 68,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 140,
+        "selection_nmse": 0.01195537880437151
+      },
+      {
+        "bits": [
+          4,
+          4,
+          8
+        ],
+        "weight_value_bytes": 80,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 152,
+        "selection_nmse": 0.004128088199968207
+      },
+      {
+        "bits": [
+          4,
+          4,
+          16
+        ],
+        "weight_value_bytes": 104,
+        "weight_scale_bytes": 56,
+        "logical_bytes": 160,
+        "selection_nmse": 0.004064891441740731
+      },
+      {
+        "bits": [
+          4,
+          8,
+          4
+        ],
+        "weight_value_bytes": 92,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 164,
+        "selection_nmse": 0.010075879618941694
+      },
+      {
+        "bits": [
+          4,
+          8,
+          8
+        ],
+        "weight_value_bytes": 104,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 176,
+        "selection_nmse": 0.0037789843717141287
+      },
+      {
+        "bits": [
+          4,
+          8,
+          16
+        ],
+        "weight_value_bytes": 128,
+        "weight_scale_bytes": 56,
+        "logical_bytes": 184,
+        "selection_nmse": 0.003673143428737689
+      },
+      {
+        "bits": [
+          4,
+          16,
+          4
+        ],
+        "weight_value_bytes": 140,
+        "weight_scale_bytes": 48,
+        "logical_bytes": 188,
+        "selection_nmse": 0.010109873926828801
+      },
+      {
+        "bits": [
+          4,
+          16,
+          8
+        ],
+        "weight_value_bytes": 152,
+        "weight_scale_bytes": 48,
+        "logical_bytes": 200,
+        "selection_nmse": 0.0037149941656199163
+      },
+      {
+        "bits": [
+          4,
+          16,
+          16
+        ],
+        "weight_value_bytes": 176,
+        "weight_scale_bytes": 32,
+        "logical_bytes": 208,
+        "selection_nmse": 0.00360531856302249
+      },
+      {
+        "bits": [
+          8,
+          4,
+          4
+        ],
+        "weight_value_bytes": 100,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 172,
+        "selection_nmse": 0.01303993717557188
+      },
+      {
+        "bits": [
+          8,
+          4,
+          8
+        ],
+        "weight_value_bytes": 112,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 184,
+        "selection_nmse": 0.0035613515264158444
+      },
+      {
+        "bits": [
+          8,
+          4,
+          16
+        ],
+        "weight_value_bytes": 136,
+        "weight_scale_bytes": 56,
+        "logical_bytes": 192,
+        "selection_nmse": 0.0035999396882765507
+      },
+      {
+        "bits": [
+          8,
+          8,
+          4
+        ],
+        "weight_value_bytes": 124,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 196,
+        "selection_nmse": 0.007590055167100089
+      },
+      {
+        "bits": [
+          8,
+          8,
+          8
+        ],
+        "weight_value_bytes": 136,
+        "weight_scale_bytes": 72,
+        "logical_bytes": 208,
+        "selection_nmse": 2.1360382741181226e-05
+      },
+      {
+        "bits": [
+          8,
+          8,
+          16
+        ],
+        "weight_value_bytes": 160,
+        "weight_scale_bytes": 56,
+        "logical_bytes": 216,
+        "selection_nmse": 1.8645577838006995e-05
+      },
+      {
+        "bits": [
+          8,
+          16,
+          4
+        ],
+        "weight_value_bytes": 172,
+        "weight_scale_bytes": 48,
+        "logical_bytes": 220,
+        "selection_nmse": 0.007742814043533581
+      },
+      {
+        "bits": [
+          8,
+          16,
+          8
+        ],
+        "weight_value_bytes": 184,
+        "weight_scale_bytes": 48,
+        "logical_bytes": 232,
+        "selection_nmse": 1.8511798749341106e-05
+      },
+      {
+        "bits": [
+          8,
+          16,
+          16
+        ],
+        "weight_value_bytes": 208,
+        "weight_scale_bytes": 32,
+        "logical_bytes": 240,
+        "selection_nmse": 1.2226199735333138e-05
+      },
+      {
+        "bits": [
+          16,
+          4,
+          4
+        ],
+        "weight_value_bytes": 164,
+        "weight_scale_bytes": 40,
+        "logical_bytes": 204,
+        "selection_nmse": 0.013103605712393697
+      },
+      {
+        "bits": [
+          16,
+          4,
+          8
+        ],
+        "weight_value_bytes": 176,
+        "weight_scale_bytes": 40,
+        "logical_bytes": 216,
+        "selection_nmse": 0.0035099354520702866
+      },
+      {
+        "bits": [
+          16,
+          4,
+          16
+        ],
+        "weight_value_bytes": 200,
+        "weight_scale_bytes": 24,
+        "logical_bytes": 224,
+        "selection_nmse": 0.0035470885193040792
+      },
+      {
+        "bits": [
+          16,
+          8,
+          4
+        ],
+        "weight_value_bytes": 188,
+        "weight_scale_bytes": 40,
+        "logical_bytes": 228,
+        "selection_nmse": 0.007691330663109433
+      },
+      {
+        "bits": [
+          16,
+          8,
+          8
+        ],
+        "weight_value_bytes": 200,
+        "weight_scale_bytes": 40,
+        "logical_bytes": 240,
+        "selection_nmse": 1.8385671921030152e-05
+      },
+      {
+        "bits": [
+          16,
+          8,
+          16
+        ],
+        "weight_value_bytes": 224,
+        "weight_scale_bytes": 24,
+        "logical_bytes": 248,
+        "selection_nmse": 1.4136018200232122e-05
+      },
+      {
+        "bits": [
+          16,
+          16,
+          4
+        ],
+        "weight_value_bytes": 236,
+        "weight_scale_bytes": 16,
+        "logical_bytes": 252,
+        "selection_nmse": 0.007836297835939586
+      },
+      {
+        "bits": [
+          16,
+          16,
+          8
+        ],
+        "weight_value_bytes": 248,
+        "weight_scale_bytes": 16,
+        "logical_bytes": 264,
+        "selection_nmse": 8.058396290559955e-06
+      },
+      {
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "weight_value_bytes": 272,
+        "weight_scale_bytes": 0,
+        "logical_bytes": 272,
+        "selection_nmse": 2.0691971646373932e-07
+      }
+    ]
+  }
+}
