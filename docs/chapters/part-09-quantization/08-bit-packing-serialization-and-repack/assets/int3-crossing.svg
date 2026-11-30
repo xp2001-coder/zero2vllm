@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 374" role="img" aria-labelledby="title desc">
+  <title id="title">第十一个 INT3 码跨越两个 32 位 word</title>
+  <desc id="desc">从零计数时 c10 等于 7，从全局 bit30 开始。它的低两位 11 写进 word0 的位 31 和 30，最高位 1 写进 word1 的位 0。随后 c11 等于 5，用 word1 的位 3 到 1。</desc>
+  <rect x="1" y="1" width="1038" height="372" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="34" y="43" font-size="24" font-weight="700">一个 INT3 码怎样跨过 32 位边界</text>
+    <text x="34" y="73" font-size="15" fill="#475e71">前 10 个码都是 0。下标从 0 开始，c₁₀ = 7，c₁₁ = 5。</text>
+    <rect x="35" y="97" width="462" height="226" rx="14" fill="#fff" stroke="#abcee4"/>
+    <rect x="543" y="97" width="462" height="226" rx="14" fill="#fff" stroke="#abcee4"/>
+    <path d="M520 103V320" stroke="#829ab0" stroke-dasharray="5 5"/>
+    <text x="58" y="133" font-size="18" font-weight="700">word 0 · 全局位 0 到 31</text>
+    <text x="566" y="133" font-size="18" font-weight="700">word 1 · 全局位 32 到 63</text>
+    <g font-size="13" text-anchor="middle" fill="#475e71">
+      <text x="89" y="168">位 31</text><text x="152" y="168">位 30</text><text x="329" y="168">位 29 到 0</text>
+      <text x="656" y="168">位 31 到 4</text><text x="775" y="168">位 3</text><text x="835" y="168">位 2</text>
+      <text x="895" y="168">位 1</text><text x="955" y="168">位 0</text>
+    </g>
+    <g stroke="#9ab1c4" stroke-width="1.1">
+      <rect x="57" y="181" width="63" height="51" fill="#bce2fc"/>
+      <rect x="120" y="181" width="63" height="51" fill="#bce2fc"/>
+      <rect x="183" y="181" width="292" height="51" fill="#edf3f7"/>
+      <rect x="566" y="181" width="179" height="51" fill="#edf3f7"/>
+      <rect x="745" y="181" width="60" height="51" fill="#ffe0b9"/>
+      <rect x="805" y="181" width="60" height="51" fill="#ffe0b9"/>
+      <rect x="865" y="181" width="60" height="51" fill="#ffe0b9"/>
+      <rect x="925" y="181" width="60" height="51" fill="#bce2fc"/>
+    </g>
+    <g font-size="21" font-weight="700" text-anchor="middle">
+      <text x="89" y="214">1</text><text x="152" y="214">1</text><text x="329" y="214">0 … 0</text>
+      <text x="656" y="214">0 … 0</text><text x="775" y="214">1</text><text x="835" y="214">0</text>
+      <text x="895" y="214">1</text><text x="955" y="214">1</text>
+    </g>
+    <g font-size="15" font-weight="700">
+      <text x="57" y="260" fill="#145483">蓝色 · c₁₀ 的低 2 位</text>
+      <text x="566" y="260" fill="#97531a">橙色 · c₁₁ 的 3 位</text>
+      <text x="819" y="260" fill="#145483">蓝色 · c₁₀ 的高 1 位</text>
+    </g>
+    <g font-size="17">
+      <text x="57" y="298">0xc0000000 → 00 00 00 c0</text>
+      <text x="566" y="298">0x0000000b → 0b 00 00 00</text>
+    </g>
+    <text x="34" y="352" font-size="15" fill="#475e71">合并时将高片段左移 2 位。两个 word 各自按小端写入文件。</text>
+  </g>
+</svg>

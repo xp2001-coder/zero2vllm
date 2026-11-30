@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 378" role="img" aria-labelledby="title desc">
+  <title id="title">同一个权重码从 AWQ GEMM 移到 GPTQ-direct</title>
+  <desc id="desc">逻辑输入 k 等于 10、输出 n 等于 10 的码是 8。源格式取 word 10,1 的槽 1，目标格式放进 word 1,10 的槽 2。零点也要换槽，scale 和分组保持同一数值。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#506a80"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="376" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#162c40">
+    <text x="34" y="43" font-size="24" font-weight="700">Repack 沿逻辑坐标搬整数槽位</text>
+    <text x="34" y="73" font-size="15" fill="#475e71">教学矩阵 W[N,K] = [16,24]，G = 8。跟踪 W[10,10] 对应的码。</text>
+    <rect x="35" y="100" width="325" height="163" rx="14" fill="#fff0df" stroke="#dba36e"/>
+    <rect x="408" y="128" width="218" height="107" rx="14" fill="#e7f5ed" stroke="#83bda1"/>
+    <rect x="674" y="100" width="331" height="163" rx="14" fill="#e4f3fd" stroke="#82b9db"/>
+    <path d="M360 181h39" fill="none" stroke="#506a80" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M626 181h39" fill="none" stroke="#506a80" stroke-width="2" marker-end="url(#arrow)"/>
+    <g font-size="18" font-weight="700">
+      <text x="57" y="134" fill="#97531a">源 · AWQ GEMM</text>
+      <text x="517" y="165" text-anchor="middle">逻辑码 q = 8</text>
+      <text x="697" y="134" fill="#145483">目标 · GPTQ-direct</text>
+    </g>
+    <g font-size="16">
+      <text x="57" y="166">qweight [24,2] · 沿输出 N</text>
+      <text x="57" y="197">word [10,1] = 0x71b54e82</text>
+      <text x="57" y="228">按 AWQ 逆置换，从槽 1 取码</text>
+      <text x="517" y="195" text-anchor="middle">k = 10，n = 10</text>
+      <text x="697" y="166">qweight [3,16] · 沿输入 K</text>
+      <text x="697" y="197">word [1,10] = 0xdcba9876</text>
+      <text x="697" y="228">按输入下标，放入槽 2</text>
+    </g>
+    <rect x="35" y="286" width="970" height="62" rx="10" fill="#eff3f6" stroke="#bacbd7"/>
+    <text x="56" y="312" font-size="16" font-weight="700">qzeros 同步换槽。该坐标的 g = 1、z = 6、s = 1/4。</text>
+    <text x="56" y="335" font-size="15" fill="#475e71">变换前后的反量化值都是 (8 − 6) × 1/4 = 0.5。</text>
+  </g>
+</svg>

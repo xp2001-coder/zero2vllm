@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "scope": "CPU bitstreams and teaching layouts. No model loader or GPU execution.",
+  "wire_contract": {
+    "word_bits": 32,
+    "byteorder": "little",
+    "bit_order": "least_significant_first"
+  },
+  "int4_legacy_fixture": {
+    "values": [
+      -8,
+      -1,
+      0,
+      7,
+      -7
+    ],
+    "encoded_hex": "f8 70 09"
+  },
+  "bitstreams": [
+    {
+      "filename": "int3-crossing.bin",
+      "bits": 3,
+      "count": 12,
+      "signed_codes": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        5
+      ],
+      "word_hex": [
+        "0xc0000000",
+        "0x0000000b"
+      ],
+      "i32_view": [
+        -1073741824,
+        11
+      ],
+      "serialized_hex": "00 00 00 c0 0b 00 00 00",
+      "used_bits": 36,
+      "padding_bits": 28,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    },
+    {
+      "filename": "int5-crossing.bin",
+      "bits": 5,
+      "count": 8,
+      "signed_codes": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        31,
+        21
+      ],
+      "word_hex": [
+        "0xc0000000",
+        "0x000000af"
+      ],
+      "i32_view": [
+        -1073741824,
+        175
+      ],
+      "serialized_hex": "00 00 00 c0 af 00 00 00",
+      "used_bits": 40,
+      "padding_bits": 24,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    },
+    {
+      "filename": "int6-crossing.bin",
+      "bits": 6,
+      "count": 7,
+      "signed_codes": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        37
+      ],
+      "word_hex": [
+        "0xc0000000",
+        "0x0000025f"
+      ],
+      "i32_view": [
+        -1073741824,
+        607
+      ],
+      "serialized_hex": "00 00 00 c0 5f 02 00 00",
+      "used_bits": 42,
+      "padding_bits": 22,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    },
+    {
+      "filename": "int7-crossing.bin",
+      "bits": 7,
+      "count": 6,
+      "signed_codes": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        127,
+        85
+      ],
+      "word_hex": [
+        "0xf0000000",
+        "0x000002af"
+      ],
+      "i32_view": [
+        -268435456,
+        687
+      ],
+      "serialized_hex": "00 00 00 f0 af 02 00 00",
+      "used_bits": 42,
+      "padding_bits": 22,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    },
+    {
+      "filename": "int3-signed.bin",
+      "bits": 3,
+      "count": 4,
+      "signed_codes": true,
+      "values": [
+        -4,
+        -1,
+        0,
+        3
+      ],
+      "word_hex": [
+        "0x0000063c"
+      ],
+      "i32_view": [
+        1596
+      ],
+      "serialized_hex": "3c 06 00 00",
+      "used_bits": 12,
+      "padding_bits": 20,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    },
+    {
+      "filename": "int3-autogptq-block.bin",
+      "bits": 3,
+      "count": 32,
+      "signed_codes": false,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "word_hex": [
+        "0x40000000",
+        "0x80000001",
+        "0x00000003"
+      ],
+      "i32_view": [
+        1073741824,
+        -2147483647,
+        3
+      ],
+      "serialized_hex": "00 00 00 40 01 00 00 80 03 00 00 00",
+      "used_bits": 96,
+      "padding_bits": 0,
+      "roundtrip_exact": true,
+      "matches_golden_words": true
+    }
+  ],
+  "row_padding": {
+    "shape_n_k": [
+      3,
+      11
+    ],
+    "bits": 3,
+    "flattened_word_count": 4,
+    "per_row_word_count": 2,
+    "flattened_bytes": 16,
+    "per_row_total_bytes": 24,
+    "per_row_roundtrip_exact": true
+  },
+  "repack": {
+    "shape_n_k": [
+      16,
+      24
+    ],
+    "group_size": 8,
+    "qweight_shapes": {
+      "awq-gemm": [
+        24,
+        2
+      ],
+      "gptq-direct": [
+        3,
+        16
+      ]
+    },
+    "qweight_word_0_0": {
+      "awq-gemm": "0x5f932c60",
+      "gptq-direct": "0x76543210"
+    },
+    "qzeros_word_0_0": {
+      "awq-gemm": "0xfb73d951",
+      "gptq-direct": "0xfdb97531"
+    },
+    "coordinate_k10_n10": {
+      "source_word": "0x71b54e82",
+      "source_slot": 1,
+      "target_word": "0xdcba9876",
+      "target_slot": 2,
+      "one_hot_output_n10": 0.5
+    },
+    "inverse_restored_packed_tensors": true,
+    "logical_tensors_exact": true,
+    "linear_max_abs_error": 0.0,
+    "wrong_zero_order_at_k0_n1": {
+      "expected": 0.0,
+      "actual": -0.25
+    }
+  },
+  "verification_passed": true
+}
