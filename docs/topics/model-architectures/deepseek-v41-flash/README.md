@@ -2,6 +2,8 @@
 
 [模型架构解读](../README.md) · [CPU 实验与练习](lab.md)
 
+读完架构后，可以跟一个请求走过前缀命中、SWA 回放和两步 Decode，再对照 vLLM 的回放子批。 [源码解读](runtime.md) · [CPU 状态实验](runtime-lab.md)
+
 同一个输入 token 到了 DeepSeek-V4.1-Flash，可能经过 40 层，也可能只走完下半段的主要计算。判断它的开销，需要知道 token 位于提示的什么位置、哪些历史状态已经存在，以及目前处在 Prefill 还是 Decode。本篇追踪三件事：提示如何变成下一步能用的状态、不同层如何读取同一份历史、一个缓存条目最终占几个字节。
 
 以下以初版 `deepseek-ai/DeepSeek-V4.1-Flash` 的公开配置与技术报告 v1 为准。配置中语言主干为 40 层、宽度 5120，最大位置数为 1,048,576。报告给出 552B 主干参数和另计的 196B Engram 参数，按 Prefill 和 Decode 分别给出 8B、16B 的每 token 激活参数口径。模型接收图文输入并自回归输出文本。后续的 `-1017` 是同系列的独立 checkpoint，查实现时应同时记录模型仓库 ID 与 revision。 [官方配置](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/df42c109f1defefcbfcedbe7d905718a12266e40/config.json) · [技术报告](https://arxiv.org/html/2609.19969v1) · [1017 模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)

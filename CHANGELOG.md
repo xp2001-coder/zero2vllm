@@ -7,6 +7,7 @@
 ### 课程
 
 - 新增模型架构解读专题。首篇以 DeepSeek-V4.1-Flash 为例，讲解 CED、CSA2、FP4 KV 和有界回放，附字节核算实验、中文示意图和 vLLM / DeepInfer 阅读路径。 [专题目录](docs/topics/model-architectures/README.md)
+- 补充 DeepSeek-V4.1-Flash 源码课。从前缀命中追到 Decoder 回放子批与增量 KV 写入，新增可复算状态的 CPU 实验。 [源码解读](docs/topics/model-architectures/deepseek-v41-flash/runtime.md)
 
 - 确定 Part 9 v1.0：四个 Module、14 个教学单元，固定 Qwen3-8B W4A16 主线、Passport 字段规范和统一写作模板；已有 INT4 实验归入 9.8，全课程更新为 19 篇 129 节。此轮仅交付设计与教学计划，GPU/真实模型实验未执行。
 
