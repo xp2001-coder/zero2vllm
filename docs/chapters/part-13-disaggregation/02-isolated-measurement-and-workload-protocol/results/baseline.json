@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "input_sha256": "ea86e52c6c0e2eafb46b895d576d5fe6db0f2b215e9ac28fd02797ddd82ec41c",
+  "input_sha256_recipe": "Input bytes with CRLF normalized to LF.",
+  "scope": "Offline protocol checks; synthetic examples are not measurements or GPU simulations.",
+  "results": {
+    "decode_fake_valid": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": true,
+      "findings": [],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 15,
+      "completed_decode_to_decode_intervals": 10,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "prefill_output_one": {
+      "source_kind": "synthetic",
+      "phase": "prefill_first_token",
+      "contract_valid": true,
+      "findings": [],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 300.0,
+        "p95": 300.0,
+        "p99": 300.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 400.0,
+        "p95": 500.0,
+        "p99": 500.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 5,
+      "completed_prefill_input_tokens": 5120,
+      "completed_new_decode_tokens": null,
+      "completed_decode_to_decode_intervals": null,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Stage measurements are not complete PD serving measurements."
+      ]
+    },
+    "short_context": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": false,
+      "findings": [
+        {
+          "code": "decode_context_mismatch",
+          "request": "r1"
+        }
+      ],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 15,
+      "completed_decode_to_decode_intervals": 10,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "missing_query_slot": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": false,
+      "findings": [
+        {
+          "code": "insufficient_first_step_kv_slots",
+          "request": "r1"
+        }
+      ],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 15,
+      "completed_decode_to_decode_intervals": 10,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "double_count_first_token": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": false,
+      "findings": [
+        {
+          "code": "decode_token_accounting_mismatch",
+          "request": "r1"
+        }
+      ],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 16,
+      "completed_decode_to_decode_intervals": 11,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "tokenizer_length_drift": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": false,
+      "findings": [
+        {
+          "code": "tokenized_input_length_mismatch",
+          "request": "r1"
+        }
+      ],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 15,
+      "completed_decode_to_decode_intervals": 10,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "incomplete_retained": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": true,
+      "findings": [],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 4.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 4,
+        "incomplete": 1
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 17,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 12,
+      "completed_decode_to_decode_intervals": 8,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    },
+    "warm_cache_in_cold_baseline": {
+      "source_kind": "synthetic",
+      "phase": "decode_fake",
+      "contract_valid": false,
+      "findings": [
+        {
+          "code": "baseline_prefix_cache_not_disabled",
+          "request": null
+        }
+      ],
+      "requested_rate_rps": 10,
+      "offered": 5,
+      "planned_window_rps": 10.0,
+      "sent_window_rps": 8.0,
+      "completed_window_rps": 4.0,
+      "completed_observation_rps": 5.0,
+      "arrival_window_seconds": 0.5,
+      "observation_seconds": 1.0,
+      "status_counts": {
+        "completed": 5
+      },
+      "peak_client_inflight": 2,
+      "client_wait_ms": {
+        "p50": 100.0,
+        "p95": 200.0,
+        "p99": 200.0
+      },
+      "dispatch_relative_first_token_ms": {
+        "p50": 150.0,
+        "p95": 150.0,
+        "p99": 150.0
+      },
+      "schedule_relative_first_token_ms": {
+        "p50": 250.0,
+        "p95": 350.0,
+        "p99": 350.0
+      },
+      "first_token_population": "All dispatched requests with at least one observed token, including partial/failed requests.",
+      "returned_tokens_observation": 20,
+      "completed_prefill_input_tokens": null,
+      "completed_new_decode_tokens": 15,
+      "completed_decode_to_decode_intervals": 10,
+      "scope": "Declared fixed-length cold-baseline contract only. No SLO-capacity, quality, network or runtime-execution certification.",
+      "warnings": [
+        "Finite arrival cohort; window and drained rates are different quantities.",
+        "Fake decode timings exclude real prefill/KV transfer and cannot measure user TTFT."
+      ]
+    }
+  },
+  "client_replays": {
+    "1": [
+      {
+        "id": "r1",
+        "planned_ms": 0.0,
+        "sent_ms": 0.0,
+        "end_ms": 300.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r2",
+        "planned_ms": 100.0,
+        "sent_ms": 300.0,
+        "end_ms": 600.0,
+        "client_wait_ms": 200.0
+      },
+      {
+        "id": "r3",
+        "planned_ms": 200.0,
+        "sent_ms": 600.0,
+        "end_ms": 900.0,
+        "client_wait_ms": 400.0
+      },
+      {
+        "id": "r4",
+        "planned_ms": 300.0,
+        "sent_ms": 900.0,
+        "end_ms": 1200.0,
+        "client_wait_ms": 600.0
+      },
+      {
+        "id": "r5",
+        "planned_ms": 400.0,
+        "sent_ms": 1200.0,
+        "end_ms": 1500.0,
+        "client_wait_ms": 800.0
+      }
+    ],
+    "2": [
+      {
+        "id": "r1",
+        "planned_ms": 0.0,
+        "sent_ms": 0.0,
+        "end_ms": 300.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r2",
+        "planned_ms": 100.0,
+        "sent_ms": 100.0,
+        "end_ms": 400.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r3",
+        "planned_ms": 200.0,
+        "sent_ms": 300.0,
+        "end_ms": 600.0,
+        "client_wait_ms": 100.0
+      },
+      {
+        "id": "r4",
+        "planned_ms": 300.0,
+        "sent_ms": 400.0,
+        "end_ms": 700.0,
+        "client_wait_ms": 100.0
+      },
+      {
+        "id": "r5",
+        "planned_ms": 400.0,
+        "sent_ms": 600.0,
+        "end_ms": 900.0,
+        "client_wait_ms": 200.0
+      }
+    ],
+    "5": [
+      {
+        "id": "r1",
+        "planned_ms": 0.0,
+        "sent_ms": 0.0,
+        "end_ms": 300.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r2",
+        "planned_ms": 100.0,
+        "sent_ms": 100.0,
+        "end_ms": 400.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r3",
+        "planned_ms": 200.0,
+        "sent_ms": 200.0,
+        "end_ms": 500.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r4",
+        "planned_ms": 300.0,
+        "sent_ms": 300.0,
+        "end_ms": 600.0,
+        "client_wait_ms": 0.0
+      },
+      {
+        "id": "r5",
+        "planned_ms": 400.0,
+        "sent_ms": 400.0,
+        "end_ms": 700.0,
+        "client_wait_ms": 0.0
+      }
+    ]
+  },
+  "saturation_replay": [
+    {
+      "id": "r1",
+      "planned_ms": 0.0,
+      "sent_ms": 0.0,
+      "end_ms": 300.0,
+      "client_wait_ms": 0.0
+    },
+    {
+      "id": "r2",
+      "planned_ms": 0.0,
+      "sent_ms": 0.0,
+      "end_ms": 300.0,
+      "client_wait_ms": 0.0
+    },
+    {
+      "id": "r3",
+      "planned_ms": 0.0,
+      "sent_ms": 300.0,
+      "end_ms": 600.0,
+      "client_wait_ms": 300.0
+    },
+    {
+      "id": "r4",
+      "planned_ms": 0.0,
+      "sent_ms": 300.0,
+      "end_ms": 600.0,
+      "client_wait_ms": 300.0
+    },
+    {
+      "id": "r5",
+      "planned_ms": 0.0,
+      "sent_ms": 600.0,
+      "end_ms": 900.0,
+      "client_wait_ms": 600.0
+    }
+  ]
+}

@@ -10,7 +10,7 @@
     },
     "13.2": {
       "title": "Isolated P/D measurement and workload protocols",
-      "topics": "Model/hardware fingerprints, ISL/OSL distributions, one-token P baseline, fake-transfer D validation, arrival rate, request count, concurrency and steady-state windows"
+      "topics": "One-output-token prefill and fake-decode boundaries; effective KV and first-query evidence; supplied versus newly decoded tokens; planned/sent/completed/drained windows; client-gate replay and eight protocol audits"
     },
     "13.3": {
       "title": "Performance surfaces and SLO lookup",

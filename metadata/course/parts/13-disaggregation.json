@@ -34,12 +34,12 @@
     {
       "id": "13.2",
       "title": "P-only / D-only 测量与负载协议",
-      "topics": "模型与硬件指纹；ISL/OSL 联合分布；P 输出 1 token 基线；D fake transfer 上下文核验；request_rate/request_num/max_concurrency；预热与稳态窗口",
-      "exercise": "定义可复现的单阶段测量协议，区分配置速率、实际到达率、完成吞吐和 fake 路径边界",
-      "hardware": "单卡 A100/C500 独立测量；并行实例曲线需对应多卡环境",
-      "status": "planned",
+      "topics": "P输出1token与fake D边界；有效KV/首query位置证据；首token归属与D工作量；计划/发送/完成及排空窗口；并发门限回放与8组协议审计",
+      "exercise": "复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验",
+      "hardware": "Python 3.11+标准库离线审计；A100/C500服务采集与真实KV传输待实机验证",
+      "status": "complete",
       "reading": "docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "13.3",
@@ -147,5 +147,5 @@
   ],
   "directory": "docs/chapters/part-13-disaggregation",
   "teaching_focus": "面向推理、平台与性能工程师：从实测容量与 KV 成本到 Dynamo/llm-d 控制面，再到扩缩容、观测、故障恢复与生产验收。离线建模是设计工具，真实集群验收独立完成。",
-  "curriculum_note": "13.1已交付正文、离线请求轨迹分析与练习；13.2—13.12仍为工程规划。单卡A100/C500及真实集群实验须独立验证，不能用合成数据作为性能结论。"
+  "curriculum_note": "13.1—13.2已交付正文、离线分析/协议审计与练习；13.3—13.12仍为工程规划。单卡A100/C500及真实集群实验须独立验证，不以合成数据作为性能结论。"
 }

@@ -2,7 +2,7 @@
 
 [课程总目录](../README.md) · [学习路线](../learning-paths.md)
 
-> **13.1已交付正文、离线分析代码、命令和练习答案。** 其余11节为工程规划；性能查询器、调度模拟器和真实多机实验尚待交付。[13.1](01-prefill-decode-disaggregation/README.md)使用明确标注的合成轨迹验证分析口径，不代表真实PD性能已经验证。
+> **13.1—13.2已交付正文、离线分析/协议审计、命令和练习答案。** 其余10节为工程规划；性能查询器、调度模拟器和真实多机实验尚待交付。[13.1](01-prefill-decode-disaggregation/README.md)使用明确标注的合成轨迹验证分析口径，不代表真实PD性能已经验证。
 
 **主要读者：推理服务工程师、GPU 性能工程师和平台工程师。** 目标是能够为真实业务做容量决策、部署分布式推理服务并承担运行维护。建议已有单实例部署、压测和日志分析经验，补读 Part 5、6、11 与17.1—17.2；Kubernetes 案例另需容器、网络和编排基础。
 
@@ -32,7 +32,7 @@ PD分离、分布式KV存储、缓存感知调度可以组合，但各有收益�
 | 节 | 课程 | 验收产出 | 进度 | 正文 |
 | --- | --- | --- | --- | --- |
 | 13.1 | [PD 分离的收益、代价与适用边界](01-prefill-decode-disaggregation/README.md) | 运行离线比较器、复算请求指标并完成9组练习，交付同预算方案评审；GPU/集群收益另行实测 | ✅ | 完整课程 |
-| 13.2 | [P-only / D-only 测量与负载协议](02-isolated-measurement-and-workload-protocol/README.md) | 定义可复现的单阶段测量协议，区分配置速率、实际到达率、完成吞吐和 fake 路径边界 | 📋 | 教学骨架 |
+| 13.2 | [P-only / D-only 测量与负载协议](02-isolated-measurement-and-workload-protocol/README.md) | 复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验 | ✅ | 完整课程 |
 | 13.3 | [性能曲线、SLO 查表与不确定性](03-performance-surfaces-and-slo-lookup/README.md) | 规划可追溯性能表和 SLO 查询器，保留失败/超时/拒绝与所有复测，不把 q_ref 当合格容量 | 📋 | 教学骨架 |
 | 13.4 | [P/D 配比、卡数与集群容量规划](04-pd-ratios-and-capacity-planning/README.md) | 设计容量规划器：输出 P/D 实例、GPU/节点数、预算与不可行原因，标明忽略传输的初估边界 | 📋 | 教学骨架 |
 | 13.5 | [KV 字节预算、传输成本与关键路径](05-kv-volume-and-transfer-critical-path/README.md) | 手算 KV 流量和链路上限，设计测量表区分传输总时长与暴露在关键路径上的等待 | 📋 | 教学骨架 |

@@ -15,6 +15,8 @@
 
 [13.1 PD分离的收益、代价与适用边界](chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md)：正文、同预算协议、6组合成轨迹分析、命令与9组练习。GPU与多机验收留待后续实测。
 
+[13.2 P/D测量协议](chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md)：P输出1token、fake D上下文/计数、客户端门限、窗口与8组离线审计案例。
+
 ## 开始学习
 
 | 入口 | 内容 |

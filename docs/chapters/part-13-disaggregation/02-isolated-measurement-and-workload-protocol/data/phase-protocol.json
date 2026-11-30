@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "clock": "client_monotonic_ms",
+  "provenance": "Original teaching fixture; supplied timing/context claims, no model or GPU execution.",
+  "phase": "decode_fake",
+  "identity": {
+    "model_revision": "teaching-model-v1",
+    "tokenizer_revision": "teaching-tokenizer-v1",
+    "runtime_revision": "not-executed",
+    "gpu": "hypothetical-single-GPU",
+    "driver": "not-executed",
+    "precision": "BF16-assumption",
+    "parallel_layout": "TP1/PP1, one full-attention rank",
+    "graph_mode": "recorded-assumption",
+    "prefix_cache": "disabled",
+    "kv_dtype": "BF16-assumption",
+    "attention_backend": "full-attention-contract",
+    "generation_config": {
+      "ignore_eos": true,
+      "temperature": 0,
+      "seed": 7
+    },
+    "dataset_revision": "five-fixed-token-requests-v1"
+  },
+  "load": {
+    "request_rate_rps": 10,
+    "request_count": 5,
+    "max_concurrency": 2
+  },
+  "window": {
+    "start_ms": 0,
+    "end_ms": 500,
+    "observation_end_ms": 1000
+  },
+  "requests": [
+    {
+      "id": "r1",
+      "planned_ms": 0.0,
+      "sent_ms": 0.0,
+      "end_ms": 300.0,
+      "status": "completed",
+      "input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "requested_output_tokens": 4,
+      "token_times_ms": [
+        150.0,
+        200.0,
+        250.0,
+        300.0
+      ],
+      "decode_evidence": {
+        "cached_tokens": 1024,
+        "query_position": 1024,
+        "attention_tokens": 1025,
+        "allocated_slots": 1028,
+        "supplied_output_tokens": 1,
+        "new_decode_tokens": 3,
+        "evidence_ref": "synthetic hand-constructed row, not runtime instrumentation"
+      }
+    },
+    {
+      "id": "r2",
+      "planned_ms": 100.0,
+      "sent_ms": 100.0,
+      "end_ms": 400.0,
+      "status": "completed",
+      "input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "requested_output_tokens": 4,
+      "token_times_ms": [
+        250.0,
+        300.0,
+        350.0,
+        400.0
+      ],
+      "decode_evidence": {
+        "cached_tokens": 1024,
+        "query_position": 1024,
+        "attention_tokens": 1025,
+        "allocated_slots": 1028,
+        "supplied_output_tokens": 1,
+        "new_decode_tokens": 3,
+        "evidence_ref": "synthetic hand-constructed row, not runtime instrumentation"
+      }
+    },
+    {
+      "id": "r3",
+      "planned_ms": 200.0,
+      "sent_ms": 300.0,
+      "end_ms": 600.0,
+      "status": "completed",
+      "input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "requested_output_tokens": 4,
+      "token_times_ms": [
+        450.0,
+        500.0,
+        550.0,
+        600.0
+      ],
+      "decode_evidence": {
+        "cached_tokens": 1024,
+        "query_position": 1024,
+        "attention_tokens": 1025,
+        "allocated_slots": 1028,
+        "supplied_output_tokens": 1,
+        "new_decode_tokens": 3,
+        "evidence_ref": "synthetic hand-constructed row, not runtime instrumentation"
+      }
+    },
+    {
+      "id": "r4",
+      "planned_ms": 300.0,
+      "sent_ms": 400.0,
+      "end_ms": 700.0,
+      "status": "completed",
+      "input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "requested_output_tokens": 4,
+      "token_times_ms": [
+        550.0,
+        600.0,
+        650.0,
+        700.0
+      ],
+      "decode_evidence": {
+        "cached_tokens": 1024,
+        "query_position": 1024,
+        "attention_tokens": 1025,
+        "allocated_slots": 1028,
+        "supplied_output_tokens": 1,
+        "new_decode_tokens": 3,
+        "evidence_ref": "synthetic hand-constructed row, not runtime instrumentation"
+      }
+    },
+    {
+      "id": "r5",
+      "planned_ms": 400.0,
+      "sent_ms": 600.0,
+      "end_ms": 900.0,
+      "status": "completed",
+      "input_tokens": 1024,
+      "actual_input_tokens": 1024,
+      "requested_output_tokens": 4,
+      "token_times_ms": [
+        750.0,
+        800.0,
+        850.0,
+        900.0
+      ],
+      "decode_evidence": {
+        "cached_tokens": 1024,
+        "query_position": 1024,
+        "attention_tokens": 1025,
+        "allocated_slots": 1028,
+        "supplied_output_tokens": 1,
+        "new_decode_tokens": 3,
+        "evidence_ref": "synthetic hand-constructed row, not runtime instrumentation"
+      }
+    }
+  ]
+}

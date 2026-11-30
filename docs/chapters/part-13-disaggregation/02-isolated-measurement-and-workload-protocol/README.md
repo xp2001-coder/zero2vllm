@@ -1,64 +1,204 @@
 # 13.2 P-only / D-only 测量与负载协议
 
-[本篇规划](../README.md) · [全部课程](../../README.md) · [上一节 13.1](../01-prefill-decode-disaggregation/README.md) · [下一节 13.3](../03-performance-surfaces-and-slo-lookup/README.md)
+[本篇目录](../README.md) · [上一节 13.1](../01-prefill-decode-disaggregation/README.md) · [下一节 13.3](../03-performance-surfaces-and-slo-lookup/README.md) · [实验手册](lab.md) · [练习与答案](exercises.md)
 
-> 教学规划已扩充；正文、可运行代码与测量结果待交付。本页不代表已完成实验。
+> **正文与离线协议实验已交付。** 本节面向负责压测和容量规划的工程师，提供8个协议案例、客户端并发门限回放和参考命令。离线代码不启动推理服务，不生成真实KV，也不证明A100/C500上的性能。GPU采集和完整PD验收仍需在对应设备执行。
 
-## 学习目标
+## 本节要解决的问题
 
-模型与硬件指纹；ISL/OSL 联合分布；P 输出 1 token 基线；D fake transfer 上下文核验；request_rate/request_num/max_concurrency；预热与稳态窗口。
+上一节讨论“怎样判断PD值得做”。这一节解决它的输入问题：**用于判断的P/D性能表，究竟测到了哪段工作？**
 
-## 前置知识与设备
+同样写着“输入8192、输出512、并发32”，三份结果可能完全不同：第一份用了模板之后的实际8192token；第二份只预留了8192个KV槽，却仅让Attention读取16个有效位置；第三份计划每秒发送32个请求，客户端却因并发门限只能发出8个。模型名和三个数字相同，测量对象并不相同。
 
-面向已有服务部署与压测经验的工程师；缓存、调度、并行与测量基础分别见 Part 5、6、11、17。
+读完本节，你需要能交付一份测量合同：模型与环境身份、工作负载、阶段边界、时间口径、输出计数、所有请求的最终状态，以及不能从该结果推出的结论。
 
-单卡 A100/C500 独立测量；并行实例曲线需对应多卡环境。离线推导用于筛选方案，不能代替真实集群验收；A100/C500 分别记录支持证据。
+前置为13.1和Part 1的时间/缓存基础。离线实验使用Python 3.11+标准库。真实服务测量另外需要已经验证的模型、运行时和设备；本节不替代平台安装教程。
 
-## 正文安排
+## 1. 先给“单阶段”一个精确定义
 
-<!-- BEGIN lesson-plan -->
+| 名称 | 实际执行对象 | 可以分析什么 | 不能直接证明什么 |
+| --- | --- | --- | --- |
+| P基线：普通服务输出1token | 入口、调度、prompt计算、采样及首token返回 | 给定输入负载下首token路径与完成速率 | 纯Prefill kernel时长、完整PD吞吐 |
+| D诊断：fake transfer / fake-prefill | 在D端构造上下文状态，跳过真实P与KV传输 | 核验条件下D端计算、缓存压力与调度表现 | 用户TTFT、真实网络成本、文本正确性 |
+| D实测：真实P产生KV后接管 | 有真实状态的D路径 | 相应阶段时间、输出质量、接管行为 | 未覆盖的完整部署和其他拓扑能力 |
+| 完整PD服务 | 入口、P、KV交接、D与输出 | 用户SLO、goodput和集群收益 | 没测过的工作负载或平台 |
 
-1. 模型与硬件指纹：补充概念、推导、例子及实现边界。
-2. ISL/OSL 联合分布：补充概念、推导、例子及实现边界。
-3. P 输出 1 token 基线：补充概念、推导、例子及实现边界。
-4. D fake transfer 上下文核验：补充概念、推导、例子及实现边界。
-5. request_rate/request_num/max_concurrency：补充概念、推导、例子及实现边界。
-6. 预热与稳态窗口：补充概念、推导、例子及实现边界。
+为了写性能表而简化执行路径是合理的，前提是把简化内容写出来。不能把“单阶段”理解为所有结果中已经自动排除了CPU、排队、网络和框架开销。
 
-<!-- END lesson-plan -->
+### 1.1 为什么P输出1token不等于纯Prefill
 
-## 代码与实验设计
+常见做法是启动普通模型服务，让每个请求只返回一个输出token。这样不进入长时间连续生成，方便研究输入长度、批处理和Prefill排队。但从客户端观测到的时间仍可能包含tokenization、入口排队、模型计算、采样、序列化与返回。
 
-1. 先定义输入数据、计数单位、阶段/窗口边界和参考结果。
-2. 用实测数据校准本节模型；合成输入只做边界检查，单独标记数据来源与适用范围。
-3. 接入真实数据时记录模型、版本、硬件、并行/缓存配置及原始证据。
-4. 保留失败与不生效的条件，提供复现命令、边界案例和结果解释。
+因此报告应叫“输出1token的Prefill服务基线”，而不是“纯Prefill耗时”。若要进一步区分算子时间，另采服务端trace或GPU profiler；性能运行与profiling运行分开，不能默认profiling零开销。
 
-P 输出1 token包括首 token生成；fake D必须保留相同上下文和实际 KV分配。fake D的 TTFT不是业务TTFT，首 token计数需以实际实现核对。
+### 1.2 为什么fake D的TTFT不能用于业务SLO
 
-## 练习与验收
+fake路径通常跳过真实prompt计算和跨实例KV搬运。[SGLang的公开压测文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/developer_guide/bench_serving.mdx)给出了fake-prefill配合fake传输后端的诊断入口。它属于该框架的特定路径；不能照搬参数到vLLM，也不能推断所有MACA分支都已支持。
 
-<!-- BEGIN lesson-exercise -->
+即使这个请求很快返回第一个token，它也没有承担完整PD的全部工作。因此保留该时间用于诊断，但标为“D诊断首响应”，不要与13.1的业务TTFT混成同一列。fake KV的值和真实prompt产生的KV不同，生成文本也不能用于质量评测；MoE路由、推测接受率等数据依赖行为更需要另验。
 
-目标产出：**定义可复现的单阶段测量协议，区分配置速率、实际到达率、完成吞吐和 fake 路径边界**。
+## 2. 怎样证明D端没有偷偷变成短上下文
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+**配置长度、预留容量、已写有效KV、Attention实际读取范围是四件事。** 一块足够大的显存buffer只说明容量，不说明kernel使用了整个上下文。
 
-<!-- END lesson-exercise -->
+本节采用一个有意收窄的教学契约：标准全注意力、单个逻辑rank、单query Decode，不启用滑窗/CP/推测多token。假设首步之前已缓存S个token，当前位置从0编号，则首个query的位置是S，Attention逻辑上可见S+1个位置，包括当前query对应的K/V。
 
-完成正文、代码、命令和验证后，才能更改为完整课程。内容结构遵循[章节模板](../../../maintenance/templates/lesson.md)。
+```mermaid
+flowchart TB
+    A["请求：实际输入S个token"] --> B["历史KV：有效位置0到S−1"]
+    B --> C["首个Decode输入：position=S"]
+    C --> D["本步可见范围：历史S个位置＋当前位置"]
+    E["物理槽位容量≥S＋1"] -. "容量足够仍需核查有效长度" .-> D
+    classDef state fill:#eaf3ff,stroke:#438bd1,color:#16334f;
+    classDef check fill:#fff0df,stroke:#d78d31,color:#593a15;
+    class A,B,C state;
+    class D,E check;
+```
 
-## 公开资料
+在真实运行里至少保存以下证据，而不是只写一个“input_len=8192”：
 
-- [DistServe（OSDI 2024）](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin)
-- [Mooncake（FAST 2025）](https://www.usenix.org/conference/fast25/presentation/qin)
-- [vLLM Disaggregated Prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
-- [Mooncake Transfer Engine](https://kvcache-ai.github.io/Mooncake/design/transfer-engine/index.html)
-- [vLLM MooncakeConnector](https://docs.vllm.ai/en/latest/features/mooncake_connector_usage/)
-- [NIXL 兼容矩阵](https://docs.vllm.ai/en/latest/features/nixl_connector_compatibility/)
-- [Disaggregated Encoder](https://docs.vllm.ai/en/stable/features/disagg_encoder/)
-- [KV Connector 注册表](https://github.com/vllm-project/vllm/blob/main/vllm/distributed/kv_transfer/kv_connector/factory.py)
-- [KV Offloading](https://docs.vllm.ai/en/stable/features/kv_offloading_usage/)
+- tokenizer和模板处理后的实际token数量，截断/BOS/EOS规则。
+- 首步之前的有效缓存长度、首个query位置、Attention metadata中的序列长度。
+- block table/slot映射及物理分配量；分配量不足会导致路径失败，但分配量很大不证明路径正确。
+- 后续Decode步的上下文是否按预期增长，是否发生重算、滑窗或不同状态表示。
+- 对应运行版本、采集位置和原始trace/日志。CPU侧字段、kernel输入和实际执行应能相互对照。
 
-资料核对日期：2026-10-12。latest/main页面可能变化；正式实验需固定版本、commit与能力矩阵。
+本节审计器读取这些字段的**记录值**并检查关系，不采集GPU证据。写对JSON只能得到“记录内一致”，不能得到“真实kernel已验证”。GQA复制、分布式KV分片、MLA和Mamba不满足上述简单契约，不能强行塞进同一个长度公式。
+
+## 3. 第一个输出token到底是谁算的
+
+设一条完整响应包含N个输出token。普通自回归生成常见的边界是：Prefill完成后采样第一个输出，后续N−1个输出由Decode产生。真实引擎可能有其他封装或边界计算，必须追踪实现。
+
+若P已经提供了第一个输出，并且D侧返回的流也包含这个token，则：
+
+$$
+N_{returned}=N_{supplied}+N_{D,new}.
+$$
+
+例如响应含4个输出，其中1个由交接路径提供，D实际新生成3个。完整响应中有3个相邻输出间隔，但D新生成token之间只有2个间隔。首个“已提供token→D新token”的间隔含交接/首步等待，不能不加说明地并入纯D稳态步长。
+
+| 计数 | 本例 | 适用问题 |
+| --- | --- | --- |
+| 返回给客户端的输出token | 4 | 响应规模和客户端统计 |
+| 外部提供的输出token | 1 | 防止重复计入D工作量 |
+| D新生成token | 3 | 对齐D实际产生的输出 |
+| D新token之间的间隔数 | 2 | 定义相应的间隔统计总体 |
+
+如果日志仅包含D新生成部分，则不能再机械地减1。若启用推测解码，一个调度步可能产生多个token，token数也不等于forward次数。应分别记录返回token、D新token、模型执行步和时间边界。
+
+## 4. 三个压测参数控制不同的东西
+
+| 参数概念 | 控制对象 | 常见误读 |
+| --- | --- | --- |
+| request_rate | 请求计划到达强度 | 配置10req/s就意味着服务完成10req/s |
+| request_count | 总共提供多少请求 | 100个请求天然足够估计P99 |
+| max_concurrency | 客户端同时在途请求上限 | 等于服务端batch size |
+
+客户端“在途”从发送到收到终态；服务端实际batch由队列、token预算、KV空间和调度决定。32个在途请求可能有一部分在等待，并不意味着GPU每轮必定执行32行。
+
+本节用固定间隔解释客户端门限，**不是重现某个框架的随机到达分布**。真实工具可能使用Poisson/Gamma等到达模型，需要同时保存分布、seed和实际时间戳。[vLLM v0.12.0的CLI文档](https://docs.vllm.ai/en/v0.12.0/cli/bench/serve/)明确区分request rate和max concurrency；其说明也指出并发限制可能压低实际发送速率。
+
+### 4.1 一组可以手算的记录
+
+计划10req/s，5个请求在0、100、200、300、400ms到达。假设每个请求从发送到终态恰好300ms，客户端最多允许2个在途：
+
+| 请求 | 计划到达 | 实际发送 | 终态 | 客户端等待 |
+| --- | --- | --- | --- | --- |
+| r1 | 0 | 0 | 300 | 0 |
+| r2 | 100 | 100 | 400 | 0 |
+| r3 | 200 | 300 | 600 | 100 |
+| r4 | 300 | 400 | 700 | 100 |
+| r5 | 400 | 600 | 900 | 200 |
+
+单位均为ms。300ms时r1释放名额，r3才能发送；400ms时r2释放名额，r4才能发送。这里的300ms是输入的假设服务时间，不是程序根据模型/GPU推导出的耗时。
+
+```mermaid
+flowchart LR
+    A["计划到达时刻a"] --> B["客户端并发门限等待"]
+    B --> C["实际发送时刻s"]
+    C --> D["服务端／网络路径"]
+    D --> E["首token时刻f"]
+    E --> F["终态时刻e：释放名额"]
+    classDef client fill:#eaf3ff,stroke:#438bd1,color:#16334f;
+    classDef execution fill:#fff0df,stroke:#d78d31,color:#593a15;
+    class A,B,C client;
+    class D,E,F execution;
+```
+
+如果每个请求都在发送后150ms得到首token，则发送相对TTFT均为150ms，但r5相对计划到达的等待是200+150=350ms。只报告发送后的时间，会隐藏客户端门限排队。本节同时输出两种口径；计划时刻只有在代表所研究的业务到达过程时，才适合用于该业务的整体等待评价。
+
+### 4.2 无限供压不等于无限吞吐
+
+在本节回放器中，用`rate_rps=None`表示所有请求一开始就可发送，再由并发门限限制。这种饱和供压适合探索范围，不能拿它估算某个有限到达率下的业务队列或用户SLO。13.3中的q_ref只是范围参考；没有通过足够负载、时长和SLO验证，就不能称为合格容量。
+
+## 5. 至少保留两个窗口
+
+本节将计划到达窗口定义为[0,500)ms，观察截止为1000ms，期间等待所有能完成的请求。按前表：
+
+| 数量与分母 | 结果 | 含义 |
+| --- | --- | --- |
+| 计划5个 / 0.5秒 | 10req/s | 本次有限轨迹的计划到达密度 |
+| 实际在前500ms发送4个 / 0.5秒 | 8req/s | 到达窗口内的实际发送速率 |
+| 在前500ms完成2个 / 0.5秒 | 4req/s | 同一窗口内的完成速率 |
+| 观察至1000ms完成5个 / 1秒 | 5req/s | 包含排空的有限批完成速率 |
+
+这四个数字都正确，但不是同一个指标。最后一个不能写成5/0.5=10req/s，因为后面3个完成事件发生在原窗口之外。也不能把最早完成或最快场景的结束时刻当所有场景共同分母。
+
+### 5.1 预热、测量、排空分别记录
+
+- **预热**：模型加载、编译、Graph capture、算子缓存及内存分配可能尚未稳定。单独记录何时结束，不混入稳态样本。
+- **测量**：以足够时长和样本量观察所选负载，核对实际发送是否跟上计划，检查队列是否持续增长。
+- **排空**：停止新增请求后继续观察，标记此前请求的完成/失败和截止未完成。不要只保留成功结果。
+
+本节小样本日志从空系统开始，不含预热和测量前在途请求，**因此只演示窗口口径，不是稳态容量估计**。稳态实验可能有测量前到达、测量中完成的请求，需要扩展cohort与窗口统计；不能直接用本节的有限批协议替代。
+
+### 5.2 所有失败都留在表里
+
+未发送、拒绝、超时、取消、错误和截止未完成都要有request ID和终态。没有完成请求时，完成速率为0；缺失的时间分位数是`null`，不能填0ms。程序正常生成报告也不代表测点合格。
+
+本节的`contract_valid`仅表示声明的结构和阶段契约通过审计。测量时长不足、没有真实运行证据、没有SLO或质量评测，都可能使这个测点不能用于生产规划。
+
+## 6. 实验身份比模型名长得多
+
+每轮至少记录下面这些信息，原始命令、配置和运行输出应能追溯到同一个attempt：
+
+| 层次 | 需要固定或记录 |
+| --- | --- |
+| 模型与输入 | model/tokenizer revision、权重精度、模板、BOS/EOS、截断、数据集revision、内容摘要、ISL/OSL联合分布 |
+| 生成规则 | seed、temperature、停止条件、ignore_eos、请求/实际输出长度、推测是否开启 |
+| 执行环境 | GPU型号/显存、驱动/runtime、框架commit、平台插件、实际rank组和CPU/NUMA约束 |
+| 缓存与算子 | prefix cache冷暖、KV dtype、Attention backend、Graph/compile模式、抢占与重算 |
+| 压测客户端 | 工具版本、计划/发送/终态时间、速率、总数、并发门限、连接池和机器资源 |
+| 有效性 | smoke结果、预热/测量/排空边界、完整失败清单、重复轮次、采集开销和数据来源 |
+
+本节首先审计“冷缓存、关闭prefix复用”的基础协议。启用APC不是错误，但必须成为另一份明确的协议，记录命中分布与实际执行输入工作量；审计器不会悄悄接受把热缓存结果混入冷基线。
+
+Graph也不是一律关掉。若目标部署启用Graph，可以在对应模式下测量；关键是说明预热、捕获和是否真正命中。A100结果不能只改硬件字段变成C500结果；MACA/SGLang工具也不能直接换名当作vLLM命令。
+
+## 7. 本节代码能做什么
+
+运行[实验手册](lab.md)中的命令，代码会输出8个案例：正常fake D协议、P输出1token、短上下文、缺少当前位置槽位、重复计首token、tokenizer长度漂移、保留未完成请求、热缓存混入冷基线。
+
+实现分为两个部分：
+
+- [客户端门限回放与审计器](../../../../zero2vllm/reference/benchmark_protocol.py)：前者使用固定间隔与已给定服务时长，后者分析已有记录；都不调用GPU。
+- [实验入口](../../../../scripts/experiments/lesson1302.py)：从[公开fixture](data/phase-protocol.json)生成明确的反例，也可审计用户自己的同协议JSON。
+
+正常fixture给出的上下文、槽位等字段本身也是手工构造，不能当作fake backend的执行证明。真实证据需要从对应引擎采集，并把采集位置和版本写入`evidence_ref`。默认输出和逐项解释见[基线报告](results/baseline.json)及[实验手册](lab.md)。
+
+## 8. 完成这一节后，怎样进入容量表
+
+把单个测点分类为：结构非法、阶段契约不符、采集证据不足、测量不足、SLO失败、质量失败或满足既定验收。保留原始数据，不只保存最好的那一次。离线协议审计只是第一道检查。
+
+下一节13.3会用这些记录建设性能表，处理复测、插值、不可行点和SLO查询。进入13.4配比之前，P/D测点必须使用可对齐的业务负载、实例定义和请求/token单位；fake D只能作为有明确缺失项的阶段模型输入。
+
+## 公开资料与版本
+
+核对日期：2026-11-30。本节离线代码不依赖vLLM或SGLang；实机命令只作为对应版本的采集模板，未在A100/C500验证。
+
+- [vLLM v0.12.0 bench serve](https://docs.vllm.ai/en/v0.12.0/cli/bench/serve/)：采用固定文档版本核对基础CLI参数；不表示应将生产环境降级到该版本。
+- [vLLM当前Benchmark CLI](https://docs.vllm.ai/en/latest/benchmarking/cli/)：版本演进时核对客户端排队等新指标，不能默认旧版本具备。
+- [SGLang压测文档源码](https://github.com/sgl-project/sglang/blob/main/docs/docs/developer_guide/bench_serving.mdx)：fake-prefill诊断路径，main为动态阅读入口，正式使用需固定commit。
+- [SGLang PD文档](https://docs.sglang.io/docs/advanced_features/pd_disaggregation)：阶段交接与部署边界。
+
+两张中文Mermaid图均为本课程原创示意，没有使用实机时间数据。
