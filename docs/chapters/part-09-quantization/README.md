@@ -4,7 +4,7 @@
 
 [课程总目录](../README.md) · [学习路线](../learning-paths.md) · [v1.0 总设计](design.md) · [Passport 规范](templates/model-passport.md)
 
-**基线已确定，正文逐节建设。** 四个 Module、14 节。核心命题：Quantization Algorithm ≠ Quantized Checkpoint Format ≠ Compute Kernel。
+**v1.0 正文完结（14/14）。** 四个 Module 从量化算法、Checkpoint 格式和算子讲到 vLLM 运行时与端到端验收。
 
 Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精度路径、KV 与 MoE/并行。CPU 小矩阵 → 少量层 → 完整模型；MobileNetV2/MQBench 为经典 PTQ/QAT 支线。
 
@@ -25,7 +25,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 
 ## 本篇章节
 
-**正文进度 14/14。** 9.14 的阶段成本、请求指标与 P/D 配比已完成 CPU 复算。A100、C500 的实机正确性、模型质量与服务测量待补，表中 `🧩` 保留为待验收状态。
+下表的进度列记录各节验收范围。9.14 的阶段成本、请求指标与 P/D 配比已完成 CPU 复算。9.6 的 LightCompress 完整 CUDA 导出，以及 9.9—9.14 的设备实验仍待验收。 [9.14 双平台手册](14-from-kernel-gains-to-end-to-end-acceleration/gpu-lab.md)
 
 <!-- BEGIN part-index -->
 

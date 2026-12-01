@@ -111,6 +111,11 @@ def table(headers, rows):
                      for row in [headers, ["---"] * len(headers), *rows])
 
 
+def lesson_progress(chapters):
+    published = sum(chapter["content"] == "lesson" for chapter in chapters)
+    return f"{published}/{len(chapters)}"
+
+
 def english_outline(catalog, translation):
     require(translation["schema_version"] == 1 and translation["language"] == "en",
             "Unsupported English curriculum schema.")
@@ -135,13 +140,13 @@ def english_outline(catalog, translation):
         require(bool(part.get("readme_note")) == bool(translated.get("readme_note")),
                 f"Missing or extra English part note: {part['number']}")
     outline = [
-        f"This edition plans **{len(parts)} parts and {len(chapter_ids)} chapters**. Every chapter has its own directory; unfinished entries contain a teaching outline, not a completed lesson. Two CPU labs live under their related parts. See the [detailed curriculum](docs/chapters/README.md) for prerequisites, exercises, and hardware requirements. Chapter materials are currently primarily in Chinese.",
-        "**Status: ✅ complete with local validation; 🧩 partial material or code available; 📋 planned, chapter text pending.** Upstream availability does not mean a feature has been tested in this project.",
+        f"This edition plans **{len(parts)} parts and {len(chapter_ids)} chapters**. The progress table counts published lessons against planned chapters. All chapters have a directory, and those awaiting a full lesson contain a teaching outline. The [detailed curriculum](docs/chapters/README.md) lists prerequisites, exercises, and hardware requirements. Lesson materials are primarily in Chinese.",
+        "**Chapter validation: ✅ verified within the stated scope, 🧩 materials available with work or validation still pending, 📋 planned.** Each lesson records the scope of its CPU, source, and device checks.",
         "[✅ CPU starter lab: checking correctness with and without KV cache](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
         "[✅ CPU quantization lab: INT4 packing, group scales, and Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
-        table(["Part", "Scope", "Chapters"],
+        table(["Part", "Scope", "Lessons published / planned"],
               [[f"[Part {p['number']}]({p['directory']}/README.md)", translation["parts"][str(p["number"])]["title"],
-                len(p["chapters"])] for p in parts]),
+                lesson_progress(p["chapters"])] for p in parts]),
     ]
     for part in parts:
         translated = translation["parts"][str(part["number"])]
@@ -153,7 +158,7 @@ def english_outline(catalog, translation):
             rows.append([f"{chapter['id']} {title}", text["topics"], STATUS[chapter["status"]]])
         outline += [
             f"<details>\n<summary>Part {part['number']} · {translated['title']} ({len(rows)} chapters)</summary>",
-            table(["Chapter", "Topics to cover", "Status"], rows),
+            table(["Chapter", "Topics to cover", "Validation"], rows),
         ]
         if translated.get("readme_note"):
             outline.append(translated["readme_note"])
@@ -168,19 +173,20 @@ def rendered_sections(catalog, inventory, translation):
     parts, sources = catalog["parts"], catalog["sources"]
     count = sum(len(p["chapters"]) for p in parts)
     summary = f"{len(parts)} 篇、{count} 个正式章节规划"
-    readme = [f"本版共 **{summary}**，每篇、每节都有独立目录；未完成小节先提供教学骨架，两个 CPU 实验已归入对应篇。目录齐全不表示正文全部完成；前置知识、练习产出、设备条件见[详细课程目录](docs/chapters/README.md)。",
-              "**状态：✅ 已完成并有本地验证；🧩 有部分材料或代码；📋 已规划、正文待编写。** 功能已被上游收录也不等于本项目已经实测。",
+    readme = [f"本版共 **{summary}**。总表按已发布正文与规划节数统计，各节均有独立目录，待发布的正文先提供教学骨架。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。",
+              "**小节验收状态。** ✅ 已按该节范围验收，🧩 已有材料，正文或部分验收待补，📋 计划中。CPU、源码和实机验证范围见各节说明。",
               "[✅ CPU 引导实验：KV Cache 前后是否计算一致](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
               "[✅ CPU 量化实验：INT4 打包、分组缩放与 Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
-              table(["篇", "专题范围", "章节数"],
-                    [[f"[Part {p['number']}]({p['directory']}/README.md)", p["title"], len(p["chapters"])] for p in parts])]
+              table(["篇", "专题范围", "正文已发布 / 规划"],
+                    [[f"[Part {p['number']}]({p['directory']}/README.md)", p["title"],
+                      lesson_progress(p["chapters"])] for p in parts])]
     detailed = []
     for part in parts:
         chapters = part["chapters"]
         title = f"Part {part['number']} · {part['title']}"
         links = " · ".join(f"[{sources[key]['title']}]({sources[key]['url']})" for key in part["sources"])
         readme += [f"<details>\n<summary>{title}（{len(chapters)} 章）</summary>",
-                   table(["章节", "必须覆盖的知识点", "状态"],
+                   table(["章节", "必须覆盖的知识点", "验收状态"],
                          [[f"{c['id']} " + (f"[{c['title']}]({c['reading']})" if c.get("reading") else c["title"]),
                            c["topics"], STATUS[c["status"]]] for c in chapters])]
         if part.get("readme_note"):
@@ -189,7 +195,7 @@ def rendered_sections(catalog, inventory, translation):
         detailed += [f"### {title}", f"[进入本篇目录]({posixpath.relpath(part['directory'], 'docs/chapters')}/README.md)", f"前置：{part['prerequisites']}。"]
         if part.get("teaching_focus"):
             detailed.append(part["teaching_focus"])
-        detailed.append(table(["编号", "章节", "验收练习或产出", "设备", "状态"],
+        detailed.append(table(["编号", "章节", "验收练习或产出", "设备", "验收状态"],
                               [[c["id"], f"[{c['title']}]({posixpath.relpath(c['reading'], 'docs/chapters')})",
                                 c["exercise"], c["hardware"], STATUS[c["status"]]]
                                for c in chapters]))

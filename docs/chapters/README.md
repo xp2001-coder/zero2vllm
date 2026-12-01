@@ -38,7 +38,7 @@
 
 前置：基础 Python。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 0.1 | [读者路线与环境准备](part-00-orientation/01-learning-paths-and-environment-setup/README.md) | 运行 CPU 实验并填写环境清单，区分已验证与待验证 | CPU/GPU | 🧩 |
 | 0.2 | [第一次模型生成](part-00-orientation/02-your-first-model-generation/README.md) | 画出输入消息到生成文本的数据流，保存一次服务记录 | GPU | 📋 |
@@ -52,7 +52,7 @@
 
 前置：基础 Python；1.1 补充矩阵乘法；本篇 CPU 实验无需 PyTorch 或 GPU。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 1.1 | [从 token 到下一步预测](part-01-inference/01-next-token/README.md) | 手算小矩阵的 Attention 并标出张量维度 | CPU | ✅ |
 | 1.2 | [Prefill 与 Decode](part-01-inference/02-prefill-decode/README.md) | 估算两阶段的 FLOPs、访存量与主要瓶颈 | CPU 参考与推导；GPU 性能另行验证 | ✅ |
@@ -69,7 +69,7 @@
 
 前置：Part 1。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 2.1 | [构建最小 PyTorch 模型](part-02-engine/01-pytorch-model/README.md) | 用同一组权重逐层比较 logits | CPU | ✅ |
 | 2.2 | [加载真实模型权重](part-02-engine/02-loading-real-model-weights/README.md) | 固定 SmolLM2-135M revision，映射权重并逐层对齐参考输出 | CPU | ✅ |
@@ -89,7 +89,7 @@
 
 沿请求、调度/KV、执行张量、Runner 演进和配置解析五条线阅读固定源码；每节用 CPU 例子核对语义，再进入双平台实测。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 3.1 | [vLLM 中一次请求的旅程](part-03-vllm/01-a-request-s-journey-through-vllm/README.md) | 核对固定提交的 25 个源文件、38 个函数与 4 类消息，绘制请求路径并解释取消回收 | CPU（源码阅读）；GPU 实测另验收 | ✅ |
 | 3.2 | [vLLM 调度与 KV 管理](part-03-vllm/02-scheduling-and-kv-management-in-vllm/README.md) | 手算逐轮 token/块账本；运行 10 个计数案例并核验固定源码分支 | CPU（计数实验与源码阅读）；GPU 实测另验收 | ✅ |
@@ -105,7 +105,7 @@
 
 前置：Part 0、1、3。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 4.1 | [CUDA 路径与 A100 基线](part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | 固定环境并保存单卡 A100 的正确性与性能基线 | GPU | 🧩 |
 | 4.2 | [MACA 路径与 C500 基线](part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | 固定配套环境并保存单卡 C500 的独立验证记录 | GPU | 🧩 |
@@ -119,7 +119,7 @@
 
 前置：Part 1—3。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 5.1 | [PagedAttention 与缓存布局](part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | 计算不同块大小的浪费并解释寻址过程 | CPU/GPU | 🧩 |
 | 5.2 | [Automatic Prefix Caching](part-05-kv-cache/02-automatic-prefix-caching/README.md) | 设计整块命中、尾块未命中、无共享、salt 隔离和容量逐出用例 | CPU/GPU | 🧩 |
@@ -139,7 +139,7 @@
 
 前置：Part 2—3、5。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 6.1 | [连续批处理与调度策略](part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | 模拟长短请求混合并比较吞吐和尾延迟 | CPU/GPU | 🧩 |
 | 6.2 | [Chunked Prefill](part-06-scheduling/02-chunked-prefill/README.md) | 扫描 chunk/token 预算，观察 TTFT 与 ITL 权衡 | CPU/GPU | 🧩 |
@@ -156,7 +156,7 @@
 
 前置：Part 1、3、5；补充 GPU 编程。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 7.1 | [FlashAttention 原理](part-07-attention/01-flashattention-principles/README.md) | 分块计算 softmax 并与朴素实现对齐 | CPU/GPU | 🧩 |
 | 7.2 | [FlashAttention 版本与接入](part-07-attention/02-flashattention-versions-and-integration/README.md) | 区分算法版本、安装包与 vLLM 实际选择的后端 | GPU/专项 | 📋 |
@@ -174,7 +174,7 @@
 
 前置：Part 3、6、7。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 8.1 | [torch.compile 集成](part-08-compilation/01-torch-compile-integration/README.md) | 区分两层编译链，追踪冷/热编译、specialization 和一个自定义算子的 lowering | GPU | 🧩 |
 | 8.2 | [CUDA Graph 执行模式](part-08-compilation/02-cuda-graph-execution-modes/README.md) | 分别记录 eager、分段图、完整图的启动开销与显存 | GPU | 🧩 |
@@ -194,7 +194,7 @@
 
 v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依次扩展 INT8 W8A8、硬件相关路径与 KV；9.7—9.10、9.13—9.14 为教学重点。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 9.1 | [量化系统全景与术语分层](part-09-quantization/01-quantization-system-overview/README.md) | 20 个术语、17 个 CPU 案例、两份 Passport、6 张中文图与固定源码核验 | CPU（数值实验与源码阅读）；GPU 实测另验收 | ✅ |
 | 9.2 | [数值表示、量化公式与张量契约](part-09-quantization/02-numerical-representations-and-tensor-contracts/README.md) | 20 个 CPU 案例、两份参数 Passport、7 张中文图、16 组练习与 512 个 FP8 位模式对照 | CPU；可选 PyTorch 位模式核验，GPU 实测另验收 | ✅ |
@@ -223,7 +223,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 1、3、5、6。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 10.1 | [Draft、Verify 与拒绝采样](part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 用小词表验证拒绝采样分布与边界 | CPU | 🧩 |
 | 10.2 | [N-gram 与 Suffix](part-10-speculation/02-n-gram-and-suffix-methods/README.md) | 比较重复文本和开放生成的命中率 | CPU/GPU | 📋 |
@@ -243,7 +243,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 3、5—8；掌握 collective 基础。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 11.1 | [并行维度与通信基础](part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | 画出进程组与张量切分，计算通信数据量 | CPU/多卡 | 🧩 |
 | 11.2 | [Tensor Parallelism](part-11-parallelism/02-tensor-parallelism/README.md) | 手算两路 TP 的前向合并与显存分布 | CPU/多卡 | 🧩 |
@@ -264,7 +264,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 7、8、11。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 12.1 | [MoE 计算链路](part-12-moe/01-the-moe-computation-path/README.md) | 手算 token 路由并统计各专家负载 | CPU/GPU | 🧩 |
 | 12.2 | [Expert Parallelism](part-12-moe/02-expert-parallelism/README.md) | 画出 token 到专家的分发和汇总 | CPU/多卡 | 🧩 |
@@ -283,7 +283,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 面向推理、平台与性能工程师：从实测容量与 KV 成本到 Dynamo/llm-d 控制面，再到扩缩容、观测、故障恢复与生产验收。离线建模是设计工具，真实集群验收独立完成。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 13.1 | [PD 分离的收益、代价与适用边界](part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | 运行离线比较器、复算请求指标并完成9组练习，交付同预算方案评审；GPU/集群收益另行实测 | Python 3.11+标准库；离线分析已验证，GPU与真实KV传输待后续实测 | ✅ |
 | 13.2 | [P-only / D-only 测量与负载协议](part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | 复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验 | Python 3.11+标准库离线审计；A100/C500服务采集与真实KV传输待实机验证 | ✅ |
@@ -308,7 +308,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 1、3、5。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 14.1 | [模型注册与执行任务](part-14-model-types/01-model-registration-and-execution-tasks/README.md) | 识别架构与任务匹配，制作能力清单 | CPU/GPU | 🧩 |
 | 14.2 | [文本生成与评分](part-14-model-types/02-text-generation-and-scoring/README.md) | 区分生成结果与评分结果并验证 token 对齐 | GPU | 📋 |
@@ -326,7 +326,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 3、14。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 15.1 | [离线与在线入口](part-15-serving/01-offline-and-online-entry-points/README.md) | 保存同负载下不同入口的输入输出契约 | CPU/GPU | 🧩 |
 | 15.2 | [API 能力地图](part-15-serving/02-api-feature-map/README.md) | 按版本列出 endpoint 与模型能力条件 | GPU | 📋 |
@@ -344,7 +344,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 3—5、14。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 16.1 | [模型解析与权重加载](part-16-weight-loading/01-model-resolution-and-weight-loading/README.md) | 分解读取、解码、拷贝和首次生成的时间 | GPU | 🧩 |
 | 16.2 | [高效加载与启动](part-16-weight-loading/02-efficient-loading-and-startup/README.md) | 比较冷/热文件缓存下启动时间与主机峰值内存 | GPU/专项 | 📋 |
@@ -361,7 +361,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 4；按实验选择 Part 5—16。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 17.1 | [基准测试工具与负载](part-17-profiling/01-benchmark-tools-and-workloads/README.md) | 生成可重复输入并区分开环 QPS 与闭环并发 | CPU/GPU | 🧩 |
 | 17.2 | [延迟目标与参数搜索](part-17-profiling/02-latency-targets-and-parameter-searches/README.md) | 寻找满足尾延迟目标的配置，计入失败与超时 | CPU/GPU | 🧩 |
@@ -378,7 +378,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 前置：Part 3、4、17。
 
-| 编号 | 章节 | 验收练习或产出 | 设备 | 状态 |
+| 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 18.1 | [平台与插件机制](part-18-deployment/01-platforms-and-plugins/README.md) | 追踪 MetaX 插件如何覆盖平台行为与算子选择 | CPU/GPU | 📋 |
 | 18.2 | [C500 适配专题](part-18-deployment/02-adapting-to-c500/README.md) | 逐项补齐 C500 功能证据，与 A100 结果独立记录 | 双平台 | 📋 |

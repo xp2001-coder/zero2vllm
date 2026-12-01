@@ -14,6 +14,8 @@
 
 ## 工程进阶入口
 
+**Part 9 量化篇已发布全部 14 节正文。** 可从量化契约、校准和算法一路学到 vLLM 接入及端到端评估。CPU 实验与实机验收分别记录。 [量化篇目录](chapters/part-09-quantization/README.md)
+
 [13.1 PD分离的收益、代价与适用边界](chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md)：正文、同预算协议、6组合成轨迹分析、命令与9组练习。GPU与多机验收留待后续实测。
 
 [13.2 P/D测量协议](chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md)：P输出1token、fake D上下文/计数、客户端门限、窗口与8组离线审计案例。
