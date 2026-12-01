@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "scope": "Published safetensors header only. HTTP 206 length prefix and header, no tensor payload or device execution.",
+  "model": "Qwen/Qwen3-8B-AWQ",
+  "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+  "config_url": "https://huggingface.co/Qwen/Qwen3-8B-AWQ/blob/4da05a8edb55c6046cce958586c33b61da07bb79/config.json",
+  "index_url": "https://huggingface.co/Qwen/Qwen3-8B-AWQ/blob/4da05a8edb55c6046cce958586c33b61da07bb79/model.safetensors.index.json",
+  "shard_url": "https://huggingface.co/Qwen/Qwen3-8B-AWQ/resolve/4da05a8edb55c6046cce958586c33b61da07bb79/model-00001-of-00002.safetensors",
+  "byte_ranges_inclusive": [
+    [
+      0,
+      7
+    ],
+    [
+      8,
+      102631
+    ]
+  ],
+  "header_bytes": 102624,
+  "header_sha256": "54b69b55da97cddfbbbbdf3df94a47aa81430a1f4ea5e20b1ba34cac1e1c9b8c",
+  "configured_model_dtype": "float16",
+  "quantization_config": {
+    "quant_method": "awq",
+    "version": "gemm",
+    "bits": 4,
+    "group_size": 128,
+    "zero_point": true
+  },
+  "tensors": {
+    "model.layers.0.self_attn.q_proj.qweight": {
+      "shape": [
+        4096,
+        512
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.q_proj.qzeros": {
+      "shape": [
+        32,
+        512
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.q_proj.scales": {
+      "shape": [
+        32,
+        4096
+      ],
+      "dtype": "BF16"
+    },
+    "model.layers.0.self_attn.k_proj.qweight": {
+      "shape": [
+        4096,
+        128
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.k_proj.qzeros": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.k_proj.scales": {
+      "shape": [
+        32,
+        1024
+      ],
+      "dtype": "BF16"
+    },
+    "model.layers.0.self_attn.v_proj.qweight": {
+      "shape": [
+        4096,
+        128
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.v_proj.qzeros": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.self_attn.v_proj.scales": {
+      "shape": [
+        32,
+        1024
+      ],
+      "dtype": "BF16"
+    },
+    "model.layers.0.mlp.down_proj.qweight": {
+      "shape": [
+        12288,
+        512
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.mlp.down_proj.qzeros": {
+      "shape": [
+        96,
+        512
+      ],
+      "dtype": "I32"
+    },
+    "model.layers.0.mlp.down_proj.scales": {
+      "shape": [
+        96,
+        4096
+      ],
+      "dtype": "BF16"
+    }
+  }
+}

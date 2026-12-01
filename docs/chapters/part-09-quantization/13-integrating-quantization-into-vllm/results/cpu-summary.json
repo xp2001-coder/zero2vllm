@@ -1,0 +1,785 @@
+{
+  "schema_version": 1,
+  "scope": "CPU only. Dispatch profiles are modeled, and the prepared ABI is a teaching layout.",
+  "projection": "model.layers.0.self_attn.o_proj",
+  "logical_shape_N_K": [
+    64,
+    128
+  ],
+  "group_size": 32,
+  "nonzero_inputs_by_row": [
+    [
+      [
+        0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1,
+        1.0
+      ],
+      [
+        41,
+        -0.5
+      ],
+      [
+        72,
+        0.25
+      ],
+      [
+        127,
+        2.0
+      ]
+    ]
+  ],
+  "runs": {
+    "awq_marlin_candidate": {
+      "configuration": {
+        "quant_method": "awq",
+        "disk_layout": "awq-gemm",
+        "group_size": 32
+      },
+      "environment": {
+        "platform": "cuda",
+        "capability": 80,
+        "registered_ops": [
+          "awq_dequantize",
+          "gptq_marlin_repack",
+          "marlin_gemm"
+        ],
+        "activation_dtype": "float16",
+        "batch_invariant": false,
+        "requested": "auto"
+      },
+      "create_weights": {
+        "layer_method": "AutoAWQMarlinLinearMethod",
+        "kernel_candidate": "MarlinLinearKernel",
+        "required_cpu_layout": "gptq-direct",
+        "rejected_candidates": [],
+        "registered_parameters": {
+          "qweight": {
+            "dtype": "I32",
+            "shape": [
+              128,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "qzeros": {
+            "dtype": "I32",
+            "shape": [
+              4,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "scales": {
+            "dtype": "F16",
+            "shape": [
+              4,
+              64
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": null,
+            "packed_factor": null
+          }
+        }
+      },
+      "load_weights": {
+        "assigned_parameters": {
+          "qweight": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qweight",
+            "shape": [
+              128,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              0,
+              4096
+            ],
+            "payload_bytes": 4096
+          },
+          "qzeros": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qzeros",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              4096,
+              4224
+            ],
+            "payload_bytes": 128
+          },
+          "scales": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.scales",
+            "shape": [
+              4,
+              64
+            ],
+            "dtype": "F16",
+            "data_offsets": [
+              4224,
+              4736
+            ],
+            "payload_bytes": 512
+          }
+        },
+        "container_sha256": "822d7faa495c7e3cadfad46326acd8cdd36fcc8e079e99584efd082e1737978d"
+      },
+      "process_weights_after_loading": {
+        "before": {
+          "layout": "awq-gemm",
+          "qweight": {
+            "shape": [
+              128,
+              8
+            ],
+            "first_value": "0x75316420"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5a86b975"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "after": {
+          "layout": "gptq-direct",
+          "qweight": {
+            "shape": [
+              16,
+              64
+            ],
+            "first_value": "0x52fc9630"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5ba98765"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "reused_loaded_object": false
+      },
+      "apply": {
+        "actual_consumer": "CPU reference Linear",
+        "output_shape_M_N": [
+          2,
+          64
+        ],
+        "output_first_four_per_row": [
+          [
+            -0.3125,
+            -0.625,
+            -0.9375,
+            -1.25
+          ],
+          [
+            -4.359375,
+            -5.625,
+            -6.890625,
+            -8.15625
+          ]
+        ],
+        "max_abs_vs_scalar_equation": 0.0
+      }
+    },
+    "gptq_marlin_candidate": {
+      "configuration": {
+        "quant_method": "gptq",
+        "disk_layout": "gptq-v1-minus-one",
+        "group_size": 32
+      },
+      "environment": {
+        "platform": "cuda",
+        "capability": 80,
+        "registered_ops": [
+          "awq_dequantize",
+          "gptq_marlin_repack",
+          "marlin_gemm"
+        ],
+        "activation_dtype": "float16",
+        "batch_invariant": false,
+        "requested": "auto"
+      },
+      "create_weights": {
+        "layer_method": "AutoGPTQLinearMethod",
+        "kernel_candidate": "MarlinLinearKernel",
+        "required_cpu_layout": "gptq-direct",
+        "rejected_candidates": [],
+        "registered_parameters": {
+          "qweight": {
+            "dtype": "I32",
+            "shape": [
+              16,
+              64
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 0,
+            "packed_factor": 8
+          },
+          "qzeros": {
+            "dtype": "I32",
+            "shape": [
+              4,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "scales": {
+            "dtype": "F16",
+            "shape": [
+              4,
+              64
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": null,
+            "packed_factor": null
+          }
+        }
+      },
+      "load_weights": {
+        "assigned_parameters": {
+          "qweight": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qweight",
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              0,
+              4096
+            ],
+            "payload_bytes": 4096
+          },
+          "qzeros": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qzeros",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              4096,
+              4224
+            ],
+            "payload_bytes": 128
+          },
+          "scales": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.scales",
+            "shape": [
+              4,
+              64
+            ],
+            "dtype": "F16",
+            "data_offsets": [
+              4224,
+              4736
+            ],
+            "payload_bytes": 512
+          }
+        },
+        "container_sha256": "2836c23866f5c0d46bf5d9c36d7a112af04c24bf8bbe34aa59ddcb93a2f26e9a"
+      },
+      "process_weights_after_loading": {
+        "before": {
+          "layout": "gptq-v1-minus-one",
+          "qweight": {
+            "shape": [
+              16,
+              64
+            ],
+            "first_value": "0x52fc9630"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x77777777"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "after": {
+          "layout": "gptq-direct",
+          "qweight": {
+            "shape": [
+              16,
+              64
+            ],
+            "first_value": "0x52fc9630"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x88888888"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "reused_loaded_object": false
+      },
+      "apply": {
+        "actual_consumer": "CPU reference Linear",
+        "output_shape_M_N": [
+          2,
+          64
+        ],
+        "output_first_four_per_row": [
+          [
+            -0.5,
+            -0.875,
+            -1.125,
+            -1.25
+          ],
+          [
+            -4.46875,
+            -5.15625,
+            -5.5,
+            -5.5
+          ]
+        ],
+        "max_abs_vs_scalar_equation": 0.0
+      }
+    },
+    "awq_batch_invariant_fallback": {
+      "configuration": {
+        "quant_method": "awq",
+        "disk_layout": "awq-gemm",
+        "group_size": 32
+      },
+      "environment": {
+        "platform": "cuda",
+        "capability": 80,
+        "registered_ops": [
+          "awq_dequantize",
+          "gptq_marlin_repack",
+          "marlin_gemm"
+        ],
+        "activation_dtype": "float16",
+        "batch_invariant": true,
+        "requested": "auto"
+      },
+      "create_weights": {
+        "layer_method": "AutoAWQLinearMethod",
+        "kernel_candidate": "AWQ explicit DQ + matmul",
+        "required_cpu_layout": "awq-gemm",
+        "rejected_candidates": [
+          "Marlin disabled by the batch-invariant policy"
+        ],
+        "registered_parameters": {
+          "qweight": {
+            "dtype": "I32",
+            "shape": [
+              128,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "qzeros": {
+            "dtype": "I32",
+            "shape": [
+              4,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "scales": {
+            "dtype": "F16",
+            "shape": [
+              4,
+              64
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": null,
+            "packed_factor": null
+          }
+        }
+      },
+      "load_weights": {
+        "assigned_parameters": {
+          "qweight": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qweight",
+            "shape": [
+              128,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              0,
+              4096
+            ],
+            "payload_bytes": 4096
+          },
+          "qzeros": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qzeros",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              4096,
+              4224
+            ],
+            "payload_bytes": 128
+          },
+          "scales": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.scales",
+            "shape": [
+              4,
+              64
+            ],
+            "dtype": "F16",
+            "data_offsets": [
+              4224,
+              4736
+            ],
+            "payload_bytes": 512
+          }
+        },
+        "container_sha256": "822d7faa495c7e3cadfad46326acd8cdd36fcc8e079e99584efd082e1737978d"
+      },
+      "process_weights_after_loading": {
+        "before": {
+          "layout": "awq-gemm",
+          "qweight": {
+            "shape": [
+              128,
+              8
+            ],
+            "first_value": "0x75316420"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5a86b975"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "after": {
+          "layout": "awq-gemm",
+          "qweight": {
+            "shape": [
+              128,
+              8
+            ],
+            "first_value": "0x75316420"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5a86b975"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "reused_loaded_object": true
+      },
+      "apply": {
+        "actual_consumer": "CPU reference Linear",
+        "output_shape_M_N": [
+          2,
+          64
+        ],
+        "output_first_four_per_row": [
+          [
+            -0.3125,
+            -0.625,
+            -0.9375,
+            -1.25
+          ],
+          [
+            -4.359375,
+            -5.625,
+            -6.890625,
+            -8.15625
+          ]
+        ],
+        "max_abs_vs_scalar_equation": 0.0
+      }
+    },
+    "awq_missing_repack_op_fallback": {
+      "configuration": {
+        "quant_method": "awq",
+        "disk_layout": "awq-gemm",
+        "group_size": 32
+      },
+      "environment": {
+        "platform": "cuda",
+        "capability": 80,
+        "registered_ops": [
+          "awq_dequantize",
+          "marlin_gemm"
+        ],
+        "activation_dtype": "float16",
+        "batch_invariant": false,
+        "requested": "auto"
+      },
+      "create_weights": {
+        "layer_method": "AutoAWQLinearMethod",
+        "kernel_candidate": "AWQ explicit DQ + matmul",
+        "required_cpu_layout": "awq-gemm",
+        "rejected_candidates": [
+          "Missing Marlin operator registration: gptq_marlin_repack"
+        ],
+        "registered_parameters": {
+          "qweight": {
+            "dtype": "I32",
+            "shape": [
+              128,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "qzeros": {
+            "dtype": "I32",
+            "shape": [
+              4,
+              8
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": 1,
+            "packed_factor": 8
+          },
+          "scales": {
+            "dtype": "F16",
+            "shape": [
+              4,
+              64
+            ],
+            "input_dim": 0,
+            "output_dim": 1,
+            "packed_dim": null,
+            "packed_factor": null
+          }
+        }
+      },
+      "load_weights": {
+        "assigned_parameters": {
+          "qweight": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qweight",
+            "shape": [
+              128,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              0,
+              4096
+            ],
+            "payload_bytes": 4096
+          },
+          "qzeros": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.qzeros",
+            "shape": [
+              4,
+              8
+            ],
+            "dtype": "I32",
+            "data_offsets": [
+              4096,
+              4224
+            ],
+            "payload_bytes": 128
+          },
+          "scales": {
+            "checkpoint_name": "model.layers.0.self_attn.o_proj.scales",
+            "shape": [
+              4,
+              64
+            ],
+            "dtype": "F16",
+            "data_offsets": [
+              4224,
+              4736
+            ],
+            "payload_bytes": 512
+          }
+        },
+        "container_sha256": "822d7faa495c7e3cadfad46326acd8cdd36fcc8e079e99584efd082e1737978d"
+      },
+      "process_weights_after_loading": {
+        "before": {
+          "layout": "awq-gemm",
+          "qweight": {
+            "shape": [
+              128,
+              8
+            ],
+            "first_value": "0x75316420"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5a86b975"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "after": {
+          "layout": "awq-gemm",
+          "qweight": {
+            "shape": [
+              128,
+              8
+            ],
+            "first_value": "0x75316420"
+          },
+          "qzeros": {
+            "shape": [
+              4,
+              8
+            ],
+            "first_value": "0x5a86b975"
+          },
+          "scales": {
+            "shape": [
+              4,
+              64
+            ],
+            "first_value": 0.0625
+          }
+        },
+        "reused_loaded_object": true
+      },
+      "apply": {
+        "actual_consumer": "CPU reference Linear",
+        "output_shape_M_N": [
+          2,
+          64
+        ],
+        "output_first_four_per_row": [
+          [
+            -0.3125,
+            -0.625,
+            -0.9375,
+            -1.25
+          ],
+          [
+            -4.359375,
+            -5.625,
+            -6.890625,
+            -8.15625
+          ]
+        ],
+        "max_abs_vs_scalar_equation": 0.0
+      }
+    }
+  },
+  "rejected_cases": {
+    "forced_marlin_in_batch_invariant": {
+      "phase": "create_weights",
+      "rejected": true,
+      "message": "No compatible kernel under the teaching policy: Marlin disabled by the batch-invariant policy"
+    },
+    "unverified_metax_registry": {
+      "phase": "create_weights",
+      "rejected": true,
+      "message": "No verified teaching policy for platform 'metax'"
+    },
+    "local_k_cuts_a_group": {
+      "phase": "create_weights",
+      "rejected": true,
+      "message": "Local K=80 cuts a group of 32"
+    },
+    "apply_before_repack": {
+      "phase": "apply",
+      "rejected": true,
+      "message": "Packed ABI mismatch: expected ('gptq-direct', 64, 128, 32), got ('awq-gemm', 64, 128, 32)"
+    },
+    "grouped_desc_act": {
+      "phase": "configuration",
+      "rejected": true,
+      "message": "Grouped GPTQ teaching profile requires desc_act=false"
+    },
+    "missing_qzeros_destination": {
+      "phase": "load_weights",
+      "rejected": true,
+      "message": "Missing checkpoint tensor model.layers.0.self_attn.o_proj.qzeros"
+    }
+  },
+  "silent_error_injection": {
+    "legacy_zeros_read_as_direct_max_abs": 1.0625
+  },
+  "verification_passed": true
+}

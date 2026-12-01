@@ -58,6 +58,8 @@
 
 9.12 用 `python -m unittest tests.quantization.test_tensor_parallel tests.quantization.test_moe -v` 核对量化分片、跨组拒绝、bias、固定路由、专家映射与混合精度。
 
+9.13 用 `python -m unittest tests.quantization.test_runtime_dispatch -v` 核对参数槽、safetensors 装载、布局转换、CPU 数值和不兼容回退。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

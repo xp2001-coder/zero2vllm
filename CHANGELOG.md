@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.13 量化路径接入 vLLM，沿 Qwen3-8B-AWQ 追踪配置、融合权重加载、Repack 与设备分派，附 CPU 实验、公开权重头和 A100/C500 四级验收流程。 [9.13 正文](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md)
+
 - 新增 9.12 MoE、并行切分与量化，包含 W4 TP、EP 放置和混合精度 CPU 对照、A100/C500 路径与切分契约。 [9.12 正文](docs/chapters/part-09-quantization/12-moe-parallel-sharding-and-quantization/README.md)
 
 - 新增 9.11 KV Cache 量化与 Attention，覆盖量化写读、在线 softmax、容量核算、单卡对照和固定 token 长上下文探针。 [9.11 正文](docs/chapters/part-09-quantization/11-kv-cache-quantization-and-attention/README.md)

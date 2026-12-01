@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 402" role="img" aria-labelledby="title desc">
+  <title id="title">AWQ Linear 从 checkpoint 到 Marlin</title>
+  <desc id="desc">构造和加载阶段顺序为读配置、选层与后端、装载磁盘参数、转换权重布局。执行阶段将当次激活与已准备好的参数交给 Marlin，CUDA 选择模板并启动。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#556a84"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#152a42}
+      .title{font-size:25px;font-weight:700}
+      .stage{font-size:15px;font-weight:700}
+      .head{font-size:17px;font-weight:700}
+      .detail{font-size:14px;fill:#3e5269}
+      .mono{font-family:"Cascadia Mono","DejaVu Sans Mono",monospace;font-size:12.5px;fill:#223d5d}
+      .edge{fill:none;stroke:#556a84;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="402" rx="18" fill="#fff"/>
+  <text x="28" y="39" class="title">AWQ Linear 从 checkpoint 到 Marlin</text>
+  <text x="1092" y="37" class="mono" text-anchor="end">vLLM v0.34.0</text>
+  <rect x="18" y="57" width="1084" height="190" rx="13" fill="#f2f6fc" stroke="#c6d5e8"/>
+  <text x="36" y="83" class="stage">构造与加载 · 每次模型加载</text>
+  <rect x="38" y="100" width="224" height="118" rx="10" fill="#fff" stroke="#7b9fc9"/>
+  <path d="M38 115v-5a10 10 0 0 1 10-10h204a10 10 0 0 1 10 10v5" fill="none" stroke="#3971b6" stroke-width="3"/>
+  <text x="53" y="128" class="head">解析 checkpoint 配置</text>
+  <text x="53" y="153" class="mono">AutoAWQConfig</text>
+  <text x="53" y="178" class="detail">位宽、分组、零点与跳过层</text>
+  <text x="53" y="202" class="mono">awq → auto_awq</text>
+  <path d="M267 159h22" class="edge"/>
+  <rect x="296" y="100" width="232" height="118" rx="10" fill="#f7f3ff" stroke="#9275ba"/>
+  <path d="M296 115v-5a10 10 0 0 1 10-10h212a10 10 0 0 1 10 10v5" fill="none" stroke="#7246a6" stroke-width="3"/>
+  <text x="311" y="128" class="head">选层方法与 Kernel 类</text>
+  <text x="311" y="153" class="mono">create_weights()</text>
+  <text x="311" y="178" class="detail">筛平台、dtype、局部形状</text>
+  <text x="311" y="202" class="detail">注册 AWQ 布局的参数槽</text>
+  <path d="M533 159h22" class="edge"/>
+  <rect x="562" y="100" width="222" height="118" rx="10" fill="#fff" stroke="#7b9fc9"/>
+  <path d="M562 115v-5a10 10 0 0 1 10-10h202a10 10 0 0 1 10 10v5" fill="none" stroke="#3971b6" stroke-width="3"/>
+  <text x="577" y="128" class="head">装载到目标参数</text>
+  <text x="577" y="153" class="mono">load_weights()</text>
+  <text x="577" y="178" class="detail">磁盘名 → 层名、融合段</text>
+  <text x="577" y="202" class="detail">沿打包轴换算 word 偏移</text>
+  <path d="M789 159h22" class="edge"/>
+  <rect x="818" y="100" width="266" height="118" rx="10" fill="#eaf8f5" stroke="#6aa99d"/>
+  <path d="M818 115v-5a10 10 0 0 1 10-10h246a10 10 0 0 1 10 10v5" fill="none" stroke="#177c6c" stroke-width="3"/>
+  <text x="833" y="128" class="head">加载后准备执行布局</text>
+  <text x="833" y="153" class="mono">process_weights_after_loading()</text>
+  <text x="833" y="178" class="detail">AWQ → 通用输入轴打包</text>
+  <text x="833" y="202" class="detail">补齐与重排 → Marlin 布局</text>
+  <rect x="18" y="263" width="1084" height="121" rx="13" fill="#fcf8f2" stroke="#e0c7a7"/>
+  <text x="36" y="289" class="stage">执行 · 每次 Linear 前向</text>
+  <rect x="38" y="307" width="282" height="55" rx="9" fill="#fff" stroke="#d1ad79"/>
+  <text x="54" y="330" class="head">当前激活</text>
+  <text x="54" y="349" class="detail">展平为 [M,K]，按后端补齐 K</text>
+  <path d="M326 334h49" class="edge"/>
+  <rect x="382" y="307" width="354" height="55" rx="9" fill="#fff" stroke="#d1ad79"/>
+  <text x="398" y="330" class="head">层方法使用已准备参数</text>
+  <text x="398" y="350" class="mono">apply() → vllm::marlin_gemm</text>
+  <path d="M951 222v18c0 8-6 12-14 12H572c-8 0-14 6-14 14v33" class="edge" stroke-dasharray="5 4"/>
+  <path d="M742 334h49" class="edge"/>
+  <rect x="798" y="307" width="286" height="55" rx="9" fill="#fff" stroke="#d1ad79"/>
+  <text x="814" y="330" class="head">CUDA 选择模板并启动</text>
+  <text x="814" y="350" class="mono">device profiler → kernel event</text>
+</svg>
