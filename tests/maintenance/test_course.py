@@ -180,20 +180,23 @@ class CourseDocsTests(unittest.TestCase):
         self.assertEqual(self.read("README_en.md"), old)
         self.assertEqual(maintain(self.root, write=True)["changed_files"], [])
 
-    def test_both_languages_share_status_reading_and_source_urls(self):
+    def test_both_languages_show_publication_independent_of_validation(self):
         catalog = json.loads(self.read("metadata/course/catalog.json"))
         chapter = catalog["parts"][0]["chapters"][0]
-        chapter["status"] = "complete"
+        chapter["status"] = "partial"
         chapter["content"] = "lesson"
         catalog["sources"]["quickstart"]["url"] = "https://example.com/revised-quickstart"
         self.write("metadata/course/catalog.json", json.dumps(catalog, ensure_ascii=False))
         self.assertTrue(maintain(self.root, write=True)["passed"])
-        for filename in ("README.md", "README_en.md"):
+        for filename, label in (("README.md", "✅ 已发布"), ("README_en.md", "✅ Published")):
             content = self.read(filename)
             row = next(line for line in content.splitlines() if line.startswith("| 0.1 "))
             self.assertIn(f"]({chapter['reading']})", row)
-            self.assertTrue(row.endswith("| ✅ |"))
+            self.assertTrue(row.endswith(f"| {label} |"), row)
             self.assertIn("https://example.com/revised-quickstart", content)
+        detail = next(line for line in self.read("docs/chapters/README.md").splitlines()
+                      if line.startswith("| 0.1 |"))
+        self.assertTrue(detail.endswith("| 🧩 |"), detail)
 
     def test_incomplete_english_translation_prevents_any_write(self):
         original = json.loads(self.read("metadata/translations/en/index.json"))

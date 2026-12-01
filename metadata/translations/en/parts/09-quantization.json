@@ -2,7 +2,7 @@
   "number": 9,
   "part": {
     "title": "Quantization Algorithms, Formats, Kernels, and Inference Systems",
-    "readme_note": "All 14 lessons in the four modules are published. Lesson 9.14 includes a verified synthetic CPU lab. End-to-end A100 and C500 measurements are pending. Use the Quantized Model Passport to track each experiment. Start with CPU matrices, then a few layers, then Qwen3-8B W4A16 G128. CNN/MQBench is a classic side track. See the [Part 9 design](docs/chapters/part-09-quantization/design.md)."
+    "readme_note": "All 14 lessons are published. The full LightCompress CUDA export in 9.6 and the A100, C500, and relevant multi-GPU runs in 9.9–9.14 remain pending. The synthetic CPU lab in 9.14 has been verified. See the [Part 9 index](docs/chapters/part-09-quantization/README.md) for each lesson's validation scope.\n\nUse the Quantized Model Passport to track each experiment. Start with CPU matrices, then a few layers, then Qwen3-8B W4A16 G128. CNN/MQBench is a classic side track. See the [Part 9 design](docs/chapters/part-09-quantization/design.md)."
   },
   "chapters": {
     "9.1": {

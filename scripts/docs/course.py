@@ -116,6 +116,12 @@ def lesson_progress(chapters):
     return f"{published}/{len(chapters)}"
 
 
+def publication_status(chapter, published_label):
+    if chapter["content"] == "lesson":
+        return published_label
+    return STATUS[chapter["status"]]
+
+
 def english_outline(catalog, translation):
     require(translation["schema_version"] == 1 and translation["language"] == "en",
             "Unsupported English curriculum schema.")
@@ -141,7 +147,7 @@ def english_outline(catalog, translation):
                 f"Missing or extra English part note: {part['number']}")
     outline = [
         f"This edition plans **{len(parts)} parts and {len(chapter_ids)} chapters**. The progress table counts published lessons against planned chapters. All chapters have a directory, and those awaiting a full lesson contain a teaching outline. The [detailed curriculum](docs/chapters/README.md) lists prerequisites, exercises, and hardware requirements. Lesson materials are primarily in Chinese.",
-        "**Chapter validation: ✅ verified within the stated scope, 🧩 materials available with work or validation still pending, 📋 planned.** Each lesson records the scope of its CPU, source, and device checks.",
+        "**Lesson status.** ✅ Published, 🧩 teaching outline or partial materials, 📋 planned. The detailed curriculum records validation status and hardware requirements.",
         "[✅ CPU starter lab: checking correctness with and without KV cache](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
         "[✅ CPU quantization lab: INT4 packing, group scales, and Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
         table(["Part", "Scope", "Lessons published / planned"],
@@ -155,10 +161,11 @@ def english_outline(catalog, translation):
             text = translation["chapters"][chapter["id"]]
             title = (f"[{text['title']}]({chapter['reading']})"
                      if chapter.get("reading") else text["title"])
-            rows.append([f"{chapter['id']} {title}", text["topics"], STATUS[chapter["status"]]])
+            rows.append([f"{chapter['id']} {title}", text["topics"],
+                         publication_status(chapter, "✅ Published")])
         outline += [
             f"<details>\n<summary>Part {part['number']} · {translated['title']} ({len(rows)} chapters)</summary>",
-            table(["Chapter", "Topics to cover", "Validation"], rows),
+            table(["Chapter", "Topics to cover", "Lesson status"], rows),
         ]
         if translated.get("readme_note"):
             outline.append(translated["readme_note"])
@@ -174,7 +181,7 @@ def rendered_sections(catalog, inventory, translation):
     count = sum(len(p["chapters"]) for p in parts)
     summary = f"{len(parts)} 篇、{count} 个正式章节规划"
     readme = [f"本版共 **{summary}**。总表按已发布正文与规划节数统计，各节均有独立目录，待发布的正文先提供教学骨架。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。",
-              "**小节验收状态。** ✅ 已按该节范围验收，🧩 已有材料，正文或部分验收待补，📋 计划中。CPU、源码和实机验证范围见各节说明。",
+              "**正文状态。** ✅ 已发布，🧩 教学骨架或部分材料，📋 计划中。详细课程目录另列实验验收状态和设备要求。",
               "[✅ CPU 引导实验：KV Cache 前后是否计算一致](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
               "[✅ CPU 量化实验：INT4 打包、分组缩放与 Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
               table(["篇", "专题范围", "正文已发布 / 规划"],
@@ -186,9 +193,9 @@ def rendered_sections(catalog, inventory, translation):
         title = f"Part {part['number']} · {part['title']}"
         links = " · ".join(f"[{sources[key]['title']}]({sources[key]['url']})" for key in part["sources"])
         readme += [f"<details>\n<summary>{title}（{len(chapters)} 章）</summary>",
-                   table(["章节", "必须覆盖的知识点", "验收状态"],
+                   table(["章节", "必须覆盖的知识点", "正文状态"],
                          [[f"{c['id']} " + (f"[{c['title']}]({c['reading']})" if c.get("reading") else c["title"]),
-                           c["topics"], STATUS[c["status"]]] for c in chapters])]
+                           c["topics"], publication_status(c, "✅ 已发布")] for c in chapters])]
         if part.get("readme_note"):
             readme.append(part["readme_note"])
         readme += [f"来源与阅读入口：{links}。", "</details>"]
