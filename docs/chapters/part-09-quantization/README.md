@@ -25,6 +25,8 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 
 ## 本篇章节
 
+**正文进度 14/14。** 9.14 的阶段成本、请求指标与 P/D 配比已完成 CPU 复算。A100、C500 的实机正确性、模型质量与服务测量待补，表中 `🧩` 保留为待验收状态。
+
 <!-- BEGIN part-index -->
 
 | 节 | 课程 | 验收产出 | 进度 | 正文 |
@@ -42,7 +44,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 | 9.11 | [KV Cache 量化与 Attention 协同](11-kv-cache-quantization-and-attention/README.md) | 分页 GQA、K/V 独立量化与因果截止的 28 组 CPU 对照、容量计算与单卡长上下文实验记录 | 🧩 | 完整课程 |
 | 9.12 | [MoE、并行切分与量化](12-moe-parallel-sharding-and-quantization/README.md) | W4 TP 重组、固定路由 EP 放置与同预算专家精度消融、Distributed Quantization Contract | 🧩 | 完整课程 |
 | 9.13 | [量化路径接入 vLLM](13-integrating-quantization-into-vllm/README.md) | 固定 Qwen3-8B-AWQ 文件头与 vLLM 源码，复现 CPU 装载、Repack、故障对照并追踪单卡的四级证据 | 🧩 | 完整课程 |
-| 9.14 | [从算子收益到端到端推理加速](14-from-kernel-gains-to-end-to-end-acceleration/README.md) | A100/C500 独立端到端报告与 Algorithm→Format→Kernel→Runtime 系统图 | 🧩 | 教学骨架 |
+| 9.14 | [从算子收益到端到端推理加速](14-from-kernel-gains-to-end-to-end-acceleration/README.md) | 复算阶段成本、两条同负载 Goodput 轨迹和八卡 P/D 分配，分别填写 A100/C500 端到端报告 | 🧩 | 完整课程 |
 
 <!-- END part-index -->
 

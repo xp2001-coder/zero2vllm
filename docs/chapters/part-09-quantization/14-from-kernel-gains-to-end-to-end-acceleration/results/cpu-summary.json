@@ -1,0 +1,1034 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "scope": "CPU calculations only. Phase, storage, request trace and capacity inputs are illustrative.",
+  "phases": {
+    "prefill_including_first_token": {
+      "baseline_kernel_ms": 40,
+      "shared_other_ms": 40,
+      "kernel_speedup": 2,
+      "candidate_overhead_ms": 0,
+      "eligible_fraction": 0.5,
+      "baseline_ms": 80,
+      "candidate_ms": 60.0,
+      "phase_speedup": 1.3333333333333333,
+      "latency_reduction_fraction": 0.25
+    },
+    "decode_per_later_token": {
+      "baseline_kernel_ms": 4,
+      "shared_other_ms": 12,
+      "kernel_speedup": 2,
+      "candidate_overhead_ms": 0,
+      "eligible_fraction": 0.25,
+      "baseline_ms": 16,
+      "candidate_ms": 14.0,
+      "phase_speedup": 1.1428571428571428,
+      "latency_reduction_fraction": 0.125
+    }
+  },
+  "startup": {
+    "generated_tokens_per_request": 96,
+    "decode_steps_per_request": 95,
+    "serial_example": {
+      "extra_startup_ms": 4200,
+      "baseline_request_ms": 1600,
+      "candidate_request_ms": 1390.0,
+      "steady_saving_ms_per_request": 210.0,
+      "min_requests_nonworse": 20,
+      "min_requests_strictly_faster": 21
+    },
+    "slower_steady_example": {
+      "extra_startup_ms": 4200,
+      "baseline_request_ms": 1600,
+      "candidate_request_ms": 1610,
+      "steady_saving_ms_per_request": -10,
+      "min_requests_nonworse": null,
+      "min_requests_strictly_faster": null
+    }
+  },
+  "storage": {
+    "weights": {
+      "quantized_parameters": 7000000000,
+      "unquantized_parameters": 1000000000,
+      "group_size": 128,
+      "group_count": 54687500,
+      "code_bytes": 3500000000,
+      "scale_bytes": 109375000,
+      "zero_point_bytes": 27343750,
+      "unquantized_bytes": 2000000000,
+      "baseline_weight_bytes": 16000000000,
+      "candidate_weight_bytes": 5636718750,
+      "weight_compression_ratio": 2.8385308385308385
+    },
+    "kv_geometry": {
+      "num_layers": 36,
+      "concurrent_sequences": 8,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "block_size": 16,
+      "context_tokens_per_sequence": 2051,
+      "allocated_tokens_per_sequence": 2064
+    },
+    "kv_payload_bytes": {
+      "fp16_shared_by_baseline_and_w4a16": 2434793472,
+      "int8_separate_sensitivity_per_token_head_fp16_scales": 1236418560
+    },
+    "weight_plus_kv_payload_bytes": {
+      "fp16": 18434793472,
+      "w4a16": 8071512222
+    },
+    "scope": "Synthetic parameter counts. No allocator, workspace, checkpoint, or device peaks."
+  },
+  "request_trace": {
+    "schema_version": 1,
+    "source_kind": "synthetic",
+    "provenance": "Hand-authored same-clock token events for lesson 9.14.",
+    "clock": "client_monotonic_ms",
+    "contract": {
+      "model_revision": "educational-example",
+      "tokenizer_revision": "fixed-token-counts",
+      "precision": "FP16 activation and KV; run-specific weight format",
+      "workload_revision": "lesson0914-v1",
+      "generation_config": "fixed requested length",
+      "cache_policy": "no prefix reuse",
+      "gpu_model": "synthetic single-device profile",
+      "runtime_revision": "no inference engine",
+      "gpu_count": 1
+    },
+    "window": {
+      "start_ms": 0,
+      "end_ms": 2000
+    },
+    "slo": {
+      "ttft_ms": 100,
+      "tpot_ms": 18,
+      "max_itl_ms": 30
+    },
+    "workload": [
+      {
+        "id": "req-1",
+        "arrival_ms": 0,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-2",
+        "arrival_ms": 180,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-3",
+        "arrival_ms": 360,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-4",
+        "arrival_ms": 540,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-5",
+        "arrival_ms": 720,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-6",
+        "arrival_ms": 900,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-7",
+        "arrival_ms": 1080,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      },
+      {
+        "id": "req-8",
+        "arrival_ms": 1700,
+        "input_tokens": 1000,
+        "output_tokens": 5
+      }
+    ],
+    "runs": [
+      {
+        "name": "fp16",
+        "allocation": [
+          {
+            "role": "mixed",
+            "gpus": 1
+          }
+        ],
+        "configuration": {
+          "weight_dtype": "FP16"
+        },
+        "requests": [
+          {
+            "id": "req-1",
+            "status": "completed",
+            "end_ms": 125,
+            "token_arrivals_ms": [
+              65,
+              80,
+              95,
+              110,
+              125
+            ]
+          },
+          {
+            "id": "req-2",
+            "status": "completed",
+            "end_ms": 314,
+            "token_arrivals_ms": [
+              250,
+              266,
+              282,
+              298,
+              314
+            ]
+          },
+          {
+            "id": "req-3",
+            "status": "completed",
+            "end_ms": 498,
+            "token_arrivals_ms": [
+              434,
+              450,
+              466,
+              482,
+              498
+            ]
+          },
+          {
+            "id": "req-4",
+            "status": "completed",
+            "end_ms": 683,
+            "token_arrivals_ms": [
+              619,
+              635,
+              651,
+              667,
+              683
+            ]
+          },
+          {
+            "id": "req-5",
+            "status": "completed",
+            "end_ms": 870,
+            "token_arrivals_ms": [
+              802,
+              819,
+              836,
+              853,
+              870
+            ]
+          },
+          {
+            "id": "req-6",
+            "status": "completed",
+            "end_ms": 1062,
+            "token_arrivals_ms": [
+              994,
+              1011,
+              1028,
+              1045,
+              1062
+            ]
+          },
+          {
+            "id": "req-7",
+            "status": "completed",
+            "end_ms": 1257,
+            "token_arrivals_ms": [
+              1185,
+              1203,
+              1221,
+              1239,
+              1257
+            ]
+          },
+          {
+            "id": "req-8",
+            "status": "timeout",
+            "end_ms": 2000,
+            "token_arrivals_ms": [
+              1940,
+              1970
+            ]
+          }
+        ]
+      },
+      {
+        "name": "w4a16",
+        "allocation": [
+          {
+            "role": "mixed",
+            "gpus": 1
+          }
+        ],
+        "configuration": {
+          "weight_dtype": "INT4 plus scale and zero-point"
+        },
+        "requests": [
+          {
+            "id": "req-1",
+            "status": "completed",
+            "end_ms": 107,
+            "token_arrivals_ms": [
+              55,
+              68,
+              81,
+              94,
+              107
+            ]
+          },
+          {
+            "id": "req-2",
+            "status": "completed",
+            "end_ms": 296,
+            "token_arrivals_ms": [
+              240,
+              254,
+              268,
+              282,
+              296
+            ]
+          },
+          {
+            "id": "req-3",
+            "status": "completed",
+            "end_ms": 480,
+            "token_arrivals_ms": [
+              424,
+              438,
+              452,
+              466,
+              480
+            ]
+          },
+          {
+            "id": "req-4",
+            "status": "completed",
+            "end_ms": 665,
+            "token_arrivals_ms": [
+              609,
+              623,
+              637,
+              651,
+              665
+            ]
+          },
+          {
+            "id": "req-5",
+            "status": "completed",
+            "end_ms": 854,
+            "token_arrivals_ms": [
+              792,
+              801,
+              810,
+              845,
+              854
+            ]
+          },
+          {
+            "id": "req-6",
+            "status": "completed",
+            "end_ms": 1043,
+            "token_arrivals_ms": [
+              983,
+              1015,
+              1024,
+              1033,
+              1043
+            ]
+          },
+          {
+            "id": "req-7",
+            "status": "completed",
+            "end_ms": 1244,
+            "token_arrivals_ms": [
+              1188,
+              1202,
+              1216,
+              1230,
+              1244
+            ]
+          },
+          {
+            "id": "req-8",
+            "status": "incomplete",
+            "end_ms": 2000,
+            "token_arrivals_ms": [
+              1930,
+              1955
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "serving": {
+    "schema_version": 1,
+    "source_kind": "synthetic",
+    "provenance": "Hand-authored same-clock token events for lesson 9.14.",
+    "contract": {
+      "model_revision": "educational-example",
+      "tokenizer_revision": "fixed-token-counts",
+      "precision": "FP16 activation and KV; run-specific weight format",
+      "workload_revision": "lesson0914-v1",
+      "generation_config": "fixed requested length",
+      "cache_policy": "no prefix reuse",
+      "gpu_model": "synthetic single-device profile",
+      "runtime_revision": "no inference engine",
+      "gpu_count": 1
+    },
+    "window": {
+      "start_ms": 0,
+      "end_ms": 2000
+    },
+    "duration_seconds": 2.0,
+    "slo": {
+      "ttft_ms": 100,
+      "tpot_ms": 18,
+      "max_itl_ms": 30
+    },
+    "percentile_method": "nearest_rank; completed requests only; max_itl is a per-request maximum",
+    "scope": "Fixed finite window, no pre-window arrivals. Not a steady-state capacity estimate, GPU simulation or correctness test.",
+    "runs": [
+      {
+        "name": "fp16",
+        "allocation": [
+          {
+            "role": "mixed",
+            "gpus": 1
+          }
+        ],
+        "configuration": {
+          "weight_dtype": "FP16"
+        },
+        "offered": 8,
+        "completed": 7,
+        "status_counts": {
+          "completed": 7,
+          "timeout": 1
+        },
+        "qualified": 6,
+        "joint_success_fraction": 0.75,
+        "completed_rps": 3.5,
+        "goodput_rps": 3.0,
+        "observed_output_tokens_per_second": 18.5,
+        "completed_request_percentiles": {
+          "ttft_ms": {
+            "p50": 79,
+            "p95": 105,
+            "p99": 105
+          },
+          "tpot_ms": {
+            "p50": 16.0,
+            "p95": 18.0,
+            "p99": 18.0
+          },
+          "max_itl_ms": {
+            "p50": 16,
+            "p95": 18,
+            "p99": 18
+          }
+        },
+        "requests": [
+          {
+            "id": "req-1",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 65,
+            "tpot_ms": 15.0,
+            "max_itl_ms": 15,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-2",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 70,
+            "tpot_ms": 16.0,
+            "max_itl_ms": 16,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-3",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 74,
+            "tpot_ms": 16.0,
+            "max_itl_ms": 16,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-4",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 79,
+            "tpot_ms": 16.0,
+            "max_itl_ms": 16,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-5",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 82,
+            "tpot_ms": 17.0,
+            "max_itl_ms": 17,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-6",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 94,
+            "tpot_ms": 17.0,
+            "max_itl_ms": 17,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-7",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 105,
+            "tpot_ms": 18.0,
+            "max_itl_ms": 18,
+            "qualified": false,
+            "violations": [
+              "ttft_ms"
+            ],
+            "exclusion": null
+          },
+          {
+            "id": "req-8",
+            "status": "timeout",
+            "output_tokens": 2,
+            "ttft_ms": 240,
+            "tpot_ms": 30.0,
+            "max_itl_ms": 30,
+            "qualified": false,
+            "violations": [
+              "ttft_ms",
+              "tpot_ms"
+            ],
+            "exclusion": "timeout"
+          }
+        ]
+      },
+      {
+        "name": "w4a16",
+        "allocation": [
+          {
+            "role": "mixed",
+            "gpus": 1
+          }
+        ],
+        "configuration": {
+          "weight_dtype": "INT4 plus scale and zero-point"
+        },
+        "offered": 8,
+        "completed": 7,
+        "status_counts": {
+          "completed": 7,
+          "incomplete": 1
+        },
+        "qualified": 4,
+        "joint_success_fraction": 0.5,
+        "completed_rps": 3.5,
+        "goodput_rps": 2.0,
+        "observed_output_tokens_per_second": 18.5,
+        "completed_request_percentiles": {
+          "ttft_ms": {
+            "p50": 69,
+            "p95": 108,
+            "p99": 108
+          },
+          "tpot_ms": {
+            "p50": 14.0,
+            "p95": 15.5,
+            "p99": 15.5
+          },
+          "max_itl_ms": {
+            "p50": 14,
+            "p95": 35,
+            "p99": 35
+          }
+        },
+        "requests": [
+          {
+            "id": "req-1",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 55,
+            "tpot_ms": 13.0,
+            "max_itl_ms": 13,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-2",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 60,
+            "tpot_ms": 14.0,
+            "max_itl_ms": 14,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-3",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 64,
+            "tpot_ms": 14.0,
+            "max_itl_ms": 14,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-4",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 69,
+            "tpot_ms": 14.0,
+            "max_itl_ms": 14,
+            "qualified": true,
+            "violations": [],
+            "exclusion": null
+          },
+          {
+            "id": "req-5",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 72,
+            "tpot_ms": 15.5,
+            "max_itl_ms": 35,
+            "qualified": false,
+            "violations": [
+              "max_itl_ms"
+            ],
+            "exclusion": null
+          },
+          {
+            "id": "req-6",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 83,
+            "tpot_ms": 15.0,
+            "max_itl_ms": 32,
+            "qualified": false,
+            "violations": [
+              "max_itl_ms"
+            ],
+            "exclusion": null
+          },
+          {
+            "id": "req-7",
+            "status": "completed",
+            "output_tokens": 5,
+            "ttft_ms": 108,
+            "tpot_ms": 14.0,
+            "max_itl_ms": 14,
+            "qualified": false,
+            "violations": [
+              "ttft_ms"
+            ],
+            "exclusion": null
+          },
+          {
+            "id": "req-8",
+            "status": "incomplete",
+            "output_tokens": 2,
+            "ttft_ms": 230,
+            "tpot_ms": 25.0,
+            "max_itl_ms": 25,
+            "qualified": false,
+            "violations": [
+              "ttft_ms",
+              "tpot_ms"
+            ],
+            "exclusion": "incomplete"
+          }
+        ]
+      }
+    ]
+  },
+  "pd_capacity": {
+    "baseline": {
+      "gpu_budget": 8,
+      "prompt_tokens_per_request": 1000,
+      "decode_work_tokens_per_request": 150,
+      "prefill_input_tok_s_per_card": 3000,
+      "decode_work_tok_s_per_card": 300,
+      "prefill_rps_per_card": 3.0,
+      "decode_rps_per_card": 2.0,
+      "handoff_cap_rps": null,
+      "tie_break": "Smallest prefill card count among equal ceilings",
+      "candidates": [
+        {
+          "prefill_cards": 1,
+          "decode_cards": 7,
+          "role_limits_rps": {
+            "prefill": 3.0,
+            "decode": 14.0
+          },
+          "ceiling_rps": 3.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 2,
+          "decode_cards": 6,
+          "role_limits_rps": {
+            "prefill": 6.0,
+            "decode": 12.0
+          },
+          "ceiling_rps": 6.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 3,
+          "decode_cards": 5,
+          "role_limits_rps": {
+            "prefill": 9.0,
+            "decode": 10.0
+          },
+          "ceiling_rps": 9.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 4,
+          "decode_cards": 4,
+          "role_limits_rps": {
+            "prefill": 12.0,
+            "decode": 8.0
+          },
+          "ceiling_rps": 8.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 5,
+          "decode_cards": 3,
+          "role_limits_rps": {
+            "prefill": 15.0,
+            "decode": 6.0
+          },
+          "ceiling_rps": 6.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 6,
+          "decode_cards": 2,
+          "role_limits_rps": {
+            "prefill": 18.0,
+            "decode": 4.0
+          },
+          "ceiling_rps": 4.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 7,
+          "decode_cards": 1,
+          "role_limits_rps": {
+            "prefill": 21.0,
+            "decode": 2.0
+          },
+          "ceiling_rps": 2.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        }
+      ],
+      "best": {
+        "prefill_cards": 3,
+        "decode_cards": 5,
+        "role_limits_rps": {
+          "prefill": 9.0,
+          "decode": 10.0
+        },
+        "ceiling_rps": 9.0,
+        "bottlenecks": [
+          "prefill"
+        ]
+      }
+    },
+    "quantized": {
+      "gpu_budget": 8,
+      "prompt_tokens_per_request": 1000,
+      "decode_work_tokens_per_request": 150,
+      "prefill_input_tok_s_per_card": 5000,
+      "decode_work_tok_s_per_card": 270,
+      "prefill_rps_per_card": 5.0,
+      "decode_rps_per_card": 1.8,
+      "handoff_cap_rps": null,
+      "tie_break": "Smallest prefill card count among equal ceilings",
+      "candidates": [
+        {
+          "prefill_cards": 1,
+          "decode_cards": 7,
+          "role_limits_rps": {
+            "prefill": 5.0,
+            "decode": 12.6
+          },
+          "ceiling_rps": 5.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 2,
+          "decode_cards": 6,
+          "role_limits_rps": {
+            "prefill": 10.0,
+            "decode": 10.8
+          },
+          "ceiling_rps": 10.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 3,
+          "decode_cards": 5,
+          "role_limits_rps": {
+            "prefill": 15.0,
+            "decode": 9.0
+          },
+          "ceiling_rps": 9.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 4,
+          "decode_cards": 4,
+          "role_limits_rps": {
+            "prefill": 20.0,
+            "decode": 7.2
+          },
+          "ceiling_rps": 7.2,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 5,
+          "decode_cards": 3,
+          "role_limits_rps": {
+            "prefill": 25.0,
+            "decode": 5.4
+          },
+          "ceiling_rps": 5.4,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 6,
+          "decode_cards": 2,
+          "role_limits_rps": {
+            "prefill": 30.0,
+            "decode": 3.6
+          },
+          "ceiling_rps": 3.6,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 7,
+          "decode_cards": 1,
+          "role_limits_rps": {
+            "prefill": 35.0,
+            "decode": 1.8
+          },
+          "ceiling_rps": 1.8,
+          "bottlenecks": [
+            "decode"
+          ]
+        }
+      ],
+      "best": {
+        "prefill_cards": 2,
+        "decode_cards": 6,
+        "role_limits_rps": {
+          "prefill": 10.0,
+          "decode": 10.8
+        },
+        "ceiling_rps": 10.0,
+        "bottlenecks": [
+          "prefill"
+        ]
+      }
+    },
+    "quantized_at_baseline_split": {
+      "prefill_cards": 3,
+      "decode_cards": 5,
+      "role_limits_rps": {
+        "prefill": 15.0,
+        "decode": 9.0
+      },
+      "ceiling_rps": 9.0,
+      "bottlenecks": [
+        "decode"
+      ]
+    },
+    "quantized_with_handoff_limit": {
+      "gpu_budget": 8,
+      "prompt_tokens_per_request": 1000,
+      "decode_work_tokens_per_request": 150,
+      "prefill_input_tok_s_per_card": 5000,
+      "decode_work_tok_s_per_card": 270,
+      "prefill_rps_per_card": 5.0,
+      "decode_rps_per_card": 1.8,
+      "handoff_cap_rps": 9.5,
+      "tie_break": "Smallest prefill card count among equal ceilings",
+      "candidates": [
+        {
+          "prefill_cards": 1,
+          "decode_cards": 7,
+          "role_limits_rps": {
+            "prefill": 5.0,
+            "decode": 12.6,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 5.0,
+          "bottlenecks": [
+            "prefill"
+          ]
+        },
+        {
+          "prefill_cards": 2,
+          "decode_cards": 6,
+          "role_limits_rps": {
+            "prefill": 10.0,
+            "decode": 10.8,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 9.5,
+          "bottlenecks": [
+            "handoff"
+          ]
+        },
+        {
+          "prefill_cards": 3,
+          "decode_cards": 5,
+          "role_limits_rps": {
+            "prefill": 15.0,
+            "decode": 9.0,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 9.0,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 4,
+          "decode_cards": 4,
+          "role_limits_rps": {
+            "prefill": 20.0,
+            "decode": 7.2,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 7.2,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 5,
+          "decode_cards": 3,
+          "role_limits_rps": {
+            "prefill": 25.0,
+            "decode": 5.4,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 5.4,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 6,
+          "decode_cards": 2,
+          "role_limits_rps": {
+            "prefill": 30.0,
+            "decode": 3.6,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 3.6,
+          "bottlenecks": [
+            "decode"
+          ]
+        },
+        {
+          "prefill_cards": 7,
+          "decode_cards": 1,
+          "role_limits_rps": {
+            "prefill": 35.0,
+            "decode": 1.8,
+            "handoff": 9.5
+          },
+          "ceiling_rps": 1.8,
+          "bottlenecks": [
+            "decode"
+          ]
+        }
+      ],
+      "best": {
+        "prefill_cards": 2,
+        "decode_cards": 6,
+        "role_limits_rps": {
+          "prefill": 10.0,
+          "decode": 10.8,
+          "handoff": 9.5
+        },
+        "ceiling_rps": 9.5,
+        "bottlenecks": [
+          "handoff"
+        ]
+      }
+    },
+    "scope": "Independent assumed SLO-qualified role rates. Not inferred from the request trace."
+  },
+  "evidence_pending": [
+    "GPU numerical comparison",
+    "model quality",
+    "device timing and memory",
+    "online load"
+  ]
+}

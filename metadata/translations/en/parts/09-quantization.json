@@ -2,7 +2,7 @@
   "number": 9,
   "part": {
     "title": "Quantization Algorithms, Formats, Kernels, and Inference Systems",
-    "readme_note": "The v1.0 baseline has four modules and 14 units, with a Quantized Model Passport for every experiment. Start with CPU matrices, then a few layers, then Qwen3-8B W4A16 G128. CNN/MQBench is a classic side track. See the [Part 9 design](docs/chapters/part-09-quantization/design.md)."
+    "readme_note": "All 14 lessons in the four modules are published. Lesson 9.14 includes a verified synthetic CPU lab. End-to-end A100 and C500 measurements are pending. Use the Quantized Model Passport to track each experiment. Start with CPU matrices, then a few layers, then Qwen3-8B W4A16 G128. CNN/MQBench is a classic side track. See the [Part 9 design](docs/chapters/part-09-quantization/design.md)."
   },
   "chapters": {
     "9.1": {
@@ -59,7 +59,7 @@
     },
     "9.14": {
       "title": "From kernel gains to end-to-end inference acceleration",
-      "topics": "Numerical correctness, model quality, kernel/model/serving measurements, memory, latency, throughput, goodput, amortization, and independent platform reports; how quantization changes P/D capacity curves and ratios without equating compression with speedup"
+      "topics": "Five levels of validation; phase speedups, startup amortization, weight and KV memory, joint SLO goodput, and P/D capacity sizing"
     }
   }
 }

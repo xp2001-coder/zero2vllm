@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 9.14 从算子收益到端到端推理加速，提供可复算的阶段预算、显存和 Goodput 反例、P/D 卡数枚举及 A100/C500 验收流程。Part 9 的 14 节正文已交付。 [9.14 正文](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
+
 - 新增 9.13 量化路径接入 vLLM，沿 Qwen3-8B-AWQ 追踪配置、融合权重加载、Repack 与设备分派，附 CPU 实验、公开权重头和 A100/C500 四级验收流程。 [9.13 正文](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md)
 
 - 新增 9.12 MoE、并行切分与量化，包含 W4 TP、EP 放置和混合精度 CPU 对照、A100/C500 路径与切分契约。 [9.12 正文](docs/chapters/part-09-quantization/12-moe-parallel-sharding-and-quantization/README.md)

@@ -214,7 +214,7 @@ CNN 支线不承担整篇主叙事，不要求读者完成完整 CNN 部署链�
 | 9.13 | [量化路径接入 vLLM](13-integrating-quantization-into-vllm/README.md) | 层→模型→离线→在线四级记录，以及 config→loader→repack→backend→kernel 的证据链 |
 | 9.14 | [从算子收益到端到端推理加速](14-from-kernel-gains-to-end-to-end-acceleration/README.md) | A100/C500 独立端到端报告与 Algorithm→Format→Kernel→Runtime 系统图 |
 
-每节入口保留本次确认的能力目标、图解计划、实现、实验与验收项；当前均为教学计划，后续逐节交付正文。
+14 节入口均已交付正文、图解与实验或源码阅读。各节的 CPU、源码与设备证据随附在对应目录。
 
 ## 3. 三条贯穿式实验轨道
 
@@ -512,13 +512,13 @@ TTFT / TPOT 到底改善多少？
 
 9.7—9.10、9.13—9.14 是本篇最重的区域。9.1—9.6 讲深算法基础，同时为格式、repack、kernel、vLLM 和实测收益服务。PTQ/QAT、Observer、FakeQuant、STE 的基础保留在主线；CNN 支线不构成 LLM 学习的额外前置。
 
-当前 [9.1](01-quantization-system-overview/README.md) 已交付完整课程、CPU Q/DQ/RQ 与 Passport；已有 [CPU INT4 打包实验](08-bit-packing-serialization-and-repack/lab.md)和[专题导读](guide.md)继续保留。[9.2](02-numerical-representations-and-tensor-contracts/README.md) 也已交付数值表示、分组 Q/DQ、尾组和存储开销的 CPU 课程。[9.3](03-calibration-observers-and-error-measurement/README.md) 已交付校准协议、基础 Observer、受控对照与误差测量的 CPU 课程；KL 优化器、CNN/MQBench 模型实验仍在后续支线扩展。[9.4](04-quantization-algorithms-and-error-control/README.md) 已交付 RTN/裁剪/舍入、GPTQ 核心参考、缩放/旋转与 STE 的 CPU 教学；完整算法框架与真实模型仍需后续验收。[9.5](05-activation-quantization-and-mixed-precision/README.md) 已交付激活量化、整数部分和与混合精度预算的 CPU 课程。[9.6](06-quantization-frameworks-and-export/README.md) 已提供框架对照、公开产物检查、预检工具和 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出仍待验收。[9.7](07-checkpoint-formats-and-quantized-weight-abi/README.md) 已交付两种公开 Qwen 产物的只读头部检查、INT4 非方阵 ABI 对照和故障注入。[9.8](08-bit-packing-serialization-and-repack/README.md) 已交付跨 word 低比特打包和序列化、字节级黄金测试与可逆 Repack，并追踪了 vLLM 的 Marlin 布局。[9.9](09-weight-only-gemv-gemm-and-tuning/README.md) 已交付 CPU 三基线、权重流量模型和 Triton 样例，A100/C500 调优数据待实测。[9.10](10-activation-quantization-low-precision-gemm-and-fusion/README.md) 已交付 W8A8 跨组部分和、CPU 调度对照及可选的 A100 epilogue 消融。GPU 分项数据仍待实测。[9.11](11-kv-cache-quantization-and-attention/README.md) 已交付分页量化 KV/GQA、scale 放置的 CPU 反例、容量模型与单卡质量协议。两平台上卡证据待补。[9.12](12-moe-parallel-sharding-and-quantization/README.md) 已交付 TP 切分、EP 路由与同预算精度的 CPU 对照、切分契约和双平台核验步骤。单卡执行与多卡通信待实测。[9.13](13-integrating-quantization-into-vllm/README.md) 已交付固定 vLLM 源码链、Qwen3-8B-AWQ 文件头和 CPU 配置、装载、Repack 与故障对照，单卡设备执行待验证。9.14 的正文、真实模型生产与 GPU 性能仍逐项建设。总设计中的“必须”“完成证据”是验收目标，具体交付以各节结果为准。
+当前 [9.1](01-quantization-system-overview/README.md) 已交付完整课程、CPU Q/DQ/RQ 与 Passport；已有 [CPU INT4 打包实验](08-bit-packing-serialization-and-repack/lab.md)和[专题导读](guide.md)继续保留。[9.2](02-numerical-representations-and-tensor-contracts/README.md) 也已交付数值表示、分组 Q/DQ、尾组和存储开销的 CPU 课程。[9.3](03-calibration-observers-and-error-measurement/README.md) 已交付校准协议、基础 Observer、受控对照与误差测量的 CPU 课程；KL 优化器、CNN/MQBench 模型实验仍在后续支线扩展。[9.4](04-quantization-algorithms-and-error-control/README.md) 已交付 RTN/裁剪/舍入、GPTQ 核心参考、缩放/旋转与 STE 的 CPU 教学；完整算法框架与真实模型仍需后续验收。[9.5](05-activation-quantization-and-mixed-precision/README.md) 已交付激活量化、整数部分和与混合精度预算的 CPU 课程。[9.6](06-quantization-frameworks-and-export/README.md) 已提供框架对照、公开产物检查、预检工具和 LLM Compressor 的 CPU 实际导出，LightCompress 完整 CUDA 导出仍待验收。[9.7](07-checkpoint-formats-and-quantized-weight-abi/README.md) 已交付两种公开 Qwen 产物的只读头部检查、INT4 非方阵 ABI 对照和故障注入。[9.8](08-bit-packing-serialization-and-repack/README.md) 已交付跨 word 低比特打包和序列化、字节级黄金测试与可逆 Repack，并追踪了 vLLM 的 Marlin 布局。[9.9](09-weight-only-gemv-gemm-and-tuning/README.md) 已交付 CPU 三基线、权重流量模型和 Triton 样例，A100/C500 调优数据待实测。[9.10](10-activation-quantization-low-precision-gemm-and-fusion/README.md) 已交付 W8A8 跨组部分和、CPU 调度对照及可选的 A100 epilogue 消融。GPU 分项数据仍待实测。[9.11](11-kv-cache-quantization-and-attention/README.md) 已交付分页量化 KV/GQA、scale 放置的 CPU 反例、容量模型与单卡质量协议。两平台上卡证据待补。[9.12](12-moe-parallel-sharding-and-quantization/README.md) 已交付 TP 切分、EP 路由与同预算精度的 CPU 对照、切分契约和双平台核验步骤。单卡执行与多卡通信待实测。[9.13](13-integrating-quantization-into-vllm/README.md) 已交付固定 vLLM 源码链、Qwen3-8B-AWQ 文件头和 CPU 配置、装载、Repack 与故障对照，单卡设备执行待验证。[9.14](14-from-kernel-gains-to-end-to-end-acceleration/README.md) 已交付五层验收、阶段成本和内存核算、合成 Goodput 反例、八卡 P/D 配比和双平台报告流程。14 节正文已交付，真实模型生产、质量和 GPU 性能按实验另验。总设计中的“必须”“完成证据”是验收目标，具体交付以各节结果为准。
 
 ### 验证状态需要证据
 
 课程继续使用 `planned / partial / complete` 与 `scaffold / lesson`。实验另记 CPU Reference、A100 Verified、C500 Verified、Multi-GPU Verified、Source Verified、Planned 六种范围；只有附命令、环境、结果并通过检查时才标 Verified。源码阅读记录不能替代 GPU 记录；不适用、未运行和执行失败分别说明。
 
-9.1 新增无打包的 Q/DQ/RQ 数值记录与 Passport 程序；旧 CPU INT4 参考记录继续保留。n-bit、序列化与 repack 扩展仍是计划，9.8 的 partial 不代表这些扩展已经实现。所有 GPU/多卡记录仍为未验证。上文状态示例只演示记法，不代表当前项目状态。
+例如，9.8 已通过 CPU 字节级验证，9.13 已通过 CPU 装载实验与固定源码核验。9.14 的 CPU 结果为合成数据复算，真实模型质量、A100/C500 性能与 P/D 全链路容量仍需要对应设备和服务证据。
 
 ### 开发顺序与最小校准前置
 

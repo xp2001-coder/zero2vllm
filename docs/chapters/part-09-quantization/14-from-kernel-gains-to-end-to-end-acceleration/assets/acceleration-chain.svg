@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 407" role="img" aria-labelledby="title description">
+  <title id="title">量化如何影响模型和服务</title>
+  <desc id="description">算法、格式、加载和 Kernel 最终影响服务。两个使用独立标尺的合成阶段中，prefill 的可优化段 40 毫秒缩短到 20，阶段总计 80 到 60。Decode 的可优化段 4 毫秒缩短到 2，阶段总计 16 到 14。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#56708a"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#143149}
+      .title{font-size:26px;font-weight:700}
+      .head{font-size:17px;font-weight:700}
+      .sub{font-size:14px;fill:#415c73}
+      .data{font-size:14px;font-weight:700}
+      .arrow{fill:none;stroke:#56708a;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="407" rx="18" fill="#fff"/>
+  <text x="28" y="42" class="title">量化如何影响模型和服务</text>
+  <rect x="22" y="63" width="1076" height="111" rx="12" fill="#f3f7fc" stroke="#bfd0e2"/>
+  <g>
+    <rect x="40" y="82" width="176" height="73" rx="8" fill="#fff" stroke="#94b2cd"/>
+    <text x="52" y="111" class="head">量化算法</text>
+    <text x="52" y="136" class="sub">整数码、scale、零点</text>
+    <path d="M221 118h23" class="arrow"/>
+    <rect x="250" y="82" width="170" height="73" rx="8" fill="#fff" stroke="#94b2cd"/>
+    <text x="262" y="111" class="head">权重格式</text>
+    <text x="262" y="136" class="sub">位槽、打包轴、元数据</text>
+    <path d="M425 118h23" class="arrow"/>
+    <rect x="454" y="82" width="183" height="73" rx="8" fill="#fff" stroke="#94b2cd"/>
+    <text x="466" y="111" class="head">加载与 Repack</text>
+    <text x="466" y="136" class="sub">准备后端的执行布局</text>
+    <path d="M642 118h23" class="arrow"/>
+    <rect x="671" y="82" width="170" height="73" rx="8" fill="#e9f7f6" stroke="#70aea5"/>
+    <text x="683" y="111" class="head">设备 Kernel</text>
+    <text x="683" y="136" class="sub">实测形状、类型和耗时</text>
+    <path d="M846 118h22" class="arrow"/>
+    <rect x="874" y="82" width="206" height="73" rx="8" fill="#fff3e4" stroke="#d9b588"/>
+    <text x="886" y="111" class="head">模型与服务</text>
+    <text x="886" y="136" class="sub">阶段、队列与 SLO</text>
+  </g>
+  <text x="28" y="205" class="head">同一个 2× Kernel 加速，落到不同阶段</text>
+  <rect x="797" y="193" width="12" height="12" rx="2" fill="#087d74"/>
+  <text x="816" y="204" class="sub">可优化段</text>
+  <rect x="920" y="193" width="12" height="12" rx="2" fill="#b4c5da"/>
+  <text x="939" y="204" class="sub">阶段中的其他工作</text>
+  <rect x="22" y="223" width="526" height="157" rx="12" fill="#f6f9fc" stroke="#ccd8e6"/>
+  <text x="40" y="251" class="head">Prefill · 合成阶段预算</text>
+  <text x="40" y="286" class="sub">基线</text>
+  <rect x="110" y="270" width="180" height="22" rx="2" fill="#087d74"/>
+  <rect x="290" y="270" width="180" height="22" rx="2" fill="#b4c5da"/>
+  <text x="480" y="286" class="data">80 ms</text>
+  <text x="40" y="324" class="sub">候选</text>
+  <rect x="110" y="308" width="90" height="22" rx="2" fill="#087d74"/>
+  <rect x="200" y="308" width="180" height="22" rx="2" fill="#b4c5da"/>
+  <text x="390" y="324" class="data">60 ms</text>
+  <text x="40" y="356" class="sub">Kernel 40 → 20 ms，阶段耗时下降 25%</text>
+  <rect x="572" y="223" width="526" height="157" rx="12" fill="#f6f9fc" stroke="#ccd8e6"/>
+  <text x="590" y="251" class="head">Decode · 合成单步预算</text>
+  <text x="590" y="286" class="sub">基线</text>
+  <rect x="660" y="270" width="90" height="22" rx="2" fill="#087d74"/>
+  <rect x="750" y="270" width="270" height="22" rx="2" fill="#b4c5da"/>
+  <text x="1030" y="286" class="data">16 ms</text>
+  <text x="590" y="324" class="sub">候选</text>
+  <rect x="660" y="308" width="45" height="22" rx="2" fill="#087d74"/>
+  <rect x="705" y="308" width="270" height="22" rx="2" fill="#b4c5da"/>
+  <text x="985" y="324" class="data">14 ms</text>
+  <text x="590" y="356" class="sub">Kernel 4 → 2 ms，单步耗时下降 12.5%</text>
+  <text x="28" y="398" class="sub">两面板独立标尺，仅在同一面板内比较长度。</text>
+</svg>
