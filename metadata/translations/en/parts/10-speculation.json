@@ -10,7 +10,7 @@
     },
     "10.2": {
       "title": "N-gram and suffix methods",
-      "topics": "ngram, ngram_gpu, prompt lookup, suffix matching, and adaptive depth"
+      "topics": "Prompt lookup, longest and rightmost match, frequency-based suffix branches, adaptive depth, ngram/ngram_gpu, and the GPU corpus"
     },
     "10.3": {
       "title": "Separate draft models",

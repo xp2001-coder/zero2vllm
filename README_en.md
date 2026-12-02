@@ -225,7 +225,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 1/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 2/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
@@ -414,7 +414,7 @@ Sources and further reading: [Quantization and Hardware Support](https://docs.vl
 | Chapter | Topics to cover | Lesson status |
 | --- | --- | --- |
 | 10.1 [Drafting, verification, and rejection sampling](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | Align K+1 verification rows, derive the p/q acceptance rule and positive residual, and check first rejection, bonus tokens, stopping, and the joint distribution | ✅ Published |
-| 10.2 [N-gram and suffix methods](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | ngram, ngram_gpu, prompt lookup, suffix matching, and adaptive depth | 📋 |
+| 10.2 [N-gram and suffix methods](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | Prompt lookup, longest and rightmost match, frequency-based suffix branches, adaptive depth, ngram/ngram_gpu, and the GPU corpus | ✅ Published |
 | 10.3 [Separate draft models](docs/chapters/part-10-speculation/03-separate-draft-models/README.md) | Draft models, vocabulary alignment, draft TP, memory budgets, and speculative token counts | 📋 |
 | 10.4 [EAGLE and EAGLE3](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | Feature prediction, draft trees/verification, hidden-state extraction, and compatible models | 📋 |
 | 10.5 [MTP and native multi-token prediction](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | MTP modules, weights, shared states, model families, and rollback for hybrid models | 📋 |

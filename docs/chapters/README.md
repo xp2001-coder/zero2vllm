@@ -226,7 +226,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 10.1 | [Draft、Verify 与拒绝采样](part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪 | CPU 实验已验证；GPU runner 为固定源码阅读 | ✅ |
-| 10.2 | [N-gram 与 Suffix](part-10-speculation/02-n-gram-and-suffix-methods/README.md) | 比较重复文本和开放生成的命中率 | CPU/GPU | 📋 |
+| 10.2 | [N-gram 与 Suffix](part-10-speculation/02-n-gram-and-suffix-methods/README.md) | 复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码 | CPU 对照已验证；A100/C500 设备命令待实测 | 🧩 |
 | 10.3 | [独立 Draft Model](part-10-speculation/03-separate-draft-models/README.md) | 扫描草稿长度并记录接受率与端到端收益 | GPU | 📋 |
 | 10.4 | [EAGLE 与 EAGLE3](part-10-speculation/04-eagle-and-eagle3/README.md) | 画出特征/草稿/验证调用关系并核对 checkpoint | GPU/专项 | 📋 |
 | 10.5 | [MTP 与模型原生多 token 预测](part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | 验证预测模块适配并观察逐位置接受率 | GPU/专项 | 📋 |

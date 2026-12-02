@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 10.2 N-gram 与 Suffix，包含最近后缀匹配、频次版限深、重复与开放续写的 CPU 对照、固定 vLLM GPU 查找与单卡探针。 [10.2 正文](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md)
+
 - 新增 10.1 Draft、Verify 与拒绝采样，包含目标验证行对齐、接受与残差证明、六条 CPU 固定轨迹、两 token 分布对照与 vLLM 固定源码追踪。 [10.1 正文](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md)
 
 - 新增 9.14 从算子收益到端到端推理加速，提供可复算的阶段预算、显存和 Goodput 反例、P/D 卡数枚举及 A100/C500 验收流程。Part 9 的 14 节正文已交付。 [9.14 正文](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)

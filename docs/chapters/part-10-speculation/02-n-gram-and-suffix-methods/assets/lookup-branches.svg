@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 352" role="img" aria-labelledby="title desc">
+  <title id="title">相同后缀怎样生成不同草稿</title>
+  <desc id="desc">查询 A B 在历史有三处可用匹配，续写分别为 C D A、X Y A 和 X Z A。N-gram 选最近的 X Z A。频次版 Suffix 选择 X，Y 和 Z 各一票，达到阈值前便停止。</desc>
+  <defs>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#17314b}
+      .title{font-size:25px;font-weight:700}
+      .head{font-size:17px;font-weight:700}
+      .token{font-size:19px;font-weight:700;letter-spacing:3px}
+      .detail{font-size:14px;fill:#405970}
+      .edge{stroke:#617991;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1120" height="352" rx="16" fill="#fff"/>
+  <text x="26" y="41" class="title">相同后缀怎样生成不同草稿</text>
+  <rect x="23" y="58" width="1074" height="95" rx="12" fill="#f4f7fc" stroke="#c0d1e4"/>
+  <text x="43" y="88" class="head">已知历史</text>
+  <rect x="178" y="77" width="188" height="59" rx="8" fill="#fff" stroke="#9ab2d2"/>
+  <text x="192" y="102" class="token">A B C D</text>
+  <text x="192" y="124" class="detail">起点 0</text>
+  <rect x="388" y="77" width="188" height="59" rx="8" fill="#fff" stroke="#9ab2d2"/>
+  <text x="402" y="102" class="token">A B X Y</text>
+  <text x="402" y="124" class="detail">起点 4</text>
+  <rect x="598" y="77" width="205" height="59" rx="8" fill="#eaf4ff" stroke="#74a1cf"/>
+  <text x="612" y="102" class="token">A B X Z</text>
+  <text x="612" y="124" class="detail">起点 8，最近一次</text>
+  <rect x="825" y="77" width="253" height="59" rx="8" fill="#f5edff" stroke="#ad96c9"/>
+  <text x="839" y="102" class="token">A B</text>
+  <text x="839" y="124" class="detail">起点 12，当前查询</text>
+  <rect x="23" y="171" width="478" height="160" rx="12" fill="#f4f7fc" stroke="#c0d1e4"/>
+  <text x="43" y="204" class="head">N-gram · 取最近一处续写</text>
+  <rect x="44" y="222" width="432" height="46" rx="8" fill="#eaf4ff" stroke="#74a1cf"/>
+  <text x="59" y="251" class="token">X Z A</text>
+  <text x="191" y="250" class="detail">从起点 8 的 A B 之后读 3 个</text>
+  <text x="44" y="301" class="detail">同长度用最近起点打破并列。</text>
+  <rect x="518" y="171" width="579" height="160" rx="12" fill="#f3f9f5" stroke="#b0cbc0"/>
+  <text x="538" y="204" class="head">频次版 Suffix · 按分支计数</text>
+  <rect x="538" y="228" width="108" height="57" rx="8" fill="#fff" stroke="#9bb8a8"/>
+  <text x="550" y="252" class="token">A B</text>
+  <text x="550" y="274" class="detail">三处匹配</text>
+  <path d="M647 256h26M796 256h20M816 256v-22h12M816 256v24h12" class="edge"/>
+  <rect x="674" y="228" width="122" height="57" rx="8" fill="#def4e8" stroke="#6a9d85"/>
+  <text x="688" y="252" class="token">X</text>
+  <text x="688" y="274" class="detail">2 / 3，选中</text>
+  <rect x="829" y="217" width="132" height="35" rx="8" fill="#fff0e3" stroke="#cc9c74"/>
+  <text x="842" y="239" class="detail">Y · 1 / 2</text>
+  <rect x="829" y="263" width="132" height="35" rx="8" fill="#fff0e3" stroke="#cc9c74"/>
+  <text x="842" y="285" class="detail">Z · 1 / 2</text>
+  <text x="975" y="258" class="detail">停止扩展</text>
+  <text x="538" y="313" class="detail">每层至少 2 票且比例达到 2/3，最终只提议 X。</text>
+</svg>

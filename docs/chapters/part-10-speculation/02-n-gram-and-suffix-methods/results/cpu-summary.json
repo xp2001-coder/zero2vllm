@@ -1,0 +1,2090 @@
+{
+  "schema_version": 1,
+  "scope": "Deterministic CPU teaching policies and fixed synthetic token traces. Target score rows are evaluated sequentially. No device timing or serving claims.",
+  "hand_case": {
+    "vocabulary": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "history_token_ids": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      4,
+      5,
+      0,
+      1,
+      4,
+      6,
+      0,
+      1
+    ],
+    "match_length": 2,
+    "proposal_cap": 3,
+    "suffix_min_support": 2,
+    "suffix_min_confidence": 0.6666666666666666,
+    "ngram": {
+      "match_length": 2,
+      "match_starts": [
+        0,
+        4,
+        8
+      ],
+      "selected_start": 8,
+      "draft_token_ids": [
+        4,
+        6,
+        0
+      ]
+    },
+    "suffix_adaptive": {
+      "match_length": 2,
+      "match_starts": [
+        0,
+        4,
+        8
+      ],
+      "draft_token_ids": [
+        4
+      ],
+      "decisions": [
+        {
+          "depth": 1,
+          "active_occurrences": 3,
+          "counts": {
+            "2": 1,
+            "4": 2
+          },
+          "best_token_id": 4,
+          "support": 2,
+          "confidence": 0.6666666666666666,
+          "proposed": true
+        },
+        {
+          "depth": 2,
+          "active_occurrences": 2,
+          "counts": {
+            "5": 1,
+            "6": 1
+          },
+          "best_token_id": 5,
+          "support": 1,
+          "confidence": 0.5,
+          "proposed": false
+        }
+      ],
+      "stop_reason": "insufficient_support_or_confidence"
+    },
+    "greedy_target_continuation": [
+      4,
+      5,
+      0
+    ],
+    "first_round": {
+      "ngram": {
+        "draft_slots_requested": 3,
+        "lookup": {
+          "match_length": 2,
+          "match_starts": [
+            0,
+            4,
+            8
+          ],
+          "selected_start": 8,
+          "draft_token_ids": [
+            4,
+            6,
+            0
+          ]
+        },
+        "target_score_rows": 4,
+        "draft_token_ids": [
+          4,
+          6,
+          0
+        ],
+        "new_token_ids": [
+          4,
+          5
+        ],
+        "accepted_draft_tokens": 1,
+        "unchecked_draft_tokens": 1,
+        "rejected_position": 1,
+        "fallback_token_id": 5,
+        "bonus_token_id": null,
+        "finish_reason": null,
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 4,
+            "p": 1.0,
+            "q": 1.0,
+            "accept_probability": 1.0,
+            "u": 0.11911988496396309,
+            "accepted": true
+          },
+          {
+            "position": 1,
+            "draft_id": 6,
+            "p": 0.0,
+            "q": 1.0,
+            "accept_probability": 0.0,
+            "u": 0.5025157552312506,
+            "accepted": false,
+            "residual_probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "fallback_id": 5
+          }
+        ]
+      },
+      "suffix_adaptive": {
+        "draft_slots_requested": 3,
+        "lookup": {
+          "match_length": 2,
+          "match_starts": [
+            0,
+            4,
+            8
+          ],
+          "draft_token_ids": [
+            4
+          ],
+          "decisions": [
+            {
+              "depth": 1,
+              "active_occurrences": 3,
+              "counts": {
+                "2": 1,
+                "4": 2
+              },
+              "best_token_id": 4,
+              "support": 2,
+              "confidence": 0.6666666666666666,
+              "proposed": true
+            },
+            {
+              "depth": 2,
+              "active_occurrences": 2,
+              "counts": {
+                "5": 1,
+                "6": 1
+              },
+              "best_token_id": 5,
+              "support": 1,
+              "confidence": 0.5,
+              "proposed": false
+            }
+          ],
+          "stop_reason": "insufficient_support_or_confidence"
+        },
+        "target_score_rows": 2,
+        "draft_token_ids": [
+          4
+        ],
+        "new_token_ids": [
+          4,
+          5
+        ],
+        "accepted_draft_tokens": 1,
+        "unchecked_draft_tokens": 0,
+        "rejected_position": null,
+        "fallback_token_id": null,
+        "bonus_token_id": 5,
+        "finish_reason": null,
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 4,
+            "p": 1.0,
+            "q": 1.0,
+            "accept_probability": 1.0,
+            "u": 0.11911988496396309,
+            "accepted": true
+          }
+        ]
+      }
+    }
+  },
+  "one_hot_rejection": {
+    "proposal_token_id": 0,
+    "target_probabilities": [
+      0.5,
+      0.375,
+      0.125
+    ],
+    "proposal_probabilities": [
+      1,
+      0,
+      0
+    ],
+    "accepted_mass": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "reject_probability": 0.5,
+    "residual_probabilities": [
+      0.0,
+      0.75,
+      0.25
+    ],
+    "output_probabilities": [
+      0.5,
+      0.375,
+      0.125
+    ],
+    "accept_example": {
+      "draft_token_ids": [
+        0
+      ],
+      "new_token_ids": [
+        0
+      ],
+      "accepted_draft_tokens": 1,
+      "unchecked_draft_tokens": 0,
+      "rejected_position": null,
+      "fallback_token_id": null,
+      "bonus_token_id": null,
+      "finish_reason": "length",
+      "steps": [
+        {
+          "position": 0,
+          "draft_id": 0,
+          "p": 0.5,
+          "q": 1.0,
+          "accept_probability": 0.5,
+          "u": 0.13436424411240122,
+          "accepted": true
+        }
+      ]
+    },
+    "reject_example": {
+      "draft_token_ids": [
+        0
+      ],
+      "new_token_ids": [
+        2
+      ],
+      "accepted_draft_tokens": 0,
+      "unchecked_draft_tokens": 0,
+      "rejected_position": 0,
+      "fallback_token_id": 2,
+      "bonus_token_id": null,
+      "finish_reason": "length",
+      "steps": [
+        {
+          "position": 0,
+          "draft_id": 0,
+          "p": 0.5,
+          "q": 1.0,
+          "accept_probability": 0.5,
+          "u": 0.8444218515250481,
+          "accepted": false,
+          "residual_probabilities": [
+            0.0,
+            0.75,
+            0.25
+          ],
+          "fallback_id": 2
+        }
+      ]
+    }
+  },
+  "replay_config": {
+    "prompt_token_ids": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "input_tokens": 12,
+    "output_budget": 12,
+    "ngram_min": 2,
+    "ngram_max": 3,
+    "proposal_cap": 3,
+    "suffix_min_support": 2,
+    "suffix_min_confidence": 0.6666666666666666
+  },
+  "replays": {
+    "repeated": {
+      "target_continuation": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "runs": {
+        "target_only": {
+          "new_token_ids": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 12,
+            "lookup_attempts": 0,
+            "rounds_with_proposal": 0,
+            "hit_rate": null,
+            "draft_slots_requested": 0,
+            "draft_tokens": 0,
+            "verified_draft_positions": 0,
+            "accepted_draft_tokens": 0,
+            "draft_acceptance_rate": null,
+            "fallback_tokens": 0,
+            "bonus_tokens": 0,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 1.0,
+            "target_score_rows": 12
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                0
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                1
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                2
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                3
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                0
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                1
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                2
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                3
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                0
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                1
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                2
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                3
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": "length",
+              "steps": []
+            }
+          ]
+        },
+        "ngram": {
+          "new_token_ids": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 3,
+            "lookup_attempts": 3,
+            "rounds_with_proposal": 3,
+            "hit_rate": 1.0,
+            "draft_slots_requested": 9,
+            "draft_tokens": 9,
+            "verified_draft_positions": 9,
+            "accepted_draft_tokens": 9,
+            "draft_acceptance_rate": 1.0,
+            "fallback_tokens": 0,
+            "bonus_tokens": 3,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 4.0,
+            "target_score_rows": 12
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5
+                ],
+                "selected_start": 5,
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.11911988496396309,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.5025157552312506,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.511822712773071,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5,
+                  9
+                ],
+                "selected_start": 9,
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.10263685050695981,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.22328455667799063,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.6010306523850866,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5,
+                  9,
+                  13
+                ],
+                "selected_start": 13,
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": "length",
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.7833733824831903,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.5478114548504481,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.7305389924092037,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        },
+        "suffix_adaptive": {
+          "new_token_ids": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 3,
+            "lookup_attempts": 3,
+            "rounds_with_proposal": 3,
+            "hit_rate": 1.0,
+            "draft_slots_requested": 9,
+            "draft_tokens": 9,
+            "verified_draft_positions": 9,
+            "accepted_draft_tokens": 9,
+            "draft_acceptance_rate": 1.0,
+            "fallback_tokens": 0,
+            "bonus_tokens": 3,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 4.0,
+            "target_score_rows": 12
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5
+                ],
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "decisions": [
+                  {
+                    "depth": 1,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "0": 2
+                    },
+                    "best_token_id": 0,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 2,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "1": 2
+                    },
+                    "best_token_id": 1,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 3,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "2": 2
+                    },
+                    "best_token_id": 2,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  }
+                ],
+                "stop_reason": "proposal_cap"
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.11911988496396309,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.5025157552312506,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.511822712773071,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5,
+                  9
+                ],
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "decisions": [
+                  {
+                    "depth": 1,
+                    "active_occurrences": 3,
+                    "counts": {
+                      "0": 3
+                    },
+                    "best_token_id": 0,
+                    "support": 3,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 2,
+                    "active_occurrences": 3,
+                    "counts": {
+                      "1": 3
+                    },
+                    "best_token_id": 1,
+                    "support": 3,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 3,
+                    "active_occurrences": 3,
+                    "counts": {
+                      "2": 3
+                    },
+                    "best_token_id": 2,
+                    "support": 3,
+                    "confidence": 1.0,
+                    "proposed": true
+                  }
+                ],
+                "stop_reason": "proposal_cap"
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.10263685050695981,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.22328455667799063,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.6010306523850866,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5,
+                  9,
+                  13
+                ],
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "decisions": [
+                  {
+                    "depth": 1,
+                    "active_occurrences": 4,
+                    "counts": {
+                      "0": 4
+                    },
+                    "best_token_id": 0,
+                    "support": 4,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 2,
+                    "active_occurrences": 4,
+                    "counts": {
+                      "1": 4
+                    },
+                    "best_token_id": 1,
+                    "support": 4,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 3,
+                    "active_occurrences": 4,
+                    "counts": {
+                      "2": 4
+                    },
+                    "best_token_id": 2,
+                    "support": 4,
+                    "confidence": 1.0,
+                    "proposed": true
+                  }
+                ],
+                "stop_reason": "proposal_cap"
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "accepted_draft_tokens": 3,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": 3,
+              "finish_reason": "length",
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.7833733824831903,
+                  "accepted": true
+                },
+                {
+                  "position": 1,
+                  "draft_id": 1,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.5478114548504481,
+                  "accepted": true
+                },
+                {
+                  "position": 2,
+                  "draft_id": 2,
+                  "p": 1.0,
+                  "q": 1.0,
+                  "accept_probability": 1.0,
+                  "u": 0.7305389924092037,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "open_continuation": {
+      "target_continuation": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "runs": {
+        "target_only": {
+          "new_token_ids": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 12,
+            "lookup_attempts": 0,
+            "rounds_with_proposal": 0,
+            "hit_rate": null,
+            "draft_slots_requested": 0,
+            "draft_tokens": 0,
+            "verified_draft_positions": 0,
+            "accepted_draft_tokens": 0,
+            "draft_acceptance_rate": null,
+            "fallback_tokens": 0,
+            "bonus_tokens": 0,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 1.0,
+            "target_score_rows": 12
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                4
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                5
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                6
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                7
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                8
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                9
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                10
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                11
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                12
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                13
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                14
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 0,
+              "lookup": null,
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                15
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": "length",
+              "steps": []
+            }
+          ]
+        },
+        "ngram": {
+          "new_token_ids": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 12,
+            "lookup_attempts": 12,
+            "rounds_with_proposal": 1,
+            "hit_rate": 0.08333333333333333,
+            "draft_slots_requested": 33,
+            "draft_tokens": 3,
+            "verified_draft_positions": 1,
+            "accepted_draft_tokens": 0,
+            "draft_acceptance_rate": 0.0,
+            "fallback_tokens": 1,
+            "bonus_tokens": 0,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 1.0,
+            "target_score_rows": 15
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5
+                ],
+                "selected_start": 5,
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                4
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 2,
+              "rejected_position": 0,
+              "fallback_token_id": 4,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 0.0,
+                  "q": 1.0,
+                  "accept_probability": 0.0,
+                  "u": 0.11911988496396309,
+                  "accepted": false,
+                  "residual_probabilities": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "fallback_id": 4
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                5
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                6
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                7
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                8
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                9
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                10
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                11
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                12
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                13
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 2,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                14
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 1,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "selected_start": null,
+                "draft_token_ids": []
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                15
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": "length",
+              "steps": []
+            }
+          ]
+        },
+        "suffix_adaptive": {
+          "new_token_ids": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "finish_reason": "length",
+          "metrics": {
+            "rounds": 12,
+            "lookup_attempts": 12,
+            "rounds_with_proposal": 1,
+            "hit_rate": 0.08333333333333333,
+            "draft_slots_requested": 33,
+            "draft_tokens": 3,
+            "verified_draft_positions": 1,
+            "accepted_draft_tokens": 0,
+            "draft_acceptance_rate": 0.0,
+            "fallback_tokens": 1,
+            "bonus_tokens": 0,
+            "committed_tokens": 12,
+            "committed_tokens_per_round": 1.0,
+            "target_score_rows": 15
+          },
+          "rounds": [
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 3,
+                "match_starts": [
+                  1,
+                  5
+                ],
+                "draft_token_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "decisions": [
+                  {
+                    "depth": 1,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "0": 2
+                    },
+                    "best_token_id": 0,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 2,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "1": 2
+                    },
+                    "best_token_id": 1,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  },
+                  {
+                    "depth": 3,
+                    "active_occurrences": 2,
+                    "counts": {
+                      "2": 2
+                    },
+                    "best_token_id": 2,
+                    "support": 2,
+                    "confidence": 1.0,
+                    "proposed": true
+                  }
+                ],
+                "stop_reason": "proposal_cap"
+              },
+              "target_score_rows": 4,
+              "draft_token_ids": [
+                0,
+                1,
+                2
+              ],
+              "new_token_ids": [
+                4
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 2,
+              "rejected_position": 0,
+              "fallback_token_id": 4,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": [
+                {
+                  "position": 0,
+                  "draft_id": 0,
+                  "p": 0.0,
+                  "q": 1.0,
+                  "accept_probability": 0.0,
+                  "u": 0.11911988496396309,
+                  "accepted": false,
+                  "residual_probabilities": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "fallback_id": 4
+                }
+              ]
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                5
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                6
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                7
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                8
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                9
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                10
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                11
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                12
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 3,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                13
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 2,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                14
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": null,
+              "steps": []
+            },
+            {
+              "draft_slots_requested": 1,
+              "lookup": {
+                "match_length": 0,
+                "match_starts": [],
+                "draft_token_ids": [],
+                "decisions": [],
+                "stop_reason": "no_match"
+              },
+              "target_score_rows": 1,
+              "draft_token_ids": [],
+              "new_token_ids": [
+                15
+              ],
+              "accepted_draft_tokens": 0,
+              "unchecked_draft_tokens": 0,
+              "rejected_position": null,
+              "fallback_token_id": null,
+              "bonus_token_id": null,
+              "finish_reason": "length",
+              "steps": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "verification": {
+    "hand_rightmost_match": true,
+    "hand_adaptive_depth": true,
+    "hand_equal_committed_prefix": true,
+    "one_hot_correction_matches_target": true,
+    "all_greedy_replays_match_target": true,
+    "passed": true
+  }
+}

@@ -55,6 +55,7 @@
 | [9.13 量化路径接入 vLLM](chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md) | 固定源码、QKV 装载和布局转换、CPU 字节实验、A100/C500 Kernel 追踪 |
 | [9.14 从算子收益到端到端推理加速](chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) | 阶段预算、内存、启动摊销、Goodput、P/D 配比与单卡报告 |
 | [10.1 Draft、Verify 与拒绝采样](chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 精确概率质量、首处拒绝、bonus、停止边界与 vLLM 验证源码 |
+| [10.2 N-gram 与 Suffix](chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | 最长与最近匹配、频次深度、重复与开放续写对照、GPU 查找源码 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

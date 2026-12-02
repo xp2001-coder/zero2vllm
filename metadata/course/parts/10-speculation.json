@@ -25,12 +25,12 @@
     {
       "id": "10.2",
       "title": "N-gram 与 Suffix",
-      "topics": "ngram、ngram_gpu、prompt lookup、suffix matching、自适应深度",
-      "exercise": "比较重复文本和开放生成的命中率",
-      "hardware": "CPU/GPU",
-      "status": "planned",
+      "topics": "prompt lookup、最长和最近匹配、Suffix 分支频次、自适应深度、ngram/ngram_gpu 与 GPU corpus",
+      "exercise": "复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码",
+      "hardware": "CPU 对照已验证；A100/C500 设备命令待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.3",
