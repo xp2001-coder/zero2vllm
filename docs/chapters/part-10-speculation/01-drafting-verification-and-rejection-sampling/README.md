@@ -1,60 +1,120 @@
 # 10.1 Draft、Verify 与拒绝采样
 
-[本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 9.14](../../part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) · [下一节 10.2](../02-n-gram-and-suffix-methods/README.md)
+[本篇目录](../README.md) · [上一节 9.14](../../part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) · [下一节 10.2](../02-n-gram-and-suffix-methods/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+自回归模型先生成第一个 token，才能知道第二个 token 的输入。推测解码把这条依赖暂时交给较便宜的草稿路径。它先提出一串候选，再让目标模型对这些已知位置做一次因果验证。目标模型可以一轮确认多个 token，但最终留下哪些 token，取决于验证和采样规则。
 
-## 学习目标
+本节用标准库 CPU 实验复算规则，再去 vLLM v0.34.0 对照实现。学完能回答三个问题：验证为何能同时产生多行分布，拒绝后为什么要从残差采样，以及一轮实际推进了多少 token。 [CPU 实验](lab.md) · [练习与答案](exercises.md)
 
-目标/草稿分布、接受率、回退、额外 token、分布保持条件。
+先读 [1.1 自回归生成](../../part-01-inference/01-next-token/README.md)、[1.3 KV Cache](../../part-01-inference/03-kv-cache/README.md) 和 [1.6 采样与数值正确性](../../part-01-inference/06-sampling-correctness/README.md)。本节的目标分布来自小词表，CPU 实验无需模型权重或 GPU。
 
-## 前置知识与设备
+## 1. 草稿依次提出，目标一起评分
 
-- 前置：Part 1、3、5、6。
-- 设备：CPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+记 $h$ 为已提交的 token 历史。令 $p(\cdot\mid h)$ 表示目标模型按基线采样规则处理后得到的分布，$q(\cdot\mid h)$ 表示草稿实际用来抽取候选的分布。两者使用同一逻辑词表。以草稿长度 $K=2$ 为例，
 
-## 正文安排
+1. 草稿从 $q(\cdot\mid h)$ 抽到 $x_1$。
+2. 草稿在前缀 $h,x_1$ 下，从 $q(\cdot\mid h,x_1)$ 抽到 $x_2$。
+3. 验证时草稿 ID 都已知。目标模型沿同一条因果续写路径计算下表中的分布。
 
-<!-- BEGIN lesson-plan -->
+| 行 | 可见前缀 | 这一行用来做什么 |
+| --- | --- | --- |
+| $p_1$ | $h$ | 验证 $x_1$ |
+| $p_2$ | $h,x_1$ | $x_1$ 接受后，验证 $x_2$ |
+| $p_3$ | $h,x_1,x_2$ | 草稿全部接受且可继续输出时，采样 bonus token |
 
-1. 目标/草稿分布：补充概念、推导、例子及实现边界。
-2. 接受率：补充概念、推导、例子及实现边界。
-3. 回退：补充概念、推导、例子及实现边界。
-4. 额外 token：补充概念、推导、例子及实现边界。
-5. 分布保持条件：补充概念、推导、例子及实现边界。
+这里有一个容易写错的偏移。**验证 $x_1$ 需要 $h$ 位置之后的 next-token logits**，读取 $x_1$ 位置的 logits 会把 $x_2$ 的分布错当成 $x_1$ 的分布。在教学上，可以设 KV 已缓存 $h$ 去掉最后一个 token 的部分，把 `[last(h), x1, x2]` 交给带因果 mask 的目标模型，然后从三个位置依次取 $p_1,p_2,p_3$。实际 runner 可能已有部分 logits 或采用不同的打包方式，语义仍由可见前缀决定。
 
-<!-- END lesson-plan -->
+缓存状态也按前缀判断。若 $x_1=A$ 被接受，$x_2=B$ 被拒绝并补采样为 $C$，已提交前缀变成 $h,A,C$。预计算在 $h,A,B$ 后面的分布和 KV 都属于旧分支。补采样 token 的 KV 要等对应前向计算完成后才能计入有效缓存。 [10.8 缓存与执行组合](../08-speculation-caching-and-execution-combinations/README.md)
 
-## 代码与实验
+![草稿提出 A 和 B，目标对 h、h+A、h+A+B 计算三行分布。A 接受而 B 拒绝时，从第二行的残差抽到 C，提交 A、C，第三行属于旧前缀。](assets/verify-prefix.svg)
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+## 2. 单位置接受概率
 
-## 练习与验收
+固定一个相同前缀，草稿提议 $X=x$，则用独立的均匀随机数 $u\sim U[0,1)$ 判断是否接受，
 
-<!-- BEGIN lesson-exercise -->
+$$
+a(x)=\min\!\left(1,\frac{p(x)}{q(x)}\right),\qquad \text{accept if }u<a(x).
+$$
 
-目标产出：**用小词表验证拒绝采样分布与边界**。
+$q(x)>0$ 对实际抽出的候选成立。当 $p(x)\ge q(x)$，草稿给这个 token 的质量可以全部留下。当 $p(x)<q(x)$，只留下其中比例 $p(x)/q(x)$。因此接受路径交给每个 token 的概率质量为
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+$$
+\Pr[X=x,\mathrm{accept}]=q(x)a(x)=\min(p(x),q(x)).
+$$
 
-<!-- END lesson-exercise -->
+把词表所有 token 的接受质量加起来，得到固定前缀的平均接受率 $A=\sum_x\min(p(x),q(x))$。它等于 $1-\tfrac12\sum_x|p(x)-q(x)|$。词表重叠越大，这一位置平均越容易接受。这个统计是对候选和均匀数取平均，单个候选的 $a(x)$ 则是条件概率。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+## 3. 为什么拒绝后采样正残差
 
-## 已有材料
+接受路径已经为每个 token 分配了 $\min(p(x),q(x))$。接下来只需填补还没有发出的质量，
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+$$
+d(x)=[p(x)-q(x)]_+,\qquad R=\sum_x d(x)=1-A.
+$$
 
-## 参考资料
+若拒绝发生，按 $r(x)=d(x)/R$ 抽一次补偿 token。把两条互斥路径相加，
 
-- [Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/)
-- [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py)
-- [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/)
-- [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/)
-- [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/)
-- [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)
+$$
+\Pr[\text{输出 }x]=\min(p(x),q(x))+R\,r(x)=p(x).
+$$
+
+若 $p=q$，接受率为 1，没有拒绝分支要执行。若两者支持集不相交，拒绝率为 1，残差就是 $p$。$q(x)=0$ 的 token 不会作为该草稿的候选，却可以在 $p(x)>0$ 时由残差抽到。 [Leviathan 等，§2–3](https://proceedings.mlr.press/v202/leviathan23a.html) · [Chen 等，算法与分布证明](https://arxiv.org/abs/2302.01318)
+
+### 三词表手算
+
+词表为 A、B、C，$p=(1/2,3/8,1/8)$，$q=(3/4,1/4,0)$。
+
+| Token | $p$ | $q$ | 被提议时的接受率 | 接受质量 | 缺少的质量 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | $1/2$ | $3/4$ | $2/3$ | $1/2$ | 0 |
+| B | $3/8$ | $1/4$ | 1 | $1/4$ | $1/8$ |
+| C | $1/8$ | 0 | 不会提议 | 0 | $1/8$ |
+
+拒绝概率为 $1/4$，补偿分布为 $(0,1/2,1/2)$。如果直接改从目标 $p$ 采样，A 又获得 $(1/4)(1/2)=1/8$ 的额外质量。最终分布会变成 $(5/8,11/32,1/32)$。错误实现可能照常生成文本，通过逐 token 的概率审计才能看到偏差。
+
+## 4. 多位置验证在第一次拒绝时收尾
+
+把规则逐位置应用到已接受的草稿前缀。一轮的算法为：
+
+1. 按顺序取候选 $x_i$，用同前缀下的 $p_i,q_i$ 算接受概率。
+2. 若接受，提交 $x_i$ 并检查 EOS 和输出预算。可以继续时再检查下一位置。
+3. 在第一个拒绝位置，从当前的 $[p_i-q_i]_+$ 采样一个补偿 token，本轮到此结束。位置 $i+1$ 以后的验证结果需要在真实的新前缀下重新计算。
+4. 若 $K$ 个候选全部接受且仍能继续，从 $p_{K+1}$ 采样一个 bonus token。它来自目标分布，计入有效输出长度。
+
+接受本身会改变**当前候选在接受分支中的条件分布**。在每个真正到达的位置，看的是接受和拒绝两条路径合成后的输出，合成值仍为该前缀的目标条件分布。继续的位置只依赖已提交历史，下一步再使用与该历史匹配的分布，或在全接受后直接使用目标分布。于是对完整输出按条件概率连乘，得到与目标模型逐步采样相同的序列分布。这个推导要求草稿真的从所报告的 $q_i$ 抽样，验证时使用匹配 token ID 和前缀的目标 $p_i$，并为每个决策提供独立随机数。
+
+| 预提议 | 本轮结果 | 接受草稿数 | 本轮提交 |
+| --- | --- | ---: | --- |
+| A、B | 第一个拒绝，补采样 C | 0 | C |
+| A、B | A 接受，B 拒绝，补采样 C | 1 | A、C |
+| A、B | 全接受，bonus 抽到 C | 2 | A、B、C |
+| A、B | 全接受，B 是 EOS | 2 | A、B |
+| A、B | A 接受，剩余预算耗尽 | 1 | A |
+
+表中提交包含终止 token 的模型 token ID；服务的 detokenizer 可能隐藏 EOS 或裁剪停止字符串，统计口径需要另记。 [CPU 轨迹复算](lab.md)
+
+### Greedy 路径
+
+当目标策略为确定性的 argmax，可直接计算每个候选前缀下的目标选中 token。候选与目标选中值相同就继续，首次不相同时提交目标选择并结束本轮。全接受时可提交最后一行的 argmax。tie-break、EOS 和预算要与基线对齐。随机采样则验收目标分布及采样误差；相同 seed 在两条策略中会因随机数消费顺序不同得到不同序列。
+
+### Sampling 配置是概率契约的一部分
+
+温度、top-k、top-p、惩罚和结构化约束都会改写分布。$p_i$ 必须是目标**基线实际采样**的分布，含前缀相关处理；$q_i$ 必须是草稿**实际抽取**的分布。两套规则可以不同。工程上应明确 tokenizer 和 token ID 映射、过滤顺序，以及草稿是否真的产生并传入概率。只知道提议 ID 时，要按所选方法定义 proposal，并检查该实现的恢复采样分支。 [1.6 采样管线](../../part-01-inference/06-sampling-correctness/README.md)
+
+## 5. 由接受前缀估计每轮推进量
+
+记 $L$ 为第一次拒绝前接受的草稿数，无停止边界时，一轮提交 $L+1$ 个 token。加一来自补偿或 bonus。期望推进量为
+
+$$
+\mathbb E[B]=1+\sum_{i=1}^K\Pr(L\ge i).
+$$
+
+如果每个位置在其前缀已接受的条件下，以 0.8 概率继续，$K=3$ 时的期望推进量是 $1+0.8+0.64+0.512=2.952$。有停止边界时，要用实际提交量复算。报告至少区分已提议数、到达的验证位置、接受草稿数、补偿数、bonus 数与最终提交数。
+
+端到端还要计草稿、目标验证、KV 管理和调度开销。把每轮总成本除以每轮提交量，只得到指定负载下的粗估。更长的草稿会增加工作量，收益是否覆盖成本需要实测。 [10.9 接受率与真实收益](../09-acceptance-rates-and-actual-gains/README.md) · [9.14 服务验收](../../part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
+
+## 6. 读源码与完成实验
+
+验证顺序从概率质量手算开始，再跑 [CPU 实验](lab.md) 的固定轨迹、短序列联合分布和停止边界。在 [固定 vLLM 源码](source-walk.md) 对照 logits 索引、Greedy 与概率采样分支，最后用 [练习](exercises.md) 写出第一处拒绝后能被继续使用的前缀。本节验收范围为数学、CPU 参考实现及源码阅读。A100/C500 接入、时延和吞吐纳入后续方法与性能实验。
+
+接下来可以换掉草稿的来源，保持验证契约不变。 [10.2 N-gram 与 Suffix](../02-n-gram-and-suffix-methods/README.md)

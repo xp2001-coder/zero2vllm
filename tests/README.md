@@ -62,6 +62,8 @@
 
 9.14 用 `python -m unittest tests.quantization.test_acceleration -v` 核对阶段预算、摊销边界、字节计量、请求 SLO 与整数配比。
 
+10.1 用 `python -m unittest tests.reference.test_speculation -v` 核对正残差、首次拒绝、bonus、正确提交前缀、EOS 与预算。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

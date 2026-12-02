@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "scope": "CPU reference with made-up categorical distributions. No engine or GPU timing.",
+  "vocabulary": [
+    "A",
+    "B",
+    "C"
+  ],
+  "one_token": {
+    "target_probabilities": [
+      0.5,
+      0.375,
+      0.125
+    ],
+    "draft_probabilities": [
+      0.75,
+      0.25,
+      0
+    ],
+    "accepted_mass": [
+      0.5,
+      0.25,
+      0.0
+    ],
+    "reject_probability": 0.25,
+    "residual_probabilities": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "output_probabilities": [
+      0.5,
+      0.375,
+      0.125
+    ],
+    "incorrect_target_resample_probabilities": [
+      0.625,
+      0.34375,
+      0.03125
+    ]
+  },
+  "fixed_block": {
+    "draft_token_ids": [
+      0,
+      1
+    ],
+    "target_rows": [
+      [
+        0.5,
+        0.375,
+        0.125
+      ],
+      [
+        0.125,
+        0.625,
+        0.25
+      ],
+      [
+        0,
+        0.25,
+        0.75
+      ]
+    ],
+    "draft_rows": [
+      [
+        0.75,
+        0.25,
+        0
+      ],
+      [
+        0.125,
+        0.75,
+        0.125
+      ]
+    ],
+    "cases": {
+      "first_rejection": {
+        "uniform_draws": [
+          0.9,
+          0.8
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          2
+        ],
+        "accepted_draft_tokens": 0,
+        "unchecked_draft_tokens": 1,
+        "rejected_position": 0,
+        "fallback_token_id": 2,
+        "bonus_token_id": null,
+        "finish_reason": null,
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.9,
+            "accepted": false,
+            "residual_probabilities": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "fallback_id": 2
+          }
+        ]
+      },
+      "second_rejection": {
+        "uniform_draws": [
+          0.3,
+          0.95,
+          0.6
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          0,
+          2
+        ],
+        "accepted_draft_tokens": 1,
+        "unchecked_draft_tokens": 0,
+        "rejected_position": 1,
+        "fallback_token_id": 2,
+        "bonus_token_id": null,
+        "finish_reason": null,
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.3,
+            "accepted": true
+          },
+          {
+            "position": 1,
+            "draft_id": 1,
+            "p": 0.625,
+            "q": 0.75,
+            "accept_probability": 0.8333333333333334,
+            "u": 0.95,
+            "accepted": false,
+            "residual_probabilities": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "fallback_id": 2
+          }
+        ]
+      },
+      "all_accepted": {
+        "uniform_draws": [
+          0.3,
+          0.75,
+          0.8
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          0,
+          1,
+          2
+        ],
+        "accepted_draft_tokens": 2,
+        "unchecked_draft_tokens": 0,
+        "rejected_position": null,
+        "fallback_token_id": null,
+        "bonus_token_id": 2,
+        "finish_reason": null,
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.3,
+            "accepted": true
+          },
+          {
+            "position": 1,
+            "draft_id": 1,
+            "p": 0.625,
+            "q": 0.75,
+            "accept_probability": 0.8333333333333334,
+            "u": 0.75,
+            "accepted": true
+          }
+        ]
+      },
+      "accepted_eos": {
+        "uniform_draws": [
+          0.3,
+          0.75
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          0,
+          1
+        ],
+        "accepted_draft_tokens": 2,
+        "unchecked_draft_tokens": 0,
+        "rejected_position": null,
+        "fallback_token_id": null,
+        "bonus_token_id": null,
+        "finish_reason": "eos",
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.3,
+            "accepted": true
+          },
+          {
+            "position": 1,
+            "draft_id": 1,
+            "p": 0.625,
+            "q": 0.75,
+            "accept_probability": 0.8333333333333334,
+            "u": 0.75,
+            "accepted": true
+          }
+        ]
+      },
+      "fallback_eos": {
+        "uniform_draws": [
+          0.9,
+          0.8
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          2
+        ],
+        "accepted_draft_tokens": 0,
+        "unchecked_draft_tokens": 1,
+        "rejected_position": 0,
+        "fallback_token_id": 2,
+        "bonus_token_id": null,
+        "finish_reason": "eos",
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.9,
+            "accepted": false,
+            "residual_probabilities": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "fallback_id": 2
+          }
+        ]
+      },
+      "remaining_budget": {
+        "uniform_draws": [
+          0.3
+        ],
+        "draft_token_ids": [
+          0,
+          1
+        ],
+        "new_token_ids": [
+          0
+        ],
+        "accepted_draft_tokens": 1,
+        "unchecked_draft_tokens": 1,
+        "rejected_position": null,
+        "fallback_token_id": null,
+        "bonus_token_id": null,
+        "finish_reason": "length",
+        "steps": [
+          {
+            "position": 0,
+            "draft_id": 0,
+            "p": 0.5,
+            "q": 0.75,
+            "accept_probability": 0.6666666666666666,
+            "u": 0.3,
+            "accepted": true
+          }
+        ]
+      }
+    }
+  },
+  "boundary_laws": {
+    "identical_distributions": {
+      "accepted_mass": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "reject_probability": 0.0,
+      "residual_probabilities": null,
+      "output_probabilities": [
+        0.5,
+        0.375,
+        0.125
+      ]
+    },
+    "disjoint_support": {
+      "accepted_mass": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reject_probability": 1.0,
+      "residual_probabilities": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "output_probabilities": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "greedy": {
+    "target_only": {
+      "mode": "greedy",
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "finish_reason": "length",
+      "rounds": [
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            0
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": []
+        },
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            1
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": []
+        },
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            2
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": []
+        },
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            0
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": []
+        },
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            0
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": []
+        },
+        {
+          "draft_token_ids": [],
+          "new_token_ids": [
+            0
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": null,
+          "finish_reason": "length",
+          "steps": []
+        }
+      ]
+    },
+    "speculative": {
+      "mode": "greedy",
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "finish_reason": "length",
+      "rounds": [
+        {
+          "draft_token_ids": [
+            0,
+            2
+          ],
+          "new_token_ids": [
+            0,
+            1
+          ],
+          "accepted_draft_tokens": 1,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": 1,
+          "fallback_token_id": 1,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": [
+            {
+              "position": 0,
+              "draft_id": 0,
+              "p": 1.0,
+              "q": 1.0,
+              "accept_probability": 1.0,
+              "u": 0.511822712773071,
+              "accepted": true
+            },
+            {
+              "position": 1,
+              "draft_id": 2,
+              "p": 0.0,
+              "q": 1.0,
+              "accept_probability": 0.0,
+              "u": 0.8600005876492754,
+              "accepted": false,
+              "residual_probabilities": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "fallback_id": 1
+            }
+          ]
+        },
+        {
+          "draft_token_ids": [
+            0,
+            0
+          ],
+          "new_token_ids": [
+            2
+          ],
+          "accepted_draft_tokens": 0,
+          "unchecked_draft_tokens": 1,
+          "rejected_position": 0,
+          "fallback_token_id": 2,
+          "bonus_token_id": null,
+          "finish_reason": null,
+          "steps": [
+            {
+              "position": 0,
+              "draft_id": 0,
+              "p": 0.0,
+              "q": 1.0,
+              "accept_probability": 0.0,
+              "u": 0.5565590219245474,
+              "accepted": false,
+              "residual_probabilities": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "fallback_id": 2
+            }
+          ]
+        },
+        {
+          "draft_token_ids": [
+            0,
+            0
+          ],
+          "new_token_ids": [
+            0,
+            0,
+            0
+          ],
+          "accepted_draft_tokens": 2,
+          "unchecked_draft_tokens": 0,
+          "rejected_position": null,
+          "fallback_token_id": null,
+          "bonus_token_id": 0,
+          "finish_reason": "length",
+          "steps": [
+            {
+              "position": 0,
+              "draft_id": 0,
+              "p": 1.0,
+              "q": 1.0,
+              "accept_probability": 1.0,
+              "u": 0.7681153229691415,
+              "accepted": true
+            },
+            {
+              "position": 1,
+              "draft_id": 0,
+              "p": 1.0,
+              "q": 1.0,
+              "accept_probability": 1.0,
+              "u": 0.751025958158618,
+              "accepted": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "two_token_joint": {
+    "trials_per_method": 10000,
+    "seed": 2026,
+    "token_id_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "exact_target_probabilities": [
+      0.0625,
+      0.3125,
+      0.125,
+      0.09375,
+      0.046875,
+      0.234375,
+      0.0625,
+      0.03125,
+      0.03125
+    ],
+    "runs": {
+      "target_only": {
+        "counts": [
+          636,
+          3106,
+          1294,
+          899,
+          476,
+          2373,
+          613,
+          314,
+          289
+        ],
+        "probabilities": [
+          0.0636,
+          0.3106,
+          0.1294,
+          0.0899,
+          0.0476,
+          0.2373,
+          0.0613,
+          0.0314,
+          0.0289
+        ],
+        "total_variation_to_target": 0.009300000000000011
+      },
+      "speculative": {
+        "counts": [
+          632,
+          3153,
+          1294,
+          968,
+          458,
+          2272,
+          629,
+          296,
+          298
+        ],
+        "probabilities": [
+          0.0632,
+          0.3153,
+          0.1294,
+          0.0968,
+          0.0458,
+          0.2272,
+          0.0629,
+          0.0296,
+          0.0298
+        ],
+        "total_variation_to_target": 0.011349999999999999
+      }
+    }
+  },
+  "verification": {
+    "one_token_law_matches_target": true,
+    "fixed_cases_match": true,
+    "greedy_matches_target": true,
+    "passed": true
+  }
+}

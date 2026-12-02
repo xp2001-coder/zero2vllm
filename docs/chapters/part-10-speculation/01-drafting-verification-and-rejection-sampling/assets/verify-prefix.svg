@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 357" role="img" aria-labelledby="title desc">
+  <title id="title">一次验证如何处理两个草稿 token</title>
+  <desc id="desc">草稿为 A、B。目标模型输出分别对应 h、h 加 A、h 加 A 和 B 三个前缀。A 接受，B 拒绝，补偿采样为 C。提交历史为 h 加 A 和 C，放弃原 h 加 A 和 B 的后续分布。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#526b83"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#17314b}
+      .title{font-size:25px;font-weight:700}
+      .label{font-size:15px;font-weight:700}
+      .detail{font-size:14px;fill:#415971}
+      .token{font-size:19px;font-weight:700}
+      .edge{stroke:#526b83;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="357" rx="16" fill="#fff"/>
+  <text x="26" y="40" class="title">一次验证如何处理两个草稿 token</text>
+  <text x="28" y="77" class="label">草稿依次提议</text>
+  <rect x="219" y="54" width="119" height="35" rx="8" fill="#eef3fb" stroke="#9bb2d2"/>
+  <text x="278" y="78" class="token" text-anchor="middle">历史 h</text>
+  <path d="M345 71h52" class="edge"/>
+  <rect x="404" y="54" width="122" height="35" rx="8" fill="#eaf2ff" stroke="#7e9fcb"/>
+  <text x="465" y="78" class="token" text-anchor="middle">A</text>
+  <path d="M533 71h52" class="edge"/>
+  <rect x="592" y="54" width="122" height="35" rx="8" fill="#eaf2ff" stroke="#7e9fcb"/>
+  <text x="653" y="78" class="token" text-anchor="middle">B</text>
+  <rect x="22" y="102" width="1076" height="132" rx="12" fill="#f4f7fc" stroke="#c3d3e6"/>
+  <text x="37" y="128" class="label">目标模型计算三行分布</text>
+  <rect x="39" y="142" width="323" height="72" rx="8" fill="#fff" stroke="#8ba6c6"/>
+  <text x="53" y="171" class="token">p₁ · 前缀 h</text>
+  <text x="53" y="195" class="detail">验证草稿 A</text>
+  <rect x="392" y="142" width="324" height="72" rx="8" fill="#fff" stroke="#8ba6c6"/>
+  <text x="406" y="171" class="token">p₂ · 前缀 h + A</text>
+  <text x="406" y="195" class="detail">验证草稿 B，拒绝时用于算残差</text>
+  <rect x="746" y="142" width="335" height="72" rx="8" fill="#fff" stroke="#8ba6c6"/>
+  <text x="760" y="171" class="token">p₃ · 前缀 h + A + B</text>
+  <text x="760" y="195" class="detail">全接受时可用于采样 bonus</text>
+  <path d="M200 216v35M554 216v35" class="edge"/>
+  <path d="M914 216v35" class="edge" stroke-dasharray="4 4"/>
+  <rect x="39" y="257" width="323" height="50" rx="8" fill="#e7f5ef" stroke="#74a38e"/>
+  <text x="53" y="287" class="label">A 接受并提交</text>
+  <rect x="392" y="257" width="324" height="50" rx="8" fill="#fff2e9" stroke="#c99a76"/>
+  <text x="406" y="287" class="label">B 拒绝，从残差抽到 C</text>
+  <rect x="746" y="257" width="335" height="50" rx="8" fill="#f0f3f7" stroke="#9eacbc"/>
+  <text x="760" y="287" class="label">p₃ 属于旧分支，本轮停用</text>
+  <text x="39" y="334" class="detail">本轮提交 A、C，下轮从 h + A + C 继续。</text>
+</svg>

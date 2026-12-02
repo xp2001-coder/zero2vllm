@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 10.1 Draft、Verify 与拒绝采样，包含目标验证行对齐、接受与残差证明、六条 CPU 固定轨迹、两 token 分布对照与 vLLM 固定源码追踪。 [10.1 正文](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md)
+
 - 新增 9.14 从算子收益到端到端推理加速，提供可复算的阶段预算、显存和 Goodput 反例、P/D 卡数枚举及 A100/C500 验收流程。Part 9 的 14 节正文已交付。 [9.14 正文](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
 
 - 新增 9.13 量化路径接入 vLLM，沿 Qwen3-8B-AWQ 追踪配置、融合权重加载、Repack 与设备分派，附 CPU 实验、公开权重头和 A100/C500 四级验收流程。 [9.13 正文](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md)

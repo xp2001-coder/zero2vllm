@@ -6,7 +6,7 @@
   "chapters": {
     "10.1": {
       "title": "Drafting, verification, and rejection sampling",
-      "topics": "Target/draft distributions, acceptance rates, rollback, extra tokens, and distribution-preservation conditions"
+      "topics": "Align K+1 verification rows, derive the p/q acceptance rule and positive residual, and check first rejection, bonus tokens, stopping, and the joint distribution"
     },
     "10.2": {
       "title": "N-gram and suffix methods",

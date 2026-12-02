@@ -14,13 +14,13 @@
     {
       "id": "10.1",
       "title": "Draft、Verify 与拒绝采样",
-      "topics": "目标/草稿分布、接受率、回退、额外 token、分布保持条件",
-      "exercise": "用小词表验证拒绝采样分布与边界",
-      "hardware": "CPU",
-      "status": "partial",
+      "topics": "因果验证的 K+1 行、p/q 接受率、正残差、首次拒绝、bonus、停止边界与分布保持",
+      "exercise": "三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪",
+      "hardware": "CPU 实验已验证；GPU runner 为固定源码阅读",
+      "status": "complete",
       "reading": "docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md",
       "guide": "docs/chapters/part-10-speculation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.2",

@@ -4,13 +4,15 @@
 
 前置知识：Part 1、3、5、6。
 
+从 10.1 学习推测解码的概率和提交规则。三词表 CPU 实验、固定源码导读和参考答案已完成。 [10.1 正文](01-drafting-verification-and-rejection-sampling/README.md) · [CPU 实验](01-drafting-verification-and-rejection-sampling/lab.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
 
 | 节 | 课程 | 验收产出 | 进度 | 正文 |
 | --- | --- | --- | --- | --- |
-| 10.1 | [Draft、Verify 与拒绝采样](01-drafting-verification-and-rejection-sampling/README.md) | 用小词表验证拒绝采样分布与边界 | 🧩 | 教学骨架 |
+| 10.1 | [Draft、Verify 与拒绝采样](01-drafting-verification-and-rejection-sampling/README.md) | 三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪 | ✅ | 完整课程 |
 | 10.2 | [N-gram 与 Suffix](02-n-gram-and-suffix-methods/README.md) | 比较重复文本和开放生成的命中率 | 📋 | 教学骨架 |
 | 10.3 | [独立 Draft Model](03-separate-draft-models/README.md) | 扫描草稿长度并记录接受率与端到端收益 | 📋 | 教学骨架 |
 | 10.4 | [EAGLE 与 EAGLE3](04-eagle-and-eagle3/README.md) | 画出特征/草稿/验证调用关系并核对 checkpoint | 📋 | 教学骨架 |
