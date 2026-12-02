@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 338" role="img" aria-labelledby="title desc">
+  <title id="title">独立草稿模型的验证与提交</title>
+  <desc id="desc">草稿和目标模型持有各自的权重及 KV。目标接受 A，拒绝 B 并用 Z 补偿，下一轮两侧都以 A Z 为有效输出。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="336" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <text x="30" y="36" font-size="22" font-weight="700">独立草稿与目标模型</text>
+    <text x="970" y="35" text-anchor="end" font-size="15" fill="#475569">共享 token ID 语义 · 各自维护模型状态</text>
+    <rect x="30" y="61" width="192" height="86" rx="10" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text x="49" y="91" font-size="17" font-weight="700" fill="#075985">草稿模型</text>
+    <text x="49" y="122" font-size="15">Draft 权重 + Draft KV</text>
+    <rect x="30" y="173" width="192" height="86" rx="10" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="49" y="203" font-size="17" font-weight="700" fill="#5b21b6">目标模型</text>
+    <text x="49" y="234" font-size="15">Target 权重 + Target KV</text>
+    <text x="271" y="80" font-size="15" font-weight="600" fill="#334155">顺序提议</text>
+    <path d="M 222 111 H 259 M 330 111 H 360 M 428 111 H 458 M 526 111 H 600 V 170 M 222 219 H 260 M 710 219 H 745" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+    <g fill="#fff" stroke="#38bdf8">
+      <rect x="266" y="91" width="64" height="40" rx="7"/>
+      <rect x="364" y="91" width="64" height="40" rx="7"/>
+      <rect x="462" y="91" width="64" height="40" rx="7"/>
+    </g>
+    <g text-anchor="middle" font-size="18" font-weight="700" fill="#075985">
+      <text x="298" y="117">A</text>
+      <text x="396" y="117">B</text>
+      <text x="494" y="117">C</text>
+    </g>
+    <rect x="266" y="181" width="444" height="76" rx="9" fill="#fff" stroke="#a78bfa"/>
+    <text x="282" y="205" font-size="15" font-weight="700" fill="#5b21b6">同一轮评分 · 依序决定提交</text>
+    <g font-size="15" font-weight="600">
+      <text x="282" y="235" fill="#166534">A 通过</text>
+      <text x="380" y="235" fill="#9a3412">B 拒绝 → 补 Z</text>
+      <text x="530" y="235" fill="#475569">C 与 bonus 不提交</text>
+    </g>
+    <rect x="750" y="173" width="220" height="86" rx="10" fill="#dcfce7" stroke="#4ade80"/>
+    <text x="768" y="205" font-size="17" font-weight="700" fill="#166534">本轮提交 A · Z</text>
+    <text x="768" y="234" font-size="15">更新两侧有效前缀</text>
+    <path d="M 860 259 V 296 H 125 V 265" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <rect x="281" y="283" width="422" height="26" rx="5" fill="#f8fafc"/>
+    <text x="492" y="301" text-anchor="middle" font-size="14" fill="#334155">下一轮按 A、Z 续写，失效投机槽随后覆盖</text>
+  </g>
+</svg>

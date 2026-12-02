@@ -2,7 +2,7 @@
 
 对应 10.1、10.8—10.9、15.1、15.7。前置知识为自回归采样、KV Cache 和请求生命周期。10.1 已提供 CPU 参考实现、分布验证和固定源码阅读。 [10.1 正文](01-drafting-verification-and-rejection-sampling/README.md)
 
-10.2 用 N-gram、Suffix 对照重复与开放续写，已提供 CPU 实验和单卡实测步骤。 [10.2 正文](02-n-gram-and-suffix-methods/README.md) · [本篇目录](README.md)
+10.2 用 N-gram、Suffix 对照重复与开放续写。10.3 用独立 draft 对照不同 K 在逐位置接受、评分行数和显存预算上的差异。两节均有可复算 CPU 实验和单卡实测步骤。 [10.2 正文](02-n-gram-and-suffix-methods/README.md) · [10.3 正文](03-separate-draft-models/README.md) · [本篇目录](README.md)
 
 ## 1. 一轮做三件事
 

@@ -1,0 +1,2327 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed CPU greedy traces. Rounds group sequentially evaluated target rows. Time coefficients and BF16 weight/KV residency are modeled inputs. No hardware timings or device allocation are collected.",
+  "config": {
+    "prefix_token_ids": [
+      0,
+      1
+    ],
+    "output_budget": 24,
+    "vocabulary_size": 4,
+    "draft_caps": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "seed": 7,
+    "profile_rules": {
+      "aligned": {
+        "period": 5,
+        "mismatch_residues": [
+          4
+        ]
+      },
+      "mismatched": {
+        "period": 4,
+        "mismatch_residues": [
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    "assumed_cost_ms": {
+      "round_ms": 3.0,
+      "draft_token_ms": 0.4,
+      "target_row_ms": 0.8
+    }
+  },
+  "target_only": {
+    "new_token_ids": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "target_rounds": 24,
+      "target_rows": 24,
+      "proposed": 0,
+      "reached": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "unchecked": 0,
+      "committed": 24,
+      "fallbacks": 0,
+      "bonuses": 0,
+      "first_position_rejections": 0,
+      "accepted_per_proposed": null,
+      "accepted_per_reached": null,
+      "committed_per_round": 1.0,
+      "positions": [],
+      "rounds": [
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        },
+        {
+          "proposed": 0,
+          "reached": 0,
+          "accepted": 0,
+          "committed": 1,
+          "target_rows": 1,
+          "rejected_position": null,
+          "fallback": false,
+          "bonus": false
+        }
+      ]
+    },
+    "target_callback_evaluations": 24,
+    "cost": {
+      "target_calls_ms": 72.0,
+      "draft_proposals_ms": 0.0,
+      "target_rows_ms": 19.200000000000003,
+      "total_ms": 91.2,
+      "ms_per_committed_token": 3.8000000000000003
+    }
+  },
+  "variants": [
+    {
+      "profile": "aligned",
+      "draft_cap": 1,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 14,
+        "target_rows": 28,
+        "proposed": 14,
+        "reached": 14,
+        "accepted": 10,
+        "rejected": 4,
+        "unchecked": 0,
+        "committed": 24,
+        "fallbacks": 4,
+        "bonuses": 10,
+        "first_position_rejections": 4,
+        "accepted_per_proposed": 0.7142857142857143,
+        "accepted_per_reached": 0.7142857142857143,
+        "committed_per_round": 1.7142857142857142,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 14,
+            "reached": 14,
+            "accepted": 10,
+            "accepted_per_proposed": 0.7142857142857143,
+            "accepted_per_reached": 0.7142857142857143
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          }
+        ]
+      },
+      "target_callback_evaluations": 28,
+      "cost": {
+        "target_calls_ms": 42.0,
+        "draft_proposals_ms": 5.6000000000000005,
+        "target_rows_ms": 22.400000000000002,
+        "total_ms": 70.0,
+        "ms_per_committed_token": 2.9166666666666665
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 1.302857142857143
+    },
+    {
+      "profile": "aligned",
+      "draft_cap": 2,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 10,
+        "target_rows": 29,
+        "proposed": 19,
+        "reached": 19,
+        "accepted": 15,
+        "rejected": 4,
+        "unchecked": 0,
+        "committed": 24,
+        "fallbacks": 4,
+        "bonuses": 5,
+        "first_position_rejections": 0,
+        "accepted_per_proposed": 0.7894736842105263,
+        "accepted_per_reached": 0.7894736842105263,
+        "committed_per_round": 2.4,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 10,
+            "reached": 10,
+            "accepted": 10,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 9,
+            "reached": 9,
+            "accepted": 5,
+            "accepted_per_proposed": 0.5555555555555556,
+            "accepted_per_reached": 0.5555555555555556
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "committed": 3,
+            "target_rows": 3,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "committed": 3,
+            "target_rows": 3,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "committed": 3,
+            "target_rows": 3,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "committed": 3,
+            "target_rows": 3,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "committed": 3,
+            "target_rows": 3,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 29,
+      "cost": {
+        "target_calls_ms": 30.0,
+        "draft_proposals_ms": 7.6000000000000005,
+        "target_rows_ms": 23.200000000000003,
+        "total_ms": 60.800000000000004,
+        "ms_per_committed_token": 2.5333333333333337
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 1.5
+    },
+    {
+      "profile": "aligned",
+      "draft_cap": 4,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 5,
+        "target_rows": 25,
+        "proposed": 20,
+        "reached": 20,
+        "accepted": 20,
+        "rejected": 0,
+        "unchecked": 0,
+        "committed": 24,
+        "fallbacks": 0,
+        "bonuses": 4,
+        "first_position_rejections": 0,
+        "accepted_per_proposed": 1.0,
+        "accepted_per_reached": 1.0,
+        "committed_per_round": 4.8,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 3,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 4,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 4,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 25,
+      "cost": {
+        "target_calls_ms": 15.0,
+        "draft_proposals_ms": 8.0,
+        "target_rows_ms": 20.0,
+        "total_ms": 43.0,
+        "ms_per_committed_token": 1.7916666666666667
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 2.1209302325581394
+    },
+    {
+      "profile": "aligned",
+      "draft_cap": 8,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 5,
+        "target_rows": 41,
+        "proposed": 36,
+        "reached": 24,
+        "accepted": 20,
+        "rejected": 4,
+        "unchecked": 12,
+        "committed": 24,
+        "fallbacks": 4,
+        "bonuses": 0,
+        "first_position_rejections": 0,
+        "accepted_per_proposed": 0.5555555555555556,
+        "accepted_per_reached": 0.8333333333333334,
+        "committed_per_round": 4.8,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 3,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 4,
+            "proposed": 5,
+            "reached": 5,
+            "accepted": 5,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 5,
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          },
+          {
+            "position": 6,
+            "proposed": 4,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 7,
+            "proposed": 4,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 8,
+            "proposed": 4,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 8,
+            "reached": 5,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 9,
+            "rejected_position": 5,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 5,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 9,
+            "rejected_position": 5,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 5,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 9,
+            "rejected_position": 5,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 5,
+            "accepted": 4,
+            "committed": 5,
+            "target_rows": 9,
+            "rejected_position": 5,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 4,
+            "accepted": 4,
+            "committed": 4,
+            "target_rows": 5,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 41,
+      "cost": {
+        "target_calls_ms": 15.0,
+        "draft_proposals_ms": 14.4,
+        "target_rows_ms": 32.800000000000004,
+        "total_ms": 62.2,
+        "ms_per_committed_token": 2.591666666666667
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 1.4662379421221865
+    },
+    {
+      "profile": "mismatched",
+      "draft_cap": 1,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 18,
+        "target_rows": 36,
+        "proposed": 18,
+        "reached": 18,
+        "accepted": 6,
+        "rejected": 12,
+        "unchecked": 0,
+        "committed": 24,
+        "fallbacks": 12,
+        "bonuses": 6,
+        "first_position_rejections": 12,
+        "accepted_per_proposed": 0.3333333333333333,
+        "accepted_per_reached": 0.3333333333333333,
+        "committed_per_round": 1.3333333333333333,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 18,
+            "reached": 18,
+            "accepted": 6,
+            "accepted_per_proposed": 0.3333333333333333,
+            "accepted_per_reached": 0.3333333333333333
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 2,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 2,
+            "rejected_position": null,
+            "fallback": false,
+            "bonus": true
+          }
+        ]
+      },
+      "target_callback_evaluations": 36,
+      "cost": {
+        "target_calls_ms": 54.0,
+        "draft_proposals_ms": 7.2,
+        "target_rows_ms": 28.8,
+        "total_ms": 90.0,
+        "ms_per_committed_token": 3.75
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 1.0133333333333334
+    },
+    {
+      "profile": "mismatched",
+      "draft_cap": 2,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 18,
+        "target_rows": 54,
+        "proposed": 36,
+        "reached": 24,
+        "accepted": 6,
+        "rejected": 18,
+        "unchecked": 12,
+        "committed": 24,
+        "fallbacks": 18,
+        "bonuses": 0,
+        "first_position_rejections": 12,
+        "accepted_per_proposed": 0.16666666666666666,
+        "accepted_per_reached": 0.25,
+        "committed_per_round": 1.3333333333333333,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 18,
+            "reached": 18,
+            "accepted": 6,
+            "accepted_per_proposed": 0.3333333333333333,
+            "accepted_per_reached": 0.3333333333333333
+          },
+          {
+            "position": 2,
+            "proposed": 18,
+            "reached": 6,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 3,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 54,
+      "cost": {
+        "target_calls_ms": 54.0,
+        "draft_proposals_ms": 14.4,
+        "target_rows_ms": 43.2,
+        "total_ms": 111.60000000000001,
+        "ms_per_committed_token": 4.65
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 0.8172043010752688
+    },
+    {
+      "profile": "mismatched",
+      "draft_cap": 4,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 18,
+        "target_rows": 87,
+        "proposed": 69,
+        "reached": 24,
+        "accepted": 6,
+        "rejected": 18,
+        "unchecked": 45,
+        "committed": 24,
+        "fallbacks": 18,
+        "bonuses": 0,
+        "first_position_rejections": 12,
+        "accepted_per_proposed": 0.08695652173913043,
+        "accepted_per_reached": 0.25,
+        "committed_per_round": 1.3333333333333333,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 18,
+            "reached": 18,
+            "accepted": 6,
+            "accepted_per_proposed": 0.3333333333333333,
+            "accepted_per_reached": 0.3333333333333333
+          },
+          {
+            "position": 2,
+            "proposed": 18,
+            "reached": 6,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          },
+          {
+            "position": 3,
+            "proposed": 17,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 4,
+            "proposed": 16,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 5,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 5,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 5,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 5,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 5,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 3,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 4,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 87,
+      "cost": {
+        "target_calls_ms": 54.0,
+        "draft_proposals_ms": 27.6,
+        "target_rows_ms": 69.60000000000001,
+        "total_ms": 151.2,
+        "ms_per_committed_token": 6.3
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 0.6031746031746033
+    },
+    {
+      "profile": "mismatched",
+      "draft_cap": 8,
+      "new_token_ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": {
+        "target_rounds": 18,
+        "target_rows": 144,
+        "proposed": 126,
+        "reached": 24,
+        "accepted": 6,
+        "rejected": 18,
+        "unchecked": 102,
+        "committed": 24,
+        "fallbacks": 18,
+        "bonuses": 0,
+        "first_position_rejections": 12,
+        "accepted_per_proposed": 0.047619047619047616,
+        "accepted_per_reached": 0.25,
+        "committed_per_round": 1.3333333333333333,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 18,
+            "reached": 18,
+            "accepted": 6,
+            "accepted_per_proposed": 0.3333333333333333,
+            "accepted_per_reached": 0.3333333333333333
+          },
+          {
+            "position": 2,
+            "proposed": 18,
+            "reached": 6,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          },
+          {
+            "position": 3,
+            "proposed": 17,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 4,
+            "proposed": 16,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 5,
+            "proposed": 15,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 6,
+            "proposed": 15,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 7,
+            "proposed": 14,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          },
+          {
+            "position": 8,
+            "proposed": 13,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          }
+        ],
+        "rounds": [
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 9,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 9,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 9,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 9,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 8,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 9,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 7,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 8,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 6,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 7,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 4,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 5,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 3,
+            "reached": 1,
+            "accepted": 0,
+            "committed": 1,
+            "target_rows": 4,
+            "rejected_position": 1,
+            "fallback": true,
+            "bonus": false
+          },
+          {
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 1,
+            "committed": 2,
+            "target_rows": 3,
+            "rejected_position": 2,
+            "fallback": true,
+            "bonus": false
+          }
+        ]
+      },
+      "target_callback_evaluations": 144,
+      "cost": {
+        "target_calls_ms": 54.0,
+        "draft_proposals_ms": 50.400000000000006,
+        "target_rows_ms": 115.2,
+        "total_ms": 219.60000000000002,
+        "ms_per_committed_token": 9.15
+      },
+      "same_tokens_as_target_only": true,
+      "modeled_speedup_vs_target_only": 0.4153005464480874
+    }
+  ],
+  "modeled_residency_bytes": {
+    "baseline": {
+      "parameters": 8000000000,
+      "weight_element_bytes": 2,
+      "layers": 36,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "kv_element_bytes": 2,
+      "sequences": 4,
+      "committed_tokens_per_sequence": 4095,
+      "lookahead_tokens_per_sequence": 0,
+      "block_size": 16,
+      "pages_per_sequence": 256,
+      "allocated_tokens_per_sequence": 4096,
+      "rounding_slack_tokens_per_sequence": 1,
+      "kv_bytes_per_token": 147456,
+      "committed_kv_bytes": 2415329280,
+      "allocated_kv_bytes": 2415919104,
+      "weight_bytes": 16000000000,
+      "total_bytes": 18415919104
+    },
+    "paired": [
+      {
+        "draft_cap": 1,
+        "target": {
+          "parameters": 8000000000,
+          "weight_element_bytes": 2,
+          "layers": 36,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 1,
+          "block_size": 16,
+          "pages_per_sequence": 256,
+          "allocated_tokens_per_sequence": 4096,
+          "rounding_slack_tokens_per_sequence": 0,
+          "kv_bytes_per_token": 147456,
+          "committed_kv_bytes": 2415329280,
+          "allocated_kv_bytes": 2415919104,
+          "weight_bytes": 16000000000,
+          "total_bytes": 18415919104
+        },
+        "draft": {
+          "parameters": 600000000,
+          "weight_element_bytes": 2,
+          "layers": 28,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 1,
+          "block_size": 16,
+          "pages_per_sequence": 256,
+          "allocated_tokens_per_sequence": 4096,
+          "rounding_slack_tokens_per_sequence": 0,
+          "kv_bytes_per_token": 114688,
+          "committed_kv_bytes": 1878589440,
+          "allocated_kv_bytes": 1879048192,
+          "weight_bytes": 1200000000,
+          "total_bytes": 3079048192
+        },
+        "total_bytes": 21494967296,
+        "incremental_bytes": 3079048192
+      },
+      {
+        "draft_cap": 2,
+        "target": {
+          "parameters": 8000000000,
+          "weight_element_bytes": 2,
+          "layers": 36,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 2,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 15,
+          "kv_bytes_per_token": 147456,
+          "committed_kv_bytes": 2415329280,
+          "allocated_kv_bytes": 2425356288,
+          "weight_bytes": 16000000000,
+          "total_bytes": 18425356288
+        },
+        "draft": {
+          "parameters": 600000000,
+          "weight_element_bytes": 2,
+          "layers": 28,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 2,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 15,
+          "kv_bytes_per_token": 114688,
+          "committed_kv_bytes": 1878589440,
+          "allocated_kv_bytes": 1886388224,
+          "weight_bytes": 1200000000,
+          "total_bytes": 3086388224
+        },
+        "total_bytes": 21511744512,
+        "incremental_bytes": 3095825408
+      },
+      {
+        "draft_cap": 4,
+        "target": {
+          "parameters": 8000000000,
+          "weight_element_bytes": 2,
+          "layers": 36,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 4,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 13,
+          "kv_bytes_per_token": 147456,
+          "committed_kv_bytes": 2415329280,
+          "allocated_kv_bytes": 2425356288,
+          "weight_bytes": 16000000000,
+          "total_bytes": 18425356288
+        },
+        "draft": {
+          "parameters": 600000000,
+          "weight_element_bytes": 2,
+          "layers": 28,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 4,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 13,
+          "kv_bytes_per_token": 114688,
+          "committed_kv_bytes": 1878589440,
+          "allocated_kv_bytes": 1886388224,
+          "weight_bytes": 1200000000,
+          "total_bytes": 3086388224
+        },
+        "total_bytes": 21511744512,
+        "incremental_bytes": 3095825408
+      },
+      {
+        "draft_cap": 8,
+        "target": {
+          "parameters": 8000000000,
+          "weight_element_bytes": 2,
+          "layers": 36,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 8,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 9,
+          "kv_bytes_per_token": 147456,
+          "committed_kv_bytes": 2415329280,
+          "allocated_kv_bytes": 2425356288,
+          "weight_bytes": 16000000000,
+          "total_bytes": 18425356288
+        },
+        "draft": {
+          "parameters": 600000000,
+          "weight_element_bytes": 2,
+          "layers": 28,
+          "kv_heads": 8,
+          "head_dim": 128,
+          "kv_element_bytes": 2,
+          "sequences": 4,
+          "committed_tokens_per_sequence": 4095,
+          "lookahead_tokens_per_sequence": 8,
+          "block_size": 16,
+          "pages_per_sequence": 257,
+          "allocated_tokens_per_sequence": 4112,
+          "rounding_slack_tokens_per_sequence": 9,
+          "kv_bytes_per_token": 114688,
+          "committed_kv_bytes": 1878589440,
+          "allocated_kv_bytes": 1886388224,
+          "weight_bytes": 1200000000,
+          "total_bytes": 3086388224
+        },
+        "total_bytes": 21511744512,
+        "incremental_bytes": 3095825408
+      }
+    ]
+  },
+  "verification": {
+    "all_greedy_runs_match_target_only": true,
+    "round_work_balances": true,
+    "target_callbacks_match_scored_rows": true,
+    "passed": true
+  }
+}

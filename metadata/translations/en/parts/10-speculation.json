@@ -14,7 +14,7 @@
     },
     "10.3": {
       "title": "Separate draft models",
-      "topics": "Draft models, vocabulary alignment, draft TP, memory budgets, and speculative token counts"
+      "topics": "Token ID alignment, separate model weights and KV, draft TP, acceptance by position, and the latency and memory trade-offs of K"
     },
     "10.4": {
       "title": "EAGLE and EAGLE3",

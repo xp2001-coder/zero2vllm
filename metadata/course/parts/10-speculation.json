@@ -35,12 +35,12 @@
     {
       "id": "10.3",
       "title": "独立 Draft Model",
-      "topics": "草稿模型、词表对齐、draft TP、显存预算、投机 token 数",
-      "exercise": "扫描草稿长度并记录接受率与端到端收益",
-      "hardware": "GPU",
-      "status": "planned",
+      "topics": "token ID 对齐、独立权重与 KV、draft TP、逐位置接受、K 的时延与容量折中",
+      "exercise": "复算 K=1/2/4/8 的 Greedy 对照，核对 vLLM v0.34.0 调用链与单卡实验",
+      "hardware": "CPU 对照已验证；A100/C500 设备命令待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/03-separate-draft-models/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.4",
