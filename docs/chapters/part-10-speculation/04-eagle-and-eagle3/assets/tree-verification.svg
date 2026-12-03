@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 367" role="img" aria-labelledby="title desc">
+  <title id="title">草稿树与祖先掩码</title>
+  <desc id="desc">共享前缀 H 下有 A 和 B，A 有 C 和 D，B 有 E；E 的查询只读 H、B 和 E。目标接受 B、E，目标最后给出 F。</desc>
+  <rect x="1" y="1" width="1038" height="365" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <text x="32" y="39" font-size="24" font-weight="700">候选树验证</text>
+    <text x="1008" y="38" text-anchor="end" font-size="15" fill="#475569">同层共用位置号 · 每条路径独立计算</text>
+    <rect x="28" y="61" width="468" height="278" rx="13" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="510" y="61" width="502" height="278" rx="13" fill="#fff" stroke="#cbd5e1"/>
+    <text x="48" y="87" font-size="16" font-weight="700">目标选中的路径</text>
+    <text x="533" y="87" font-size="16" font-weight="700">Attention 可见性 · 已省略共享前缀 H</text>
+    <g fill="none" stroke="#94a3b8" stroke-width="2">
+      <path d="M 253 141 L 152 158 M 144 192 L 91 230 M 144 192 L 202 230"/>
+    </g>
+    <g fill="none" stroke="#059669" stroke-width="3">
+      <path d="M 254 141 L 366 158 M 369 193 L 369 230"/>
+    </g>
+    <rect x="191" y="102" width="125" height="38" rx="8" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text x="254" y="127" text-anchor="middle" font-size="16" font-weight="700">共享前缀 H</text>
+    <g fill="#f1f5f9" stroke="#94a3b8">
+      <rect x="112" y="157" width="64" height="36" rx="8"/>
+      <rect x="58" y="229" width="64" height="36" rx="8"/>
+      <rect x="170" y="229" width="64" height="36" rx="8"/>
+    </g>
+    <g fill="#dcfce7" stroke="#34d399">
+      <rect x="337" y="157" width="64" height="36" rx="8"/>
+      <rect x="337" y="229" width="64" height="36" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700">
+      <text x="144" y="181">A</text><text x="369" y="181" fill="#166534">B</text>
+      <text x="90" y="253">C</text><text x="202" y="253">D</text><text x="369" y="253" fill="#166534">E</text>
+    </g>
+    <text x="48" y="303" font-size="15" font-weight="600" fill="#166534">接受 B、E</text>
+    <text x="163" y="303" font-size="15" fill="#334155">E 对应输出行给出 bonus F</text>
+    <g text-anchor="middle" font-size="15" fill="#475569" font-weight="600">
+      <text x="656" y="118">A</text><text x="708" y="118">B</text><text x="760" y="118">C</text><text x="812" y="118">D</text><text x="864" y="118">E</text>
+      <text x="605" y="147">A</text><text x="605" y="179">B</text><text x="605" y="211">C</text><text x="605" y="243">D</text><text x="605" y="275">E</text>
+    </g>
+    <rect x="630" y="127" width="260" height="160" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <path d="M 682 127 v 160 m 52 -160 v 160 m 52 -160 v 160 m 52 -160 v 160 M 630 159 h 260 m -260 32 h 260 m -260 32 h 260 m -260 32 h 260" stroke="#cbd5e1" fill="none"/>
+    <g fill="#bae6fd">
+      <rect x="631" y="128" width="50" height="30"/>
+      <rect x="683" y="160" width="50" height="30"/>
+      <rect x="631" y="192" width="50" height="30"/><rect x="735" y="192" width="50" height="30"/>
+      <rect x="631" y="224" width="50" height="30"/><rect x="787" y="224" width="50" height="30"/>
+    </g>
+    <g fill="#86efac">
+      <rect x="683" y="256" width="50" height="30"/><rect x="839" y="256" width="50" height="30"/>
+    </g>
+    <g text-anchor="middle" font-size="15" fill="#0c4a6e" font-weight="700">
+      <text x="656" y="149">1</text><text x="708" y="181">1</text>
+      <text x="656" y="213">1</text><text x="760" y="213">1</text>
+      <text x="656" y="245">1</text><text x="812" y="245">1</text>
+      <text x="708" y="277" fill="#14532d">1</text><text x="864" y="277" fill="#14532d">1</text>
+    </g>
+    <text x="533" y="312" font-size="15" fill="#334155">行是查询，列是键。E 读取 H、B、E。</text>
+  </g>
+</svg>

@@ -68,6 +68,8 @@
 
 10.3 用 `python -m unittest tests.reference.test_draft_budget -v` 核对独立草稿的 Greedy 对齐、计数、成本反转与按页显存账本。
 
+10.4 用 `python -m unittest tests.reference.test_eagle_tree -v` 核对祖先可见性、树分支上的 Greedy 验证和停止边界。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 443" role="img" aria-labelledby="title desc">
+  <title id="title">EAGLE 和 EAGLE3 的特征与草稿路径</title>
+  <desc id="desc">EAGLE 使用目标末端特征与移位后的 token embedding，预测目标下一位置的特征。EAGLE3 融合低中高层特征，训练时展开草稿向量的反馈路径。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="feedback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="441" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <text x="32" y="39" font-size="24" font-weight="700">特征如何进入下一步草稿</text>
+    <text x="1008" y="38" text-anchor="end" font-size="15" fill="#475569">约定 i 表示目标已处理的位置</text>
+    <rect x="28" y="61" width="984" height="145" rx="13" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="28" y="218" width="984" height="198" rx="13" fill="#fff" stroke="#cbd5e1"/>
+    <text x="48" y="88" font-size="17" font-weight="700" fill="#4c1d95">EAGLE · 预测目标特征</text>
+    <text x="48" y="246" font-size="17" font-weight="700" fill="#075985">EAGLE3 · 融合采集点，训练多步草稿</text>
+    <g fill="#ede9fe" stroke="#c4b5fd">
+      <rect x="48" y="111" width="208" height="54" rx="9"/>
+      <rect x="48" y="270" width="208" height="54" rx="9"/>
+    </g>
+    <g fill="#fef3c7" stroke="#fbbf24">
+      <rect x="302" y="111" width="236" height="54" rx="9"/>
+      <rect x="302" y="270" width="236" height="54" rx="9"/>
+    </g>
+    <g fill="#e0f2fe" stroke="#38bdf8">
+      <rect x="584" y="111" width="178" height="54" rx="9"/>
+      <rect x="584" y="270" width="178" height="54" rx="9"/>
+    </g>
+    <g fill="#dcfce7" stroke="#4ade80">
+      <rect x="808" y="111" width="184" height="54" rx="9"/>
+      <rect x="808" y="270" width="184" height="54" rx="9"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="600">
+      <text x="152" y="144">LM head 前特征 hᵢ</text>
+      <text x="420" y="144">加入已选 token tᵢ₊₁ 的嵌入</text>
+      <text x="673" y="144">预测特征 ĥᵢ₊₁</text>
+      <text x="900" y="144">LM head → 候选 tᵢ₊₂</text>
+      <text x="152" y="303">低、中、高层 → 融合 gᵢ</text>
+      <text x="420" y="303">加入已选 token tᵢ₊₁ 的嵌入</text>
+      <text x="673" y="303">草稿向量 aᵢ₊₁</text>
+      <text x="900" y="303">LM head → 候选 tᵢ₊₂</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M 256 138 H 295"/><path d="M 538 138 H 577"/><path d="M 762 138 H 801"/>
+      <path d="M 256 297 H 295"/><path d="M 538 297 H 577"/><path d="M 762 297 H 801"/>
+    </g>
+    <text x="48" y="189" font-size="15" fill="#475569">训练同时约束目标特征与 token 分布</text>
+    <path d="M 673 325 V 353 H 421 V 331" fill="none" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#feedback)"/>
+    <text x="48" y="393" font-size="15" fill="#334155">下一步输入改用草稿自产生的 aᵢ₊₁，并加入新候选的嵌入。训练时也展开这条路径。</text>
+  </g>
+</svg>

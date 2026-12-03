@@ -228,7 +228,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 10.1 | [Draft、Verify 与拒绝采样](part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪 | CPU 实验已验证；GPU runner 为固定源码阅读 | ✅ |
 | 10.2 | [N-gram 与 Suffix](part-10-speculation/02-n-gram-and-suffix-methods/README.md) | 复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码 | CPU 对照已验证；A100/C500 设备命令待实测 | 🧩 |
 | 10.3 | [独立 Draft Model](part-10-speculation/03-separate-draft-models/README.md) | 复算 K=1/2/4/8 的 Greedy 对照，核对 vLLM v0.34.0 调用链与单卡实验 | CPU 对照已验证；A100/C500 设备命令待实测 | 🧩 |
-| 10.4 | [EAGLE 与 EAGLE3](part-10-speculation/04-eagle-and-eagle3/README.md) | 画出特征/草稿/验证调用关系并核对 checkpoint | GPU/专项 | 📋 |
+| 10.4 | [EAGLE 与 EAGLE3](part-10-speculation/04-eagle-and-eagle3/README.md) | 复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射 | CPU 树对照已验证；A100/C500 待实测 | 🧩 |
 | 10.5 | [MTP 与模型原生多 token 预测](part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | 验证预测模块适配并观察逐位置接受率 | GPU/专项 | 📋 |
 | 10.6 | [其他草稿与并行提案](part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 区分文档方案、注册项与所选 runner 的可运行实现 | GPU/专项 | 📋 |
 | 10.7 | [动态推测与自适应验证](part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 改变 QPS 并检查草稿长度、验证量与尾延迟 | GPU/专项 | 📋 |

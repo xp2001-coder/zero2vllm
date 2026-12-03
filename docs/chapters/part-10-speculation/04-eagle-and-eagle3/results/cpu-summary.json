@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "scope": "Deterministic CPU oracle for causal ancestry and greedy commitment. Scoring rows count contexts. No EAGLE weights or device timing.",
+  "symbol_by_token_id": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "P",
+    "Q"
+  ],
+  "prefix_ids": [
+    6,
+    7
+  ],
+  "output_budget": 3,
+  "target_only": {
+    "output_ids": [
+      1,
+      4,
+      5
+    ],
+    "target_rounds": 3,
+    "target_score_rows": 3
+  },
+  "linear_one_round": {
+    "target_score_rows": 3,
+    "target_contexts": [
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        7,
+        0
+      ],
+      [
+        6,
+        7,
+        0,
+        2
+      ]
+    ],
+    "trace": {
+      "draft_token_ids": [
+        0,
+        2
+      ],
+      "new_token_ids": [
+        1
+      ],
+      "accepted_draft_tokens": 0,
+      "unchecked_draft_tokens": 1,
+      "rejected_position": 0,
+      "fallback_token_id": 1,
+      "bonus_token_id": null,
+      "finish_reason": null,
+      "steps": [
+        {
+          "position": 0,
+          "draft_id": 0,
+          "p": 0.0,
+          "q": 1.0,
+          "accept_probability": 0.0,
+          "u": 0.4211249061401,
+          "accepted": false,
+          "residual_probabilities": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_id": 1
+        }
+      ]
+    }
+  },
+  "tree_one_round": {
+    "nodes": [
+      {
+        "token_id": 0,
+        "parent": null
+      },
+      {
+        "token_id": 1,
+        "parent": null
+      },
+      {
+        "token_id": 2,
+        "parent": 0
+      },
+      {
+        "token_id": 3,
+        "parent": 0
+      },
+      {
+        "token_id": 4,
+        "parent": 1
+      }
+    ],
+    "layout": {
+      "paths": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "position_ids": [
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "attention_mask": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      ]
+    },
+    "trace": {
+      "output_ids": [
+        1,
+        4,
+        5
+      ],
+      "accepted_rows": [
+        1,
+        4
+      ],
+      "target_contexts": [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          0
+        ],
+        [
+          6,
+          7,
+          1
+        ],
+        [
+          6,
+          7,
+          0,
+          2
+        ],
+        [
+          6,
+          7,
+          0,
+          3
+        ],
+        [
+          6,
+          7,
+          1,
+          4
+        ]
+      ],
+      "target_choices": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        5
+      ],
+      "target_score_rows": 6,
+      "extra_kind": "bonus",
+      "extra_token_id": 5,
+      "finish_reason": "length"
+    }
+  },
+  "ordinary_causal_counterexample": {
+    "row": 4,
+    "tree_context_ids": [
+      6,
+      7,
+      1,
+      4
+    ],
+    "tree_next_id": 5,
+    "ordinary_causal_context_ids": [
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ordinary_causal_next_id": 2
+  },
+  "boundaries": {
+    "accepted_eos": {
+      "output_ids": [
+        1,
+        4
+      ],
+      "accepted_rows": [
+        1,
+        4
+      ],
+      "target_contexts": [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          0
+        ],
+        [
+          6,
+          7,
+          1
+        ],
+        [
+          6,
+          7,
+          0,
+          2
+        ],
+        [
+          6,
+          7,
+          0,
+          3
+        ],
+        [
+          6,
+          7,
+          1,
+          4
+        ]
+      ],
+      "target_choices": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        5
+      ],
+      "target_score_rows": 6,
+      "extra_kind": null,
+      "extra_token_id": null,
+      "finish_reason": "eos"
+    },
+    "remaining_budget_one": {
+      "output_ids": [
+        1
+      ],
+      "accepted_rows": [
+        1
+      ],
+      "target_contexts": [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          0
+        ],
+        [
+          6,
+          7,
+          1
+        ],
+        [
+          6,
+          7,
+          0,
+          2
+        ],
+        [
+          6,
+          7,
+          0,
+          3
+        ],
+        [
+          6,
+          7,
+          1,
+          4
+        ]
+      ],
+      "target_choices": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        5
+      ],
+      "target_score_rows": 6,
+      "extra_kind": null,
+      "extra_token_id": null,
+      "finish_reason": "length"
+    }
+  },
+  "checks": {
+    "linear_commits_correct_prefix": true,
+    "tree_matches_target_only": true,
+    "ordinary_causal_mask_changes_leaf_result": true,
+    "eos_stops_before_bonus": true,
+    "budget_stops_before_next_acceptance": true
+  },
+  "passed": true
+}

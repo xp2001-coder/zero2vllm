@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 10.4 EAGLE 与 EAGLE3，包含移位特征、多层融合与训练时展开、树掩码 CPU 对照、固定 vLLM 链式草稿源码和单卡复现。 [10.4 正文](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md)
+
 - 新增 10.3 独立 Draft Model，包括 token ID 对齐、两套权重与 KV 的预算、按位置统计接受并扫描 K、vLLM 运行链路和单卡实验手册。 [10.3 正文](docs/chapters/part-10-speculation/03-separate-draft-models/README.md)
 - 新增 10.2 N-gram 与 Suffix，包含最近后缀匹配、频次版限深、重复与开放续写的 CPU 对照、固定 vLLM GPU 查找与单卡探针。 [10.2 正文](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md)
 

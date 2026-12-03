@@ -223,7 +223,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 3/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 4/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
@@ -414,7 +414,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 10.1 [Draft、Verify 与拒绝采样](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 因果验证的 K+1 行、p/q 接受率、正残差、首次拒绝、bonus、停止边界与分布保持 | ✅ 已发布 |
 | 10.2 [N-gram 与 Suffix](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | prompt lookup、最长和最近匹配、Suffix 分支频次、自适应深度、ngram/ngram_gpu 与 GPU corpus | ✅ 已发布 |
 | 10.3 [独立 Draft Model](docs/chapters/part-10-speculation/03-separate-draft-models/README.md) | token ID 对齐、独立权重与 KV、draft TP、逐位置接受、K 的时延与容量折中 | ✅ 已发布 |
-| 10.4 [EAGLE 与 EAGLE3](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | 特征预测、draft tree/验证、hidden state extraction、模型配套 | 📋 |
+| 10.4 [EAGLE 与 EAGLE3](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | 移位 token 与目标特征、多层融合、training-time test、树掩码、vLLM 链式草稿及 checkpoint 配对 | ✅ 已发布 |
 | 10.5 [MTP 与模型原生多 token 预测](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | MTP 模块、权重、共享状态、多模型家族、混合模型回滚 | 📋 |
 | 10.6 [其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | MLP speculator、Medusa、PARD、DFlash/DSpark、speculators、custom proposer | 📋 |
 | 10.7 [动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | Dynamic Speculative Decoding、负载感知、置信度、Adaptive Verification | 📋 |

@@ -10,6 +10,8 @@
 
 10.3 以 Qwen3-8B 和 Qwen3-0.6B 为例，介绍独立草稿、词表对齐、显存账本及 K 的成本折中。已验证 CPU 对照，A100 和 C500 的实验步骤已给出。 [10.3 正文](03-separate-draft-models/README.md) · [单卡实验](03-separate-draft-models/gpu-lab.md)
 
+10.4 从 EAGLE 的移位特征讲到 EAGLE3 的多层融合和 training-time test。用 CPU 复算树验证，用固定 vLLM 源码核对实际执行的候选链。 [10.4 正文](04-eagle-and-eagle3/README.md) · [单卡实验](04-eagle-and-eagle3/gpu-lab.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -19,7 +21,7 @@
 | 10.1 | [Draft、Verify 与拒绝采样](01-drafting-verification-and-rejection-sampling/README.md) | 三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪 | ✅ | 完整课程 |
 | 10.2 | [N-gram 与 Suffix](02-n-gram-and-suffix-methods/README.md) | 复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码 | 🧩 | 完整课程 |
 | 10.3 | [独立 Draft Model](03-separate-draft-models/README.md) | 复算 K=1/2/4/8 的 Greedy 对照，核对 vLLM v0.34.0 调用链与单卡实验 | 🧩 | 完整课程 |
-| 10.4 | [EAGLE 与 EAGLE3](04-eagle-and-eagle3/README.md) | 画出特征/草稿/验证调用关系并核对 checkpoint | 📋 | 教学骨架 |
+| 10.4 | [EAGLE 与 EAGLE3](04-eagle-and-eagle3/README.md) | 复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射 | 🧩 | 完整课程 |
 | 10.5 | [MTP 与模型原生多 token 预测](05-mtp-and-native-multi-token-prediction/README.md) | 验证预测模块适配并观察逐位置接受率 | 📋 | 教学骨架 |
 | 10.6 | [其他草稿与并行提案](06-other-draft-methods-and-parallel-proposals/README.md) | 区分文档方案、注册项与所选 runner 的可运行实现 | 📋 | 教学骨架 |
 | 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 改变 QPS 并检查草稿长度、验证量与尾延迟 | 📋 | 教学骨架 |

@@ -18,7 +18,7 @@
     },
     "10.4": {
       "title": "EAGLE and EAGLE3",
-      "topics": "Feature prediction, draft trees/verification, hidden-state extraction, and compatible models"
+      "topics": "Shifted token embeddings, multi-layer features, training-time test, tree masks, vLLM chain drafting, and checkpoint pairing"
     },
     "10.5": {
       "title": "MTP and native multi-token prediction",

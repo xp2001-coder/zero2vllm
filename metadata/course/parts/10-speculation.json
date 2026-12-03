@@ -45,12 +45,12 @@
     {
       "id": "10.4",
       "title": "EAGLE 与 EAGLE3",
-      "topics": "特征预测、draft tree/验证、hidden state extraction、模型配套",
-      "exercise": "画出特征/草稿/验证调用关系并核对 checkpoint",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "topics": "移位 token 与目标特征、多层融合、training-time test、树掩码、vLLM 链式草稿及 checkpoint 配对",
+      "exercise": "复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射",
+      "hardware": "CPU 树对照已验证；A100/C500 待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.5",
