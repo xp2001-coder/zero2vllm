@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 495" role="img" aria-labelledby="title desc">
+  <title id="title">拒绝第二个候选后，哪一行状态可以继续用</title>
+  <desc id="desc">三行主干依次读入 2、0、0，状态变为 4、3、1。应从第一号行的状态 3 继续，读入纠正 token 4 后选出 1。如果从第二号行的状态 1 继续，就会选出 2。</desc>
+  <defs>
+    <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#64748b" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#087865" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#b5422d" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="493" rx="16" fill="white" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif" fill="#172b43">
+    <text x="30" y="42" font-size="22" font-weight="700">首轮验证</text>
+    <text x="1006" y="42" font-size="17" text-anchor="end" fill="#465c75">锚点 2　·　草稿 [0, 0]　·　新提交 [0, 4]</text>
+    <rect x="198" y="64" width="248" height="209" rx="10" fill="#f0f8ff" stroke="#bad7ee"/>
+    <rect x="473" y="64" width="248" height="209" rx="10" fill="#e7f8f2" stroke="#138369" stroke-width="2"/>
+    <rect x="748" y="64" width="260" height="209" rx="10" fill="#fff4f0" stroke="#d18370" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <g text-anchor="middle" font-weight="600" font-size="18">
+      <text x="322" y="94" fill="#075985">第 0 行</text>
+      <text x="597" y="94" fill="#056953">第 1 行 · 保留到这里</text>
+      <text x="878" y="94" fill="#a13726">第 2 行 · 丢弃</text>
+    </g>
+    <g font-size="17" fill="#475569">
+      <text x="32" y="136">主干输入</text>
+      <text x="32" y="179">读入后的状态</text>
+      <text x="32" y="222">下一项预测</text>
+      <text x="32" y="256">验证决定</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="322" y="136">锚点 2</text><text x="597" y="136">第一个 0</text><text x="878" y="136">第二个 0</text>
+      <text x="322" y="256" fill="#075985">接受第一个 0</text>
+      <text x="597" y="256" fill="#056953">拒绝第二个 0，改为 4</text>
+      <text x="878" y="256" fill="#a13726">前缀已错，忽略预测</text>
+    </g>
+    <g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#flow)">
+      <path d="M349 173H565"/>
+      <path d="M624 173H846" stroke-dasharray="6 4"/>
+    </g>
+    <circle cx="322" cy="173" r="21" fill="#176f9a"/>
+    <circle cx="597" cy="173" r="21" fill="#087865"/>
+    <circle cx="878" cy="173" r="21" fill="#b5422d"/>
+    <g text-anchor="middle" font-weight="700" font-size="22">
+      <g fill="#fff">
+        <text x="322" y="181">4</text><text x="597" y="181">3</text><text x="878" y="181">1</text>
+      </g>
+      <text x="322" y="226">0</text><text x="597" y="226">4</text><text x="878" y="226" fill="#934331">2</text>
+    </g>
+    <text x="30" y="327" font-size="22" font-weight="700">下一轮</text>
+    <text x="134" y="327" font-size="18" fill="#475569">同样读入纠正 token 4，首个预测在这里分叉</text>
+    <rect x="31" y="349" width="977" height="51" rx="8" fill="#e7f8f2"/>
+    <rect x="31" y="414" width="977" height="51" rx="8" fill="#fff4f0"/>
+    <g text-anchor="middle" font-size="18">
+      <g fill="#056953">
+        <text x="132" y="381" font-weight="700">恢复第 1 行</text><text x="299" y="381">状态 3</text>
+        <text x="558" y="381">T(3, 4) = 0</text><text x="861" y="381" font-weight="700">预测 1，与基线相同</text>
+      </g>
+      <g fill="#a13726">
+        <text x="132" y="446" font-weight="700">误用最后一行</text><text x="299" y="446">状态 1</text>
+        <text x="558" y="446">T(1, 4) = 1</text><text x="861" y="446" font-weight="700">预测 2，偏离基线</text>
+      </g>
+    </g>
+    <g fill="none" stroke-width="2">
+      <path stroke="#087865" marker-end="url(#good)" d="M358 375H466"/>
+      <path stroke="#087865" marker-end="url(#good)" d="M648 375H741"/>
+      <path stroke="#b5422d" marker-end="url(#bad)" stroke-dasharray="6 4" d="M358 440H466"/>
+      <path stroke="#b5422d" marker-end="url(#bad)" stroke-dasharray="6 4" d="M648 440H741"/>
+    </g>
+  </g>
+</svg>

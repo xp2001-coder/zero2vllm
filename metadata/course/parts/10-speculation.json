@@ -55,12 +55,12 @@
     {
       "id": "10.5",
       "title": "MTP 与模型原生多 token 预测",
-      "topics": "MTP 模块、权重、共享状态、多模型家族、混合模型回滚",
-      "exercise": "验证预测模块适配并观察逐位置接受率",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "topics": "DeepSeek-V3 的移位监督与共享权重、Qwen3.5 的模块复用、逐位置接受率与混合模型状态回滚",
+      "exercise": "手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引",
+      "hardware": "CPU 对照已验证，A100/C500 待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.6",

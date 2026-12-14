@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 [10.5 MTP 与模型原生多 token 预测](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md)。用 DeepSeek-V3 与 Qwen3.5 对照训练目标、权重和草稿执行，提供三轮 CPU 验证、状态回滚反例和单卡实验步骤。
+
 - 新增 10.4 EAGLE 与 EAGLE3，包含移位特征、多层融合与训练时展开、树掩码 CPU 对照、固定 vLLM 链式草稿源码和单卡复现。 [10.4 正文](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md)
 
 - 新增 10.3 独立 Draft Model，包括 token ID 对齐、两套权重与 KV 的预算、按位置统计接受并扫描 K、vLLM 运行链路和单卡实验手册。 [10.3 正文](docs/chapters/part-10-speculation/03-separate-draft-models/README.md)

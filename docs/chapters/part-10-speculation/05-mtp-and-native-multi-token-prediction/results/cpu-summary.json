@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "scope": "Toy greedy MTP with one reused transition and a scalar state. No model weights, KV tensors or hardware measurements.",
+  "config": {
+    "prompt_ids": [
+      1
+    ],
+    "vocab_size": 5,
+    "k": 2,
+    "rounds": 3
+  },
+  "target_only_ids": [
+    2,
+    0,
+    4,
+    1,
+    2,
+    0,
+    4
+  ],
+  "mtp_ids": [
+    2,
+    0,
+    4,
+    1,
+    2,
+    0,
+    4
+  ],
+  "rounds": [
+    {
+      "draft_steps": [
+        {
+          "input_state": 1,
+          "input_id": 2,
+          "draft_state": 4,
+          "draft_id": 0
+        },
+        {
+          "input_state": 4,
+          "input_id": 0,
+          "draft_state": 4,
+          "draft_id": 0
+        }
+      ],
+      "target_inputs": [
+        2,
+        0,
+        0
+      ],
+      "target_states": [
+        4,
+        3,
+        1
+      ],
+      "target_choices": [
+        0,
+        4,
+        2
+      ],
+      "kept_inputs": [
+        2,
+        0
+      ],
+      "next_state": 3,
+      "next_anchor": 4,
+      "accepted": 1,
+      "committed_ids": [
+        0,
+        4
+      ],
+      "last_token_kind": "correction",
+      "processed_ids": [
+        1,
+        2,
+        0
+      ],
+      "matches_replay": true
+    },
+    {
+      "draft_steps": [
+        {
+          "input_state": 3,
+          "input_id": 4,
+          "draft_state": 0,
+          "draft_id": 1
+        },
+        {
+          "input_state": 0,
+          "input_id": 1,
+          "draft_state": 1,
+          "draft_id": 2
+        }
+      ],
+      "target_inputs": [
+        4,
+        1,
+        2
+      ],
+      "target_states": [
+        0,
+        1,
+        4
+      ],
+      "target_choices": [
+        1,
+        2,
+        0
+      ],
+      "kept_inputs": [
+        4,
+        1,
+        2
+      ],
+      "next_state": 4,
+      "next_anchor": 0,
+      "accepted": 2,
+      "committed_ids": [
+        1,
+        2,
+        0
+      ],
+      "last_token_kind": "bonus",
+      "processed_ids": [
+        1,
+        2,
+        0,
+        4,
+        1,
+        2
+      ],
+      "matches_replay": true
+    },
+    {
+      "draft_steps": [
+        {
+          "input_state": 4,
+          "input_id": 0,
+          "draft_state": 4,
+          "draft_id": 0
+        },
+        {
+          "input_state": 4,
+          "input_id": 0,
+          "draft_state": 4,
+          "draft_id": 0
+        }
+      ],
+      "target_inputs": [
+        0,
+        0,
+        0
+      ],
+      "target_states": [
+        3,
+        1,
+        2
+      ],
+      "target_choices": [
+        4,
+        2,
+        3
+      ],
+      "kept_inputs": [
+        0
+      ],
+      "next_state": 3,
+      "next_anchor": 4,
+      "accepted": 0,
+      "committed_ids": [
+        4
+      ],
+      "last_token_kind": "correction",
+      "processed_ids": [
+        1,
+        2,
+        0,
+        4,
+        1,
+        2,
+        0
+      ],
+      "matches_replay": true
+    }
+  ],
+  "positions": [
+    {
+      "position": 1,
+      "proposed": 3,
+      "reached": 3,
+      "accepted": 2,
+      "accepted_per_proposed": 0.6666666666666666,
+      "accepted_per_reached": 0.6666666666666666
+    },
+    {
+      "position": 2,
+      "proposed": 3,
+      "reached": 2,
+      "accepted": 1,
+      "accepted_per_proposed": 0.3333333333333333,
+      "accepted_per_reached": 0.5
+    }
+  ],
+  "counterexamples": {
+    "wrong_shift": {
+      "correct_first_id": 0,
+      "with_last_prompt_id": 4
+    },
+    "wrong_tail": {
+      "pending_correction": 4,
+      "restored_state": 3,
+      "unrestored_state": 1,
+      "next_id_after_restore": 1,
+      "next_id_without_restore": 2
+    }
+  },
+  "checks": {
+    "same_ids_as_target_only": true,
+    "states_and_visible_inputs_match_replay": true,
+    "covers_partial_full_and_zero_acceptance": true,
+    "unreached_second_draft_excluded": true,
+    "wrong_shift_changes_first_draft": true,
+    "wrong_tail_changes_next_choice": true
+  },
+  "passed": true
+}

@@ -1,56 +1,138 @@
 # 10.5 MTP 与模型原生多 token 预测
 
-[本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 10.4](../04-eagle-and-eagle3/README.md) · [下一节 10.6](../06-other-draft-methods-and-parallel-proposals/README.md)
+[本篇目录](../README.md) · [上一节 10.4](../04-eagle-and-eagle3/README.md) · [下一节 10.6](../06-other-draft-methods-and-parallel-proposals/README.md)
 
-> 📋 教学骨架；正文与实验待编写。目录存在不表示内容已经完成。
+打开 Qwen3.5-0.8B 的权重索引，能找到 `mtp.layers.0`，找不到 `mtp.layers.1`。如果把 vLLM 的 `num_speculative_tokens` 设为 2，第二个候选从哪儿来？再往前追一步，第一个候选又是从哪个 token 开始算的？
 
-## 学习目标
+先在纸上写下「我在北京读书」。假设每个字恰好是一个 token，目标模型已经读到「在」，刚选出「北」。**这时 MTP 第一个要猜的是「京」。** 同一个模块可以拿着它刚猜的「京」和自己算出的特征再猜「读」。目标模型会检查这两个候选，检查到哪一步，决定了下一轮可以沿用哪一段计算结果。
 
-MTP 模块、权重、共享状态、多模型家族、混合模型回滚。
+| 想解决的问题 | 从这里开始 |
+| --- | --- |
+| 为什么训练时能看到「北」？推理时谁提供它？ | 下文第 1、2 节 · [手算题](exercises.md) |
+| 只有一层权重，第二步如何执行？ | [vLLM v0.34.0 源码导读](source-walk.md) · [权重预检与单卡实验](gpu-lab.md) |
+| 为什么这轮的输出全对，下一轮却错了？ | [三轮 CPU 实验](lab.md) · [逐行结果](results/README.md) |
 
-## 前置知识与设备
+## 1. 把训练样本沿时间轴移动一格
 
-- 前置：Part 1、3、5、6。
-- 设备：GPU/专项。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+MTP 是 Multi-Token Prediction 的缩写。在常规的 next-token 训练中，主干读完位置 $i$，得到隐藏向量 $h_i$，通过输出头为整个词表打分，训练标签是 $t_{i+1}$。MTP 让同一个位置也参与更远处的预测。实现有好几种。[Gloeckle 等人的工作](https://arxiv.org/html/2404.19737v1#S2)给共享主干接了多个独立预测头。[DeepSeek-V3 技术报告 §2.2](https://arxiv.org/html/2412.19437v1#S2.SS2) 采用串行模块，每一层多给一个中间 token，让下一次预测能用上它。下面沿用后一种结构。
 
-## 正文安排
+把同一句话的三个相邻训练位置写出来。`h(我在)` 表示主干已经处理「我在」这个前缀得到的末位表示，包含前面「我」的信息。
 
-<!-- BEGIN lesson-plan -->
+| 主干已处理的前缀 | 主干的下一个字标签 | 第一层 MTP 的两个输入 | 第一层 MTP 的标签 |
+| --- | --- | --- | --- |
+| 我在 | 北 | `h(我在)` 和「北」的嵌入 | 京 |
+| 我在北 | 京 | `h(我在北)` 和「京」的嵌入 | 读 |
+| 我在北京 | 读 | `h(我在北京)` 和「读」的嵌入 | 书 |
 
-1. MTP 模块：补充概念、推导、例子及实现边界。
-2. 权重：补充概念、推导、例子及实现边界。
-3. 共享状态：补充概念、推导、例子及实现边界。
-4. 多模型家族：补充概念、推导、例子及实现边界。
-5. 混合模型回滚：补充概念、推导、例子及实现边界。
+拿第一行看，主干预测「北」时只能看到「我在」。等到 MTP 预测「京」，训练序列里的「北」就成了合法输入。这一做法叫 teacher forcing。主干仍要用因果掩码隔开未来位置，MTP 也只能访问当前深度允许的历史。把「京」作为第一行的 MTP 输入再用「京」算损失，就把答案送进了网络。
 
-<!-- END lesson-plan -->
+![训练时用样本中的北预测京，推理时目标选出的北和主干特征用于提议京，再把京和草稿特征交回同一模块。](assets/shift-and-reuse.svg)
 
-## 代码与实验
+把主干记作深度 0。深度 $k$ 读上个深度的 $h_i^{(k-1)}$ 和 $t_{i+k}$ 的嵌入，监督目标是 $t_{i+k+1}$。用 $D$ 表示额外训练的深度，把每个深度有效标签上的交叉熵记作 $\mathcal L_k$，可以把联合目标简记为
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+$$
+\mathcal L = \mathcal L_{\mathrm{next}} + \frac{\lambda}{D}\sum_{k=1}^D \mathcal L_k .
+$$
 
-## 练习与验收
+$\lambda$ 控制辅助目标的权重。实际构造标签时要排除缺失的未来位置和 padding。例如只给定这六个字，不追加 EOS，常规预测有 5 个有效标签，深度 1 只有 4 个。「读」后面只剩「书」，已经凑不齐两个未来 token。拼接训练样本时，若各条样本独立，标签也不能跨到下一句开头。
 
-<!-- BEGIN lesson-exercise -->
+DeepSeek-V3 训练时取 $D=1$。发布模型可以只跑主干，也可以启用额外模块来做推测解码。前者保留训练时学到的主干参数，后者还需要对应的 MTP 权重、可执行的草稿路径和目标验证。 [训练设置 §4.2](https://arxiv.org/html/2412.19437v1#S4.SS2) · [开源权重说明](https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md)
 
-目标产出：**验证预测模块适配并观察逐位置接受率**。
+## 2. 从两个向量走到一个候选
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+推理时没有标准答案。假设主干处理到了「在」，从它的分布中选出「北」。本节把这个**已经选定、还没作为输入经过主干**的 token 称作锚点。它可能来自首次 prefill，也可能来自上轮验证结束时的纠正或奖励 token。只有在下次主干前向处理「北」后，才会有「北」对应的目标 KV。MTP 此刻已经可以查「北」的词嵌入。
 
-<!-- END lesson-exercise -->
+以 DeepSeek-V3 在 vLLM 中的实现为例，取普通的非零位置。设有 $N$ 行待处理输入，隐藏宽度为 $d$。看最后一行时也要记得，注意力会读取历史。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+| 步骤 | 对应操作 | 形状 |
+| --- | --- | --- |
+| 查表 | 从词嵌入查出锚点「北」的向量 $e$，取出「在」位置的主干向量 $h$ | 各为 `[N, d]` |
+| 分别归一化 | `enorm(e)` 与 `hnorm(h)` 各用一组参数 | 各为 `[N, d]` |
+| 沿特征维拼接 | `cat([enorm(e), hnorm(h)], dim=-1)` | `[N, 2d]`，行数不变 |
+| 投影并处理历史 | `eh_proj` 将宽度压回 $d$，再经过 MTP 的 Transformer 块和残差连接 | `[N, d]` |
+| 得到候选 | 取出需要预测的行，经最终归一化和共享输出头得到词表分数 | 单行有 $V$ 个分数，选出候选「京」 |
 
-## 参考资料
+**一次很难从形状查出的错误。** [论文式 (21)](https://arxiv.org/html/2412.19437v1#S2.SS2) 先写隐藏向量再写嵌入，[这版 vLLM](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/model_executor/models/deepseek_mtp.py#L110-L141) 先拼嵌入再拼隐藏向量。两种记号都能表示同一个线性变换，前提是投影矩阵的列块也对应。假设归一化后 $e=(1,2)$、$h=(3,4)$，投影矩阵第一行为 $(10,0,1,0)$。
 
-- [Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/)
-- [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py)
-- [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/)
-- [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/)
-- [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/)
-- [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)
+- 按 `[e, h]` 送入，第一项是 $10\times1+3=13$。
+- 只交换输入成 `[h, e]`，第一项变成 $10\times3+1=31$。两次乘法的形状都合法。
+- 若必须采用 `[h, e]`，相应把第一行换成 $(1,0,10,0)$，结果回到 13。
+
+移植算子或转换权重时，可以先比较归一化输出和投影结果，再查 Attention。用最终生成文本验收这个错误很费力，因为目标验证可能把错误的草稿全纠正了。量化 checkpoint 还要按照实际分组轴核对列置换关联的 scale、零点与打包布局。 [9.7 权重格式](../../part-09-quantization/07-checkpoint-formats-and-quantized-weight-abi/README.md)
+
+## 3. 一层权重怎样走两步
+
+把三件事分开记录就能读懂启动日志。
+
+| 量 | 从哪里读 | 在本例中的值 |
+| --- | --- | --- |
+| 训练时额外预测几层 $D$ | 模型报告与训练配置 | DeepSeek-V3 为 1 |
+| checkpoint 带几个预测模块 | 配置、权重索引和实际加载结果 | 本节的 V3 和 Qwen3.5-0.8B 都各有 1 个 |
+| 一轮最多提几个候选 $K$ | 推理请求使用的引擎配置 `num_speculative_tokens` | 实验对比关闭、1 和 2 |
+
+在单模块自回归草稿路径上，`K=2` 时第二步再次使用同一组参数。举例说，第一步读主干特征和「北」，得到草稿特征 $g_1$，选出「京」。第二步读 $g_1$ 和「京」，猜「读」。这时还没做本轮目标验证，第二步拿不到主干读完「北」后的真实特征。**第二次调用复用了权重，输入特征和条件前缀都已经改变。** 如果第一步猜成了「方」，第二步就沿着「北方」继续，目标若在此处纠正为「京」，「北方」之后的候选也要一起放弃。 [vLLM 单模块执行与配置限制](source-walk.md)
+
+| 检查点 | 从磁盘上找什么 | 执行时核对什么 |
+| --- | --- | --- |
+| [DeepSeek-V3](https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md) | 主干层号 0 到 60，`num_nextn_predict_layers=1`，追加层号 61 | 共享主干的词嵌入和输出头，MTP 另有归一化、投影和 Transformer 块 |
+| [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/config.json) | `text_config.mtp_num_hidden_layers=1`，在[索引](https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/model.safetensors.index.json)中找 `mtp.fc.weight`、`mtp.layers.0.*` 和归一化参数 | 主干交替使用两类注意力，MTP 块使用 full attention，按平台核对实际实现 |
+| [DeepSeek-V4.1-Flash](../../../topics/model-architectures/deepseek-v41-flash/components.md) | 同样能看到 `mtp.*` 前缀 | 该版本 vLLM 识别的是 DSpark，显式选择经典 `mtp` 会被[配置校验](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/spec_decode/mtp/config.py#L80-L100)拒绝 |
+
+这里的「共享」要指明对象。V3 的 MTP 和主干使用相同的输入词嵌入，输出时也使用相同的输出头。输入表和输出头本身是否绑定由另一个字段 `tie_word_embeddings` 决定，[V3 配置](https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json)里这一项为 `false`。这些权重关系也不能推出两个不同注意力层可以共用同一份 KV。排查显存时，分别数参数、每条请求的持久状态和每轮验证的临时空间。
+
+## 4. 拒绝发生在第二个候选，保留哪一行
+
+把「北、京、读」换成整数，跑一遍[只依赖 Python 标准库的实验](lab.md)。在仓库根目录执行下面的命令。
+
+```bash
+python -m scripts.experiments.lesson1005
+```
+
+这里词表只有 5 个 ID。为了能手算，把目标读入 $x$ 后的递推状态简化为 $T(h,x)=(2h+x)\bmod 5$，从状态选下一个 token 用 $P(h)=(h+1)\bmod 5$。草稿只在旧状态是 4 时故意多加 1。这个整数例子保留了移位、复用和验证关系，真实的 RMSNorm、Attention 和投影都省略了。
+
+读完提示词 `[1]` 后，状态为 1，锚点为 2。MTP 连猜两个 `0`。目标在一次验证里处理 `[2, 0, 0]`，每一行提供下一个位置的打分。第 0 行选 `0`，第一个候选通过。第 1 行选 `4`，第二个候选被拒绝。第 2 行读到的已经是错的前缀。**两个候选的 ID 相同，只有第一个能留下。**
+
+![首轮验证的三行状态为 4、3、1。第二个 0 被拒绝，下一轮从状态 3 读入纠正 token 4，正确预测为 1。保留末行状态 1 会错误预测 2。](assets/rollback.svg)
+
+此时可以用三行 Python 把保留规则写清楚。这里假设单条请求、按顺序验证一条链，仍有生成预算，没有遇到停止条件。`r` 表示连续接受的草稿数，数组行号从 0 开始。
+
+```python
+kept_inputs = target_inputs[:r + 1]  # 旧锚点和通过的候选
+next_state = target_states[r]        # 吃完这些输入后的状态
+next_anchor = committed_ids[-1]      # 等待下轮处理的纠正或奖励 token
+```
+
+本轮新交给用户的输出是 `[0, 4]`，本轮主干的有效输入却是 `[2, 0]`。提交的 `4` 来自状态 3 上的输出头，它自己的目标状态还没算。把 `4` 再交给主干，正确结果是 $P(T(3,4))=1$。误用最后一行状态 1 时，结果是 $P(T(1,4))=2$。只检查本轮输出，两个版本都会通过。
+
+### 放到混合模型里，哪些状态要恢复
+
+以本节的 Qwen3.5 为例，24 个主干层里有 6 层 full attention 和 18 层 linear attention。两类层要从**同一个有效前缀**继续推理，但保存历史的方式不同。
+
+- **全注意力层**按位置保存 K、V。下一轮必须只允许查询读到有效前缀。被拒绝的槽位即使还在显存里，只要不再可见，就不会改变注意力结果。物理块何时回收另算。
+- **线性注意力层**会在读入 token 时更新递推状态，还可能更新短卷积历史。把可见长度减一无法自动撤销一次矩阵更新。实现可以保留各个候选位置的中间状态，按接受边界选回正确的槽，也可以从更早的有效状态重算。只恢复递推矩阵、遗漏卷积历史，一样可能在下一步出错。
+- **草稿侧**还要对齐自己的输入、注意力历史与下一步反馈。下一轮需要已验证路径上的目标特征和新锚点。如果把最后一次猜测的草稿特征直接带过来，错位会影响后续接受率。
+
+在[源码导读](source-walk.md)里跟着这组数字追一次。重点是找出引擎把哪一个计数传给状态更新代码，以及如何从逻辑位置找到对应的物理槽。CPU 实验里的整数 `3` 是**状态值**，不代表缓存槽号。
+
+## 5. 为什么第二个位置既是 1/3，又是 1/2
+
+三轮里每轮都提两个候选，依次接受 1、2、0 个。第三轮的第一个候选已经失败，第二个候选虽已被计算，却没有机会进入逐项比较。看[逐轮记录](results/cpu-summary.json)里的 `positions`，先读整数再算百分比。
+
+| 问题 | 分子 / 分母 | 结果 |
+| --- | --- | --- |
+| 每轮平均从第二位多得到几个 token？ | 第二位通过数 / 总轮数 | 1/3 |
+| 提出的第二位有多少得到采用？ | 第二位通过数 / 第二位提议数 | 1/3 |
+| 真正走到第二位比较时，能通过几次？ | 第二位通过数 / 第二位实际比较数 | 1/2 |
+| 两个位置合计，草稿利用率是多少？ | 全部通过数 / 全部提议数 | 3/6 |
+
+在 vLLM v0.34.0 中，[计数器](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/spec_decode/metrics.py#L41-L49)累计各位置的接受数，[日志](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/spec_decode/metrics.py#L107-L118)用 `num_drafts` 作逐位置分母。这里每轮都生成两位，所以前两行恰好相等。如果有一轮只生成第一位，第二位的提议次数就少于总轮数。只看汇总日志，很难区分「没提那么远」和「提了但前面先被拒绝」。[练习 5](exercises.md) 给了一组可以复算的变长数据。
+
+最后再算一笔成本。三轮共接受 3 个草稿，加上 3 个目标纠正或奖励 token，平均每轮新增 2 个 token。首次 prefill 的锚点单独计算。若相同负载下普通解码平均每 token 用 8 ms，MTP 每轮用 18 ms，摊下来是 9 ms/token。即使一次验证平均往前走两步，用户仍要多等。这里的毫秒数只用于算术练习。实际比较要把起草、目标验证、状态更新以及调度都计入墙钟时间。
+
+## 6. 从 CPU 走到单卡
+
+1. 在 [CPU 实验](lab.md) 把首轮 $K$ 从 2 改为 1。输出仍是 `[0, 4]`，解释为什么 `4` 的身份变了。
+2. 在[权重预检](gpu-lab.md)中只读取 Qwen3.5-0.8B 的配置和索引。先找模块数，再定位投影、归一化和注意力的权重键。
+3. 设备可用时，分别运行关闭推测、$K=1$ 和 $K=2$。固定输入 ID、输出预算、采样设置和运行环境。先逐项比较 Greedy 的 ID，再看接受数和耗时。随机采样需要另做[分布验证](../01-drafting-verification-and-rejection-sampling/README.md)。
+
+本节收录了 [CPU 结果](results/README.md)，A100 和 C500 的实机数据待补。下一节[其他草稿与并行提案](../06-other-draft-methods-and-parallel-proposals/README.md)会换一个问题。假如希望一次得到多个位置的分数，候选之间的依赖应该放在哪一步处理？

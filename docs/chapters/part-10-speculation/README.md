@@ -12,6 +12,8 @@
 
 10.4 从 EAGLE 的移位特征讲到 EAGLE3 的多层融合和 training-time test。用 CPU 复算树验证，用固定 vLLM 源码核对实际执行的候选链。 [10.4 正文](04-eagle-and-eagle3/README.md) · [单卡实验](04-eagle-and-eagle3/gpu-lab.md)
 
+10.5 用 DeepSeek-V3 讲 MTP 如何训练，再打开 Qwen3.5 的权重索引，找出一个模块如何接连提议两个 token。CPU 实验展示保留错误状态后，输出从哪一步开始分叉。 [10.5 正文](05-mtp-and-native-multi-token-prediction/README.md) · [CPU 实验](05-mtp-and-native-multi-token-prediction/lab.md) · [单卡实验](05-mtp-and-native-multi-token-prediction/gpu-lab.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -22,7 +24,7 @@
 | 10.2 | [N-gram 与 Suffix](02-n-gram-and-suffix-methods/README.md) | 复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码 | 🧩 | 完整课程 |
 | 10.3 | [独立 Draft Model](03-separate-draft-models/README.md) | 复算 K=1/2/4/8 的 Greedy 对照，核对 vLLM v0.34.0 调用链与单卡实验 | 🧩 | 完整课程 |
 | 10.4 | [EAGLE 与 EAGLE3](04-eagle-and-eagle3/README.md) | 复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射 | 🧩 | 完整课程 |
-| 10.5 | [MTP 与模型原生多 token 预测](05-mtp-and-native-multi-token-prediction/README.md) | 验证预测模块适配并观察逐位置接受率 | 📋 | 教学骨架 |
+| 10.5 | [MTP 与模型原生多 token 预测](05-mtp-and-native-multi-token-prediction/README.md) | 手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引 | 🧩 | 完整课程 |
 | 10.6 | [其他草稿与并行提案](06-other-draft-methods-and-parallel-proposals/README.md) | 区分文档方案、注册项与所选 runner 的可运行实现 | 📋 | 教学骨架 |
 | 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 改变 QPS 并检查草稿长度、验证量与尾延迟 | 📋 | 教学骨架 |
 | 10.8 | [推测的缓存与执行组合](08-speculation-caching-and-execution-combinations/README.md) | 为支持的组合设计错误恢复和正确性检查 | 🧩 | 教学骨架 |

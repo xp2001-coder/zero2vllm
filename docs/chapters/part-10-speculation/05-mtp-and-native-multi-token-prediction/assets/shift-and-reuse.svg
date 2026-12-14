@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 446" role="img" aria-labelledby="title desc">
+  <title id="title">同一个 MTP 模块，第二次读什么</title>
+  <desc id="desc">训练序列为我在北京读书。读到在时，主干学习预测北，MTP 用真实的北学习预测京。推理从主干选出的北起步，第一次产生京和草稿特征，第二次复用模块提议读。</desc>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path fill="#42536b" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path fill="#087aaf" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="444" rx="16" fill="#fff" stroke="#cbd5e1"/>
+  <g font-family="'Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif" fill="#172b43">
+    <g font-size="21" font-weight="700">
+      <text x="30" y="41">训练时，主干和 MTP 分别学哪个字？</text>
+      <text x="30" y="241">推理时，先选出「北」，再起草后面两个字</text>
+    </g>
+    <path d="M28 199H1012" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+    <g fill="#f1f5f9" stroke="#cbd5e1">
+      <rect x="36" y="71" width="58" height="55" rx="8"/>
+      <rect x="106" y="71" width="58" height="55" rx="8"/>
+      <rect x="316" y="71" width="58" height="55" rx="8"/>
+      <rect x="386" y="71" width="58" height="55" rx="8"/>
+    </g>
+    <rect x="176" y="71" width="58" height="55" rx="8" fill="#fef3c7" stroke="#d99c26"/>
+    <rect x="246" y="71" width="58" height="55" rx="8" fill="#d9f3fc" stroke="#0896c4"/>
+    <g font-size="25" text-anchor="middle" font-weight="600">
+      <text x="65" y="108">我</text><text x="135" y="108">在</text>
+      <text x="205" y="108" fill="#92400e">北</text><text x="275" y="108" fill="#075985">京</text>
+      <text x="345" y="108">读</text><text x="415" y="108">书</text>
+    </g>
+    <path d="M36 135v7h128v-7" stroke="#5e7187" stroke-width="1.6" fill="none"/>
+    <text x="100" y="168" font-size="16" text-anchor="middle" fill="#475569">已读前缀</text>
+    <text x="179" y="168" font-size="16" fill="#475569">假设一个汉字对应一个 token</text>
+    <rect x="486" y="57" width="524" height="122" rx="12" fill="#f8fafc"/>
+    <g font-size="18" text-anchor="middle">
+      <text x="544" y="95" font-weight="700">主干</text>
+      <text x="544" y="151" font-weight="700">MTP</text>
+      <text x="714" y="95">「我在」的特征</text>
+      <text x="714" y="151">同一特征 ＋ 真实的<tspan fill="#92400e" font-weight="700">「北」</tspan></text>
+      <text x="936" y="95" fill="#92400e" font-weight="700">标签「北」</text>
+      <text x="936" y="151" fill="#075985" font-weight="700">标签「京」</text>
+    </g>
+    <path d="M591 70V166" stroke="#d8e1eb"/>
+    <g fill="none" stroke="#42536b" stroke-width="2" marker-end="url(#ink)">
+      <path d="M829 88H877"/><path d="M829 144H877"/>
+      <path d="M241 317H285"/><path d="M436 317H480"/>
+      <path d="M851 317H895"/>
+    </g>
+    <g>
+      <rect x="31" y="273" width="210" height="88" rx="10" fill="#fff8e7" stroke="#e8b449"/>
+      <rect x="290" y="273" width="146" height="88" rx="10" fill="#e6f5fb" stroke="#299bc0"/>
+      <rect x="485" y="273" width="169" height="88" rx="10" fill="#f0f9ff" stroke="#299bc0" stroke-dasharray="5 3"/>
+      <rect x="705" y="273" width="146" height="88" rx="10" fill="#e6f5fb" stroke="#299bc0"/>
+      <rect x="900" y="273" width="109" height="88" rx="10" fill="#f0f9ff" stroke="#299bc0" stroke-dasharray="5 3"/>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <text x="136" y="307">「我在」的特征</text>
+      <text x="136" y="337" fill="#92400e" font-weight="700">＋ 主干选出的「北」</text>
+      <text x="363" y="307" font-size="20" font-weight="700" fill="#075985">MTP</text>
+      <text x="363" y="337">第 1 次调用</text>
+      <text x="570" y="307">草稿特征 g₁</text>
+      <text x="570" y="337" fill="#075985" font-weight="700">＋ 候选「京」</text>
+      <text x="778" y="307" font-size="20" font-weight="700" fill="#075985">MTP</text>
+      <text x="778" y="337">第 2 次调用</text>
+      <text x="955" y="307">候选 2</text>
+      <text x="955" y="339" font-size="22" fill="#075985" font-weight="700">「读」</text>
+    </g>
+    <path d="M654 317H700" fill="none" stroke="#087aaf" stroke-width="2.5" marker-end="url(#blue)"/>
+    <path d="M363 362V398H416M725 398H778V362" stroke="#087aaf" stroke-dasharray="5 3" fill="none" stroke-width="1.7"/>
+    <text x="570" y="405" font-size="17" text-anchor="middle" fill="#075985">两次调用共用一组 MTP 参数</text>
+  </g>
+</svg>

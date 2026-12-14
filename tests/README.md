@@ -70,6 +70,10 @@
 
 10.4 用 `python -m unittest tests.reference.test_eagle_tree -v` 核对祖先可见性、树分支上的 Greedy 验证和停止边界。
 
+10.5 用 `python -m unittest tests.reference.test_mtp -v` 检查 MTP 的移位输入、逐位置接受统计、拒绝后恢复的状态与逐 token 基线。
+
+10.4 和 10.5 的单卡实验可先用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查启动参数和逐位置计数。测试在构造引擎前截取参数，无需安装 vLLM。
+
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 
 13.2：`python -m unittest tests.reference.test_benchmark_protocol -v`；24项标准库测试，覆盖实际发送、计数/上下文、窗口、未发送/未完成请求及命令退出码。

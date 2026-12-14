@@ -22,7 +22,7 @@
     },
     "10.5": {
       "title": "MTP and native multi-token prediction",
-      "topics": "MTP modules, weights, shared states, model families, and rollback for hybrid models"
+      "topics": "Shifted training targets and shared weights in DeepSeek-V3, module reuse in Qwen3.5, per-position acceptance, and state rollback in hybrid models"
     },
     "10.6": {
       "title": "Other draft methods and parallel proposals",
