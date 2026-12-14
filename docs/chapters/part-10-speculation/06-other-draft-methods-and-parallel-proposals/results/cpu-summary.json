@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed CPU scores and greedy choices only. No model weights or device timings.",
+  "base_logits": [
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "transition_bias": [
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "output_tokens": 4,
+  "cases": {
+    "alternate": {
+      "anchor": 0,
+      "target_only_ids": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "independent": {
+        "output_ids": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "blocks": [
+          {
+            "anchor": 0,
+            "effective_logits": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "draft_ids": [
+              1,
+              1,
+              0
+            ],
+            "target_choices": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "committed_ids": [
+              1,
+              0
+            ],
+            "accepted": 1,
+            "reached": 2,
+            "rejected_position": 2,
+            "bonus": false
+          },
+          {
+            "anchor": 0,
+            "effective_logits": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "draft_ids": [
+              1,
+              1
+            ],
+            "target_choices": [
+              1,
+              0,
+              0
+            ],
+            "committed_ids": [
+              1,
+              0
+            ],
+            "accepted": 1,
+            "reached": 2,
+            "rejected_position": 2,
+            "bonus": false
+          }
+        ],
+        "target_rows": 7,
+        "target_rounds": 2,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          },
+          {
+            "position": 3,
+            "proposed": 1,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          }
+        ]
+      },
+      "markov": {
+        "output_ids": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "blocks": [
+          {
+            "anchor": 0,
+            "effective_logits": [
+              [
+                0,
+                7
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "draft_ids": [
+              1,
+              0,
+              1
+            ],
+            "target_choices": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "committed_ids": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "accepted": 3,
+            "reached": 3,
+            "rejected_position": null,
+            "bonus": true
+          }
+        ],
+        "target_rows": 4,
+        "target_rounds": 1,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 3,
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          }
+        ]
+      }
+    },
+    "repeat": {
+      "anchor": 1,
+      "target_only_ids": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "independent": {
+        "output_ids": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "blocks": [
+          {
+            "anchor": 1,
+            "effective_logits": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "draft_ids": [
+              1,
+              1,
+              0
+            ],
+            "target_choices": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "committed_ids": [
+              1,
+              1,
+              1
+            ],
+            "accepted": 2,
+            "reached": 3,
+            "rejected_position": 3,
+            "bonus": false
+          },
+          {
+            "anchor": 1,
+            "effective_logits": [
+              [
+                0,
+                4
+              ]
+            ],
+            "draft_ids": [
+              1
+            ],
+            "target_choices": [
+              1,
+              1
+            ],
+            "committed_ids": [
+              1
+            ],
+            "accepted": 1,
+            "reached": 1,
+            "rejected_position": null,
+            "bonus": false
+          }
+        ],
+        "target_rows": 6,
+        "target_rounds": 2,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 1,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 3,
+            "proposed": 1,
+            "reached": 1,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          }
+        ]
+      },
+      "markov": {
+        "output_ids": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "blocks": [
+          {
+            "anchor": 1,
+            "effective_logits": [
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "draft_ids": [
+              1,
+              0,
+              1
+            ],
+            "target_choices": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "committed_ids": [
+              1,
+              1
+            ],
+            "accepted": 1,
+            "reached": 2,
+            "rejected_position": 2,
+            "bonus": false
+          },
+          {
+            "anchor": 1,
+            "effective_logits": [
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "draft_ids": [
+              1,
+              0
+            ],
+            "target_choices": [
+              1,
+              1,
+              0
+            ],
+            "committed_ids": [
+              1,
+              1
+            ],
+            "accepted": 1,
+            "reached": 2,
+            "rejected_position": 2,
+            "bonus": false
+          }
+        ],
+        "target_rows": 7,
+        "target_rounds": 2,
+        "positions": [
+          {
+            "position": 1,
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 2,
+            "accepted_per_proposed": 1.0,
+            "accepted_per_reached": 1.0
+          },
+          {
+            "position": 2,
+            "proposed": 2,
+            "reached": 2,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": 0.0
+          },
+          {
+            "position": 3,
+            "proposed": 1,
+            "reached": 0,
+            "accepted": 0,
+            "accepted_per_proposed": 0.0,
+            "accepted_per_reached": null
+          }
+        ]
+      }
+    }
+  },
+  "counterexample": {
+    "skipped_rejection": [
+      1,
+      0,
+      0
+    ],
+    "target_only": [
+      1,
+      0,
+      1
+    ]
+  },
+  "checks": {
+    "all_outputs_match_greedy": true,
+    "matching_third_row_not_reached": true,
+    "skipping_rejection_changes_output": true,
+    "markov_helps_on_alternation": true,
+    "markov_hurts_on_repetition": true
+  },
+  "passed": true
+}

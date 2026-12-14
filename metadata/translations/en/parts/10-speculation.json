@@ -26,7 +26,7 @@
     },
     "10.6": {
       "title": "Other draft methods and parallel proposals",
-      "topics": "MLP speculator, Medusa, PARD, DFlash/DSpark, speculators, and custom proposers"
+      "topics": "Token dependencies in MLP speculators, Medusa, PARD, DFlash and DSpark, Markov corrections, the speculators checkpoint format and custom proposers"
     },
     "10.7": {
       "title": "Dynamic speculation and adaptive verification",

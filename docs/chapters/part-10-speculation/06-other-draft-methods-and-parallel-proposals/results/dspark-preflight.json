@@ -1,0 +1,34 @@
+{
+  "preflight": {
+    "target_config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "draft_config_sha256": "494e5665481ff8216c4e857a531c401f72b7fb795434a8201f45252c0ad7568a",
+    "target_layer_ids": [
+      1,
+      9,
+      17,
+      25,
+      33
+    ],
+    "capture_points": [
+      2,
+      10,
+      18,
+      26,
+      34
+    ],
+    "fc_input_width": 12800,
+    "markov_rank": 256,
+    "sample_from_anchor": true,
+    "block_size": 7,
+    "full_block_query": [
+      "anchor",
+      151669,
+      151669,
+      151669,
+      151669,
+      151669,
+      151669
+    ],
+    "full_block_verification_rows": 8
+  }
+}

@@ -1,6 +1,7 @@
 """Check single-device lesson arguments and metric math without loading a model."""
 
 from pathlib import Path
+import ast
 import runpy
 import sys
 from types import SimpleNamespace
@@ -11,6 +12,7 @@ from unittest.mock import Mock, patch
 PART = Path(__file__).resolve().parents[2] / "docs/chapters/part-10-speculation"
 EAGLE = PART / "04-eagle-and-eagle3/examples/run_vllm_eagle3.py"
 MTP = PART / "05-mtp-and-native-multi-token-prediction/examples/run_vllm_mtp.py"
+PARALLEL = PART / "06-other-draft-methods-and-parallel-proposals/examples"
 
 
 class ProbeTests(unittest.TestCase):
@@ -20,9 +22,13 @@ class ProbeTests(unittest.TestCase):
         engine = Mock(side_effect=StopIteration)
         vllm = SimpleNamespace(__version__="0.34.0", LLM=engine, SamplingParams=dict)
         with patch.dict(sys.modules, torch=SimpleNamespace(cuda=cuda), vllm=vllm):
-            for path, entry, method in ((EAGLE, "benchmark", "eagle3"), (MTP, "measure", "mtp")):
+            for path, entry, method, depths in (
+                (EAGLE, "benchmark", "eagle3", (0, 1, 2)),
+                (MTP, "measure", "mtp", (0, 1, 2)),
+                (PARALLEL / "run_vllm_dspark.py", "measure", "dspark", (0, 7)),
+            ):
                 run = runpy.run_path(str(path))[entry]
-                for k in (0, 1, 2):
+                for k in depths:
                     with self.subTest(method=method, k=k):
                         engine.reset_mock()
                         with self.assertRaises(StopIteration):
@@ -35,8 +41,28 @@ class ProbeTests(unittest.TestCase):
                         if k:
                             self.assertEqual(spec["num_speculative_tokens"], k)
                             self.assertEqual(spec["method"], method)
+                            if method == "dspark":
+                                self.assertFalse(spec["enable_adaptive_verification"])
+                                self.assertEqual(spec["draft_sample_method"], "greedy")
                         else:
                             self.assertIsNone(spec)
+
+    def test_checkpoint_converter_and_runner_names_are_independent(self):
+        probe = runpy.run_path(str(PARALLEL / "inspect_methods.py"))
+        module = ast.parse(
+            "Alias = Literal['dspark']\n"
+            "SpeculativeMethod = Literal[Alias, 'dflash']\n"
+            "_CONFIG_BY_METHOD: dict[str, str] = {'dflash': _builtin('dflash.config', 'Draft')}\n"
+            "@register_speculator('dflash2')\n"
+            "def convert(config): pass\n"
+        )
+        self.assertEqual(probe["method_names"](module), ["dflash", "dspark"])
+        self.assertEqual(probe["converter_names"](module), ["dflash2"])
+        self.assertEqual(probe["runner_configs"](module), {"dflash": "dflash.config.Draft"})
+        with self.assertRaises(ValueError):
+            probe["method_names"](ast.parse("SpeculativeMethod = Literal[Missing]"))
+        with self.assertRaises(ValueError):
+            probe["runner_configs"](ast.parse("_CONFIG_BY_METHOD = make_registry()"))
 
     def test_short_proposal_and_rejected_prefix_have_different_denominators(self):
         positions = runpy.run_path(str(MTP))["positions"]

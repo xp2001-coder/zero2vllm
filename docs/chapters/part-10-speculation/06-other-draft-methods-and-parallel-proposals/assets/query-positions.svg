@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 501" role="img" aria-labelledby="title desc">
+  <title id="title">三个候选，分别从哪些查询位置读出</title>
+  <desc id="desc">锚点位置是 40。PARD 和从锚点采样的 DSpark 在位置 40 到 42 预测三个候选。DFlash 在位置 41 到 43 填空。完整目标验证处理位置 40 到 43 的四个输入。</desc>
+  <rect x="1" y="1" width="1038" height="499" rx="17" fill="#fff" stroke="#cad5e3"/>
+  <g fill="#17324e" font-family="'Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="30" y="42" font-size="23" font-weight="700">同样提议 3 项，哪一行产生第一个候选？</text>
+    <text x="996" y="41" text-anchor="end" font-size="16" fill="#50647c">历史已缓存　·　锚点位置 40</text>
+    <rect x="18" y="61" width="1004" height="33" rx="6" fill="#f1f5f9"/>
+    <g font-size="16" fill="#475569" font-weight="600">
+      <text x="33" y="84">执行路径</text>
+      <g text-anchor="middle">
+        <text x="374" y="84">位置 40</text><text x="550" y="84">位置 41</text>
+        <text x="726" y="84">位置 42</text><text x="902" y="84">位置 43</text>
+      </g>
+    </g>
+    <path d="M462 94V444M638 94V444M814 94V444" stroke="#e2e8f0" stroke-dasharray="3 5"/>
+    <g font-size="20" font-weight="700">
+      <text x="34" y="130">PARD</text>
+      <text x="34" y="215">DFlash</text>
+      <text x="34" y="300">DSpark</text>
+      <text x="34" y="402" fill="#046657">目标模型</text>
+    </g>
+    <g font-size="16" fill="#42566d">
+      <text x="34" y="155">给后两项留出占位符</text>
+      <text x="34" y="240">在掩码位置填空</text>
+      <text x="34" y="325">从锚点行开始采样</text>
+      <text x="34" y="427">用实际的候选做因果验证</text>
+    </g>
+    <path d="M29 353H1011" stroke="#97acbf" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <g text-anchor="middle">
+    <g transform="translate(374 133)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#fff3d5" stroke="#db9f2e"/>
+      <text y="-6" font-size="16">锚点 a</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₁</text>
+    </g>
+    <g transform="translate(550 133)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">占位 m₀</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₂</text>
+    </g>
+    <g transform="translate(726 133)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">占位 m₁</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₃</text>
+    </g>
+    <text x="902" y="140" fill="#69798e" font-size="16">无查询</text>
+    <g transform="translate(374 218)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#fff3d5" stroke="#db9f2e"/>
+      <text y="-6" font-size="16">锚点 a</text>
+      <text y="18" font-size="18" font-weight="700">提供上下文</text>
+    </g>
+    <g transform="translate(550 218)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">掩码</text>
+      <text y="18" font-size="18" font-weight="700">填入 d₁</text>
+    </g>
+    <g transform="translate(726 218)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">掩码</text>
+      <text y="18" font-size="18" font-weight="700">填入 d₂</text>
+    </g>
+    <g transform="translate(902 218)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">掩码</text>
+      <text y="18" font-size="18" font-weight="700">填入 d₃</text>
+    </g>
+    <g transform="translate(374 303)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#fff3d5" stroke="#db9f2e"/>
+      <text y="-6" font-size="16">锚点 a</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₁</text>
+    </g>
+    <g transform="translate(550 303)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">掩码</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₂</text>
+    </g>
+    <g transform="translate(726 303)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e8f4fe" stroke="#70afe7"/>
+      <text y="-6" font-size="16">掩码</text>
+      <text y="18" font-size="18" font-weight="700">预测 d₃</text>
+    </g>
+    <text x="902" y="310" fill="#69798e" font-size="16">无查询</text>
+    <g transform="translate(374 405)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e2f7ef" stroke="#36a38e"/>
+      <text y="-6" font-size="16">读入 a</text>
+      <text y="18" font-size="18" font-weight="700">核对 d₁</text>
+    </g>
+    <g transform="translate(550 405)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e2f7ef" stroke="#36a38e"/>
+      <text y="-6" font-size="16">读入 d₁</text>
+      <text y="18" font-size="18" font-weight="700">核对 d₂</text>
+    </g>
+    <g transform="translate(726 405)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e2f7ef" stroke="#36a38e"/>
+      <text y="-6" font-size="16">读入 d₂</text>
+      <text y="18" font-size="18" font-weight="700">核对 d₃</text>
+    </g>
+    <g transform="translate(902 405)">
+      <rect x="-76" y="-30" width="152" height="60" rx="9" fill="#e2f7ef" stroke="#36a38e"/>
+      <text y="-6" font-size="16">读入 d₃</text>
+      <text y="18" font-size="18" font-weight="700">奖励候选</text>
+    </g>
+    </g>
+    <text x="34" y="475" font-size="17" fill="#42566d">d₁、d₂、d₃ 分别落在位置 41、42、43。只有全部通过且仍有输出预算，目标末行才会补出下一项。</text>
+  </g>
+</svg>

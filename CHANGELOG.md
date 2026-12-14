@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 [10.6 其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md)。对照多头、占位预测和 Markov 修正，提供 CPU 反例、vLLM 方法注册检查和 Qwen3-4B 与 DSpark 单卡实验步骤。
+
 - 新增 [10.5 MTP 与模型原生多 token 预测](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md)。用 DeepSeek-V3 与 Qwen3.5 对照训练目标、权重和草稿执行，提供三轮 CPU 验证、状态回滚反例和单卡实验步骤。
 
 - 新增 10.4 EAGLE 与 EAGLE3，包含移位特征、多层融合与训练时展开、树掩码 CPU 对照、固定 vLLM 链式草稿源码和单卡复现。 [10.4 正文](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md)

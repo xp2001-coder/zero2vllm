@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 424" role="img" aria-labelledby="title desc">
+  <title id="title">拒绝第二项后，第三项的前缀变了</title>
+  <desc id="desc">从锚点 0 开始，先接受第一项 1。旧候选路径第二项为 1，目标在其后会选 0。纠正后的第二项为 0，目标在其后应选 1。旧第三项失效。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#55697d" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#087963" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#b84732" d="M0 0 10 5 0 10Z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="422" rx="17" fill="#fff" stroke="#cad5e3"/>
+  <g fill="#15314b" font-family="'Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="31" y="44" font-size="23" font-weight="700">第三项碰巧相同，也要看它读过哪个前缀</text>
+    <text x="1004" y="43" font-size="17" fill="#495e78" text-anchor="end">目标规则　下一项取上一项的反值</text>
+    <rect x="395" y="76" width="608" height="127" rx="14" fill="#fff3ef"/>
+    <rect x="395" y="225" width="608" height="127" rx="14" fill="#e9f9f2"/>
+    <g fill="none" stroke-width="2.5">
+      <path d="M129 214H214" stroke="#55697d" marker-end="url(#a)"/>
+      <path d="M289 214C352 214 338 142 429 142" stroke="#b84732" stroke-dasharray="6 4" marker-end="url(#c)"/>
+      <path d="M289 214C352 214 338 291 429 291" stroke="#087963" marker-end="url(#b)"/>
+      <path d="M502 142H625" stroke="#b84732" stroke-dasharray="6 4" marker-end="url(#c)"/>
+      <path d="M502 291H625" stroke="#087963" marker-end="url(#b)"/>
+    </g>
+    <g font-size="17" text-anchor="middle" font-weight="600">
+      <text x="93" y="160">锚点</text><text x="253" y="160">第 1 项通过</text>
+      <text x="465" y="102" fill="#a33e2c">第 2 项被拒</text>
+      <text x="661" y="102" fill="#a33e2c">旧行预测</text>
+      <text x="465" y="251" fill="#06624f">目标纠正</text>
+      <text x="661" y="251" fill="#06624f">新行预测</text>
+    </g>
+    <g stroke-width="2">
+      <circle cx="93" cy="214" r="33" fill="#fff2cd" stroke="#c58b20"/>
+      <circle cx="253" cy="214" r="33" fill="#e4f2ff" stroke="#3c91cb"/>
+      <circle cx="465" cy="142" r="29" fill="#fff" stroke="#cc543d"/>
+      <circle cx="661" cy="142" r="29" fill="#fff" stroke="#cc543d" stroke-dasharray="5 3"/>
+      <circle cx="465" cy="291" r="29" fill="#087963" stroke="#087963"/>
+      <circle cx="661" cy="291" r="29" fill="#fff" stroke="#087963"/>
+    </g>
+    <g text-anchor="middle" font-size="26" font-weight="700">
+      <text x="93" y="223">0</text><text x="253" y="223">1</text>
+      <text x="465" y="151" fill="#a33e2c">1</text><text x="661" y="151" fill="#a33e2c">0</text>
+      <text x="465" y="300" fill="#fff">0</text><text x="661" y="300" fill="#06624f">1</text>
+    </g>
+    <g font-size="17">
+      <text x="730" y="128" font-weight="700" fill="#a33e2c">旧前缀　0 1 1</text>
+      <text x="730" y="159">与草稿的 0 相同，仍须丢弃</text>
+      <text x="730" y="277" font-weight="700" fill="#06624f">有效前缀　0 1 0</text>
+      <text x="730" y="308">下一轮从这里预测出 1</text>
+    </g>
+    <text x="35" y="395" font-size="18">本轮仅新增 <tspan font-weight="700" fill="#075985">1</tspan> 和 <tspan font-weight="700" fill="#06624f">0</tspan>。若把旧行的 0 拼回去，输出会从正确的 [1, 0, 1] 变成 [1, 0, 0]。</text>
+  </g>
+</svg>

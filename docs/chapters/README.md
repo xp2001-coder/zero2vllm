@@ -230,7 +230,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 10.3 | [独立 Draft Model](part-10-speculation/03-separate-draft-models/README.md) | 复算 K=1/2/4/8 的 Greedy 对照，核对 vLLM v0.34.0 调用链与单卡实验 | CPU 对照已验证；A100/C500 设备命令待实测 | 🧩 |
 | 10.4 | [EAGLE 与 EAGLE3](part-10-speculation/04-eagle-and-eagle3/README.md) | 复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射 | CPU 树对照已验证；A100/C500 待实测 | 🧩 |
 | 10.5 | [MTP 与模型原生多 token 预测](part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | 手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引 | CPU 对照已验证，A100/C500 待实测 | 🧩 |
-| 10.6 | [其他草稿与并行提案](part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 区分文档方案、注册项与所选 runner 的可运行实现 | GPU/专项 | 📋 |
+| 10.6 | [其他草稿与并行提案](part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置 | CPU 对照与配置预检已验证，A100/C500 待实测 | 🧩 |
 | 10.7 | [动态推测与自适应验证](part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 改变 QPS 并检查草稿长度、验证量与尾延迟 | GPU/专项 | 📋 |
 | 10.8 | [推测的缓存与执行组合](part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 为支持的组合设计错误恢复和正确性检查 | GPU/多卡 | 🧩 |
 | 10.9 | [接受率与真实收益](part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 解释高接受率但没有加速的场景并交付消融报告 | CPU/GPU | 🧩 |

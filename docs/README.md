@@ -59,6 +59,7 @@
 | [10.3 独立 Draft Model](chapters/part-10-speculation/03-separate-draft-models/README.md) | Qwen3 tokenizer 对齐、独立 KV、TP、K 扫描与显存预算 |
 | [10.4 EAGLE 与 EAGLE3](chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | 目标特征、training-time test、草稿树掩码与 vLLM 链式执行 |
 | [10.5 MTP 与模型原生多 token 预测](chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | 从训练标签追到草稿复用，手算拒绝后的状态和逐位置接受率 |
+| [10.6 其他草稿与并行提案](chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 比较并行草稿的位置依赖，复算 Markov 修正，检查 vLLM 方法注册 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

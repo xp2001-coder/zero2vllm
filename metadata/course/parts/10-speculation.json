@@ -65,12 +65,12 @@
     {
       "id": "10.6",
       "title": "其他草稿与并行提案",
-      "topics": "MLP speculator、Medusa、PARD、DFlash/DSpark、speculators、custom proposer",
-      "exercise": "区分文档方案、注册项与所选 runner 的可运行实现",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "topics": "MLP speculator、Medusa、PARD、DFlash 与 DSpark 的位置依赖，Markov 修正、speculators 格式与自定义提案",
+      "exercise": "复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置",
+      "hardware": "CPU 对照与配置预检已验证，A100/C500 待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.7",

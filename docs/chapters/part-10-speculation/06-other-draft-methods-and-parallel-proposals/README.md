@@ -1,57 +1,158 @@
 # 10.6 其他草稿与并行提案
 
-[本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 10.5](../05-mtp-and-native-multi-token-prediction/README.md) · [下一节 10.7](../07-dynamic-speculation-and-adaptive-verification/README.md)
+[本篇目录](../README.md) · [上一节 10.5](../05-mtp-and-native-multi-token-prediction/README.md) · [下一节 10.7](../07-dynamic-speculation-and-adaptive-verification/README.md)
 
-> 📋 教学骨架；正文与实验待编写。目录存在不表示内容已经完成。
+假设一段话只有三种合法续写，每个汉字恰好占一个 token。模型给「火车」31%、「火锅」29%、「香蕉」40%。现在让两个预测头分别猜第一个字和第二个字，每个头都准确学到了自己那个位置的概率。
 
-## 学习目标
+| 位置 | 各字的概率 | 单独取最大值 |
+| --- | --- | --- |
+| 第一个字 | 火 60%，香 40% | 火 |
+| 第二个字 | 车 31%，锅 29%，蕉 40% | 蕉 |
 
-MLP speculator、Medusa、PARD、DFlash/DSpark、speculators、custom proposer。
+拼起来是「火蕉」。两个头的分数都对，拼出的组合在这份样本里却一次也不会出现。如果按目标模型逐字做 Greedy，先得到「火」，再比较 $31/60$ 和 $29/60$，下一项是「车」。这里概率最高的整词「香蕉」和逐步 Greedy 的结果也不一样。
 
-## 前置知识与设备
+在 [10.5 的串行 MTP](../05-mtp-and-native-multi-token-prediction/README.md) 中，第二次调用可以看到第一次选出的字。并行草稿想省掉等待第一次调用的时间，就要解决上面这个问题。**计算第二个位置的分数时，模型手里有没有第一个位置刚选出的 ID？** 沿这个问题可以读懂本节几种设计的区别。
 
-- 前置：Part 1、3、5、6。
-- 设备：GPU/专项。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+| 想动手做什么 | 入口 |
+| --- | --- |
+| 给并行的分数加一项修正，检查哪一步开始影响输出 | [CPU 实验](lab.md) · [逐轮记录](results/README.md) |
+| 判断论文中的方法能不能直接填进 vLLM 配置 | [源码导读](source-walk.md) · [方法检查脚本](examples/inspect_methods.py) |
+| 看一个真实的七位置草稿，核对起草和验证各有多少行 | [Qwen3-4B 与 DSpark 单卡实验](gpu-lab.md) · [练习与参考答案](exercises.md) |
 
-## 正文安排
+## 1. 先区分三个可以并行的地方
 
-<!-- BEGIN lesson-plan -->
+设目标主干已经处理完前缀 $H$，刚选出的 token 为 $a$。它已经进入输出流，主干要到下一次前向才会把它当输入。沿用上一节的叫法，$a$ 是锚点。从它之后准备提议的候选依次记为 $d_1,d_2,\ldots,d_K$。
 
-1. MLP speculator：补充概念、推导、例子及实现边界。
-2. Medusa：补充概念、推导、例子及实现边界。
-3. PARD：补充概念、推导、例子及实现边界。
-4. DFlash/DSpark：补充概念、推导、例子及实现边界。
-5. speculators：补充概念、推导、例子及实现边界。
-6. custom proposer：补充概念、推导、例子及实现边界。
+1. **草稿网络算分。** 能否一趟前向给出 $K$ 行基础分数？串行草稿通常把前一步产出的特征和 token 送进下一步，块式草稿可以把多行查询一起送进网络。
+2. **从分数中选 ID。** 已经有了 $K$ 行分数，能否同时选出所有 ID？逐行独立取最大值可以。若第 2 行还要根据第 1 行选出的 ID 加一项偏置，读出时就有先后顺序。
+3. **目标模型验证。** 等整条候选链填好，目标可以一次处理 $[a,d_1,\ldots,d_K]$。因果掩码让每一行只能读自己的历史。即使所有行的分数都已经拿到，最终能接收多少项仍取决于**从第一项开始连续通过了几项**。
 
-<!-- END lesson-plan -->
+这里讨论单条请求内的位置关系。把 32 条互不相关的请求组成一个 batch，解决的是请求间的并行。即使每条请求内部仍然一次只猜一个 token，GPU 也能同时处理这 32 条请求。
 
-## 代码与实验
+## 2. 把依赖留在预测头里，还是留到验证时
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+### 多阶段 MLP 怎样接住前一项
 
-## 练习与验收
+以 [IBM 的多阶段 MLP Speculator](https://arxiv.org/html/2404.19124v1) 为例，主干留下状态 $s_0$，先查锚点 $a$ 的词嵌入。第一个小网络把这两路输入投影、归一化和激活，得到 $s_1$，再从中选出 $d_1$。下一阶段拿 $s_1$ 和 $d_1$ 的嵌入继续。只画一条分支，记 $d_0=a$，可以简写为
 
-<!-- BEGIN lesson-exercise -->
+$$
+s_j=f_j(s_{j-1}, E_j(d_{j-1})),\qquad
+d_j=\operatorname{argmax}_v g_j(s_j)_v .
+$$
 
-目标产出：**区分文档方案、注册项与所选 runner 的可运行实现**。
+第 2 阶段知道第 1 阶段究竟选了「火」还是「香」。如果保留两种候选，第 2 阶段可以把两条分支放进同一个批次算。两条分支内部的前后依赖依然存在。论文中的不同阶段各自有参数，这一点也和上一节反复调用同一个 MTP 模块的例子不同。
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+### Medusa 为什么有多个头，还要构造一棵树
 
-<!-- END lesson-exercise -->
+[Medusa](https://arxiv.org/html/2401.10774v2#S2.SS1) 把多个预测头接在同一份主干末端特征 $h_i$ 上。原始语言模型头预测 $t_{i+1}$，第一个额外头预测 $t_{i+2}$，第二个额外头预测 $t_{i+3}$。把原始头选出的 $t_{i+1}$ 看成锚点，两个额外头对应 $d_1,d_2$。它们可以一同算出。第二个头在算分时没有见到第一个头最后选了哪个 ID。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+回到「火车」的例子。如果第一位保留「火、香」两种解，第二位保留「蕉、车、锅」三种解，完全展开有 $2\times3=6$ 条路径。树上第一层有 2 个节点，第二层有 6 个节点。目标只需为每个不同的前缀准备一次对应状态。实际可按预算只保留部分分支。「火」后面的「车」必须读到「火」，不能读到兄弟分支「香」。这正是 [10.4 树验证](../04-eagle-and-eagle3/README.md#3-树验证怎样得到正确的条件分布)中祖先掩码的作用。
 
-## 参考资料
+生成候选树和定义接受规则要分开看。Medusa 论文还讨论了 [typical acceptance](https://arxiv.org/html/2401.10774v2#S2.SS3.SSS1)。若要求随机采样保持目标分布，要单独核对使用的验收方案与概率修正。下面的可执行实验限定 Greedy，方便按 ID 逐个核对。
 
-- [Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/)
-- [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py)
-- [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/)
-- [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/)
-- [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/)
-- [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)
+## 3. PARD 和 DFlash 都有占位符，位置怎么数
+
+**PARD** 从一个自回归小模型出发，通过训练让它认识代表未来位置的特殊 token。记第 $j$ 个占位符为 $m_j$。按 [PARD 论文式 (7)](https://arxiv.org/html/2504.18583v1#S3.SS1)，要提三项，第一项用真实历史 $H,a$，第二项用 $H,a,m_0$，第三项用 $H,a,m_0,m_1$。三个位置的输入在前向开始前就齐了。第二行看到的是固定的 $m_0$，不会等第一行采样完成。随便给普通小模型的输入末尾补两个 padding token，并不能让模型学会这个任务。
+
+**DFlash** 让草稿网络再多看一类信息。目标模型处理 $H$ 时，在指定层留下隐藏向量。草稿将它们拼接、投影，并在各草稿层将融合后的特征变换成上下文 K、V。新块的查询可以读取这些历史。这样既能利用目标已经提取的语义，又允许草稿使用自己的 K/V 投影。[DFlash 论文第 4 节](https://arxiv.org/html/2602.06036v1#S4)还介绍了如何在训练时采样锚点，隔开不同训练块，防止读到未来答案。
+
+以常规填空布局为例，输入是一个锚点和三个 mask，输出从三个 mask 位置读出。块内查询可以一起计算，允许双向可见的占位符也没有携带未来真实 token。选择注意力后端时，要核对草稿层所需的可见性。目标模型验证实际候选时继续使用因果规则。
+
+![K 等于 3 时，PARD 读锚点及两个占位位置，DFlash 从锚点后的三个掩码位置取值，锚点采样的 DSpark 从锚点行开始读出。目标模型在三条路径上都需要四行完整验证。](assets/query-positions.svg)
+
+图中把锚点放在从 0 开始的第 40 个位置。数行时只算增量解码的查询块，假设历史已经准备好。DSpark 那一行采用本节单卡实验的 `sample_from_anchor=True`。若走另一种 `False` 布局，也要跳过锚点，从后面的 mask 取值。选择路径时要看[配置转换和运行时](source-walk.md)，光看模型名不够。
+
+## 4. DSpark 把多少工作留给串行部分
+
+[DSpark 论文第 3.1 节](https://arxiv.org/html/2607.05147v1#S3.SS1)把预测拆成两个步骤。先用一次并行的 Transformer 前向得到各位置的基础分数 $U_j$，再让轻量模块根据之前的选择修正分数。本节采用一阶 Markov 头。它用上一个 token 查表，第一个位置用锚点查表。
+
+$$
+z_j(v)=U_j(v)+B(d_{j-1},v),\qquad
+q_j(v)=\operatorname{softmax}(z_j)_v,\qquad d_0=a .
+$$
+
+$B$ 是加在 logits 上的偏置。它可以让第二个位置在「火」后偏向「车」，在「香」后偏向「蕉」。即便偏置只看前一个 token，$U_j$ 也已经包含历史上下文。论文另有使用递推状态的 RNN 头，能把更早的块内信息带到当前位置。模型选了哪种头要看 checkpoint。
+
+### 为什么把转移表拆成两个矩阵
+
+设输入输出词表大小都是 $V$，直接存每对 token 的偏置需要 $V^2$ 个数。采用秩 $r$ 的分解，只需存 $W_1$ 和 $W_2$，先查出一行长度为 $r$ 的向量，再投影到词表。
+
+$$
+B(u,\cdot)=W_1[u,:]W_2,\qquad
+W_1\in\mathbb R^{V\times r},\quad W_2\in\mathbb R^{r\times V}.
+$$
+
+取[本节 DSpark 配置](https://huggingface.co/deepseek-ai/dspark_qwen3_4b_block7/blob/3457dff1417cb84927f6098a5fcb7cee85c934b7/config.json)里的 $V=151936$、$r=256$。若按 BF16 存放，原始大表约需 43 GiB，两个因子共需约 148 MiB。这里仅估算两组参数的原始字节。实现中的线性层按 `[out, in]` 存权重，源码里会看到第二组也是 `[V, r]`。 [Qwen3 DSpark 的两组权重](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/model_executor/models/qwen3_dspark.py#L49-L94)
+
+串行步骤的代价也需要实测。查第一张表只取一行，第二步却可能对整个词表做投影。若先根据基础 logits 取 top-k，再只给入选项加偏置，投影工作量可以下降，但原本能靠偏置翻盘的候选也可能提前被删掉。下面第二行就是一个能手算的例子。
+
+## 5. 用两列分数复现一次错误提交
+
+在仓库根目录运行，Python 3.11 及以上即可。
+
+```bash
+python -m scripts.experiments.lesson1006
+```
+
+每行左列是 ID 0 的分数，右列是 ID 1 的分数。锚点取 0，目标始终选择上一项的反值。令偏置矩阵为 `B = [[0, 3], [3, 0]]`。上一步选 0，这一步给 1 加三分，反过来也一样。
+
+| 位置 | 基础分数 | 单独取最大值 | 上一项 | 加偏置后的分数 | 修正后的选择 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `[0, 4]` | 1 | 锚点 0 | `[0, 7]` | 1 |
+| 2 | `[0, 1]` | 1 | 刚选出的 1 | `[3, 1]` | 0 |
+| 3 | `[2, 0]` | 0 | 刚选出的 0 | `[2, 3]` | 1 |
+
+第二行如果先取 top-1，留下的只有 ID 1。等到偏置到来，ID 0 已经不在候选集里。第三行的输入也因此改变。可见，减少一次投影的工作量会影响后续多个位置。
+
+再看独立取最大值得到的 `[1, 1, 0]`。目标沿这条草稿做前向，四行选择为 `[1, 0, 0, 1]`。第一个候选通过，第二个被纠正为 0。第三个候选和对应的旧目标行看起来都是 0，这里能否省掉下一轮，顺手把它也发出去？
+
+![目标沿草稿前缀 0、1、1 算出第三位为 0。第二位纠正后前缀变成 0、1、0，下一项应为 1。跳过拒绝会交付错误输出。](assets/rejected-prefix.svg)
+
+关键在第三行读到的前缀。旧行看见 `0 1 1`，正确路径却已经变成 `0 1 0`。目标规则是取反，因此纠正后的下一项只能是 1。**可以把多行放在同一批里评分，但一行分数始终属于它计算时的那个前缀。** [实验里的错误路径](lab.md)专门把旧行拼回去，让你观察第一个分叉的 ID。
+
+用两种读出方法各生成四个新 token。把目标规律改成「总是重复上一个 token」，再做一遍。每个任务内部固定同一个锚点、分数和输出预算。
+
+| 目标规律 | 不加偏置的目标评分行数 | 加偏置的目标评分行数 | 两种路径与目标基线 |
+| --- | ---: | ---: | --- |
+| 交替，锚点 0 | 7 | 4 | 均为 `1 0 1 0` |
+| 重复，锚点 1 | 6 | 7 | 均为 `1 1 1 1` |
+
+评分行数来自[可重建的 CPU 记录](results/README.md)。这里固定用同一张偏置表鼓励交替，换成重复任务自然会付出代价。真实的 DSpark 会学习权重，草稿主干也会随上下文改变基础分数。仅凭 7 行和 4 行无法换算设备加速比。
+
+## 6. 怎么确认 vLLM 真能运行一个方法
+
+看到别人给出的启动命令，先记下版本、Runner 和设备。本节用上游 vLLM `v0.34.0` 的 GPU Model Runner V2，假设没有另装插件。在项目根目录运行[静态检查脚本](examples/inspect_methods.py)。它读取三份固定版本源码，用 Python 语法树提取声明，不导入 vLLM，也不运行下载的代码。
+
+```bash
+python docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/examples/inspect_methods.py --fetch --output .local/runs/part-10-speculation/06-parallel-draft/methods.json
+```
+
+离线时可直接看[收录的结果](results/methods.json)。已有完整源码检出时，用 `--source-root /path/to/vllm-repo` 替换 `--fetch`，根目录下要能找到 `vllm/config/speculative.py`。本地模式保留三份文件的摘要，不推断版本。若换版本后声明写法也变了，按报错回到源码核对。
+
+| 名称 | Literal 中直接出现 | Runner 有同名内置配置 | Speculators 有同名转换函数 |
+| --- | --- | --- | --- |
+| `mlp_speculator`、`medusa`、`pard` | 否 | 否 | 否 |
+| `draft_model` | 是 | 是 | 否 |
+| `dflash`、`dspark` | 是 | 是 | 是 |
+| `peagle`、`dflash2` | 否 | 否 | 是 |
+| `speculators`、`custom_proposer` | 否 | 否 | 否 |
+
+读表时可以挑三个容易误判的名字。
+
+- **`pard`。** 在代码中能搜到 `pard_token`，它用于找占位 ID。给 `draft_model` 加 `parallel_drafting=True` 也行不通。[该版本的配置校验](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/config/speculative.py#L1688-L1698)已弃用这个开关，对 DFlash 和 DSpark 以外的方法设置真值会报错。
+- **`peagle` 和 `dflash2`。** [Speculators](https://github.com/vllm-project/speculators) 提供训练与导出工具。转换函数负责把检查点字段解释成运行时配置。两者在表中完全一样，进入[实际转换逻辑](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/transformers_utils/configs/speculators/base.py#L112-L137)后，`peagle` 会被拒绝，`dflash2` 则映射到 `dflash`。接下来还需根据架构选择网络类。
+- **自定义 proposer。** 先选一个独立名字，在 vLLM 通用插件里通过 `register_speculative_method` 注册配置类。引擎进程与各个 worker 都要能发现它。检查配置是否指向可用的 `speculator_class`，再用最短请求验证实际产生了候选。静态表不列运行时才注册的插件。 [注册接口](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/spec_decode/speculator_config.py#L313-L359)
+
+[源码导读](source-walk.md)还对照了 0.32.0 的字段声明。遇到「老版本文档写过，当前脚本不能跑」的问题，按配置名、构造类、权重、设备后端逐项定位。只在模型仓库名里搜关键词，很难知道程序在哪一步停下。
+
+## 7. 回到一份真实的七位置草稿
+
+本节选 [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/config.json) 和 [DSpark block7](https://huggingface.co/deepseek-ai/dspark_qwen3_4b_block7/blob/3457dff1417cb84927f6098a5fcb7cee85c934b7/config.json)。不用下载权重，先用[两个配置文件](gpu-lab.md)复算以下三个数字。
+
+- **12,800。** 草稿指定目标层 `[1, 9, 17, 25, 33]`。每份目标特征宽 2,560，拼接后每行 $5\times2560=12800$ 维。调试器里的采集编号按已执行层数计，会看到 `[2, 10, 18, 26, 34]`。
+- **7。** 这份配置走锚点参与采样的路径。输入一个锚点和六个 `151669` 占位 ID，七个位置都能读出候选。
+- **8。** 若本轮完整验证，目标主干处理一个锚点和七个实际提议的 ID。前七行核对候选，末行在全接受且预算允许时给出 bonus。即使全接受，也只能把其中七个记成接受的草稿。
+
+以上是[真实配置的预检结果](results/dspark-preflight.json)。完整权重加载、实际内核、接受率和耗时仍需要在 A100 和 C500 各自的环境里核对。对照实验关闭自适应验证，便于先看懂一整块的成本。
+
+还有一件事可以留到[下一节 10.7](../07-dynamic-speculation-and-adaptive-verification/README.md)。如果草稿已经提出七项，第一项很有把握，最后三项经常因为前面的拒绝连比较机会都没有，此时一次要送给目标验证几项？可以先做[练习 8](exercises.md)，算出多验一项平均能增加多少有效输出。

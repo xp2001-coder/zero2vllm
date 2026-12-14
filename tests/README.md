@@ -72,7 +72,9 @@
 
 10.5 用 `python -m unittest tests.reference.test_mtp -v` 检查 MTP 的移位输入、逐位置接受统计、拒绝后恢复的状态与逐 token 基线。
 
-10.4 和 10.5 的单卡实验可先用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查启动参数和逐位置计数。测试在构造引擎前截取参数，无需安装 vLLM。
+10.6 用 `python -m unittest tests.reference.test_parallel_draft -v` 检查并行分数的读出、拒绝位置和有效输出。
+
+10.4 至 10.6 可用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查单卡启动参数、逐位置计数和方法名解析。测试在构造引擎前截取参数，无需安装 vLLM。
 
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。
 

@@ -225,7 +225,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 5/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 6/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
@@ -418,7 +418,7 @@ Sources and further reading: [Quantization and Hardware Support](https://docs.vl
 | 10.3 [Separate draft models](docs/chapters/part-10-speculation/03-separate-draft-models/README.md) | Token ID alignment, separate model weights and KV, draft TP, acceptance by position, and the latency and memory trade-offs of K | ✅ Published |
 | 10.4 [EAGLE and EAGLE3](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | Shifted token embeddings, multi-layer features, training-time test, tree masks, vLLM chain drafting, and checkpoint pairing | ✅ Published |
 | 10.5 [MTP and native multi-token prediction](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | Shifted training targets and shared weights in DeepSeek-V3, module reuse in Qwen3.5, per-position acceptance, and state rollback in hybrid models | ✅ Published |
-| 10.6 [Other draft methods and parallel proposals](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | MLP speculator, Medusa, PARD, DFlash/DSpark, speculators, and custom proposers | 📋 |
+| 10.6 [Other draft methods and parallel proposals](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | Token dependencies in MLP speculators, Medusa, PARD, DFlash and DSpark, Markov corrections, the speculators checkpoint format and custom proposers | ✅ Published |
 | 10.7 [Dynamic speculation and adaptive verification](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | Dynamic Speculative Decoding, workload awareness, confidence, and Adaptive Verification | 📋 |
 | 10.8 [Speculation, caching, and execution combinations](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | KV allocation/rollback, CUDA Graphs, async scheduling, LoRA/quantization/multimodality/CP | 🧩 |
 | 10.9 [Acceptance rates and actual gains](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | Per-request/per-position acceptance rates, accepted tokens, drafting costs, and effective throughput | 🧩 |
