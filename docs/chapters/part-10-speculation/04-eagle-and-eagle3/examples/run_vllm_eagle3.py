@@ -103,7 +103,7 @@ def benchmark(args):
         model=str(args.target), tensor_parallel_size=1, dtype="bfloat16",
         max_model_len=MAX_MODEL_LEN, enable_prefix_caching=False, enforce_eager=True,
         gpu_memory_utilization=0.85, trust_remote_code=False, max_num_seqs=1,
-        speculative_config=speculative, per_request_spec_decode_metrics="detailed",
+        speculative_config=speculative, per_request_spec_decode_metrics="detailed" if args.k else "none",
     )
     tokenizer = model.get_tokenizer()
     params = SamplingParams(temperature=0, max_tokens=args.output_tokens, seed=1004)

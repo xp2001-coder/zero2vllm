@@ -70,7 +70,7 @@ run_case 0 &&
 
 在 `comparisons` 里核对两个 prompt 的 `same_tokens_and_stop` 和 `draft_observed`。前者逐次检查输入 ID、输出 ID、停止原因和结束类型，后者要求每个正式请求都有正数的 `num_spec_steps`。两项都通过才给中位墙钟加速比。若提前退出，检查该组 JSON 和日志，以第一个不同的 token 位置或错误阶段为排查入口。
 
-推测组每次调用记录 vLLM 0.34.0 的 `CompletionOutput.spec_decode_metrics`。对照下表及原始统计。 [逐请求统计文档](https://docs.vllm.ai/en/v0.34.0/features/speculative_decoding/acceptance_metrics/) · [固定统计源码](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/metrics/stats.py#L397-L422)
+基线关闭推测时将 `per_request_spec_decode_metrics` 设为 `none`，否则 vLLM 0.34.0 会在[初始化校验](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/config/vllm.py#L1665-L1672)时报错。推测组设为 `detailed`，每次调用记录 `CompletionOutput.spec_decode_metrics`。对照下表及原始统计。 [逐请求统计文档](https://docs.vllm.ai/en/v0.34.0/features/speculative_decoding/acceptance_metrics/) · [固定统计源码](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/metrics/stats.py#L397-L422)
 
 | 字段 | 怎样读 |
 | --- | --- |
