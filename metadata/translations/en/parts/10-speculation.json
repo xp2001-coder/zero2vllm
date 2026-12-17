@@ -30,7 +30,7 @@
     },
     "10.7": {
       "title": "Dynamic speculation and adaptive verification",
-      "topics": "Dynamic Speculative Decoding, workload awareness, confidence, and Adaptive Verification"
+      "topics": "Batch-dependent draft lengths, prefix survival, shared verification budgets, graph padding costs and tail latency under load"
     },
     "10.8": {
       "title": "Speculation, caching, and execution combinations",

@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 [10.7 动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md)。用两条请求手算验证预算，再用三档到达率复现少验候选、尾延迟反而升高的情形。附 vLLM v0.34.0 源码导读和单卡实验步骤。
+
 - 新增 [10.6 其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md)。对照多头、占位预测和 Markov 修正，提供 CPU 反例、vLLM 方法注册检查和 Qwen3-4B 与 DSpark 单卡实验步骤。
 
 - 新增 [10.5 MTP 与模型原生多 token 预测](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md)。用 DeepSeek-V3 与 Qwen3.5 对照训练目标、权重和草稿执行，提供三轮 CPU 验证、状态回滚反例和单卡实验步骤。

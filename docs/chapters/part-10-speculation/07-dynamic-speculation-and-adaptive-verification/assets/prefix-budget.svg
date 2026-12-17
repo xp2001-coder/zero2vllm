@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 524" role="img" aria-labelledby="title desc">
+  <title id="title">两条请求争用四个验证位置</title>
+  <desc id="desc">A 和 B 的条件概率逐项相乘后，取全局前四名。预算为三时预计速率低于二，四时却最高。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #172942; font-size: 19px }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #495e78 }
+    .blue { fill: #175997 }
+    .green { fill: #00694f }
+    .orange { fill: #a83d0e }
+    .num { font-family: Consolas, "Liberation Mono", monospace; font-size: 21px; font-weight: bold }
+    .line { stroke: #a6b7cc; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="522" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text class="title" x="32" y="46">四个验证名额，怎样分给两条请求？</text>
+  <text class="note" x="1006" y="45" text-anchor="end">手算示例 · 耗时为假设值</text>
+  <path d="M30 67H1010" stroke="#d8e1ec"/>
+  <text class="bold" x="32" y="104">① 每条请求内计算前缀存活概率</text>
+  <text class="bold" x="546" y="104">② 比较全部预算下的预计输出速率</text>
+  <path d="M518 90V408" stroke="#d8e1ec" stroke-dasharray="5 5"/>
+  <g text-anchor="middle">
+    <text class="note" x="170" y="143">位置 1</text>
+    <text class="note" x="300" y="143">位置 2</text>
+    <text class="note" x="430" y="143">位置 3</text>
+    <text class="num" x="66" y="199">A</text>
+    <rect x="117" y="159" width="106" height="72" rx="10" fill="#d9f4e9"/>
+    <text class="note" x="170" y="183">× 0.90</text>
+    <text class="num green" x="170" y="213">0.90</text>
+    <rect x="247" y="159" width="106" height="72" rx="10" fill="#d9f4e9"/>
+    <text class="note" x="300" y="183">× 0.80</text>
+    <text class="num green" x="300" y="213">0.72</text>
+    <rect x="377" y="159" width="106" height="72" rx="10" fill="#d9f4e9"/>
+    <text class="note" x="430" y="183">× 0.50</text>
+    <text class="num green" x="430" y="213">0.36</text>
+    <text class="num" x="66" y="297">B</text>
+    <rect x="117" y="257" width="106" height="72" rx="10" fill="#d9f4e9"/>
+    <text class="note" x="170" y="281">× 0.60</text>
+    <text class="num green" x="170" y="311">0.60</text>
+    <rect x="247" y="257" width="106" height="72" rx="10" fill="#eef2f6"/>
+    <text class="note" x="300" y="281">× 0.50</text>
+    <text class="num note" x="300" y="311">0.30</text>
+    <rect x="377" y="257" width="106" height="72" rx="10" fill="#eef2f6"/>
+    <text class="note" x="430" y="281">× 0.90</text>
+    <text class="num note" x="430" y="311">0.27</text>
+  </g>
+  <path d="M228 195h14m116 0h14M228 293h14m116 0h14" class="line"/>
+  <text class="note" x="38" y="371">绿色为全批次最高的四项，依次是</text>
+  <text class="bold green" x="38" y="404">A₁ 0.90　 A₂ 0.72　 B₁ 0.60　 A₃ 0.36</text>
+  <text class="note" x="551" y="143">预计输出（token/s）</text>
+  <path d="M607 356h390" stroke="#8a9db3"/>
+  <text class="note" x="596" y="362" text-anchor="end">0</text>
+  <path d="M607 311h390" stroke="#dfe7ef"/>
+  <text class="note" x="596" y="317" text-anchor="end">100</text>
+  <path d="M607 266h390" stroke="#dfe7ef"/>
+  <text class="note" x="596" y="272" text-anchor="end">200</text>
+  <path d="M607 221h390" stroke="#dfe7ef"/>
+  <text class="note" x="596" y="227" text-anchor="end">300</text>
+  <path d="M607 176h390" stroke="#dfe7ef"/>
+  <text class="note" x="596" y="182" text-anchor="end">400</text>
+  <rect x="619" y="243.50" width="36" height="112.50" rx="3" fill="#a2cdf5"/>
+  <text class="note" text-anchor="middle" x="637" y="234.50">250</text>
+  <text class="note" x="637" y="380" text-anchor="middle">0</text>
+  <rect x="674" y="225.50" width="36" height="130.50" rx="3" fill="#a2cdf5"/>
+  <text class="note" text-anchor="middle" x="692" y="216.50">290</text>
+  <text class="note" x="692" y="380" text-anchor="middle">1</text>
+  <rect x="729" y="193.10" width="36" height="162.90" rx="3" fill="#a2cdf5"/>
+  <text class="note" text-anchor="middle" x="747" y="184.10">362</text>
+  <text class="note" x="747" y="380" text-anchor="middle">2</text>
+  <rect x="784" y="197.75" width="36" height="158.25" rx="3" fill="#f2a467"/>
+  <text class="note" text-anchor="middle" x="802" y="188.75">352</text>
+  <text class="note" x="802" y="380" text-anchor="middle">3</text>
+  <rect x="839" y="184.25" width="36" height="171.75" rx="3" fill="#0b9673"/>
+  <text class="green bold" text-anchor="middle" x="857" y="175.25">382</text>
+  <text class="note" x="857" y="380" text-anchor="middle">4</text>
+  <rect x="894" y="218.75" width="36" height="137.25" rx="3" fill="#a2cdf5"/>
+  <text class="note" text-anchor="middle" x="912" y="209.75">305</text>
+  <text class="note" x="912" y="380" text-anchor="middle">5</text>
+  <rect x="949" y="211.16" width="36" height="144.84" rx="3" fill="#a2cdf5"/>
+  <text class="note" text-anchor="middle" x="967" y="202.16">322</text>
+  <text class="note" x="967" y="380" text-anchor="middle">6</text>
+  <text class="note" x="803" y="409" text-anchor="middle">全批次送验的候选数</text>
+  <rect x="27" y="433" width="986" height="68" rx="10" fill="#edf8f6"/>
+  <text class="bold green" x="48" y="474">A 验 3 项，B 验 1 项</text>
+  <text x="332" y="474">从 3 项到 4 项，整步仍为 12 ms，预计多交付 0.36 个 token。</text>
+</svg>

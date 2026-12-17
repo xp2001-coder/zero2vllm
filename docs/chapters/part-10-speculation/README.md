@@ -16,6 +16,8 @@
 
 10.6 比较 MLP、Medusa、PARD、DFlash 与 DSpark。用同一张分数表观察前一项怎样影响后一项，再查 vLLM 的配置和执行类。 [10.6 正文](06-other-draft-methods-and-parallel-proposals/README.md) · [CPU 实验](06-other-draft-methods-and-parallel-proposals/lab.md) · [源码导读](06-other-draft-methods-and-parallel-proposals/source-walk.md)
 
+10.7 从七个候选中选出值得验证的前缀。先手算两条请求如何分享四个名额，再改变到达率，观察排队时间和 P99。 [10.7 正文](07-dynamic-speculation-and-adaptive-verification/README.md) · [CPU 实验](07-dynamic-speculation-and-adaptive-verification/lab.md) · [单卡实验](07-dynamic-speculation-and-adaptive-verification/gpu-lab.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -28,7 +30,7 @@
 | 10.4 | [EAGLE 与 EAGLE3](04-eagle-and-eagle3/README.md) | 复算五节点树的因果掩码与 Greedy 提交，追踪 vLLM v0.34.0 特征采集和 draft 映射 | 🧩 | 完整课程 |
 | 10.5 | [MTP 与模型原生多 token 预测](05-mtp-and-native-multi-token-prediction/README.md) | 手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引 | 🧩 | 完整课程 |
 | 10.6 | [其他草稿与并行提案](06-other-draft-methods-and-parallel-proposals/README.md) | 复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置 | 🧩 | 完整课程 |
-| 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 改变 QPS 并检查草稿长度、验证量与尾延迟 | 📋 | 教学骨架 |
+| 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 手算两条请求的验证预算，改变 QPS 对照起草量、送验量、接受数与 P95/P99 | 🧩 | 完整课程 |
 | 10.8 | [推测的缓存与执行组合](08-speculation-caching-and-execution-combinations/README.md) | 为支持的组合设计错误恢复和正确性检查 | 🧩 | 教学骨架 |
 | 10.9 | [接受率与真实收益](09-acceptance-rates-and-actual-gains/README.md) | 解释高接受率但没有加速的场景并交付消融报告 | 🧩 | 教学骨架 |
 

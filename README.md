@@ -223,7 +223,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 6/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 7/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
@@ -417,7 +417,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 10.4 [EAGLE 与 EAGLE3](docs/chapters/part-10-speculation/04-eagle-and-eagle3/README.md) | 移位 token 与目标特征、多层融合、training-time test、树掩码、vLLM 链式草稿及 checkpoint 配对 | ✅ 已发布 |
 | 10.5 [MTP 与模型原生多 token 预测](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | DeepSeek-V3 的移位监督与共享权重、Qwen3.5 的模块复用、逐位置接受率与混合模型状态回滚 | ✅ 已发布 |
 | 10.6 [其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | MLP speculator、Medusa、PARD、DFlash 与 DSpark 的位置依赖，Markov 修正、speculators 格式与自定义提案 | ✅ 已发布 |
-| 10.7 [动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | Dynamic Speculative Decoding、负载感知、置信度、Adaptive Verification | 📋 |
+| 10.7 [动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 按批大小调节草稿长度、前缀存活概率、跨请求分配验证预算、图填充成本与排队尾延迟 | ✅ 已发布 |
 | 10.8 [推测的缓存与执行组合](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | KV 分配/回滚、CUDA Graph、异步调度、LoRA/量化/多模态/CP | 🧩 |
 | 10.9 [接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 每请求/每位置接受率、accepted tokens、草稿成本、有效吞吐 | 🧩 |
 

@@ -75,12 +75,12 @@
     {
       "id": "10.7",
       "title": "动态推测与自适应验证",
-      "topics": "Dynamic Speculative Decoding、负载感知、置信度、Adaptive Verification",
-      "exercise": "改变 QPS 并检查草稿长度、验证量与尾延迟",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "topics": "按批大小调节草稿长度、前缀存活概率、跨请求分配验证预算、图填充成本与排队尾延迟",
+      "exercise": "手算两条请求的验证预算，改变 QPS 对照起草量、送验量、接受数与 P95/P99",
+      "hardware": "CPU 预算与合成队列已验证，A100/C500 待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.8",

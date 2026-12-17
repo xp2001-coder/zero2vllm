@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 496" role="img" aria-labelledby="title desc">
+  <title id="title">七项起草、两项送验、一项接受</title>
+  <desc id="desc">目标模型把输入的二进制 ID 取反。只保留前两个候选，三行并行验证。在第二个候选处拒绝，交付一和零。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #172942; font-size: 19px }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #495e78 }
+    .blue { fill: #175997 }
+    .green { fill: #00694f }
+    .orange { fill: #a83d0e }
+    .num { font-family: Consolas, "Liberation Mono", monospace; font-size: 21px; font-weight: bold }
+    .line { stroke: #a6b7cc; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="494" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text class="title" x="32" y="46">七个候选只送验两个，目标要算几行？</text>
+  <text class="note" x="1006" y="45" text-anchor="end">单条请求 · Greedy · 锚点为 0</text>
+  <path d="M30 67H1010" stroke="#d8e1ec"/>
+  <text class="bold" x="34" y="108">输入位置</text>
+  <text class="note" x="200" y="108" text-anchor="middle">锚点</text>
+  <text class="note" x="308" y="108" text-anchor="middle">候选 1</text>
+  <text class="note" x="416" y="108" text-anchor="middle">候选 2</text>
+  <text class="note" x="524" y="108" text-anchor="middle">候选 3</text>
+  <text class="note" x="632" y="108" text-anchor="middle">候选 4</text>
+  <text class="note" x="740" y="108" text-anchor="middle">候选 5</text>
+  <text class="note" x="848" y="108" text-anchor="middle">候选 6</text>
+  <text class="note" x="956" y="108" text-anchor="middle">候选 7</text>
+  <text class="bold" x="34" y="160">起草 7 项</text>
+  <rect x="158" y="132" width="84" height="42" rx="9" fill="#efecff"/>
+  <text class="num blue" x="200" y="160" text-anchor="middle">0</text>
+  <rect x="266" y="132" width="84" height="42" rx="9" fill="#daedff"/>
+  <text class="num blue" x="308" y="160" text-anchor="middle">1</text>
+  <rect x="374" y="132" width="84" height="42" rx="9" fill="#daedff"/>
+  <text class="num blue" x="416" y="160" text-anchor="middle">1</text>
+  <rect x="482" y="132" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="524" y="160" text-anchor="middle">0</text>
+  <rect x="590" y="132" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="632" y="160" text-anchor="middle">1</text>
+  <rect x="698" y="132" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="740" y="160" text-anchor="middle">0</text>
+  <rect x="806" y="132" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="848" y="160" text-anchor="middle">0</text>
+  <rect x="914" y="132" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="956" y="160" text-anchor="middle">0</text>
+  <path d="M200 182v35m108-35v35m108-35v35" class="line"/>
+  <path d="M482 184v6h516v-6" class="line"/>
+  <text class="note" x="740" y="217" text-anchor="middle">后 5 项未送验，起草开销已经发生</text>
+  <text class="bold" x="34" y="248">目标输入</text>
+  <rect x="158" y="220" width="84" height="42" rx="9" fill="#efecff"/>
+  <text class="num blue" x="200" y="248" text-anchor="middle">0</text>
+  <rect x="266" y="220" width="84" height="42" rx="9" fill="#daedff"/>
+  <text class="num blue" x="308" y="248" text-anchor="middle">1</text>
+  <rect x="374" y="220" width="84" height="42" rx="9" fill="#daedff"/>
+  <text class="num blue" x="416" y="248" text-anchor="middle">1</text>
+  <text class="note" x="506" y="252">锚点加两个候选，共 3 行。每行都预测下一位。</text>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#526782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <g stroke="#526782" stroke-width="2" fill="none" marker-end="url(#head)">
+    <path d="M200 268L306 308"/><path d="M308 268L414 308"/><path d="M416 268L522 308"/>
+  </g>
+  <text class="bold" x="34" y="343">目标预测</text>
+  <rect x="266" y="315" width="84" height="42" rx="9" fill="#cef3e6"/>
+  <text class="num green" x="308" y="343" text-anchor="middle">1</text>
+  <rect x="374" y="315" width="84" height="42" rx="9" fill="#ffe4d2"/>
+  <text class="num orange" x="416" y="343" text-anchor="middle">0</text>
+  <rect x="482" y="315" width="84" height="42" rx="9" fill="#eef2f6"/>
+  <text class="num note" x="524" y="343" text-anchor="middle">0</text>
+  <g text-anchor="middle">
+    <text class="bold green" x="308" y="385">接受</text>
+    <text class="bold orange" x="416" y="385">纠正</text>
+    <text class="note" x="524" y="385">丢弃</text>
+  </g>
+  <path d="M573 336h38" class="line"/>
+  <text class="note" x="628" y="331">末行看到的是错误前缀 0 1 1，</text>
+  <text class="note" x="628" y="358">纠正为 0 1 0 后，这行不能再用。</text>
+  <rect x="27" y="413" width="986" height="61" rx="10" fill="#edf8f6"/>
+  <text class="bold green" x="50" y="451">交付 2 个 token</text>
+  <text class="num green" x="256" y="451">[1, 0]</text>
+  <text x="408" y="451">1 个接受的候选 + 1 个来自目标的纠正 token</text>
+</svg>
