@@ -99,8 +99,16 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install torch==2.7.1 numpy==2.2.6 --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=2 docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/examples/check_groups.py
-      - run: python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=4 docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/examples/check_groups.py
+      - name: Check Gloo groups with two and four CPU workers
+        timeout-minutes: 3
+        env:
+          GLOO_SOCKET_IFNAME: lo
+        run: |
+          probe=docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/examples/check_groups.py
+          for workers in 2 4; do
+            python -m torch.distributed.run --nnodes=1 --nproc-per-node="$workers" \
+              --master-addr=127.0.0.1 --master-port="$((29500 + workers))" "$probe"
+          done
       - run: python -m scripts.experiments.lesson0902 --torch-check
       - run: python -m scripts.experiments.lesson0903 --torch-check
       - run: python -m scripts.experiments.lesson0904 --torch-check

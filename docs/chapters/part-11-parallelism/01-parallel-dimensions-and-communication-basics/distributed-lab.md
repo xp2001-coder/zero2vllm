@@ -54,6 +54,15 @@ rank=1 tp_rank=1 dp_rank=0 tp_sum=[11, 22, 33, 44] dp_sum=[10, 20, 30, 40] PASS
 python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=4 "$PROBE"
 ```
 
+若单机上一直停在会合阶段，可以用下面的 Linux 命令限定为本机回环接口，明确指定空闲端口。课程的 [Linux 自动检查](../../../../.github/workflows/reference-tests.yml)也采用这种方式，两进程用 29502，四进程用 29504。
+
+```bash
+GLOO_SOCKET_IFNAME=lo python -m torch.distributed.run --nnodes=1 --nproc-per-node=4 \
+  --master-addr=127.0.0.1 --master-port=29504 "$PROBE"
+```
+
+这里有两项独立设置。[启动器的会合地址和端口](https://github.com/pytorch/pytorch/blob/v2.7.1/torch/distributed/run.py#L571-L590)让进程找到彼此，[`GLOO_SOCKET_IFNAME`](https://docs.pytorch.org/docs/2.7/distributed.html#choosing-the-network-interface-to-use)选择 Gloo 传输使用的接口。同一台机器上并发运行多组实验时，各组应使用不同的空闲端口。跨主机运行时，其他机器无法通过本机的 `127.0.0.1` 连接进来。
+
 ```text
 rank=0 tp_rank=0 dp_rank=0 tp_sum=[23, 46, 69, 92] dp_sum=[4, 8, 12, 16] PASS
 rank=1 tp_rank=1 dp_rank=0 tp_sum=[23, 46, 69, 92] dp_sum=[30, 60, 90, 120] PASS
