@@ -35,6 +35,8 @@
 
 **Part 9 量化篇 · v1.0 正文完结（14/14）。** 课程从算法、格式和算子讲到 vLLM 接入与服务验收。已发布 CPU 实验、固定版本源码追踪和双平台手册，A100/C500 实测仍待补齐。 [量化篇目录](docs/chapters/part-09-quantization/README.md) · [终章验收](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
 
+**Part 10 推测解码篇 · 正文完结（9/9）。** 从拒绝采样到缓存回退，最后用同一批请求对照接受率、解码耗时与达标吞吐。CPU 实验已验证，A100/C500 待实测。 [推测解码篇目录](docs/chapters/part-10-speculation/README.md) · [10.9 接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md)
+
 > **课程建设中。** Part 1 的 1.1—1.6 已提供完整正文、CPU 代码、操作命令、练习答案和统一检查入口；另有 INT4 Linear 实验、7 篇专题导读和双后端配置模板。2.1—2.7 的模型构建、真实权重加载、请求生命周期、迭代调度、CPU 张量分页、前缀共享与 HTTP 流式服务已完成 CPU 验证，3.1—3.5 已提供固定版本源码阅读、调度/KV 与执行张量实验、Runner 演进、配置解析及 CPU 静态核验。9.1 已提供含 zero-point 的量化/反量化/重量化、模型 Passport、6 张中文图与 17 个 CPU 案例。9.2 进一步提供非方阵分组 Q/DQ、FP8/FP4 表示、尾组补零与有效位宽计算，含 20 个 CPU 案例和 7 张中文图。9.3 已补充校准协议、Observer、有效 token 预算及权重/层/任务误差对照。9.4 已补充量化误差控制推导、GPTQ 核心参考、缩放/旋转与 STE 实验。9.5 已交付 INT8 激活量化、整数部分和及 27 种混合精度策略的 CPU 对照。13.1已提供PD适用边界正文、2张中文示意图、6组合成请求轨迹、SLO分析器与9组练习。13.2进一步补齐P/D测量合同、客户端门限回放、8组协议审计和10组练习。第13篇面向工程师，12节覆盖P/D性能建模、SLO配比、Mooncake/KV系统、Dynamo与llm-d控制面，以及生产运维验收。全部 135 节已有独立目录；后续引擎功能逐节推进，A100/C500 的 GPU 实验尚待实机验证。
 
 ## 第一次来，从这里开始
@@ -223,7 +225,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 8/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
@@ -419,7 +421,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 10.6 [其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | MLP speculator、Medusa、PARD、DFlash 与 DSpark 的位置依赖，Markov 修正、speculators 格式与自定义提案 | ✅ 已发布 |
 | 10.7 [动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 按批大小调节草稿长度、前缀存活概率、跨请求分配验证预算、图填充成本与排队尾延迟 | ✅ 已发布 |
 | 10.8 [推测的缓存与执行组合](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 拒绝后的 KV 回退、前缀复用、CUDA Graph 槽位映射、异步取消与抢占，LoRA、量化、多模态与 CP 组合 | ✅ 已发布 |
-| 10.9 [接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 每请求/每位置接受率、accepted tokens、草稿成本、有效吞吐 | 🧩 |
+| 10.9 [接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 逐请求和逐位置接受率、草稿与验证成本、加速临界点、输出吞吐与联合 SLO 达标吞吐 | ✅ 已发布 |
 
 来源与阅读入口：[Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/) · [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py) · [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/) · [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/) · [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/) · [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)。
 
@@ -667,6 +669,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 3.4 Runner 演进: 6 张中文图、10 个 CPU 案例与 14 组练习 | [正文与记录](docs/chapters/part-03-vllm/04-v1-and-modelrunner-evolution/README.md) |
 | 3.5 配置解析: 6 张中文图、12 个 CPU 案例与 14 组练习 | [正文与记录](docs/chapters/part-03-vllm/05-resolving-configuration-and-capabilities/README.md) |
 | Part 9 量化篇：14/14 节正文、CPU 实验、固定源码追踪与双平台验收手册 | [本篇目录](docs/chapters/part-09-quantization/README.md)、[vLLM 接入](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md)、[端到端验收](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) |
+| Part 10 推测解码篇 · 9/9 节正文、CPU 实验与 vLLM 源码导读 | [本篇目录](docs/chapters/part-10-speculation/README.md)、[接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md)、[单卡对照](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/gpu-lab.md) |
 | 因果 Attention、KV Cache 与贪心生成 | [参考代码](zero2vllm/reference/attention.py)、[引导实验](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | 独立的逻辑块分配与回收模拟 | [块管理代码](zero2vllm/reference/blocks.py)；尚未接入 Attention |
 | 环境采集、A100/C500 配置检查 | [环境工具与配置说明](docs/platforms/README.md) |

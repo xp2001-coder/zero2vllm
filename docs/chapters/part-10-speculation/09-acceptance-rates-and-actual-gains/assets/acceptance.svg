@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 594" role="img" aria-labelledby="title desc">
+  <title id="title">同一批草稿，第三位有三种接受率</title>
+  <desc id="desc">A 的三轮均接受三项，B 的四轮分别接受一、三、二、二项。第三位接受四次，提出六次，前缀允许走到这里五次。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="592" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text x="32" y="47" class="title">同一批草稿，第三位有三种接受率</text>
+  <text x="34" y="80" class="note">两条请求串行执行，最多提出 3 项。格内数字为候选 ID，右侧列出本轮交付的 ID。</text>
+  <rect x="286" y="103" width="90" height="392" fill="#edf4ff" rx="10"/>
+  <g text-anchor="middle" class="bold">
+    <text x="75" y="132">轮次</text><text x="151" y="132">第 1 位</text><text x="241" y="132">第 2 位</text>
+    <text x="331" y="132" class="blue bold">第 3 位</text><text x="460" y="132">实际交付</text>
+  </g>
+  <path d="M32 293 H536" class="line"/>
+  <text x="75" y="172" text-anchor="middle" class="num">A1</text>
+  <rect x="115" y="147" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="172" text-anchor="middle" class="num" style="fill:#00674f">5</text>
+  <rect x="205" y="147" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="172" text-anchor="middle" class="num" style="fill:#00674f">1</text>
+  <rect x="295" y="147" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="331" y="172" text-anchor="middle" class="num" style="fill:#00674f">3</text>
+  <text x="460" y="172" text-anchor="middle" class="num">5 1 3 7</text>
+  <text x="75" y="219" text-anchor="middle" class="num">A2</text>
+  <rect x="115" y="194" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="219" text-anchor="middle" class="num" style="fill:#00674f">5</text>
+  <rect x="205" y="194" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="219" text-anchor="middle" class="num" style="fill:#00674f">1</text>
+  <rect x="295" y="194" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="331" y="219" text-anchor="middle" class="num" style="fill:#00674f">3</text>
+  <text x="460" y="219" text-anchor="middle" class="num">5 1 3 7</text>
+  <text x="75" y="266" text-anchor="middle" class="num">A3</text>
+  <rect x="115" y="241" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="266" text-anchor="middle" class="num" style="fill:#00674f">5</text>
+  <rect x="205" y="241" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="266" text-anchor="middle" class="num" style="fill:#00674f">1</text>
+  <rect x="295" y="241" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="331" y="266" text-anchor="middle" class="num" style="fill:#00674f">3</text>
+  <text x="460" y="266" text-anchor="middle" class="num">5 1 3 7</text>
+  <text x="75" y="329" text-anchor="middle" class="num">B1</text>
+  <rect x="115" y="304" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="329" text-anchor="middle" class="num" style="fill:#00674f">1</text>
+  <rect x="205" y="304" width="72" height="37" rx="7" fill="#ffe4d3"/>
+  <text x="241" y="329" text-anchor="middle" class="num" style="fill:#a33a0c">1</text>
+  <rect x="295" y="304" width="72" height="37" rx="7" fill="#e7ecf1"/>
+  <text x="331" y="329" text-anchor="middle" class="num" style="fill:#50647c">0</text>
+  <path d="M307 334 l48 -24" stroke="#63758d" stroke-width="2"/>
+  <text x="460" y="329" text-anchor="middle" class="num">1 3</text>
+  <text x="75" y="376" text-anchor="middle" class="num">B2</text>
+  <rect x="115" y="351" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="376" text-anchor="middle" class="num" style="fill:#00674f">7</text>
+  <rect x="205" y="351" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="376" text-anchor="middle" class="num" style="fill:#00674f">5</text>
+  <rect x="295" y="351" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="331" y="376" text-anchor="middle" class="num" style="fill:#00674f">1</text>
+  <text x="460" y="376" text-anchor="middle" class="num">7 5 1 3</text>
+  <text x="75" y="423" text-anchor="middle" class="num">B3</text>
+  <rect x="115" y="398" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="423" text-anchor="middle" class="num" style="fill:#00674f">7</text>
+  <rect x="205" y="398" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="423" text-anchor="middle" class="num" style="fill:#00674f">5</text>
+  <rect x="295" y="398" width="72" height="37" rx="7" fill="#ffe4d3"/>
+  <text x="331" y="423" text-anchor="middle" class="num" style="fill:#a33a0c">0</text>
+  <text x="460" y="423" text-anchor="middle" class="num">7 5 1</text>
+  <text x="75" y="470" text-anchor="middle" class="num">B4</text>
+  <rect x="115" y="445" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="151" y="470" text-anchor="middle" class="num" style="fill:#00674f">3</text>
+  <rect x="205" y="445" width="72" height="37" rx="7" fill="#d7f4e9"/>
+  <text x="241" y="470" text-anchor="middle" class="num" style="fill:#00674f">7</text>
+  <rect x="295" y="445" width="72" height="37" rx="7" fill="#fff" stroke="#7a8ca0" stroke-dasharray="5 4"/>
+  <text x="331" y="470" text-anchor="middle" class="num" style="fill:#7a8ca0">–</text>
+  <text x="460" y="470" text-anchor="middle" class="num">3 7 5</text>
+  <path d="M559 110 V496" class="line"/>
+  <text x="590" y="133" class="bold blue">第三位共接受 4 次</text>
+  <rect x="586" y="157" width="422" height="94" rx="10" fill="#f1f5fa"/>
+  <text x="603" y="192" class="bold">每轮贡献</text>
+  <text x="802" y="192" class="num">4 / 7</text>
+  <text x="985" y="192" text-anchor="end" class="num blue">57.1%</text>
+  <text x="603" y="228" class="note">把所有 7 轮都算进去。</text>
+  <rect x="586" y="268" width="422" height="94" rx="10" fill="#eaf3ff"/>
+  <text x="603" y="303" class="bold">提出后被接受</text>
+  <text x="802" y="303" class="num">4 / 6</text>
+  <text x="985" y="303" text-anchor="end" class="num blue">66.7%</text>
+  <text x="603" y="339" class="note">B4 只提了两项，去掉这一轮。</text>
+  <rect x="586" y="379" width="422" height="94" rx="10" fill="#e5f7f0"/>
+  <text x="603" y="414" class="bold">走到该位后通过</text>
+  <text x="802" y="414" class="num">4 / 5</text>
+  <text x="985" y="414" text-anchor="end" class="num green">80.0%</text>
+  <text x="603" y="450" class="note">B1 第二位出错，再去掉这一轮。</text>
+  <path d="M32 519 H1008" class="line"/>
+  <rect x="38" y="545" width="25" height="21" rx="4" fill="#d7f4e9" stroke="#00674f"/>
+  <text x="75" y="563" class="note">接受</text>
+  <rect x="190" y="545" width="25" height="21" rx="4" fill="#ffe4d3" stroke="#a33a0c"/>
+  <text x="227" y="563" class="note">首个拒绝</text>
+  <rect x="377" y="545" width="25" height="21" rx="4" fill="#e7ecf1" stroke="#50647c"/>
+  <text x="414" y="563" class="note">前缀已断</text>
+  <rect x="574" y="545" width="25" height="21" rx="4" fill="#fff" stroke="#7a8ca0" stroke-dasharray="4 3"/>
+  <text x="611" y="563" class="note">没有提出</text>
+  <text x="1000" y="563" class="bold" text-anchor="end">共接受 17 项，交付 24 项</text>
+</svg>

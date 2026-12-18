@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" role="img" aria-labelledby="title desc">
+  <title id="title">相同输出的四组成本分解</title>
+  <desc id="desc">目标基线 240 毫秒。K 等于 1 时用 180 毫秒。K 等于 3 时改变每项起草耗时，从 144 毫秒变为 264 毫秒。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="578" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text x="32" y="47" class="title">交付相同的 24 个 token，时间花在哪儿？</text>
+  <text x="34" y="81" class="note">合成串行时钟，单位为毫秒。虚线表示仅运行目标模型的 240 ms。</text>
+  <rect x="200" y="111" width="23" height="19" rx="4" fill="#607792"/>
+  <text x="235" y="128" class="note">仅目标模型</text>
+  <rect x="354" y="111" width="23" height="19" rx="4" fill="#a84118"/>
+  <text x="389" y="128" class="note">起草</text>
+  <rect x="508" y="111" width="23" height="19" rx="4" fill="#115ba7"/>
+  <text x="543" y="128" class="note">验证</text>
+  <rect x="662" y="111" width="23" height="19" rx="4" fill="#00674f"/>
+  <text x="697" y="128" class="note">状态维护</text>
+  <text x="991" y="128" text-anchor="end" class="bold">耗时 / 速度比</text>
+  <rect x="21" y="309" width="998" height="160" rx="12" fill="#f1f6fc"/>
+  <text x="36" y="182" class="bold">仅目标模型</text>
+  <text x="36" y="210" class="note">24 次单步解码</text>
+  <rect x="200" y="166" width="576" height="46" fill="#607792"/>
+  <text x="488" y="196" text-anchor="middle" class="num" style="fill:white;font-size:20px">240</text>
+  <text x="990" y="185" text-anchor="end" class="num">240 ms</text>
+  <text x="990" y="212" text-anchor="end" class="num muted">1.00×</text>
+  <text x="36" y="262" class="bold">K = 1  ·  100%</text>
+  <text x="36" y="290" class="note">每项起草 2 ms</text>
+  <rect x="200" y="246" width="57.599999999999994" height="46" fill="#a84118"/>
+  <text x="228.8" y="276" text-anchor="middle" class="num" style="fill:white;font-size:20px">24</text>
+  <rect x="257.6" y="246" width="316.8" height="46" fill="#115ba7"/>
+  <text x="416" y="276" text-anchor="middle" class="num" style="fill:white;font-size:20px">132</text>
+  <rect x="574.4000000000001" y="246" width="57.599999999999994" height="46" fill="#00674f"/>
+  <text x="603.2" y="276" text-anchor="middle" class="num" style="fill:white;font-size:20px">24</text>
+  <text x="990" y="265" text-anchor="end" class="num">180 ms</text>
+  <text x="990" y="292" text-anchor="end" class="num green">1.33×</text>
+  <text x="36" y="342" class="bold">K = 3  ·  85%</text>
+  <text x="36" y="370" class="note">每项起草 2 ms</text>
+  <rect x="200" y="326" width="96" height="46" fill="#a84118"/>
+  <text x="248" y="356" text-anchor="middle" class="num" style="fill:white;font-size:20px">40</text>
+  <rect x="296" y="326" width="216" height="46" fill="#115ba7"/>
+  <text x="404" y="356" text-anchor="middle" class="num" style="fill:white;font-size:20px">90</text>
+  <rect x="512" y="326" width="33.6" height="46" fill="#00674f"/>
+  <text x="528.8" y="356" text-anchor="middle" class="num" style="fill:white;font-size:20px">14</text>
+  <text x="990" y="345" text-anchor="end" class="num">144 ms</text>
+  <text x="990" y="372" text-anchor="end" class="num green">1.67×</text>
+  <text x="36" y="422" class="bold">K = 3  ·  85%</text>
+  <text x="36" y="450" class="note">每项起草 8 ms</text>
+  <rect x="200" y="406" width="384" height="46" fill="#a84118"/>
+  <text x="392" y="436" text-anchor="middle" class="num" style="fill:white;font-size:20px">160</text>
+  <rect x="584" y="406" width="216" height="46" fill="#115ba7"/>
+  <text x="692" y="436" text-anchor="middle" class="num" style="fill:white;font-size:20px">90</text>
+  <rect x="800" y="406" width="33.6" height="46" fill="#00674f"/>
+  <text x="816.8" y="436" text-anchor="middle" class="num" style="fill:white;font-size:20px">14</text>
+  <text x="990" y="425" text-anchor="end" class="num">264 ms</text>
+  <text x="990" y="452" text-anchor="end" class="num orange">0.91×</text>
+  <path d="M776 150 V469" fill="none" stroke="#152942" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <text x="34" y="513" class="bold blue">同样接受 17 / 20，起草多用 120 ms，总耗时从 144 ms 增至 264 ms。</text>
+  <text x="34" y="549" class="note">验证与维护固定占 104 ms。剩下 136 ms 分给 20 个候选，平均每项 6.8 ms 时恰好打平。</text>
+</svg>

@@ -77,6 +77,8 @@
 
 10.8 用 `python -m scripts.experiments.lesson1008` 比较候选拒绝后从不同位置续写的结果，复现过期回调。 [CPU 实验](../docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/lab.md) · [槽位演算](../docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/examples/trace_slots.py) · [单卡恢复测试](../docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/gpu-lab.md)
 
+10.9 用 `python -m scripts.experiments.lesson1009 --draft-ms 6.8` 复现整组打平、单请求退化的情况。 [CPU 实验](../docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/lab.md) · [接受率复算](../docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/examples/inspect_acceptance.py) · [单卡对照](../docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/gpu-lab.md)
+
 13.1：`python -m scripts.experiments.lesson1301`分析6组合成请求轨迹，支持自定义输入和SLO阈值；保留失败/未完成请求并检查声明的GPU预算。只做离线统计，不模拟GPU或估算稳态容量，见[实验手册](../docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/lab.md)。
 
 13.2：`python -m scripts.experiments.lesson1302`运行8组协议案例及客户端门限回放；`--input`审计单份同schema记录，结构错误/契约问题使用不同退出码。见[实验手册](../docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/lab.md)。

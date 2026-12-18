@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [10.9 接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md)，第十篇 9 节正文全部完成。新增可复算的草稿成本对照、vLLM v0.34.0 逐请求和逐位置统计导读，以及按同一负载比较吞吐与联合达标请求数的工具。
+
 - 新增 [10.8 推测的缓存与执行组合](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md)。复现候选被拒绝后的 KV 回退、图回放写错槽位和取消后的迟到回调。附 vLLM v0.34.0 源码导读、单卡恢复实验及 LoRA、量化、多模态与 CP 对照。
 
 - 新增 [10.7 动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md)。用两条请求手算验证预算，再用三档到达率复现少验候选、尾延迟反而升高的情形。附 vLLM v0.34.0 源码导读和单卡实验步骤。

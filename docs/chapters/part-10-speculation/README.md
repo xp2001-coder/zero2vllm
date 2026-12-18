@@ -4,6 +4,8 @@
 
 前置知识：Part 1、3、5、6。
 
+**正文已发布 9/9 节。** 本篇提供 CPU 实验、固定版本源码导读与单卡实验步骤。表中「进度」包含设备验收，A100、C500 的性能结论仍待实测。
+
 从 10.1 学习推测解码的概率和提交规则。三词表 CPU 实验、固定源码导读和参考答案已完成。 [10.1 正文](01-drafting-verification-and-rejection-sampling/README.md) · [CPU 实验](01-drafting-verification-and-rejection-sampling/lab.md)
 
 10.2 比较 N-gram 与 Suffix 的候选选择、命中率和实际推进。CPU 实验已验证，A100 和 C500 的设备结果待实测。 [10.2 正文](02-n-gram-and-suffix-methods/README.md) · [单卡实验](02-n-gram-and-suffix-methods/gpu-lab.md)
@@ -20,6 +22,8 @@
 
 10.8 用一次拒绝追踪下一轮的 KV 写入，再用两条请求定位图回放中的错误槽号。单卡实验按取消、复用、重试的顺序检查输出。 [10.8 正文](08-speculation-caching-and-execution-combinations/README.md) · [CPU 实验](08-speculation-caching-and-execution-combinations/lab.md) · [源码导读](08-speculation-caching-and-execution-combinations/source-walk.md) · [单卡实验](08-speculation-caching-and-execution-combinations/gpu-lab.md)
 
+10.9 用两条请求解释接受率从 85% 提高到 100% 后为何反而慢了 36 ms。再用请求日志核对 vLLM 计数，从交付时间算出达标吞吐。 [10.9 正文](09-acceptance-rates-and-actual-gains/README.md) · [CPU 实验](09-acceptance-rates-and-actual-gains/lab.md) · [源码导读](09-acceptance-rates-and-actual-gains/source-walk.md) · [消融报告](09-acceptance-rates-and-actual-gains/ablation.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -34,6 +38,6 @@
 | 10.6 | [其他草稿与并行提案](06-other-draft-methods-and-parallel-proposals/README.md) | 复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置 | 🧩 | 完整课程 |
 | 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 手算两条请求的验证预算，改变 QPS 对照起草量、送验量、接受数与 P95/P99 | 🧩 | 完整课程 |
 | 10.8 | [推测的缓存与执行组合](08-speculation-caching-and-execution-combinations/README.md) | 复现回退错误和迟到回调，核对两次图回放的槽号，设计取消、复用与重试对照 | 🧩 | 完整课程 |
-| 10.9 | [接受率与真实收益](09-acceptance-rates-and-actual-gains/README.md) | 解释高接受率但没有加速的场景并交付消融报告 | 🧩 | 教学骨架 |
+| 10.9 | [接受率与真实收益](09-acceptance-rates-and-actual-gains/README.md) | 复算七轮验证的接受率，找出起草成本临界点，按同一负载提交消融报告 | 🧩 | 完整课程 |
 
 <!-- END part-index -->

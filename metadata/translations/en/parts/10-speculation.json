@@ -38,7 +38,7 @@
     },
     "10.9": {
       "title": "Acceptance rates and actual gains",
-      "topics": "Per-request/per-position acceptance rates, accepted tokens, drafting costs, and effective throughput"
+      "topics": "Per-request and per-position acceptance, drafting and verification costs, break-even analysis, output throughput and goodput under joint latency SLOs"
     }
   }
 }

@@ -46,7 +46,7 @@
 | 草稿 + 验证 + 状态维护时间 | 为推进这些 token 支付多少成本 |
 | TTFT/TPOT/Goodput | 最终用户体验是否改善 |
 
-假设无推测每 token 10 ms，推测每轮共 30 ms、有效推进 2 token，则平均 15 ms/token，反而更慢。这里是数学例子；真实 batch、负载和输出长度变化还会影响结果。
+[10.9 的七轮验证](09-acceptance-rates-and-actual-gains/lab.md)固定交付 24 项，接受 17 个候选。每项起草从 2 ms 增加到 8 ms，合成耗时从 144 ms 增至 264 ms，超过 240 ms 的无推测基线。用[源码导读](09-acceptance-rates-and-actual-gains/source-walk.md)核对每个位置的分母，再按[单卡手册](09-acceptance-rates-and-actual-gains/gpu-lab.md)比较相同到达率下的达标请求数。
 
 ## 5. 把算法放回服务生命周期
 
@@ -64,4 +64,4 @@ SGLang 的 TokenizerManager/DetokenizerManager 与 vLLM 的引擎/输出处理�
 
 **学生**：复算二词表的目标分布，画候选树的 mask 与 a/z 的 KV 提交过程。
 
-**工程师**：固定 target/draft、词表、采样配置和版本，报告逐位置接受率、每轮有效输出、草稿/验证开销、取消/停止检查及真实延迟。当前无 GPU 结果时提交实验设计，结果保留未运行。
+**工程师**可提交[一份带对照的实验报告](09-acceptance-rates-and-actual-gains/ablation.md)。固定模型、采样、版本和到达率，分别记录逐位置接受率、交付量、草稿与验证开销、取消和停止行为、联合达标吞吐。没有设备数据时注明待测。

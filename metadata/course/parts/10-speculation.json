@@ -96,13 +96,13 @@
     {
       "id": "10.9",
       "title": "接受率与真实收益",
-      "topics": "每请求/每位置接受率、accepted tokens、草稿成本、有效吞吐",
-      "exercise": "解释高接受率但没有加速的场景并交付消融报告",
-      "hardware": "CPU/GPU",
+      "topics": "逐请求和逐位置接受率、草稿与验证成本、加速临界点、输出吞吐与联合 SLO 达标吞吐",
+      "exercise": "复算七轮验证的接受率，找出起草成本临界点，按同一负载提交消融报告",
+      "hardware": "CPU 解码和合成成本对照已验证，A100/C500 待实测",
       "status": "partial",
       "reading": "docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md",
       "guide": "docs/chapters/part-10-speculation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
   "directory": "docs/chapters/part-10-speculation"

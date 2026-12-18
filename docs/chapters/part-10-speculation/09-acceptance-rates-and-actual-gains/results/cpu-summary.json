@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "scope": "Serial post-anchor greedy replay. Synthetic costs only, no device or wall-clock timing.",
+  "cost_model_ms": {
+    "target_step_or_verify_base": 10,
+    "verify_per_candidate": 1,
+    "control_per_speculative_round": 2
+  },
+  "baseline": {
+    "A": {
+      "prefix": [
+        3,
+        2,
+        3,
+        4,
+        3,
+        1
+      ],
+      "anchor": 2,
+      "output_ids": [
+        5,
+        1,
+        3,
+        7,
+        5,
+        1,
+        3,
+        7,
+        5,
+        1,
+        3,
+        7
+      ]
+    },
+    "B": {
+      "prefix": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1
+      ],
+      "anchor": 0,
+      "output_ids": [
+        1,
+        3,
+        7,
+        5,
+        1,
+        3,
+        7,
+        5,
+        1,
+        3,
+        7,
+        5
+      ]
+    }
+  },
+  "cases": {
+    "target_only": {
+      "k": 0,
+      "draft_ms": 0,
+      "rounds": 24,
+      "offered": 0,
+      "accepted": 0,
+      "acceptance": null,
+      "output_tokens": 24,
+      "output_per_round": 1.0,
+      "cost_ms": {
+        "target_only": 240,
+        "draft": 0,
+        "verify": 0,
+        "control": 0
+      },
+      "total_ms": 240,
+      "output_tokens_per_second": 100.0,
+      "speedup": 1.0,
+      "break_even_draft_ms": null,
+      "macro_acceptance": null,
+      "positions": [],
+      "requests": {
+        "A": {
+          "rounds": 12,
+          "offered": 0,
+          "accepted": 0,
+          "acceptance": null,
+          "output_tokens": 12,
+          "output_per_round": 1.0,
+          "cost_ms": {
+            "target_only": 120,
+            "draft": 0,
+            "verify": 0,
+            "control": 0
+          },
+          "total_ms": 120,
+          "output_tokens_per_second": 100.0,
+          "speedup": 1.0,
+          "break_even_draft_ms": null
+        },
+        "B": {
+          "rounds": 12,
+          "offered": 0,
+          "accepted": 0,
+          "acceptance": null,
+          "output_tokens": 12,
+          "output_per_round": 1.0,
+          "cost_ms": {
+            "target_only": 120,
+            "draft": 0,
+            "verify": 0,
+            "control": 0
+          },
+          "total_ms": 120,
+          "output_tokens_per_second": 100.0,
+          "speedup": 1.0,
+          "break_even_draft_ms": null
+        }
+      }
+    },
+    "fast_k1": {
+      "k": 1,
+      "draft_ms": 2,
+      "rounds": 12,
+      "offered": 12,
+      "accepted": 12,
+      "acceptance": 1.0,
+      "output_tokens": 24,
+      "output_per_round": 2.0,
+      "cost_ms": {
+        "target_only": 0,
+        "draft": 24,
+        "verify": 132,
+        "control": 24
+      },
+      "total_ms": 180,
+      "output_tokens_per_second": 133.33333333,
+      "speedup": 1.33333333,
+      "break_even_draft_ms": 7.0,
+      "macro_acceptance": 1.0,
+      "positions": [
+        {
+          "position": 1,
+          "offered": 12,
+          "reached": 12,
+          "accepted": 12,
+          "accepted_per_offered": 1.0,
+          "accepted_per_reached": 1.0,
+          "accepted_per_round": 1.0
+        }
+      ],
+      "requests": {
+        "A": {
+          "rounds": 6,
+          "offered": 6,
+          "accepted": 6,
+          "acceptance": 1.0,
+          "output_tokens": 12,
+          "output_per_round": 2.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 12,
+            "verify": 66,
+            "control": 12
+          },
+          "total_ms": 90,
+          "output_tokens_per_second": 133.33333333,
+          "speedup": 1.33333333,
+          "break_even_draft_ms": 7.0
+        },
+        "B": {
+          "rounds": 6,
+          "offered": 6,
+          "accepted": 6,
+          "acceptance": 1.0,
+          "output_tokens": 12,
+          "output_per_round": 2.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 12,
+            "verify": 66,
+            "control": 12
+          },
+          "total_ms": 90,
+          "output_tokens_per_second": 133.33333333,
+          "speedup": 1.33333333,
+          "break_even_draft_ms": 7.0
+        }
+      }
+    },
+    "fast_k3": {
+      "k": 3,
+      "draft_ms": 2,
+      "rounds": 7,
+      "offered": 20,
+      "accepted": 17,
+      "acceptance": 0.85,
+      "output_tokens": 24,
+      "output_per_round": 3.42857143,
+      "cost_ms": {
+        "target_only": 0,
+        "draft": 40,
+        "verify": 90,
+        "control": 14
+      },
+      "total_ms": 144,
+      "output_tokens_per_second": 166.66666667,
+      "speedup": 1.66666667,
+      "break_even_draft_ms": 6.8,
+      "macro_acceptance": 0.86363636,
+      "positions": [
+        {
+          "position": 1,
+          "offered": 7,
+          "reached": 7,
+          "accepted": 7,
+          "accepted_per_offered": 1.0,
+          "accepted_per_reached": 1.0,
+          "accepted_per_round": 1.0
+        },
+        {
+          "position": 2,
+          "offered": 7,
+          "reached": 7,
+          "accepted": 6,
+          "accepted_per_offered": 0.85714286,
+          "accepted_per_reached": 0.85714286,
+          "accepted_per_round": 0.85714286
+        },
+        {
+          "position": 3,
+          "offered": 6,
+          "reached": 5,
+          "accepted": 4,
+          "accepted_per_offered": 0.66666667,
+          "accepted_per_reached": 0.8,
+          "accepted_per_round": 0.57142857
+        }
+      ],
+      "requests": {
+        "A": {
+          "rounds": 3,
+          "offered": 9,
+          "accepted": 9,
+          "acceptance": 1.0,
+          "output_tokens": 12,
+          "output_per_round": 4.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 18,
+            "verify": 39,
+            "control": 6
+          },
+          "total_ms": 63,
+          "output_tokens_per_second": 190.47619048,
+          "speedup": 1.9047619,
+          "break_even_draft_ms": 8.33333333
+        },
+        "B": {
+          "rounds": 4,
+          "offered": 11,
+          "accepted": 8,
+          "acceptance": 0.72727273,
+          "output_tokens": 12,
+          "output_per_round": 3.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 22,
+            "verify": 51,
+            "control": 8
+          },
+          "total_ms": 81,
+          "output_tokens_per_second": 148.14814815,
+          "speedup": 1.48148148,
+          "break_even_draft_ms": 5.54545455
+        }
+      }
+    },
+    "slow_k3": {
+      "k": 3,
+      "draft_ms": 8,
+      "rounds": 7,
+      "offered": 20,
+      "accepted": 17,
+      "acceptance": 0.85,
+      "output_tokens": 24,
+      "output_per_round": 3.42857143,
+      "cost_ms": {
+        "target_only": 0,
+        "draft": 160,
+        "verify": 90,
+        "control": 14
+      },
+      "total_ms": 264,
+      "output_tokens_per_second": 90.90909091,
+      "speedup": 0.90909091,
+      "break_even_draft_ms": 6.8,
+      "macro_acceptance": 0.86363636,
+      "positions": [
+        {
+          "position": 1,
+          "offered": 7,
+          "reached": 7,
+          "accepted": 7,
+          "accepted_per_offered": 1.0,
+          "accepted_per_reached": 1.0,
+          "accepted_per_round": 1.0
+        },
+        {
+          "position": 2,
+          "offered": 7,
+          "reached": 7,
+          "accepted": 6,
+          "accepted_per_offered": 0.85714286,
+          "accepted_per_reached": 0.85714286,
+          "accepted_per_round": 0.85714286
+        },
+        {
+          "position": 3,
+          "offered": 6,
+          "reached": 5,
+          "accepted": 4,
+          "accepted_per_offered": 0.66666667,
+          "accepted_per_reached": 0.8,
+          "accepted_per_round": 0.57142857
+        }
+      ],
+      "requests": {
+        "A": {
+          "rounds": 3,
+          "offered": 9,
+          "accepted": 9,
+          "acceptance": 1.0,
+          "output_tokens": 12,
+          "output_per_round": 4.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 72,
+            "verify": 39,
+            "control": 6
+          },
+          "total_ms": 117,
+          "output_tokens_per_second": 102.56410256,
+          "speedup": 1.02564103,
+          "break_even_draft_ms": 8.33333333
+        },
+        "B": {
+          "rounds": 4,
+          "offered": 11,
+          "accepted": 8,
+          "acceptance": 0.72727273,
+          "output_tokens": 12,
+          "output_per_round": 3.0,
+          "cost_ms": {
+            "target_only": 0,
+            "draft": 88,
+            "verify": 51,
+            "control": 8
+          },
+          "total_ms": 147,
+          "output_tokens_per_second": 81.63265306,
+          "speedup": 0.81632653,
+          "break_even_draft_ms": 5.54545455
+        }
+      }
+    }
+  },
+  "traces": {
+    "k1": {
+      "A": {
+        "output_ids": [
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7
+        ],
+        "rounds": [
+          {
+            "start": 0,
+            "draft_ids": [
+              5
+            ],
+            "target_ids": [
+              5,
+              1
+            ],
+            "accepted": 1,
+            "output_ids": [
+              5,
+              1
+            ]
+          },
+          {
+            "start": 2,
+            "draft_ids": [
+              3
+            ],
+            "target_ids": [
+              3,
+              7
+            ],
+            "accepted": 1,
+            "output_ids": [
+              3,
+              7
+            ]
+          },
+          {
+            "start": 4,
+            "draft_ids": [
+              5
+            ],
+            "target_ids": [
+              5,
+              1
+            ],
+            "accepted": 1,
+            "output_ids": [
+              5,
+              1
+            ]
+          },
+          {
+            "start": 6,
+            "draft_ids": [
+              3
+            ],
+            "target_ids": [
+              3,
+              7
+            ],
+            "accepted": 1,
+            "output_ids": [
+              3,
+              7
+            ]
+          },
+          {
+            "start": 8,
+            "draft_ids": [
+              5
+            ],
+            "target_ids": [
+              5,
+              1
+            ],
+            "accepted": 1,
+            "output_ids": [
+              5,
+              1
+            ]
+          },
+          {
+            "start": 10,
+            "draft_ids": [
+              3
+            ],
+            "target_ids": [
+              3,
+              7
+            ],
+            "accepted": 1,
+            "output_ids": [
+              3,
+              7
+            ]
+          }
+        ]
+      },
+      "B": {
+        "output_ids": [
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5
+        ],
+        "rounds": [
+          {
+            "start": 0,
+            "draft_ids": [
+              1
+            ],
+            "target_ids": [
+              1,
+              3
+            ],
+            "accepted": 1,
+            "output_ids": [
+              1,
+              3
+            ]
+          },
+          {
+            "start": 2,
+            "draft_ids": [
+              7
+            ],
+            "target_ids": [
+              7,
+              5
+            ],
+            "accepted": 1,
+            "output_ids": [
+              7,
+              5
+            ]
+          },
+          {
+            "start": 4,
+            "draft_ids": [
+              1
+            ],
+            "target_ids": [
+              1,
+              3
+            ],
+            "accepted": 1,
+            "output_ids": [
+              1,
+              3
+            ]
+          },
+          {
+            "start": 6,
+            "draft_ids": [
+              7
+            ],
+            "target_ids": [
+              7,
+              5
+            ],
+            "accepted": 1,
+            "output_ids": [
+              7,
+              5
+            ]
+          },
+          {
+            "start": 8,
+            "draft_ids": [
+              1
+            ],
+            "target_ids": [
+              1,
+              3
+            ],
+            "accepted": 1,
+            "output_ids": [
+              1,
+              3
+            ]
+          },
+          {
+            "start": 10,
+            "draft_ids": [
+              7
+            ],
+            "target_ids": [
+              7,
+              5
+            ],
+            "accepted": 1,
+            "output_ids": [
+              7,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "k3": {
+      "A": {
+        "output_ids": [
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7
+        ],
+        "rounds": [
+          {
+            "start": 0,
+            "draft_ids": [
+              5,
+              1,
+              3
+            ],
+            "target_ids": [
+              5,
+              1,
+              3,
+              7
+            ],
+            "accepted": 3,
+            "output_ids": [
+              5,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "start": 4,
+            "draft_ids": [
+              5,
+              1,
+              3
+            ],
+            "target_ids": [
+              5,
+              1,
+              3,
+              7
+            ],
+            "accepted": 3,
+            "output_ids": [
+              5,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "start": 8,
+            "draft_ids": [
+              5,
+              1,
+              3
+            ],
+            "target_ids": [
+              5,
+              1,
+              3,
+              7
+            ],
+            "accepted": 3,
+            "output_ids": [
+              5,
+              1,
+              3,
+              7
+            ]
+          }
+        ]
+      },
+      "B": {
+        "output_ids": [
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5,
+          1,
+          3,
+          7,
+          5
+        ],
+        "rounds": [
+          {
+            "start": 0,
+            "draft_ids": [
+              1,
+              1,
+              0
+            ],
+            "target_ids": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "accepted": 1,
+            "output_ids": [
+              1,
+              3
+            ]
+          },
+          {
+            "start": 2,
+            "draft_ids": [
+              7,
+              5,
+              1
+            ],
+            "target_ids": [
+              7,
+              5,
+              1,
+              3
+            ],
+            "accepted": 3,
+            "output_ids": [
+              7,
+              5,
+              1,
+              3
+            ]
+          },
+          {
+            "start": 6,
+            "draft_ids": [
+              7,
+              5,
+              0
+            ],
+            "target_ids": [
+              7,
+              5,
+              1,
+              2
+            ],
+            "accepted": 2,
+            "output_ids": [
+              7,
+              5,
+              1
+            ]
+          },
+          {
+            "start": 9,
+            "draft_ids": [
+              3,
+              7
+            ],
+            "target_ids": [
+              3,
+              7,
+              5
+            ],
+            "accepted": 2,
+            "output_ids": [
+              3,
+              7,
+              5
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "equal_output_ids": true,
+    "output_accounting": true,
+    "position_accounting": true,
+    "serial_costs": true,
+    "same_acceptance_opposite_gains": true,
+    "higher_acceptance_lower_speedup": true
+  },
+  "passed": true
+}

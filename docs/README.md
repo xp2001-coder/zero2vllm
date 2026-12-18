@@ -16,6 +16,8 @@
 
 **Part 9 量化篇已发布全部 14 节正文。** 可从量化契约、校准和算法一路学到 vLLM 接入及端到端评估。CPU 实验与实机验收分别记录。 [量化篇目录](chapters/part-09-quantization/README.md)
 
+**Part 10 推测解码篇已发布全部 9 节正文。** 可从三词表的拒绝采样开始，逐步比较草稿策略、缓存恢复、逐位置接受率和实际交付。 [推测解码篇目录](chapters/part-10-speculation/README.md)
+
 [13.1 PD分离的收益、代价与适用边界](chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md)：正文、同预算协议、6组合成轨迹分析、命令与9组练习。GPU与多机验收留待后续实测。
 
 [13.2 P/D测量协议](chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md)：P输出1token、fake D上下文/计数、客户端门限、窗口与8组离线审计案例。
@@ -62,6 +64,7 @@
 | [10.6 其他草稿与并行提案](chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 比较并行草稿的位置依赖，复算 Markov 修正，检查 vLLM 方法注册 |
 | [10.7 动态推测与自适应验证](chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 给两条请求分配验证预算，改变 QPS 并对照起草量、送验量和尾延迟 |
 | [10.8 推测的缓存与执行组合](chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 追踪拒绝后的 KV 边界，核对图回放槽位，验证取消、复用与重试 |
+| [10.9 接受率与真实收益](chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 复算逐位置分母和起草成本临界点，按同一到达率比较输出吞吐与联合达标吞吐 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |
