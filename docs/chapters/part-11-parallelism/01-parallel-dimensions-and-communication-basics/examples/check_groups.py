@@ -1,6 +1,7 @@
 """Run with torchrun and 2 or 4 CPU workers. No model, weights or GPU needed."""
 
 from datetime import timedelta
+import faulthandler
 import os
 
 import torch
@@ -64,11 +65,19 @@ def check_groups():
         if actual != expected:
             raise RuntimeError(f"rank {rank} {name}: got {actual}, expected {expected}")
 
-    print(
+    result = (
         f"rank={rank} tp_rank={dist.get_rank(tp)} dp_rank={dist.get_rank(dp)} "
-        f"tp_sum={correct.tolist()} dp_sum={wrong.tolist()} PASS",
-        flush=True,
+        f"tp_sum={correct.tolist()} dp_sum={wrong.tolist()}"
     )
+    # Keep all workers alive while each family of overlapping groups closes.
+    dist.barrier()
+    dist.destroy_process_group(dp)
+    del dp
+    dist.barrier()
+    dist.destroy_process_group(tp)
+    del tp
+    dist.barrier()
+    return result
 
 
 def main():
@@ -76,11 +85,15 @@ def main():
         raise SystemExit("Use torchrun --standalone --nproc-per-node=2 or 4.")
     if not dist.is_available() or not dist.is_gloo_available():
         raise SystemExit("This PyTorch build needs torch.distributed with Gloo support.")
+    # A backend shutdown can outlive the per-collective timeout. Show its stack.
+    faulthandler.dump_traceback_later(90)
     dist.init_process_group("gloo", timeout=TIMEOUT)
     try:
-        check_groups()
+        result = check_groups()
     finally:
         dist.destroy_process_group()
+        faulthandler.cancel_dump_traceback_later()
+    print(f"{result} PASS", flush=True)
 
 
 if __name__ == "__main__":
