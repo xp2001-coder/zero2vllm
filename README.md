@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 0/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 1/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
@@ -432,7 +432,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 | 章节 | 必须覆盖的知识点 | 正文状态 |
 | --- | --- | --- |
-| 11.1 [并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP、rank/group、all-reduce/all-gather/reduce-scatter/all-to-all | 🧩 |
+| 11.1 [并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP 的切分轴、rank 与通信组、All-Reduce、All-Gather、Reduce-Scatter、All-to-All 和环形通信量 | ✅ 已发布 |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | TP、column/row parallel、vocab parallel、Attention heads、KV 复制 | 🧩 |
 | 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | PP、层切分、不均匀分层、microbatch、流水线气泡 | 🧩 |
 | 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP、副本、内部/外部/混合负载均衡、dense 与 MoE 差异 | 🧩 |
@@ -670,6 +670,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 3.5 配置解析: 6 张中文图、12 个 CPU 案例与 14 组练习 | [正文与记录](docs/chapters/part-03-vllm/05-resolving-configuration-and-capabilities/README.md) |
 | Part 9 量化篇：14/14 节正文、CPU 实验、固定源码追踪与双平台验收手册 | [本篇目录](docs/chapters/part-09-quantization/README.md)、[vLLM 接入](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md)、[端到端验收](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) |
 | Part 10 推测解码篇 · 9/9 节正文、CPU 实验与 vLLM 源码导读 | [本篇目录](docs/chapters/part-10-speculation/README.md)、[接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md)、[单卡对照](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/gpu-lab.md) |
+| 11.1 并行维度与通信基础 · 进程组推导、通信量计算和 CPU 多进程实验 | [正文](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md)、[集合通信手算](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/collectives.md)、[Gloo 实验](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/distributed-lab.md)、[源码导读](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/source-walk.md) |
 | 因果 Attention、KV Cache 与贪心生成 | [参考代码](zero2vllm/reference/attention.py)、[引导实验](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | 独立的逻辑块分配与回收模拟 | [块管理代码](zero2vllm/reference/blocks.py)；尚未接入 Attention |
 | 环境采集、A100/C500 配置检查 | [环境工具与配置说明](docs/platforms/README.md) |

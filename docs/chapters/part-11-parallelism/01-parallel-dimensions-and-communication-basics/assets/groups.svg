@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 586" role="img" aria-labelledby="title desc">
+  <title id="title">同一个 rank 5，三组不同的通信伙伴</title>
+  <desc id="desc">按 DP、PP、PCP、TP 顺序排出八个逻辑 rank。5 与 4 同属 TP 组，与 7 同属 PP 组，与 1 同属 DP 组。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="584" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text x="33" y="46" class="title">同一个 rank 5，三组不同的通信伙伴</text>
+  <text x="34" y="79" class="note">两个数据并行分组，每组两个流水线阶段，每个阶段两个张量分片。PCP 和 DCP 都为 1。</text>
+  <rect x="124" y="103" width="396" height="332" rx="15" fill="#f4f7fb" stroke="#d5e0ed"/>
+  <rect x="552" y="103" width="396" height="332" rx="15" fill="#f4f7fb" stroke="#d5e0ed"/>
+  <g text-anchor="middle">
+    <text class="bold" x="322" y="135">DP 0 · 请求甲</text>
+    <text class="bold" x="750" y="135">DP 1 · 请求乙</text>
+    <text class="bold" x="69" y="262">PP 0</text>
+    <text class="bold" x="69" y="393">PP 1</text>
+    <text x="222" y="170" class="note">TP 0</text>
+    <text x="420" y="170" class="note">TP 1</text>
+    <text x="650" y="170" class="note">TP 0</text>
+    <text x="848" y="170" class="note">TP 1</text>
+    <path d="M420 225 V198 H848 V225" stroke="#087859" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+    <rect x="610" y="183" width="48" height="29" rx="9" fill="#d9f5ed"/>
+    <text x="634" y="205" class="bold green">DP</text>
+    <path d="M712 255 H786" stroke="#115ba7" stroke-width="4"/>
+    <path d="M848 286 V354" stroke="#bb561e" stroke-width="4"/>
+    <text x="749" y="242" class="bold blue">TP</text>
+    <text x="880" y="326" class="bold orange">PP</text>
+    <rect x="160" y="224" width="124" height="62" rx="10" fill="white" stroke="#cad6e2" stroke-width="2"/>
+    <text x="222" y="262" class="num" style="fill:#51677d">rank 0</text>
+    <rect x="358" y="224" width="124" height="62" rx="10" fill="#d9f5ed" stroke="#087859" stroke-width="2"/>
+    <text x="420" y="262" class="num" style="fill:#00674f">rank 1</text>
+    <rect x="160" y="355" width="124" height="62" rx="10" fill="white" stroke="#cad6e2" stroke-width="2"/>
+    <text x="222" y="393" class="num" style="fill:#51677d">rank 2</text>
+    <rect x="358" y="355" width="124" height="62" rx="10" fill="white" stroke="#cad6e2" stroke-width="2"/>
+    <text x="420" y="393" class="num" style="fill:#51677d">rank 3</text>
+    <rect x="588" y="224" width="124" height="62" rx="10" fill="#dfedff" stroke="#115ba7" stroke-width="2"/>
+    <text x="650" y="262" class="num" style="fill:#115ba7">rank 4</text>
+    <rect x="786" y="224" width="124" height="62" rx="10" fill="#183657" stroke="#183657" stroke-width="2"/>
+    <text x="848" y="262" class="num" style="fill:white">rank 5</text>
+    <rect x="588" y="355" width="124" height="62" rx="10" fill="white" stroke="#cad6e2" stroke-width="2"/>
+    <text x="650" y="393" class="num" style="fill:#51677d">rank 6</text>
+    <rect x="786" y="355" width="124" height="62" rx="10" fill="#fff0e2" stroke="#bb561e" stroke-width="2"/>
+    <text x="848" y="393" class="num" style="fill:#9f390a">rank 7</text>
+  </g>
+  <text x="50" y="486" class="bold blue">TP 组  [4, 5]</text>
+  <text x="50" y="521">同一阶段，分担一次计算</text>
+  <text x="50" y="552" class="note">在组内编号为 1</text>
+  <text x="382" y="486" class="bold orange">PP 组  [5, 7]</text>
+  <text x="382" y="521">同一分片，传给下一阶段</text>
+  <text x="382" y="552" class="note">在组内编号为 0</text>
+  <text x="714" y="486" class="bold green">DP 组  [1, 5]</text>
+  <text x="714" y="521">相同位置，处理不同请求</text>
+  <text x="714" y="552" class="note">在组内编号为 1</text>
+  <path d="M349 462 V555 M682 462 V555" class="line"/>
+</svg>

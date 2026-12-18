@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 644" role="img" aria-labelledby="title desc">
+  <title id="title">四路环形归约的两段通信</title>
+  <desc id="desc">一个元素在组内 rank 一、二、三、零间依次累加为 1111，然后复制到其余三个 rank。全环每个 rank 发送六块。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="642" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text x="33" y="46" class="title">四路环形归约，跟着第 0 块走六步</text>
+  <text x="34" y="80" class="note">每个 rank 都有四块。图中只跟踪第 0 块里的一个元素，另外三块在环上同时移动。</text>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#647c94"/></marker></defs>
+  <rect x="30" y="105" width="980" height="204" rx="14" fill="#f0f6ff"/>
+  <text x="52" y="141" class="bold blue">第一段 · 沿途相加（Reduce-Scatter）</text>
+  <text x="985" y="141" text-anchor="end" class="note">第 0 块在组内 rank 0 汇总完毕</text>
+  <rect x="59" y="166" width="150" height="119" rx="10" stroke="#aec8e7" fill="white"/>
+  <text x="134" y="194" class="bold" text-anchor="middle">rank 1</text>
+  <text x="134" y="224" class="note" text-anchor="middle">起点</text>
+  <text x="134" y="262" class="num blue" text-anchor="middle">10</text>
+  <text x="262" y="213" class="note" text-anchor="middle">第 1 步</text>
+  <path d="M219 230 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="316" y="166" width="150" height="119" rx="10" stroke="#aec8e7" fill="white"/>
+  <text x="391" y="194" class="bold" text-anchor="middle">rank 2</text>
+  <text x="391" y="224" class="note" text-anchor="middle">10 + 100</text>
+  <text x="391" y="262" class="num blue" text-anchor="middle">110</text>
+  <text x="519" y="213" class="note" text-anchor="middle">第 2 步</text>
+  <path d="M476 230 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="573" y="166" width="150" height="119" rx="10" stroke="#aec8e7" fill="white"/>
+  <text x="648" y="194" class="bold" text-anchor="middle">rank 3</text>
+  <text x="648" y="224" class="note" text-anchor="middle">110 + 1000</text>
+  <text x="648" y="262" class="num blue" text-anchor="middle">1110</text>
+  <text x="776" y="213" class="note" text-anchor="middle">第 3 步</text>
+  <path d="M733 230 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="830" y="166" width="150" height="119" rx="10" stroke="#aec8e7" fill="white"/>
+  <text x="905" y="194" class="bold" text-anchor="middle">rank 0</text>
+  <text x="905" y="224" class="note" text-anchor="middle">1110 + 1</text>
+  <text x="905" y="262" class="num blue" text-anchor="middle">1111</text>
+  <rect x="30" y="325" width="980" height="204" rx="14" fill="#effaf6"/>
+  <text x="52" y="361" class="bold green">第二段 · 分发完整和（All-Gather）</text>
+  <text x="985" y="361" text-anchor="end" class="note">最后四个 rank 都持有第 0 块的和</text>
+  <rect x="59" y="386" width="150" height="119" rx="10" stroke="#9ad3bd" fill="white"/>
+  <text x="134" y="414" class="bold" text-anchor="middle">rank 0</text>
+  <text x="134" y="444" class="note" text-anchor="middle">已汇总</text>
+  <text x="134" y="482" class="num green" text-anchor="middle">1111</text>
+  <text x="262" y="433" class="note" text-anchor="middle">第 4 步</text>
+  <path d="M219 450 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="316" y="386" width="150" height="119" rx="10" stroke="#9ad3bd" fill="white"/>
+  <text x="391" y="414" class="bold" text-anchor="middle">rank 1</text>
+  <text x="391" y="444" class="note" text-anchor="middle">保存副本</text>
+  <text x="391" y="482" class="num green" text-anchor="middle">1111</text>
+  <text x="519" y="433" class="note" text-anchor="middle">第 5 步</text>
+  <path d="M476 450 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="573" y="386" width="150" height="119" rx="10" stroke="#9ad3bd" fill="white"/>
+  <text x="648" y="414" class="bold" text-anchor="middle">rank 2</text>
+  <text x="648" y="444" class="note" text-anchor="middle">保存副本</text>
+  <text x="648" y="482" class="num green" text-anchor="middle">1111</text>
+  <text x="776" y="433" class="note" text-anchor="middle">第 6 步</text>
+  <path d="M733 450 h82" stroke="#647c94" stroke-width="2.5" marker-end="url(#tip)"/>
+  <rect x="830" y="386" width="150" height="119" rx="10" stroke="#9ad3bd" fill="white"/>
+  <text x="905" y="414" class="bold" text-anchor="middle">rank 3</text>
+  <text x="905" y="444" class="note" text-anchor="middle">保存副本</text>
+  <text x="905" y="482" class="num green" text-anchor="middle">1111</text>
+  <text x="35" y="577" class="bold">每个 rank 每步发一块，同时收一块。原张量为 1 MiB 时，每块为 256 KiB。</text>
+  <text x="35" y="612" class="note">每个 rank 发送 6 × 256 KiB = 1.5 MiB，接收同量。四个 rank 合计发送 6 MiB。</text>
+</svg>

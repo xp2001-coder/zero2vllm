@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [11.1 并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md)。沿同一次矩阵乘法追踪张量分片、通信组与归约结果，配套三张中文图、四种集合通信手算、vLLM v0.34.0 源码导读和 CPU 多进程 Gloo 对照。
+
 - 发布 [10.9 接受率与真实收益](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md)，第十篇 9 节正文全部完成。新增可复算的草稿成本对照、vLLM v0.34.0 逐请求和逐位置统计导读，以及按同一负载比较吞吐与联合达标请求数的工具。
 
 - 新增 [10.8 推测的缓存与执行组合](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md)。复现候选被拒绝后的 KV 回退、图回放写错槽位和取消后的迟到回调。附 vLLM v0.34.0 源码导读、单卡恢复实验及 LoRA、量化、多模态与 CP 对照。

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 630" role="img" aria-labelledby="title desc">
+  <title id="title">形状相同的两次求和，只有一次还原了请求乙</title>
+  <desc id="desc">正确组中 rank 4 与 5 求和为 11、22、33、44。错误组中 rank 1 与 5 求和为 30、60、90、120。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="628" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text x="32" y="46" class="title">同样是逐项求和，为什么右边错了？</text>
+  <text x="34" y="79" class="note">rank 5 手里的四个数只来自请求乙的第二个输入。还差乙的第一个输入对每列的贡献。</text>
+  <path d="M520 119 V525" class="line"/>
+  <text x="44" y="140" class="title green">TP 组  [4, 5]</text>
+  <text x="44" y="176" class="note">同一请求的两个输入分片</text>
+  <text x="169" y="221" class="note">请求乙 · 第一个输入</text>
+  <text x="44" y="262" class="bold ">rank 4</text>
+  <rect x="168" y="231" width="72" height="48" rx="7" fill="#ddf5ed" />
+  <text x="204" y="262" text-anchor="middle" class="num green">1</text>
+  <rect x="247" y="231" width="72" height="48" rx="7" fill="#ddf5ed" />
+  <text x="283" y="262" text-anchor="middle" class="num green">2</text>
+  <rect x="326" y="231" width="72" height="48" rx="7" fill="#ddf5ed" />
+  <text x="362" y="262" text-anchor="middle" class="num green">3</text>
+  <rect x="405" y="231" width="72" height="48" rx="7" fill="#ddf5ed" />
+  <text x="441" y="262" text-anchor="middle" class="num green">4</text>
+  <text x="169" y="330" class="note">请求乙 · 第二个输入</text>
+  <text x="44" y="371" class="bold ">rank 5</text>
+  <text x="135" y="371" class="num">+</text>
+  <rect x="168" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="204" y="371" text-anchor="middle" class="num blue">10</text>
+  <rect x="247" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="283" y="371" text-anchor="middle" class="num blue">20</text>
+  <rect x="326" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="362" y="371" text-anchor="middle" class="num blue">30</text>
+  <rect x="405" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="441" y="371" text-anchor="middle" class="num blue">40</text>
+  <text x="169" y="439" class="note">逐项符合乙的完整矩阵乘法</text>
+  <text x="44" y="480" class="bold green">结果</text>
+  <text x="135" y="480" class="num">=</text>
+  <rect x="168" y="449" width="72" height="48" rx="7" fill="#ddf5ed" stroke="#087859" stroke-width="1.5"/>
+  <text x="204" y="480" text-anchor="middle" class="num green">11</text>
+  <rect x="247" y="449" width="72" height="48" rx="7" fill="#ddf5ed" stroke="#087859" stroke-width="1.5"/>
+  <text x="283" y="480" text-anchor="middle" class="num green">22</text>
+  <rect x="326" y="449" width="72" height="48" rx="7" fill="#ddf5ed" stroke="#087859" stroke-width="1.5"/>
+  <text x="362" y="480" text-anchor="middle" class="num green">33</text>
+  <rect x="405" y="449" width="72" height="48" rx="7" fill="#ddf5ed" stroke="#087859" stroke-width="1.5"/>
+  <text x="441" y="480" text-anchor="middle" class="num green">44</text>
+  <text x="554" y="140" class="title orange">误选 DP 组  [1, 5]</text>
+  <text x="554" y="176" class="note">两条请求各自的第二个输入</text>
+  <text x="679" y="221" class="note">请求甲 · 第二个输入</text>
+  <text x="554" y="262" class="bold ">rank 1</text>
+  <rect x="678" y="231" width="72" height="48" rx="7" fill="#ffecdf" />
+  <text x="714" y="262" text-anchor="middle" class="num orange">20</text>
+  <rect x="757" y="231" width="72" height="48" rx="7" fill="#ffecdf" />
+  <text x="793" y="262" text-anchor="middle" class="num orange">40</text>
+  <rect x="836" y="231" width="72" height="48" rx="7" fill="#ffecdf" />
+  <text x="872" y="262" text-anchor="middle" class="num orange">60</text>
+  <rect x="915" y="231" width="72" height="48" rx="7" fill="#ffecdf" />
+  <text x="951" y="262" text-anchor="middle" class="num orange">80</text>
+  <text x="679" y="330" class="note">请求乙 · 第二个输入</text>
+  <text x="554" y="371" class="bold ">rank 5</text>
+  <text x="645" y="371" class="num">+</text>
+  <rect x="678" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="714" y="371" text-anchor="middle" class="num blue">10</text>
+  <rect x="757" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="793" y="371" text-anchor="middle" class="num blue">20</text>
+  <rect x="836" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="872" y="371" text-anchor="middle" class="num blue">30</text>
+  <rect x="915" y="340" width="72" height="48" rx="7" fill="#e6effb" />
+  <text x="951" y="371" text-anchor="middle" class="num blue">40</text>
+  <text x="679" y="439" class="note">形状正确，数据来自两条请求</text>
+  <text x="554" y="480" class="bold orange">结果</text>
+  <text x="645" y="480" class="num">=</text>
+  <rect x="678" y="449" width="72" height="48" rx="7" fill="#ffecdf" stroke="#b74f18" stroke-width="1.5"/>
+  <text x="714" y="480" text-anchor="middle" class="num orange">30</text>
+  <rect x="757" y="449" width="72" height="48" rx="7" fill="#ffecdf" stroke="#b74f18" stroke-width="1.5"/>
+  <text x="793" y="480" text-anchor="middle" class="num orange">60</text>
+  <rect x="836" y="449" width="72" height="48" rx="7" fill="#ffecdf" stroke="#b74f18" stroke-width="1.5"/>
+  <text x="872" y="480" text-anchor="middle" class="num orange">90</text>
+  <rect x="915" y="449" width="72" height="48" rx="7" fill="#ffecdf" stroke="#b74f18" stroke-width="1.5"/>
+  <text x="951" y="480" text-anchor="middle" class="num orange">120</text>
+  <rect x="34" y="549" width="972" height="54" rx="10" fill="#f3f6fa"/>
+  <text x="520" y="583" text-anchor="middle" class="bold">核对每个局部和来自哪条请求、哪一层、哪一段输入，再选进程组。</text>
+</svg>

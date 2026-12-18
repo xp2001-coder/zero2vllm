@@ -1,7 +1,7 @@
 {
   "number": 11,
   "title": "并行切分与分布式执行",
-  "prerequisites": "Part 3、5—8；掌握 collective 基础",
+  "prerequisites": "11.1 从矩阵乘法开始，后续结合 Part 3、5—8 的引擎与算子知识",
   "sources": [
     "parallel",
     "parallel_config",
@@ -14,13 +14,13 @@
     {
       "id": "11.1",
       "title": "并行维度与通信基础",
-      "topics": "TP/PP/DP/EP/CP/PCP/DCP/SP、rank/group、all-reduce/all-gather/reduce-scatter/all-to-all",
-      "exercise": "画出进程组与张量切分，计算通信数据量",
-      "hardware": "CPU/多卡",
+      "topics": "TP/PP/DP/EP/CP/PCP/DCP/SP 的切分轴、rank 与通信组、All-Reduce、All-Gather、Reduce-Scatter、All-to-All 和环形通信量",
+      "exercise": "画出 rank 5 的各组成员，复现选错组导致的数值错误，计算每个 rank 与全组的通信量",
+      "hardware": "CPU 模拟与两进程、四进程 Gloo 已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.2",

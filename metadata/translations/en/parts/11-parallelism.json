@@ -6,7 +6,7 @@
   "chapters": {
     "11.1": {
       "title": "Parallel dimensions and communication basics",
-      "topics": "TP/PP/DP/EP/CP/PCP/DCP/SP, ranks/groups, all-reduce/all-gather/reduce-scatter/all-to-all"
+      "topics": "TP/PP/DP/EP/CP/PCP/DCP/SP axes, ranks and process groups, all-reduce, all-gather, reduce-scatter, all-to-all and ring traffic"
     },
     "11.2": {
       "title": "Tensor Parallelism",

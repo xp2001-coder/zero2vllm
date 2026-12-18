@@ -65,6 +65,7 @@
 | [10.7 动态推测与自适应验证](chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 给两条请求分配验证预算，改变 QPS 并对照起草量、送验量和尾延迟 |
 | [10.8 推测的缓存与执行组合](chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 追踪拒绝后的 KV 边界，核对图回放槽位，验证取消、复用与重试 |
 | [10.9 接受率与真实收益](chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 复算逐位置分母和起草成本临界点，按同一到达率比较输出吞吐与联合达标吞吐 |
+| [11.1 并行维度与通信基础](chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | 找出 rank 5 的通信伙伴，算清环形归约字节数，在四个 CPU 进程上复现选错通信组的错误 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

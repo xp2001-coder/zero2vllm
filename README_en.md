@@ -228,7 +228,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 0/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 1/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
@@ -434,7 +434,7 @@ Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stab
 
 | Chapter | Topics to cover | Lesson status |
 | --- | --- | --- |
-| 11.1 [Parallel dimensions and communication basics](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP, ranks/groups, all-reduce/all-gather/reduce-scatter/all-to-all | 🧩 |
+| 11.1 [Parallel dimensions and communication basics](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP axes, ranks and process groups, all-reduce, all-gather, reduce-scatter, all-to-all and ring traffic | ✅ Published |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | TP, column/row parallelism, vocabulary parallelism, attention heads, and KV replication | 🧩 |
 | 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | PP, layer partitioning, uneven partitions, microbatches, and pipeline bubbles | 🧩 |
 | 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP, replicas, internal/external/hybrid load balancing, and dense vs. MoE models | 🧩 |
@@ -671,6 +671,7 @@ Current code version: **v0.1.0.dev0**.
 | 3.5 Configuration tracing: six Chinese diagrams, 12 CPU cases, fourteen exercises | [Lesson and records](docs/chapters/part-03-vllm/05-resolving-configuration-and-capabilities/README.md) |
 | Part 9 Quantization: 14 of 14 lessons published, with CPU labs, pinned-source walkthroughs, and hardware lab instructions | [Part 9 index](docs/chapters/part-09-quantization/README.md), [vLLM integration](docs/chapters/part-09-quantization/13-integrating-quantization-into-vllm/README.md), [end-to-end evaluation](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md) |
 | Part 10 · All 9 speculative decoding lessons, CPU labs and vLLM source walkthroughs | [Part 10 index](docs/chapters/part-10-speculation/README.md), [Acceptance rates and actual gains](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md), [Single-GPU lab](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/gpu-lab.md) |
+| 11.1 Parallel dimensions and communication basics · rank groups, payload accounting and CPU workers | [Lesson](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md), [Collectives](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/collectives.md), [Gloo lab](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/distributed-lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/source-walk.md) |
 | Causal attention, KV caching, and greedy generation | [Reference code](zero2vllm/reference/attention.py), [starter lab](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | Independent logical block allocation and reclamation simulation | [Block manager](zero2vllm/reference/blocks.py); not yet connected to attention |
 | Environment collection and A100/C500 configuration checks | [Environment tools and configuration](docs/platforms/README.md) |

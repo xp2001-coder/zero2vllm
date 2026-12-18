@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "scope": "Logical MoE ranks, ExternalDP=1, no elastic EP or external launcher. No device timing.",
+  "layout": {
+    "degrees": {
+      "dp": 2,
+      "pp": 2,
+      "pcp": 1,
+      "tp": 2,
+      "dcp": 1
+    },
+    "ranks_per_replica": 4,
+    "total_ranks": 8,
+    "rank": 5,
+    "coordinates": {
+      "dp": 1,
+      "pp": 0,
+      "pcp": 0,
+      "tp": 1
+    },
+    "groups": {
+      "dp": [
+        1,
+        5
+      ],
+      "pp": [
+        5,
+        7
+      ],
+      "pcp": [
+        5
+      ],
+      "tp": [
+        4,
+        5
+      ],
+      "dcp": [
+        5
+      ],
+      "ep": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    "rank_in_group": {
+      "dp": 1,
+      "pp": 0,
+      "pcp": 0,
+      "tp": 1,
+      "dcp": 0,
+      "ep": 3
+    }
+  },
+  "tp_all_reduce": {
+    "shape": [
+      1,
+      4096
+    ],
+    "element_bytes": 2,
+    "tensor_bytes": 8192,
+    "steps": 2,
+    "chunk_bytes": 4096,
+    "send_per_rank": 8192,
+    "recv_per_rank": 8192,
+    "group_send": 16384,
+    "group_recv": 16384
+  },
+  "fixed_examples": {
+    "rank_5": {
+      "inputs": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "weights": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          10,
+          15,
+          20
+        ]
+      ],
+      "stage_zero_partials": {
+        "0": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "1": [
+          20,
+          40,
+          60,
+          80
+        ],
+        "4": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "5": [
+          10,
+          20,
+          30,
+          40
+        ]
+      },
+      "expected": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "tp_group": [
+        4,
+        5
+      ],
+      "tp_sum": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "wrong_group": [
+        1,
+        5
+      ],
+      "wrong_sum": [
+        30,
+        60,
+        90,
+        120
+      ]
+    },
+    "collectives": {
+      "group": [
+        4,
+        5
+      ],
+      "inputs": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          10,
+          20,
+          30,
+          40
+        ]
+      ],
+      "outputs": {
+        "all_reduce": [
+          [
+            11,
+            22,
+            33,
+            44
+          ],
+          [
+            11,
+            22,
+            33,
+            44
+          ]
+        ],
+        "all_gather": [
+          [
+            1,
+            2,
+            3,
+            4,
+            10,
+            20,
+            30,
+            40
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            10,
+            20,
+            30,
+            40
+          ]
+        ],
+        "reduce_scatter": [
+          [
+            11,
+            22
+          ],
+          [
+            33,
+            44
+          ]
+        ],
+        "all_to_all": [
+          [
+            1,
+            2,
+            10,
+            20
+          ],
+          [
+            3,
+            4,
+            30,
+            40
+          ]
+        ]
+      },
+      "element_bytes": 2,
+      "wire_bytes": {
+        "all_reduce": {
+          "send_per_rank": 8,
+          "recv_per_rank": 8,
+          "group_send": 16,
+          "group_recv": 16
+        },
+        "all_gather": {
+          "send_per_rank": 8,
+          "recv_per_rank": 8,
+          "group_send": 16,
+          "group_recv": 16
+        },
+        "reduce_scatter": {
+          "send_per_rank": 4,
+          "recv_per_rank": 4,
+          "group_send": 8,
+          "group_recv": 8
+        },
+        "all_to_all": {
+          "send_per_rank": 4,
+          "recv_per_rank": 4,
+          "group_send": 8,
+          "group_recv": 8
+        }
+      }
+    }
+  },
+  "checks": {
+    "round_trip": true,
+    "group_sizes": true,
+    "tp_matches_dense": true,
+    "wrong_group_same_shape": true,
+    "scatter_then_gather": true,
+    "ring_group_bytes": true
+  }
+}

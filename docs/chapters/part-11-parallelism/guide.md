@@ -1,8 +1,8 @@
-# 并行、MoE 与分离式部署：先画清楚数据分工
+# 并行、MoE 与分离式部署中的数据分工
 
-对应 6.5、11.1—11.7、11.9、12.1—12.2、12.5、13.1、13.6、13.9、13.12。前置：矩阵乘、缓存、调度。状态：**推导与源码导读已提供；分布式实现和实机测量待完成**。
+本导读串联 6.5、11.1—11.7、11.9、12.1—12.2、12.5、13.1、13.6、13.9 和 13.12。先掌握矩阵乘法，再结合缓存和调度理解模型的分工。
 
-吸收 vLLM 第 12—15、19 讲，SGLang 第 15 讲与测试手册。首批硬件仍是各自单卡 A100/C500；下面的多设备例子用于推导，需要额外同栈设备才能做通信实验。
+从 [11.1 的八进程布局](01-parallel-dimensions-and-communication-basics/README.md)开始，先在 [CPU 上推导组成员与通信量](01-parallel-dimensions-and-communication-basics/lab.md)，再[启动两个或四个 Gloo 进程](01-parallel-dimensions-and-communication-basics/distributed-lab.md)。A100 和 C500 各自作为单卡基线。跨卡通信性能需要在同一软件栈的多设备环境中另行验证。
 
 ## 1. 每种并行究竟切了什么
 
@@ -83,7 +83,7 @@ Prefill 和 Decode 由不同实例执行。KV 数据、请求身份、模型/Tok
 | 失败 | 重试、重算或返回错误，超时和取消如何回收 |
 | 结束 | producer/consumer 何时可释放，是否仍有在途读写 |
 
-旧版第 19 讲可帮助理解这些问题，具体补丁需回到所选 connector 实现核对。P1D1 即使每实例 TP1，仍占用两张设备；单卡上两个进程的模拟不证明两设备传输性能。[vLLM 分离式 Prefill](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
+核对数据交接时，先查所选版本的 connector 实现。P1D1 即使每实例 TP1，也需要为两个独占实例分别分配设备。单机 CPU 进程间传输的时间不能用来估计跨卡带宽。参见 [vLLM 分离式 Prefill](https://docs.vllm.ai/en/latest/features/disagg_prefill/)。
 
 ## 7. 验收
 
