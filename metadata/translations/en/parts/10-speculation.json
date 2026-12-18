@@ -34,7 +34,7 @@
     },
     "10.8": {
       "title": "Speculation, caching, and execution combinations",
-      "topics": "KV allocation/rollback, CUDA Graphs, async scheduling, LoRA/quantization/multimodality/CP"
+      "topics": "KV rollback after rejection, prefix reuse, CUDA Graph slot mapping, asynchronous cancellation and preemption, LoRA, quantization, multimodal inputs and context parallelism"
     },
     "10.9": {
       "title": "Acceptance rates and actual gains",

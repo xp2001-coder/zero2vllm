@@ -18,6 +18,8 @@
 
 10.7 从七个候选中选出值得验证的前缀。先手算两条请求如何分享四个名额，再改变到达率，观察排队时间和 P99。 [10.7 正文](07-dynamic-speculation-and-adaptive-verification/README.md) · [CPU 实验](07-dynamic-speculation-and-adaptive-verification/lab.md) · [单卡实验](07-dynamic-speculation-and-adaptive-verification/gpu-lab.md)
 
+10.8 用一次拒绝追踪下一轮的 KV 写入，再用两条请求定位图回放中的错误槽号。单卡实验按取消、复用、重试的顺序检查输出。 [10.8 正文](08-speculation-caching-and-execution-combinations/README.md) · [CPU 实验](08-speculation-caching-and-execution-combinations/lab.md) · [源码导读](08-speculation-caching-and-execution-combinations/source-walk.md) · [单卡实验](08-speculation-caching-and-execution-combinations/gpu-lab.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -31,7 +33,7 @@
 | 10.5 | [MTP 与模型原生多 token 预测](05-mtp-and-native-multi-token-prediction/README.md) | 手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引 | 🧩 | 完整课程 |
 | 10.6 | [其他草稿与并行提案](06-other-draft-methods-and-parallel-proposals/README.md) | 复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置 | 🧩 | 完整课程 |
 | 10.7 | [动态推测与自适应验证](07-dynamic-speculation-and-adaptive-verification/README.md) | 手算两条请求的验证预算，改变 QPS 对照起草量、送验量、接受数与 P95/P99 | 🧩 | 完整课程 |
-| 10.8 | [推测的缓存与执行组合](08-speculation-caching-and-execution-combinations/README.md) | 为支持的组合设计错误恢复和正确性检查 | 🧩 | 教学骨架 |
+| 10.8 | [推测的缓存与执行组合](08-speculation-caching-and-execution-combinations/README.md) | 复现回退错误和迟到回调，核对两次图回放的槽号，设计取消、复用与重试对照 | 🧩 | 完整课程 |
 | 10.9 | [接受率与真实收益](09-acceptance-rates-and-actual-gains/README.md) | 解释高接受率但没有加速的场景并交付消融报告 | 🧩 | 教学骨架 |
 
 <!-- END part-index -->

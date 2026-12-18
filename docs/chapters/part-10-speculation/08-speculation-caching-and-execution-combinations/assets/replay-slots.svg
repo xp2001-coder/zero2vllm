@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 518" role="img" aria-labelledby="title desc">
+  <title id="title">相同图容量下，错误的槽位映射会破坏另一条请求</title>
+  <desc id="desc">甲为四行 A 两行 B，乙为两行 A 四行 B。第三行从 A 的位置 8 切换为 B 的位置 2，物理槽必须从 36 换成 30。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: 700 }
+    .bold { font-weight: 700 }
+    .note { font-size: 17px; fill: #4a6279 }
+    .num { font: bold 22px Consolas, "Liberation Mono", monospace }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .muted { fill: #7a8ca0 }
+    .line { stroke: #b4c4d7; stroke-width: 1.5; fill: none }
+  </style>
+  <rect x="1" y="1" width="1038" height="516" rx="18" fill="white" stroke="#d8e1ec"/>
+  <text class="title" x="32" y="46">同一张八行图，第三行该写到哪一页？</text>
+  <text class="note" x="1008" y="45" text-anchor="end">两次独立回放 · 每次 6 行有效、2 行填充</text>
+  <path class="line" d="M32 65H1008"/>
+  <text class="note" x="32" y="105">图内行号</text>
+  <text class="note" x="232" y="105" text-anchor="middle">0</text>
+  <text class="note" x="334" y="105" text-anchor="middle">1</text>
+  <text class="note" x="436" y="105" text-anchor="middle">2</text>
+  <text class="note" x="538" y="105" text-anchor="middle">3</text>
+  <text class="note" x="640" y="105" text-anchor="middle">4</text>
+  <text class="note" x="742" y="105" text-anchor="middle">5</text>
+  <text class="note" x="844" y="105" text-anchor="middle">6</text>
+  <text class="note" x="946" y="105" text-anchor="middle">7</text>
+  <text class="bold" x="33" y="161">回放甲 · 4 + 2</text>
+  <text class="note" x="33" y="191">边界 [0, 4, 6]</text>
+  <rect x="186" y="129" width="92" height="84" rx="9" fill="#deeeff"/>
+  <text x="232" y="160" text-anchor="middle" class="bold blue">A[6]</text>
+  <text x="232" y="193" text-anchor="middle" class="num blue">10</text>
+  <rect x="288" y="129" width="92" height="84" rx="9" fill="#deeeff"/>
+  <text x="334" y="160" text-anchor="middle" class="bold blue">A[7]</text>
+  <text x="334" y="193" text-anchor="middle" class="num blue">11</text>
+  <rect x="390" y="129" width="92" height="84" rx="9" fill="#deeeff" stroke="#db671f" stroke-width="3"/>
+  <text x="436" y="160" text-anchor="middle" class="bold blue">A[8]</text>
+  <text x="436" y="193" text-anchor="middle" class="num blue">36</text>
+  <rect x="492" y="129" width="92" height="84" rx="9" fill="#deeeff"/>
+  <text x="538" y="160" text-anchor="middle" class="bold blue">A[9]</text>
+  <text x="538" y="193" text-anchor="middle" class="num blue">37</text>
+  <rect x="594" y="129" width="92" height="84" rx="9" fill="#d6f4e9"/>
+  <text x="640" y="160" text-anchor="middle" class="bold green">B[2]</text>
+  <text x="640" y="193" text-anchor="middle" class="num green">30</text>
+  <rect x="696" y="129" width="92" height="84" rx="9" fill="#d6f4e9"/>
+  <text x="742" y="160" text-anchor="middle" class="bold green">B[3]</text>
+  <text x="742" y="193" text-anchor="middle" class="num green">31</text>
+  <rect x="798" y="129" width="92" height="84" rx="9" fill="#f0f3f7"/>
+  <text x="844" y="160" text-anchor="middle" class="bold muted">填充</text>
+  <text x="844" y="193" text-anchor="middle" class="num muted">−1</text>
+  <rect x="900" y="129" width="92" height="84" rx="9" fill="#f0f3f7"/>
+  <text x="946" y="160" text-anchor="middle" class="bold muted">填充</text>
+  <text x="946" y="193" text-anchor="middle" class="num muted">−1</text>
+  <path d="M436 220V268m-6 -7 6 7 6 -7" fill="none" stroke="#c85216" stroke-width="2.5"/>
+  <text class="orange bold" x="456" y="252">写入者从 A 换成了 B</text>
+  <text class="bold" x="33" y="309">回放乙 · 2 + 4</text>
+  <text class="note" x="33" y="339">边界 [0, 2, 6]</text>
+  <rect x="186" y="277" width="92" height="84" rx="9" fill="#deeeff"/>
+  <text x="232" y="308" text-anchor="middle" class="bold blue">A[6]</text>
+  <text x="232" y="341" text-anchor="middle" class="num blue">10</text>
+  <rect x="288" y="277" width="92" height="84" rx="9" fill="#deeeff"/>
+  <text x="334" y="308" text-anchor="middle" class="bold blue">A[7]</text>
+  <text x="334" y="341" text-anchor="middle" class="num blue">11</text>
+  <rect x="390" y="277" width="92" height="84" rx="9" fill="#d6f4e9" stroke="#db671f" stroke-width="3"/>
+  <text x="436" y="308" text-anchor="middle" class="bold green">B[2]</text>
+  <text x="436" y="341" text-anchor="middle" class="num green">30</text>
+  <rect x="492" y="277" width="92" height="84" rx="9" fill="#d6f4e9"/>
+  <text x="538" y="308" text-anchor="middle" class="bold green">B[3]</text>
+  <text x="538" y="341" text-anchor="middle" class="num green">31</text>
+  <rect x="594" y="277" width="92" height="84" rx="9" fill="#d6f4e9"/>
+  <text x="640" y="308" text-anchor="middle" class="bold green">B[4]</text>
+  <text x="640" y="341" text-anchor="middle" class="num green">12</text>
+  <rect x="696" y="277" width="92" height="84" rx="9" fill="#d6f4e9"/>
+  <text x="742" y="308" text-anchor="middle" class="bold green">B[5]</text>
+  <text x="742" y="341" text-anchor="middle" class="num green">13</text>
+  <rect x="798" y="277" width="92" height="84" rx="9" fill="#f0f3f7"/>
+  <text x="844" y="308" text-anchor="middle" class="bold muted">填充</text>
+  <text x="844" y="341" text-anchor="middle" class="num muted">−1</text>
+  <rect x="900" y="277" width="92" height="84" rx="9" fill="#f0f3f7"/>
+  <text x="946" y="308" text-anchor="middle" class="bold muted">填充</text>
+  <text x="946" y="341" text-anchor="middle" class="num muted">−1</text>
+  <text class="note" x="33" y="398">上排为请求和逻辑位置，下排为物理槽号。填充行的槽号为 −1，不写入 KV。</text>
+  <rect x="28" y="420" width="984" height="77" rx="10" fill="#fff2e8"/>
+  <text class="bold orange" x="48" y="453">若沿用旧映射，第 2 行会把 B[2] 写进 A[8] 的槽 36。</text>
+  <text x="48" y="480">正确的地址是 B 的第一个物理页 7，页内偏移 2，即 7 × 4 + 2 = 30。</text>
+</svg>

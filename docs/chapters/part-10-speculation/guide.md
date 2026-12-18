@@ -30,6 +30,8 @@
 
 [10.5 的 MTP 实验](05-mtp-and-native-multi-token-prediction/lab.md)让同一条请求分别从接受位置和最后一行状态继续生成。两条路径本轮都交付 `[0, 4]`，处理完纠正 token `4` 后，下一项才出现差异。排查混合模型时，把每一轮结束时的有效前缀和下一轮首个预测一起记下来。
 
+[10.8 的回退实验](08-speculation-caching-and-execution-combinations/lab.md)让目标模型先写入 10 个位置，验收后其中 8 个有效，真实序列则有 9 项。把纠正项从位置 8 错写到位置 10，下一项就从 7 变成了 0。继续检查[两个请求的槽位归属](08-speculation-caching-and-execution-combinations/examples/trace_slots.py)和[取消后的重试](08-speculation-caching-and-execution-combinations/gpu-lab.md)。
+
 ## 4. 接受率高为什么仍可能慢
 
 [10.6 的并行草稿实验](06-other-draft-methods-and-parallel-proposals/lab.md)固定输出预算为 4 个 token。给相邻位置加同一组偏置，交替任务需要的目标评分行数从 7 降到 4，重复任务却从 6 增至 7。先按负载分别算工作量，再把草稿端增加的串行计算纳入计时。

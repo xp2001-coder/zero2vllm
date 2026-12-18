@@ -225,7 +225,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
-| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 7/9 |
+| [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 8/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 0/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
@@ -420,7 +420,7 @@ Sources and further reading: [Quantization and Hardware Support](https://docs.vl
 | 10.5 [MTP and native multi-token prediction](docs/chapters/part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | Shifted training targets and shared weights in DeepSeek-V3, module reuse in Qwen3.5, per-position acceptance, and state rollback in hybrid models | ✅ Published |
 | 10.6 [Other draft methods and parallel proposals](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | Token dependencies in MLP speculators, Medusa, PARD, DFlash and DSpark, Markov corrections, the speculators checkpoint format and custom proposers | ✅ Published |
 | 10.7 [Dynamic speculation and adaptive verification](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | Batch-dependent draft lengths, prefix survival, shared verification budgets, graph padding costs and tail latency under load | ✅ Published |
-| 10.8 [Speculation, caching, and execution combinations](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | KV allocation/rollback, CUDA Graphs, async scheduling, LoRA/quantization/multimodality/CP | 🧩 |
+| 10.8 [Speculation, caching, and execution combinations](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | KV rollback after rejection, prefix reuse, CUDA Graph slot mapping, asynchronous cancellation and preemption, LoRA, quantization, multimodal inputs and context parallelism | ✅ Published |
 | 10.9 [Acceptance rates and actual gains](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | Per-request/per-position acceptance rates, accepted tokens, drafting costs, and effective throughput | 🧩 |
 
 Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/) · [Speculative Methods and Model Types](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py) · [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/) · [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/) · [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/) · [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/).

@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "scope": "CPU token-slot simulation only. No model, CUDA graph, vLLM or device timing.",
+  "prefix": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    1
+  ],
+  "anchor": 0,
+  "block_size": 4,
+  "reference_after_anchor": [
+    1,
+    3,
+    7,
+    5,
+    1
+  ],
+  "cases": {
+    "verify_0": {
+      "drafts": [
+        1,
+        1,
+        0
+      ],
+      "verified": 0,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1
+      ],
+      "written_length": 7,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "accepted_before_stop": 0,
+      "output_ids": [
+        1
+      ],
+      "context_length": 8,
+      "valid_length": 7,
+      "stopped": false,
+      "resume": {
+        "pending": 1,
+        "write_at": 7,
+        "next_id": 3,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cleared_next_id": 3,
+        "reference_next_id": 3,
+        "wrong_write_at": 7,
+        "no_rewind_next_id": 3
+      }
+    },
+    "verify_1": {
+      "drafts": [
+        1,
+        1,
+        0
+      ],
+      "verified": 1,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        3
+      ],
+      "written_length": 8,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        null,
+        null,
+        null,
+        null
+      ],
+      "accepted_before_stop": 1,
+      "output_ids": [
+        1,
+        3
+      ],
+      "context_length": 9,
+      "valid_length": 8,
+      "stopped": false,
+      "resume": {
+        "pending": 3,
+        "write_at": 8,
+        "next_id": 7,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          null,
+          null,
+          null
+        ],
+        "cleared_next_id": 7,
+        "reference_next_id": 7,
+        "wrong_write_at": 8,
+        "no_rewind_next_id": 7
+      }
+    },
+    "verify_2": {
+      "drafts": [
+        1,
+        1,
+        0
+      ],
+      "verified": 2,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        3,
+        5
+      ],
+      "written_length": 9,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
+      "accepted_before_stop": 1,
+      "output_ids": [
+        1,
+        3
+      ],
+      "context_length": 9,
+      "valid_length": 8,
+      "stopped": false,
+      "resume": {
+        "pending": 3,
+        "write_at": 8,
+        "next_id": 7,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          null,
+          null,
+          null
+        ],
+        "cleared_next_id": 7,
+        "reference_next_id": 7,
+        "wrong_write_at": 9,
+        "no_rewind_next_id": 9
+      }
+    },
+    "verify_3": {
+      "drafts": [
+        1,
+        1,
+        0
+      ],
+      "verified": 3,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "written_length": 10,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        1,
+        0,
+        null,
+        null
+      ],
+      "accepted_before_stop": 1,
+      "output_ids": [
+        1,
+        3
+      ],
+      "context_length": 9,
+      "valid_length": 8,
+      "stopped": false,
+      "resume": {
+        "pending": 3,
+        "write_at": 8,
+        "next_id": 7,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          0,
+          null,
+          null
+        ],
+        "cleared_next_id": 7,
+        "reference_next_id": 7,
+        "wrong_write_at": 10,
+        "no_rewind_next_id": 0
+      }
+    },
+    "reject_first": {
+      "drafts": [
+        2,
+        1,
+        0
+      ],
+      "verified": 3,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "written_length": 10,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        2,
+        1,
+        0,
+        null,
+        null
+      ],
+      "accepted_before_stop": 0,
+      "output_ids": [
+        1
+      ],
+      "context_length": 8,
+      "valid_length": 7,
+      "stopped": false,
+      "resume": {
+        "pending": 1,
+        "write_at": 7,
+        "next_id": 3,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          1,
+          0,
+          null,
+          null
+        ],
+        "cleared_next_id": 3,
+        "reference_next_id": 3,
+        "wrong_write_at": 10,
+        "no_rewind_next_id": 9
+      }
+    },
+    "accept_all": {
+      "drafts": [
+        1,
+        3,
+        7
+      ],
+      "verified": 3,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        3,
+        7,
+        5
+      ],
+      "written_length": 10,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        3,
+        7,
+        null,
+        null
+      ],
+      "accepted_before_stop": 3,
+      "output_ids": [
+        1,
+        3,
+        7,
+        5
+      ],
+      "context_length": 11,
+      "valid_length": 10,
+      "stopped": false,
+      "resume": {
+        "pending": 5,
+        "write_at": 10,
+        "next_id": 1,
+        "slots_after_write": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          1,
+          0,
+          1,
+          3,
+          7,
+          5,
+          null
+        ],
+        "cleared_next_id": 1,
+        "reference_next_id": 1,
+        "wrong_write_at": 10,
+        "no_rewind_next_id": 1
+      }
+    },
+    "stop_at_3": {
+      "drafts": [
+        1,
+        3,
+        7
+      ],
+      "verified": 3,
+      "reserved_length": 10,
+      "capacity": 12,
+      "target_choices": [
+        1,
+        3,
+        7,
+        5
+      ],
+      "written_length": 10,
+      "slots_after_score": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        3,
+        7,
+        null,
+        null
+      ],
+      "accepted_before_stop": 3,
+      "output_ids": [
+        1,
+        3
+      ],
+      "context_length": 9,
+      "valid_length": 0,
+      "stopped": true,
+      "resume": null
+    }
+  },
+  "cancel_and_reuse": {
+    "old_rows": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "new_rows": [
+      5,
+      1
+    ],
+    "buffer_after_reuse": [
+      5,
+      1,
+      5,
+      6
+    ],
+    "late_rollback_applied": false,
+    "valid_after_callback": 9,
+    "next_id": 3,
+    "reference_next_id": 3,
+    "unguarded_next_id": 7
+  },
+  "checks": {
+    "greedy_ids": true,
+    "block_capacity": true,
+    "visible_prefix": true,
+    "stale_tail_invisible": true,
+    "no_rewind_diverges": true,
+    "stop_releases_owner": true,
+    "buffer_reuse": true
+  },
+  "passed": true
+}

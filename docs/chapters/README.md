@@ -232,7 +232,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 10.5 | [MTP 与模型原生多 token 预测](part-10-speculation/05-mtp-and-native-multi-token-prediction/README.md) | 手算三轮 MTP 验证，复现拒绝后的状态错误，核对 vLLM v0.34.0 和 Qwen3.5 权重索引 | CPU 对照已验证，A100/C500 待实测 | 🧩 |
 | 10.6 | [其他草稿与并行提案](part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md) | 复算并行草稿的首次拒绝，核对 vLLM v0.34.0 方法注册和 Qwen3-4B 的 DSpark 配置 | CPU 对照与配置预检已验证，A100/C500 待实测 | 🧩 |
 | 10.7 | [动态推测与自适应验证](part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md) | 手算两条请求的验证预算，改变 QPS 对照起草量、送验量、接受数与 P95/P99 | CPU 预算与合成队列已验证，A100/C500 待实测 | 🧩 |
-| 10.8 | [推测的缓存与执行组合](part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 为支持的组合设计错误恢复和正确性检查 | GPU/多卡 | 🧩 |
+| 10.8 | [推测的缓存与执行组合](part-10-speculation/08-speculation-caching-and-execution-combinations/README.md) | 复现回退错误和迟到回调，核对两次图回放的槽号，设计取消、复用与重试对照 | CPU 回退和槽位演算已验证，A100/C500 与多卡待实测 | 🧩 |
 | 10.9 | [接受率与真实收益](part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 解释高接受率但没有加速的场景并交付消融报告 | CPU/GPU | 🧩 |
 
 源码与资料：[Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/) · [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py) · [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/) · [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/) · [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/) · [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)。

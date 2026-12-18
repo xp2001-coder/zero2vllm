@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 新增 [10.8 推测的缓存与执行组合](docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md)。复现候选被拒绝后的 KV 回退、图回放写错槽位和取消后的迟到回调。附 vLLM v0.34.0 源码导读、单卡恢复实验及 LoRA、量化、多模态与 CP 对照。
+
 - 新增 [10.7 动态推测与自适应验证](docs/chapters/part-10-speculation/07-dynamic-speculation-and-adaptive-verification/README.md)。用两条请求手算验证预算，再用三档到达率复现少验候选、尾延迟反而升高的情形。附 vLLM v0.34.0 源码导读和单卡实验步骤。
 
 - 新增 [10.6 其他草稿与并行提案](docs/chapters/part-10-speculation/06-other-draft-methods-and-parallel-proposals/README.md)。对照多头、占位预测和 Markov 修正，提供 CPU 反例、vLLM 方法注册检查和 Qwen3-4B 与 DSpark 单卡实验步骤。

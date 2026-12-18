@@ -85,13 +85,13 @@
     {
       "id": "10.8",
       "title": "推测的缓存与执行组合",
-      "topics": "KV 分配/回滚、CUDA Graph、异步调度、LoRA/量化/多模态/CP",
-      "exercise": "为支持的组合设计错误恢复和正确性检查",
-      "hardware": "GPU/多卡",
+      "topics": "拒绝后的 KV 回退、前缀复用、CUDA Graph 槽位映射、异步取消与抢占，LoRA、量化、多模态与 CP 组合",
+      "exercise": "复现回退错误和迟到回调，核对两次图回放的槽号，设计取消、复用与重试对照",
+      "hardware": "CPU 回退和槽位演算已验证，A100/C500 与多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/README.md",
       "guide": "docs/chapters/part-10-speculation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "10.9",

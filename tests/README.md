@@ -76,6 +76,8 @@
 
 10.7 用 `python -m unittest tests.reference.test_adaptive_verification tests.reference.test_adaptive_probes -v` 检查前缀概率、预算分配、队列守恒、单卡实验参数和计数。测试在 CPU 上运行。
 
+10.8 用 `python -m unittest tests.reference.test_speculative_cache tests.reference.test_cache_probes -v` 检查拒绝与覆写、取消回调、图回放槽位、上下文分片和单卡实验的结果判定。无需 GPU。
+
 10.4 至 10.6 可用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查单卡启动参数、逐位置计数和方法名解析。测试在构造引擎前截取参数，无需安装 vLLM。
 
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。

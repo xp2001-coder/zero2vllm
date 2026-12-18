@@ -1,59 +1,178 @@
 # 10.8 推测的缓存与执行组合
 
-[本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 10.7](../07-dynamic-speculation-and-adaptive-verification/README.md) · [下一节 10.9](../09-acceptance-rates-and-actual-gains/README.md)
+[本篇目录](../README.md) · [上一节 10.7](../07-dynamic-speculation-and-adaptive-verification/README.md) · [下一节 10.9](../09-acceptance-rates-and-actual-gains/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+上一节结尾，调度器给两条请求排了六个候选，目标模型只验证四个，最后接受三个。现在看其中的请求 A。它送验三项，前两项通过，第三项被纠正。假设本轮开始时，A 已经算好了六个位置的 KV。验证结束后，A 的新 token 应该写到位置 8、9 还是 10？
 
-## 学习目标
+答案是 **9**，位置从 0 起算。原有六个位置，加上这轮输入的一个锚点、两个接受项，刚好占据位置 0 到 8。目标在最后一个正确位置上预测出纠正项，**预测出这个 ID 和算出它的 K/V，发生在两次前向中**。下一轮才会把纠正项写到位置 9。
 
-KV 分配/回滚、CUDA Graph、异步调度、LoRA/量化/多模态/CP。
+接下来只改一个条件，让第二项就被拒绝。你会看到两份程序这一轮交付完全相同的 ID，直到下一轮才第一次出现差异。这个例子也解释了为什么测试推测解码时，只检查一轮输出很容易漏掉缓存错误。
 
-## 前置知识与设备
+| 你手头有什么 | 建议从哪里开始 |
+| --- | --- |
+| 纸笔或装有 Python 的普通电脑 | [七组验证和一次取消复用](lab.md) · [可复算记录](results/README.md) |
+| 一份 vLLM 调度或内核日志 | [沿源码追一次回退](source-walk.md) · [两次图回放的槽位演算](examples/trace_slots.py) |
+| 同一个模型在不同配置下的输出 | [LoRA、量化、多模态与 CP 对照](combinations.md) · [单卡恢复实验](gpu-lab.md) |
+| 想检查有没有理解 | [练习与参考答案](exercises.md) |
 
-- 前置：Part 1、3、5、6。
-- 设备：GPU/多卡。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+## 1. 第二项猜错之后，第三页还留着什么
 
-## 正文安排
+把词表缩到 0 至 9。为了让多读一项旧缓存也能影响结果，本节用一个依赖完整历史的函数代替目标模型。对可见历史 $x$，取所有 ID 之和加上历史长度，再取个位。
 
-<!-- BEGIN lesson-plan -->
+$$
+F(x)=\left(\sum_i x_i+\operatorname{len}(x)\right)\bmod 10 .
+$$
 
-1. KV 分配/回滚：补充概念、推导、例子及实现边界。
-2. CUDA Graph：补充概念、推导、例子及实现边界。
-3. 异步调度：补充概念、推导、例子及实现边界。
-4. LoRA/量化/多模态/CP：补充概念、推导、例子及实现边界。
+已经计算过的输入是 `[1, 2, 3, 4, 3, 1]`，和为 14。下一项是 $(14+6)\bmod 10=0$。这个 0 已经交给用户，还没作为输入跑过目标模型。我们沿用 [10.6 的叫法](../06-other-draft-methods-and-parallel-proposals/README.md)，称它为锚点。
 
-<!-- END lesson-plan -->
+草稿在 0 后面提出 `[1, 1, 0]`。目标一次处理 `[0, 1, 1, 0]` 四行。每一行只能读到当前位置及以前的输入。用纸遮住表格最后一列，先算一遍每行的预测。
 
-## 代码与实验
+| 位置 | 这一行的输入 | 可见 ID 之和 | 预测下一项 | 能用来做什么 |
+| ---: | --- | ---: | --- | --- |
+| 6 | 锚点 0 | 14 | $(14+7)\bmod 10=1$ | 接受第一个候选 1 |
+| 7 | 候选 1，ID 为 1 | 15 | $(15+8)\bmod 10=3$ | 第二个候选是 1，应改为 3 |
+| 8 | 候选 2，ID 为 1 | 16 | $(16+9)\bmod 10=5$ | 已读到错误的第二项 |
+| 9 | 候选 3，ID 为 0 | 16 | $(16+10)\bmod 10=6$ | 仍在错误路径上 |
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+设每页能容纳四个位置。前两页刚好放下原来的六项、锚点 0 和第一个候选 1。**第二页最后一行给出了纠正 ID 3，第三页第一行却已经写入了错误 ID 1 对应的 KV。** 看图中间一行，如果现在检查显存，那两个失效位置可能依然有值。
 
-## 练习与验收
+![位置 6 到 9 写入了锚点 0 和三个候选。拒绝第二项后，只保留位置 0 到 7 的 KV。下一轮纠正项 3 写到位置 8。](assets/rollback.svg)
 
-<!-- BEGIN lesson-exercise -->
+真实的 Transformer 在每层缓存向量。图中的数字表示这份 K/V 是由哪个输入产生的。不能直接把缓存里代表 1 的那一行改个标签叫 3。必须把 3 送回目标，按正确的位置与历史重新算这一行的隐状态、K 和 V。页大小 4 仅用于手算，例如本节单卡选择的 [Triton Attention 后端](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/attention/backends/triton_attn.py#L338-L346)要求块大小为 16 的倍数。
 
-目标产出：**为支持的组合设计错误恢复和正确性检查**。
+## 2. 用下一次预测验证回退
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+在仓库根目录运行，使用 Python 3.11 或以上版本，只需标准库。
 
-<!-- END lesson-exercise -->
+```bash
+python -m scripts.experiments.lesson1008
+```
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+先找 `verify_3` 这一行。`cap` 是分配容量，`written` 是验收前的临时写入长度，`valid` 是验收后可沿用的长度，`context` 包含已提交、还没计算的最后一项。
 
-## 已有材料
+```text
+case           cap  V  A  written  valid  context  next  no_rewind
+verify_3        12  3  1       10      8        9     7          0
+```
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+把相同的纠正 ID 3 分别交给两份程序。
 
-## 参考资料
+- **从位置 8 继续。** 可见历史变为 `[1, 2, 3, 4, 3, 1, 0, 1, 3]`。和为 18，长度为 9，下一项是 7。位置 9 留着的旧值在可见范围之外。
+- **误从位置 10 继续。** 历史中间多出 `[1, 0]`，和为 19，长度为 11，下一项是 0。即使这两项里有一个 0，它仍然会占一个位置。
 
-- [Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/)
-- [推测方法与模型类型](https://github.com/vllm-project/vllm/blob/main/vllm/config/speculative.py)
-- [EAGLE](https://docs.vllm.ai/en/stable/features/speculative_decoding/eagle/)
-- [MTP](https://docs.vllm.ai/en/stable/features/speculative_decoding/mtp/)
-- [Dynamic Speculative Decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/dynamic_speculative_decoding/)
-- [Adaptive Verification](https://docs.vllm.ai/en/stable/features/speculative_decoding/adaptive_verification/)
+[实验](lab.md)还做了第三次对照。把可见长度退到 8，再清空后面所有槽，下一项仍为 7。这个结果说明在本例中，读写边界正确就足以恢复推理。实际引擎还需要管理请求归属与在途写入。对于 [10.5 讲过的递归状态](../05-mtp-and-native-multi-token-prediction/README.md)，若新状态已经覆盖了旧状态，单改长度也恢复不了历史。
+
+### 排了三项，只验两项，要退几项
+
+记 $L$ 为本轮开始前有效的目标 KV 长度，$S$ 为调度器排入的候选数，$V$ 为目标实际送验的候选数，$A$ 为连续接受数。限定为普通单链解码，每轮一个锚点、一个纠正项或 bonus，没有中途停止。先看一条请求的这一次调度，不把后续在途批次混进来。
+
+| 观察时刻 | 从哪里数 | 本例 $L=6,S=3,V=2,A=1$ |
+| --- | --- | ---: |
+| 调度时，按候选全进目标来估 | $L+1+S$ | 10 |
+| 验证时，实际处理到的末端 | $L+1+V$ | 9 |
+| 验收后，能沿用的目标 KV | $L+1+A$ | 8 |
+| 已确认的逻辑序列，含新的待处理项 | $L+1+A+1$ | 9 |
+
+从调度预记的位置算，少了 $S-A=2$ 项。从目标实际写过的位置算，只需退 $V-A=1$ 项。差额 $S-V=1$ 正是 [10.7 自适应验证](../07-dynamic-speculation-and-adaptive-verification/README.md)裁掉的第三项。它没进目标模型。上表里两个 9 也不对应相同内容，前一个末项是错误的 1，后一个末项是正确的 3。
+
+打开[默认记录](results/cpu-summary.json)，并排看 `verify_1`、`verify_2`、`verify_3`。它们临时写了 8、9、10 个位置，最后都只保留 8 个，都交付 `[1, 3]`。第一组的 3 是全接受后的 bonus，后两组的 3 来自拒绝后的纠正。只从最终字符串，无法还原这三次执行各算了多少。
+
+## 3. 预留一页、保留一页、共享一页
+
+在 [2.5 的分页缓存](../../part-02-engine/05-paged-caching/README.md)中，逻辑位置先拆成页号和页内偏移，再查块表。这个拆分有个很实际的用途。位置 8 上的旧值失效时，可以只修正下一次要访问的位置，不用搬动前八项。
+
+**预留。** 上面的 CPU 模拟器按 $L+1+S=10$ 个位置准备空间，页大小 4，取整后为 12 个槽。vLLM 还可能为后续草稿留出额外空间。看 [KVCacheManager.allocate_slots](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/core/kv_cache_manager.py#L571-L579)，要为主模型准备的末端与额外的 `num_lookahead_tokens` 分开计算，并受最大模型长度限制。以配置宽度 $K=7$ 为例，下面只比较普通解码完整验证这一种情况。
+
+| 路径 | 目标验证宽度 | 额外前看位置数 |
+| --- | ---: | ---: |
+| [EAGLE](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/spec_decode/eagle/config.py#L55-L57) | 8 | 7 |
+| [DFlash](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/spec_decode/dflash/config.py#L53-L60) | 8 | 8 |
+| [从锚点开始采样的 DSpark](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/spec_decode/dspark/config.py#L129-L137) | 8 | 7 |
+
+预留数用来决定是否有足够的空间。用它倒推[目标解码查询宽度](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/config/vllm.py#L664-L675)，就可能差一行。还需结合缓存组与已有页数才能算出实际新增的页。
+
+**保留。** 想象把实验改为每页 5 个位置。位置 5、6、7 有效，位置 8、9 失效，这五项在同一页。若一拒绝就释放整页，连仍要读的三项也丢了。即使像图一那样正好退到页首，也不能从有效长度推断该物理页已经回到空闲池。普通全注意力路径可以保留已分配的尾页供后续覆写。[源码导读](source-walk.md)分别追踪了序列进度与页的释放。
+
+**共享。** 自动前缀缓存（APC）还要回答另一条请求能否复用某个块。当调度器把末端预记到 10 时，候选尚未确认，不能把这段推测当作真实历史提供给其他请求。回包后的可缓存进度还要扣除在途工作，再看完整块、哈希依赖及命中规则。即便序列里已经有 9 项，最后一个纠正项仍缺少目标 KV。
+
+草稿侧也有自己的依赖。例如 [EAGLE 类草稿的末位 KV](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/config/speculative.py#L1767-L1778)可能还用到了下一个 token。两条请求在第一个完整块上相同，紧随其后的 token 不同，块尾的草稿状态就可能不同。vLLM 会按配置处理尾块或[把前看信息带入哈希](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/core/kv_cache_utils.py#L992-L1025)。DFlash 和 DSpark 构造历史 KV 的依赖与此不同。判断可复用长度时，要先确认是哪一种草稿。
+
+## 4. 两次 CUDA Graph 回放，行数相同还会写错吗
+
+现在加一条请求 B。把两条请求的输入首尾相接，给一次目标前向处理。假设某个后端支持变长查询，且这两批各 6 个真实输入行，都能用同一张容量为 8 行的图。剩下两行只为满足执行形状而填充。
+
+先规定两份不连续的物理页表。A 有效长度为 6，物理页依次为 `[5, 2, 9]`。B 有效长度为 2，物理页依次为 `[7, 3]`。每页 4 项。两次实验从相同的初始状态出发，分别给 A 和 B 分配不同数量的验证位置。
+
+| 回放 | 每条请求输入行数，含各自锚点 | `query_start_loc` 的有效部分 | 行号 2 属于谁 |
+| --- | --- | --- | --- |
+| 甲 | A 四行、B 两行 | `[0, 4, 6]` | A 的逻辑位置 8 |
+| 乙 | A 两行、B 四行 | `[0, 2, 6]` | B 的逻辑位置 2 |
+
+`query_start_loc` 是每条请求的行数做前缀和后得到的边界。比如甲的第一个区间为 $[0,4)$，第二个区间为 $[4,6)$。再用请求自己的逻辑位置查询它的物理页表。不考虑上下文分片时，写入槽号为
+
+$$
+\operatorname{slot}(p)=\operatorname{table}[\lfloor p/B_{\rm page}\rfloor]\times B_{\rm page}+(p\bmod B_{\rm page}).
+$$
+
+甲的行号 2 写到 A 的第三页首槽，$9\times4=36$。乙的行号 2 要写到 B 的第一页，$7\times4+2=30$。如果只更新输入 ID，留着上批的槽位映射，B 的 K/V 就会被写到 A 的页中。两个槽号都在合法范围内，普通的越界检查发现不了这个错误。
+
+![回放甲和乙都有六个有效位置。图内行号 2 在甲属于 A 的位置 8，写槽 36。在乙属于 B 的位置 2，写槽 30。](assets/replay-slots.svg)
+
+运行[槽位脚本](examples/trace_slots.py)，让它故意将甲的映射用于乙，再列出所有写错的行。脚本只演算地址，没有执行 CUDA。
+
+```bash
+python docs/chapters/part-10-speculation/08-speculation-caching-and-execution-combinations/examples/trace_slots.py
+```
+
+```text
+step 1 boundaries [0, 4, 6] slots [10, 11, 36, 37, 30, 31, -1, -1]
+step 2 boundaries [0, 2, 6] slots [10, 11, 30, 31, 12, 13, -1, -1]
+stale mapping: wrong rows [2, 3, 4, 5]
+row 2: B[2] needs slot 30, got 36
+```
+
+要让这个例子在实际引擎里成立，先后有两项检查。
+
+1. **这张图能接这批输入吗？** 捕获时记录计算和所用缓冲区，回放时在相同地址更新内容。按 [vLLM 图设计](https://docs.vllm.ai/en/v0.34.0/design/cuda_graphs/)与 [V2 图选择逻辑](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/cudagraph_utils.py#L558-L602)，等长解码可以按请求数与查询宽度选图。变长路径要看[按 token 数构造的图及其最大查询长度](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/cudagraph_utils.py#L307-L352)。还要匹配请求容量、LoRA 和微批等条件。即使恰好六行，也不能把 `[4, 2]` 塞进一张要求每条恰好三行的图。调度不到兼容图时，管理器会返回 `NONE`。
+2. **这次回放每行的内容和归属更新了吗？** 核对请求顺序、位置、行边界、当前序列长度、块表和写槽。真实的候选即使后来遭到拒绝，也可能已经写过 KV。图尾部填充行则从一开始就不属于有效请求。本版[槽位内核](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/worker/gpu/block_table.py#L355-L365)给尾部填写负槽号，示例的 [Triton 写入内核](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/attention/ops/triton_reshape_and_cache_flash.py#L62-L69)遇到负槽直接返回。读侧仍需用正确的边界，不能让填充行参与验收。
+
+上一节的自适应验证还允许 CPU 先按均分准备形状，等 GPU 拿到新分数再决定 A 和 B 的真实分界。排查时看清手里的 `query_start_loc` 属于哪一端。[工程对照](combinations.md)用同一个行号解释了为什么这版自适应验证不能搭配 LoRA。
+
+## 5. 异步调度下，两个进度都可能是对的
+
+在单步程序里，先等验证结果，退到 8，再算下一个位置，很自然。开启异步调度后，CPU 可以先给下一批准备工作。它还没拿到第一批结果时，并不知道最终能留下多少项。
+
+假设每次都排三个候选，先后排了两个步骤。下表只跟踪同一条普通解码请求，且没有触发停止条件。记住每步预记四行。
+
+| CPU 观察的时刻 | 已知的真实序列长度 | 调度器计算进度 | 已排但尚未处理回包的输入行 |
+| --- | ---: | ---: | ---: |
+| 开始 | 7 | 6 | 0 |
+| 第一步排好 | 7 | 10 | 4 |
+| 两步都排好 | 7 | 14 | 8 |
+| 第一步交回 `[1, 3]` | 9 | 12 | 4 |
+
+为什么最后进度从 14 变成了 12？第一步按四行记，最后只保留锚点和通过的第一项，要扣掉两行。还有四行是第二步的预记量。**在这个时刻，扣除第二步的四行，得到第一步已确认的边界 $12-4=8$。** 如果把全局进度直接赋成 8，下一份回包就失去了它原先对应的预记范围。反过来若把 12 全部当成可共享的 KV，也会泄露未确认的后缀。
+
+[异步调度器](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/core/sched/async_scheduler.py#L18-L45)还要为未返回的输出保留占位。输入在途行数、输出占位和真实生成 ID 分别记账。上例中前两者数量碰巧相同，换成分块 prefill 就可能一次输入许多 token，却没有一项新输出。对照[源码里的两轮时序](source-walk.md)，可以找到真正为下一轮准备输入的位置。
+
+### 如果请求在此时消失
+
+- **达到停止条件。** 如果在候选中间遇到停止 token，后面即使还算出了 bonus 也不能继续发送。检查结束原因、最终输出和缓存归还。`stop_at_3` 这一组专门区分了停止前接受数与最终交付数。
+- **用户取消。** 用户不再需要后续结果，但工作进程可能已经在处理旧批次。后来的请求不能接收旧回包，也不能让旧内核覆盖新写入。检查请求标识能挡住过期回包，设备写入之间的先后关系还要单独保证。
+- **因显存压力被抢占。** 请求仍要完成。恢复时从已确认的历史重建状态，核对在途输出有没有被重复交付。vLLM 还会区分保留旧输出与明确丢弃的路径，参见[调度器处理](source-walk.md)。
+
+[CPU 实验的取消案例](lab.md)故意安排旧请求的主机回调迟到。旧写入已经结束，新请求复用了缓冲区并有 9 项有效 KV。此时若无条件套用旧请求的「退到 8」，新请求下一项就从 3 变成 7。教学代码给每次复用分配一个新的代次，用来识别旧回调。它没有模拟并发的设备写入，也没有假设 vLLM 使用相同的字段。
+
+## 6. 在单卡上做一次能发现错误的恢复测试
+
+[单卡实验](gpu-lab.md)使用两个共享库存表、提问不同的输入。先让纯目标分别完整生成 B 和 A，存下基线。然后在每个推测组中运行以下顺序。
+
+1. 先提交 A，收到至少 9 个输出 token 后取消。由于推测可能一次返回多项，保存实际收到的整个前缀。
+2. 立刻提交 B。检查它有没有错误沿用 A 的后缀，命中长度有没有超过两份提示的共同 token 数。
+3. 用新请求 ID 重新提交完整的 A。把 B 和重试 A 的全部输出分别与各自的目标基线逐项对齐，同时核对停止原因。
+
+从 `spec` 开始依次加上前缀缓存、完整解码图和异步调度。脚本还要求推测请求实际出现七项草稿，至少有一条轨迹在未全部接受后继续做下一次验证。打开 APC 时要有真实命中，图模式要观察到目标图回放，异步组要在取消时看到旧请求仍有未消费的批次。否则即使输出全部相同，也没有测到想检查的情况。
+
+脚本针对 A100 和固定版本的上游接口。沐曦 C500 另列 MACA 环境的复核顺序。两张卡都没有在此处给出实测结论。换成量化模型时，先从[同一量化目标的无推测基线](combinations.md)开始。若改用随机采样，回到 [10.1 的分布检查](../01-drafting-verification-and-rejection-sampling/README.md)，不能把逐条 Greedy ID 相等当成分布证明。
+
+这节的验收是找出一条请求在第一次拒绝之后，下一行到底读了谁、写到了哪里。等它能正确地继续生成，再去算这些额外行、预留页和草稿计算花了多久。[下一节 10.9](../09-acceptance-rates-and-actual-gains/README.md)将把接受率和真正交付给用户的吞吐量放到一起比较。
