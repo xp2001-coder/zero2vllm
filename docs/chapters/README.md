@@ -246,7 +246,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 11.1 | [并行维度与通信基础](part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | 画出 rank 5 的各组成员，复现选错组导致的数值错误，计算每个 rank 与全组的通信量 | CPU 模拟与两进程、四进程 Gloo 已验证，GPU 多卡待实测 | 🧩 |
-| 11.2 | [Tensor Parallelism](part-11-parallelism/02-tensor-parallelism/README.md) | 手算两路 TP 的前向合并与显存分布 | CPU/多卡 | 🧩 |
+| 11.2 | [Tensor Parallelism](part-11-parallelism/02-tensor-parallelism/README.md) | 用两层 MLP 定位偏置与分片错误，核算 TP=4 和 TP=8 的 KV 占用 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.3 | [Pipeline Parallelism](part-11-parallelism/03-pipeline-parallelism/README.md) | 制作 pipeline 时间线并估算负载不均的影响 | CPU/多卡 | 🧩 |
 | 11.4 | [Data Parallelism](part-11-parallelism/04-data-parallelism/README.md) | 比较请求路由、排队与副本扩展吞吐 | CPU/多卡 | 🧩 |
 | 11.5 | [Context Parallelism 概念](part-11-parallelism/05-context-parallelism-concepts/README.md) | 区分上下文并行、序列并行和分块预填充 | CPU/多卡 | 🧩 |

@@ -1,60 +1,98 @@
-# 11.2 Tensor Parallelism
+# 11.2 Tensor Parallelism · 两层矩阵乘法之间要不要通信？
 
-[本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 11.1](../01-parallel-dimensions-and-communication-basics/README.md) · [下一节 11.3](../03-pipeline-parallelism/README.md)
+[本篇目录](../README.md) · [上一节 11.1](../01-parallel-dimensions-and-communication-basics/README.md) · [CPU 实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [下一节 11.3](../03-pipeline-parallelism/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+假设你在调一个两卡推理服务。每张卡都打印出形状 `[1, 2]` 的向量，下一步应该把它们拼起来，还是加起来？这两个动作都出现在张量并行（Tensor Parallelism，TP）里。要做决定，先在向量的每个位置写上它代表的**全局输出通道编号**。
 
-## 学习目标
+这一节我们跟着一个 token 穿过两层 MLP。你只需要纸笔和 Python 标准库。先别打开答案，试着判断中间的四个激活值有没有必要出现在同一张卡上。
 
-TP、column/row parallel、vocab parallel、Attention heads、KV 复制。
+## 1. 先算一次完整前向
 
-## 前置知识与设备
+把 token 的隐藏向量写成一行 `x = [1, 2]`。第一层把宽度从 2 扩到 4，第二层从 4 压回 2。为方便手算，用 ReLU 把负数变成零，只有第二层带偏置。
 
-- 前置：Part 3、5—8；掌握 collective 基础。
-- 设备：CPU/多卡。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+```text
+               ┌ 1   2   3   4 ┐                  ┌  1   2 ┐
+x = [1, 2]  A =│               │               B =│  3  -1 │  b = [1, -1]
+               └ 5  -2   1   2 ┘                  │ -2   1 │
+                                                  └  1   3 ┘
+xA       = [11, -2, 5, 8]
+h        = [11,  0, 5, 8]
+hB       = [11 - 10 + 8, 22 + 5 + 24] = [9, 51]
+y        = [10, 50]
+```
 
-## 正文安排
+这里采用 `X @ W`，逻辑权重形状为 `[输入宽度, 输出宽度]`。PyTorch 的 `Linear.weight` 按 `[输出宽度, 输入宽度]` 存放，前向使用转置。下文的“列”和“行”都指纸上的逻辑矩阵。所以在未打包的 PyTorch 权重里找列并行的输出分片，要看第 0 维。量化权重还要先查打包轴，见 [Part 9](../../part-09-quantization/README.md)。
 
-<!-- BEGIN lesson-plan -->
+## 2. 两张卡各算哪两列？
 
-1. TP：补充概念、推导、例子及实现边界。
-2. column/row parallel：补充概念、推导、例子及实现边界。
-3. vocab parallel：补充概念、推导、例子及实现边界。
-4. Attention heads：补充概念、推导、例子及实现边界。
-5. KV 复制：补充概念、推导、例子及实现边界。
+把 A 的前两列放到 rank 0，后两列放到 rank 1。两个 rank 都读完整的 x，每个 rank 负责不同的输出通道。把第 2 列（从零计数）盖住，前两列的结果完全不受影响。这就是列并行能成立的原因。
 
-<!-- END lesson-plan -->
+| TP rank | 第一层的全局列 | 局部乘积 | 局部 ReLU | 第二层需要的全局行 |
+| --- | --- | --- | --- | --- |
+| 0 | 0、1 | [11, -2] | [11, 0] | 0、1 |
+| 1 | 2、3 | [5, 8] | [5, 8] | 2、3 |
 
-## 代码与实验
+如果此时执行 All-Gather，每张卡都会得到 `[11, 0, 5, 8]`。但紧接着要乘的 B 已经按相同边界切成两块。让每个 rank 看看自己手里的 B，它只需要刚才算出的那两个数。**这里可以把中间激活留在原地。**
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+![两路 TP 对齐中间通道，独立激活，随后将相同输出通道的贡献相加](assets/mlp.svg)
 
-## 练习与验收
+第二层按 B 的行切分。每张卡乘完都有两个数，它们现在都在描述全局输出 0 和 1。
 
-<!-- BEGIN lesson-exercise -->
+- rank 0 算 `11 × [1, 2] + 0 × [3, -1] = [11, 22]`。
+- rank 1 算 `5 × [-2, 1] + 8 × [1, 3] = [-2, 29]`。
 
-目标产出：**手算两路 TP 的前向合并与显存分布**。
+两者各自只算完了点积的一部分。假设下一步残差连接需要每个 rank 都持有完整向量，用 All-Reduce 求和，再加一次 b。结果和第 1 步逐元素一致。若分片在后续仍有用，体系也可以改用 Reduce-Scatter 等组合，前提是下游确实接受那个布局。
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+### 哪些操作能留在本地？
 
-<!-- END lesson-exercise -->
+对 `X[M,H]`、`A[H,F]`、`B[F,H]` 和 p 个 rank，令 `Aᵣ` 取第 r 段列，`Bᵣ` 取对应的行。矩阵的分块乘法给出
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+$$
+Y = \sum_{r=0}^{p-1} f(XA_r)B_r + b .
+$$
 
-## 已有材料
+这里用到 `f` 能独立处理每一段。ReLU、GELU 都满足。若在中间插入沿整个 F 维的 RMSNorm，单个 rank 缺少别处的平方和。可以先归约每行的局部平方和再做缩放，直接按本地宽度归一化会改变函数。反过来，若先把 A 沿输入维切开，局部乘积是部分和，`ReLU(3 - 5) = 0`，而 `ReLU(3) + ReLU(-5) = 3`。这时非线性之前就需要合并。
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+这个切分顺序来自 [Megatron-LM 第 3 节](https://arxiv.org/abs/1909.08053)。论文同时讨论训练的反向传播，本节只数推理前向。
 
-## 参考资料
+## 3. 把两层例子换成真实的 Transformer
 
-- [Parallelism and Scaling](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/)
-- [并行配置与度数校验](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py)
-- [Context Parallel Deployment](https://docs.vllm.ai/en/stable/serving/context_parallel_deployment/)
-- [Data Parallel Deployment](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/)
-- [Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/)
-- [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)
+**SwiGLU。** 常见的 Llama MLP 有 gate 和 up 两个投影。每个中间通道 j 都要算 `SiLU(gate[j]) × up[j]`。若两个投影各有四个通道，TP=2 时，rank 0 应该拿到 `[g0,g1,u0,u1]`。直接把 `[g0,g1,g2,g3,u0,u1,u2,u3]` 从正中切开，rank 0 连一个配对的 u 都没有。看见 fused 权重先找逻辑边界，再在每段内部按 rank 切。down 投影继续用行并行。
+
+**Attention。** 先用 QKV 投影为每个 rank 生成它所负责的头，再在本地读这些头的 K/V，按每个查询头做注意力。这里假设完整上下文可在本地访问，不开 PCP、DCP。独立的头可以并行算，最后的输出投影 `o_proj` 混合各头，采用行并行。这个普通稠密块前向的两次典型归约就落在 `o_proj` 和 `down_proj` 之后。开融合、序列并行或换模型时，要回到实际执行路径核对。
+
+### 为什么 TP 加倍，每卡 KV 还停在 64 MiB？
+
+设 32 个 Q 头共享 4 个 KV 头，每头 128 维，32 层，单条序列缓存 4096 个位置，K 和 V 都是 BF16。按连续分组，Q0 到 Q7 都需要 KV0。TP=4 时每卡 8 个 Q 头、1 个 KV 头。TP=8 时 Q0 到 Q3 与 Q4 到 Q7 被分给相邻两张卡，它们都需要完整的 KV0。这里采用 [vLLM Llama 的 KV 复制路径](source-walk.md)，同一逻辑头有两个物理副本。
+
+![TP4 与 TP8 的查询头、KV 头映射，以及每卡与全组缓存字节变化](assets/heads.svg)
+
+单个 KV 头的所有层合计 `2 × 32 × 4096 × 128 × 2 = 67,108,864 B = 64 MiB`。第一个 2 数 K 和 V，最后一个 2 数 BF16 字节。
+
+| TP | 每卡 Q / KV 头 | 每个 KV 头的份数 | 每卡 KV | 全组 KV | 每卡单层 QKV 投影权重 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 32 / 4 | 1 | 256 MiB | 256 MiB | 40 MiB |
+| 2 | 16 / 2 | 1 | 128 MiB | 256 MiB | 20 MiB |
+| 4 | 8 / 1 | 1 | 64 MiB | 256 MiB | 10 MiB |
+| 8 | 4 / 1 | 2 | 64 MiB | 512 MiB | 6 MiB |
+
+最后一列按 `4096 × (每卡 Q 头 + 2 × 每卡 KV 头) × 128 × 2` 算。权重只算单层的 QKV，无偏置，缓存算全部层。表中没有分配器预留、块内空槽、激活、其他权重和通信工作区，不能拿这张表直接判断能否装下模型。后面的 [11.7](../07-decode-context-parallelism/README.md) 将讨论沿历史位置再切 KV 的办法。
+
+## 4. 词表切分也要分清“拼”和“加”
+
+用 5 个真实词，把表补齐到 8 行，TP=2。rank 0 保存 0—3，rank 1 保存 4 和三行填充。为了让错误可见，实验故意把有效词的 logit 全设成负数。
+
+| 场景 | rank 0 | rank 1 | 合并方式 |
+| --- | --- | --- | --- |
+| 输入 token 4 查表 | 非本地，输出 [0,0] | 本地第 0 行，输出 [-1,-1] | 同一隐藏向量的贡献相加 |
+| 输出投影，隐藏向量 [1,1] | 词 0—3 的分数 [-1,-1,-2,-3] | 词 4—7 的分数 [-2,0,0,0] | 完整 logits 路径按词号拼接，再裁到 5 项 |
+
+查表时非本地 ID 可以先映射到安全行，读完必须把贡献清零。输出时，若在八个数里直接取最大值，会选中无效词 5。裁完再按首个最大值取 ID 得到 0。实验分别指定查表 ID 和解码隐藏向量，两次操作之间省略了 Transformer。实际实现还可能只通信候选值与全局 ID，[源码导读](source-walk.md)列出了判断分支。
+
+## 5. 估算一次通信要付多少字节
+
+固定隐藏宽度 4096，每次处理 M 行，BF16，一个行并行输出就是 `M × 4096 × 2` 字节。沿用 [11.1 的等分环模型](../01-parallel-dimensions-and-communication-basics/collectives.md)，每个 rank 在一次 All-Reduce 中发出 `2(p−1)/p` 倍的这份数据，接收量相同。TP=8、M=1 时发送 14 KiB。一共 32 层，每层两次则每卡发送 896 KiB。把 M 改为 128，合计就到 112 MiB。
+
+M 数这次执行的行，缓存里的 4096 数历史位置。单请求解码时历史增长，并不必然让这次归约的向量变宽。小消息还要付启动和同步开销。要比较延迟，需要在同一拓扑固定模型、并发与输入输出长度，分别观测 prefill 与 decode 的实际通信和计算耗时。
+
+**动手验收**　先跑 `python -m scripts.experiments.lesson1102`，再用[实验指南](lab.md)制造分片错位、偏置重复和非法词表 ID。单卡 A100 或 C500 可用作单卡基线，本节只验证 CPU 数值和字节模型。下一节把切分边界移到完整的层之间，看看 [PP 如何让多个微批接力](../03-pipeline-parallelism/README.md)。

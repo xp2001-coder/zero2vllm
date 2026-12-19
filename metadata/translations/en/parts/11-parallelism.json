@@ -10,7 +10,7 @@
     },
     "11.2": {
       "title": "Tensor Parallelism",
-      "topics": "TP, column/row parallelism, vocabulary parallelism, attention heads, and KV replication"
+      "topics": "Column and row parallelism, SwiGLU shards, vocabulary padding, GQA replication and ring traffic"
     },
     "11.3": {
       "title": "Pipeline Parallelism",

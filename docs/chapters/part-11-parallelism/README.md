@@ -2,9 +2,11 @@
 
 [课程总目录](../README.md) · [学习路线](../learning-paths.md)
 
-从 **11.1** 开始，只需要会算矩阵乘法。后续小节将结合 Part 3 和 Part 5—8 的引擎、缓存、调度与算子知识。首节的标准库实验和 CPU 多进程通信已验证，GPU 多卡通信待实测。
+从 **11.1** 开始，只需要会算矩阵乘法。后续小节将结合 Part 3 和 Part 5—8 的引擎、缓存、调度与算子知识。11.1 已验证 CPU 多进程通信，后续已发布小节提供可复现的 CPU 模拟，GPU 多卡通信待实测。
 
 先跟着 [rank 5 找到自己的通信伙伴](01-parallel-dimensions-and-communication-basics/README.md)，再[手算四种集合通信](01-parallel-dimensions-and-communication-basics/collectives.md)。没有 GPU 也可以[启动四个 Gloo 进程](01-parallel-dimensions-and-communication-basics/distributed-lab.md)，复现选错组时形状正确、数值错误的现象。对照 [vLLM 源码](01-parallel-dimensions-and-communication-basics/source-walk.md)核对实际分组。
+
+- [11.2 张量并行](02-tensor-parallelism/README.md) · 两层 MLP 的通信边界与 KV 复制 · [实验](02-tensor-parallelism/lab.md) · [源码](02-tensor-parallelism/source-walk.md)
 
 ## 本篇章节
 
@@ -13,7 +15,7 @@
 | 节 | 课程 | 验收产出 | 进度 | 正文 |
 | --- | --- | --- | --- | --- |
 | 11.1 | [并行维度与通信基础](01-parallel-dimensions-and-communication-basics/README.md) | 画出 rank 5 的各组成员，复现选错组导致的数值错误，计算每个 rank 与全组的通信量 | 🧩 | 完整课程 |
-| 11.2 | [Tensor Parallelism](02-tensor-parallelism/README.md) | 手算两路 TP 的前向合并与显存分布 | 🧩 | 教学骨架 |
+| 11.2 | [Tensor Parallelism](02-tensor-parallelism/README.md) | 用两层 MLP 定位偏置与分片错误，核算 TP=4 和 TP=8 的 KV 占用 | 🧩 | 完整课程 |
 | 11.3 | [Pipeline Parallelism](03-pipeline-parallelism/README.md) | 制作 pipeline 时间线并估算负载不均的影响 | 🧩 | 教学骨架 |
 | 11.4 | [Data Parallelism](04-data-parallelism/README.md) | 比较请求路由、排队与副本扩展吞吐 | 🧩 | 教学骨架 |
 | 11.5 | [Context Parallelism 概念](05-context-parallelism-concepts/README.md) | 区分上下文并行、序列并行和分块预填充 | 🧩 | 教学骨架 |

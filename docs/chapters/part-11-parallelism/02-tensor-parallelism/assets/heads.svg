@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="485" viewBox="0 0 1040 485" role="img" aria-labelledby="t d"><title id="t">从 TP = 4 到 TP = 8，哪些 KV 头被复制了？</title><desc id="d">每两张卡负责原来一张卡的查询头，都需要相同的 KV 头。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#405774"/></marker></defs>
+<rect x="1" y="1" width="1038" height="483" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+<text x="34" y="48" text-anchor="start" font-size="27" font-weight="700" fill="#263954">从 TP = 4 到 TP = 8，哪些 KV 头被复制了？</text>
+<text x="35" y="94" text-anchor="start" font-size="19" font-weight="500" fill="#263954">每个彩色区代表一个逻辑 KV 头，Q 的编号含两端。</text>
+<text x="77" y="174" text-anchor="middle" font-size="21" font-weight="700" fill="#263954">TP = 4</text>
+<text x="77" y="327" text-anchor="middle" font-size="21" font-weight="700" fill="#263954">TP = 8</text>
+<rect x="137" y="122" width="209" height="89" rx="10" fill="#EAF2FF"/>
+<text x="242" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#1554A2">rank 0   ·   KV0</text>
+<text x="242" y="190" text-anchor="middle" font-size="19" font-weight="500" fill="#1554A2">Q0 – Q7</text>
+<path d="M242 211 L187 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="137" y="260" width="101" height="115" rx="10" fill="#EAF2FF"/>
+<text x="187" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#1554A2">rank 0</text>
+<text x="187" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#1554A2">KV0</text>
+<text x="187" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#1554A2">Q0–3</text>
+<path d="M242 211 L295 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="245" y="260" width="101" height="115" rx="10" fill="#EAF2FF"/>
+<text x="295" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#1554A2">rank 1</text>
+<text x="295" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#1554A2">KV0</text>
+<text x="295" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#1554A2">Q4–7</text>
+<rect x="357" y="122" width="209" height="89" rx="10" fill="#DDF7F2"/>
+<text x="462" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#086459">rank 1   ·   KV1</text>
+<text x="462" y="190" text-anchor="middle" font-size="19" font-weight="500" fill="#086459">Q8 – Q15</text>
+<path d="M462 211 L407 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="357" y="260" width="101" height="115" rx="10" fill="#DDF7F2"/>
+<text x="407" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#086459">rank 2</text>
+<text x="407" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#086459">KV1</text>
+<text x="407" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#086459">Q8–11</text>
+<path d="M462 211 L515 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="465" y="260" width="101" height="115" rx="10" fill="#DDF7F2"/>
+<text x="515" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#086459">rank 3</text>
+<text x="515" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#086459">KV1</text>
+<text x="515" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#086459">Q12–15</text>
+<rect x="577" y="122" width="209" height="89" rx="10" fill="#FFF0D8"/>
+<text x="682" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#9B4A0D">rank 2   ·   KV2</text>
+<text x="682" y="190" text-anchor="middle" font-size="19" font-weight="500" fill="#9B4A0D">Q16 – Q23</text>
+<path d="M682 211 L627 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="577" y="260" width="101" height="115" rx="10" fill="#FFF0D8"/>
+<text x="627" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#9B4A0D">rank 4</text>
+<text x="627" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#9B4A0D">KV2</text>
+<text x="627" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#9B4A0D">Q16–19</text>
+<path d="M682 211 L735 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="685" y="260" width="101" height="115" rx="10" fill="#FFF0D8"/>
+<text x="735" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#9B4A0D">rank 5</text>
+<text x="735" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#9B4A0D">KV2</text>
+<text x="735" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#9B4A0D">Q20–23</text>
+<rect x="797" y="122" width="209" height="89" rx="10" fill="#F2EDFF"/>
+<text x="902" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#5A3AA2">rank 3   ·   KV3</text>
+<text x="902" y="190" text-anchor="middle" font-size="19" font-weight="500" fill="#5A3AA2">Q24 – Q31</text>
+<path d="M902 211 L847 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="797" y="260" width="101" height="115" rx="10" fill="#F2EDFF"/>
+<text x="847" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#5A3AA2">rank 6</text>
+<text x="847" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#5A3AA2">KV3</text>
+<text x="847" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#5A3AA2">Q24–27</text>
+<path d="M902 211 L955 255" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="905" y="260" width="101" height="115" rx="10" fill="#F2EDFF"/>
+<text x="955" y="290" text-anchor="middle" font-size="18" font-weight="500" fill="#5A3AA2">rank 7</text>
+<text x="955" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#5A3AA2">KV3</text>
+<text x="955" y="354" text-anchor="middle" font-size="18" font-weight="500" fill="#5A3AA2">Q28–31</text>
+<rect x="30" y="400" width="980" height="60" rx="10" fill="#F1F4F8"/>
+<text x="520" y="438.05" text-anchor="middle" font-size="23" font-weight="650" fill="#263954">每卡 KV     64 → 64 MiB                 全组 KV     256 → 512 MiB</text>
+</g>
+</svg>

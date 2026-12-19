@@ -25,13 +25,13 @@
     {
       "id": "11.2",
       "title": "Tensor Parallelism",
-      "topics": "TP、column/row parallel、vocab parallel、Attention heads、KV 复制",
-      "exercise": "手算两路 TP 的前向合并与显存分布",
-      "hardware": "CPU/多卡",
+      "topics": "列并行与行并行、SwiGLU 分片、词表补齐、GQA 头复制与环形归约字节",
+      "exercise": "用两层 MLP 定位偏置与分片错误，核算 TP=4 和 TP=8 的 KV 占用",
+      "hardware": "CPU 数值与分工模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.3",

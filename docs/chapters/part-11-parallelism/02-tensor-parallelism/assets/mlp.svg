@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="465" viewBox="0 0 1040 465" role="img" aria-labelledby="t d"><title id="t">两层之间，通道留在各自的 rank 上</title><desc id="d">两路局部向量独立经过 ReLU 和 B 的对应行，归约时按输出通道求和。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#405774"/></marker></defs>
+<rect x="1" y="1" width="1038" height="463" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+<text x="34" y="48" text-anchor="start" font-size="27" font-weight="700" fill="#263954">两层之间，通道留在各自的 rank 上</text>
+<text x="92" y="102" text-anchor="middle" font-size="19" font-weight="500" fill="#263954">完整输入</text>
+<text x="274" y="102" text-anchor="middle" font-size="19" font-weight="500" fill="#263954">A 按列切</text>
+<text x="485" y="102" text-anchor="middle" font-size="19" font-weight="500" fill="#263954">本地 ReLU</text>
+<text x="708" y="102" text-anchor="middle" font-size="19" font-weight="500" fill="#263954">B 按行切</text>
+<text x="924" y="102" text-anchor="middle" font-size="19" font-weight="500" fill="#263954">部分点积</text>
+<rect x="29" y="187" width="126" height="78" rx="10" fill="#F1F4F8"/>
+<text x="92" y="234.4" text-anchor="middle" font-size="24" font-weight="650" fill="#263954">[1, 2]</text>
+<rect x="196" y="133" width="156" height="64" rx="10" fill="#EAF2FF"/>
+<text x="274" y="172" text-anchor="middle" font-size="20" font-weight="650" fill="#1554A2">列 0、1</text>
+<rect x="400" y="133" width="170" height="64" rx="10" fill="#EAF2FF"/>
+<text x="485" y="173.4" text-anchor="middle" font-size="24" font-weight="650" fill="#1554A2">[11, 0]</text>
+<rect x="621" y="133" width="168" height="64" rx="10" fill="#EAF2FF"/>
+<text x="705" y="172" text-anchor="middle" font-size="20" font-weight="650" fill="#1554A2">行 0、1</text>
+<rect x="836" y="133" width="175" height="64" rx="10" fill="#EAF2FF"/>
+<text x="923.5" y="173.4" text-anchor="middle" font-size="24" font-weight="650" fill="#1554A2">[11, 22]</text>
+<path d="M155 226 H173 V165 H193" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M352 165h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M570 165h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M789 165h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="274" y="222" text-anchor="middle" font-size="17" font-weight="700" fill="#1554A2">rank 0</text>
+<rect x="196" y="258" width="156" height="64" rx="10" fill="#DDF7F2"/>
+<text x="274" y="297" text-anchor="middle" font-size="20" font-weight="650" fill="#086459">列 2、3</text>
+<rect x="400" y="258" width="170" height="64" rx="10" fill="#DDF7F2"/>
+<text x="485" y="298.4" text-anchor="middle" font-size="24" font-weight="650" fill="#086459">[5, 8]</text>
+<rect x="621" y="258" width="168" height="64" rx="10" fill="#DDF7F2"/>
+<text x="705" y="297" text-anchor="middle" font-size="20" font-weight="650" fill="#086459">行 2、3</text>
+<rect x="836" y="258" width="175" height="64" rx="10" fill="#DDF7F2"/>
+<text x="923.5" y="298.4" text-anchor="middle" font-size="24" font-weight="650" fill="#086459">[−2, 29]</text>
+<path d="M155 226 H173 V290 H193" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M352 290h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M570 290h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M789 290h43" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="274" y="347" text-anchor="middle" font-size="17" font-weight="700" fill="#086459">rank 1</text>
+<text x="590" y="230" text-anchor="middle" font-size="18" font-weight="500" fill="#263954">相同编号在同一张卡上配对</text>
+<rect x="30" y="370" width="979" height="65" rx="10" fill="#FFF0D8"/>
+<text x="519.5" y="410.2" text-anchor="middle" font-size="22" font-weight="650" fill="#9B4A0D">All-Reduce     [11, 22] + [−2, 29] = [9, 51]          加一次偏置     →     [10, 50]</text>
+<path d="M924 322 V367" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1011 165 H1023 V342 H975 V367" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+</g>
+</svg>

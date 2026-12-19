@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "scope": "CPU integer forward and logical BF16 bytes only",
+  "parameters": {
+    "tp": 2,
+    "token": 4,
+    "context": 4096,
+    "tokens": 1,
+    "kv_heads": 4
+  },
+  "mlp": {
+    "pre_activation": [
+      [
+        11,
+        -2
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "local_relu": [
+      [
+        11,
+        0
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "partial_outputs": [
+      [
+        11,
+        22
+      ],
+      [
+        -2,
+        29
+      ]
+    ],
+    "output_per_rank": [
+      [
+        10,
+        50
+      ],
+      [
+        10,
+        50
+      ]
+    ],
+    "dense": [
+      10,
+      50
+    ],
+    "debug_gather": [
+      11,
+      0,
+      5,
+      8
+    ],
+    "bias_on_every_rank": [
+      11,
+      49
+    ],
+    "reversed_down_shards": [
+      8,
+      12
+    ]
+  },
+  "vocabulary": {
+    "token": 4,
+    "owner": 1,
+    "offset": 0,
+    "contributions": [
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "embedding": [
+      -1,
+      -1
+    ],
+    "local_logits": [
+      [
+        -1,
+        -1,
+        -2,
+        -3
+      ],
+      [
+        -2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "real_logits": [
+      -1,
+      -1,
+      -2,
+      -3,
+      -2
+    ],
+    "padded_argmax": 5,
+    "real_argmax": 0
+  },
+  "gqa": [
+    {
+      "tp": 1,
+      "heads": [
+        {
+          "rank": 0,
+          "q_range": [
+            0,
+            32
+          ],
+          "kv_range": [
+            0,
+            4
+          ]
+        }
+      ],
+      "copies_per_kv_head": 1,
+      "kv_bytes_per_rank": 268435456,
+      "kv_bytes_group": 268435456,
+      "qkv_weight_bytes_per_rank_per_layer": 41943040,
+      "one_all_reduce": {
+        "send_per_rank": 0,
+        "recv_per_rank": 0,
+        "group_send": 0,
+        "group_recv": 0
+      }
+    },
+    {
+      "tp": 2,
+      "heads": [
+        {
+          "rank": 0,
+          "q_range": [
+            0,
+            16
+          ],
+          "kv_range": [
+            0,
+            2
+          ]
+        },
+        {
+          "rank": 1,
+          "q_range": [
+            16,
+            32
+          ],
+          "kv_range": [
+            2,
+            4
+          ]
+        }
+      ],
+      "copies_per_kv_head": 1,
+      "kv_bytes_per_rank": 134217728,
+      "kv_bytes_group": 268435456,
+      "qkv_weight_bytes_per_rank_per_layer": 20971520,
+      "one_all_reduce": {
+        "send_per_rank": 8192,
+        "recv_per_rank": 8192,
+        "group_send": 16384,
+        "group_recv": 16384
+      }
+    },
+    {
+      "tp": 4,
+      "heads": [
+        {
+          "rank": 0,
+          "q_range": [
+            0,
+            8
+          ],
+          "kv_range": [
+            0,
+            1
+          ]
+        },
+        {
+          "rank": 1,
+          "q_range": [
+            8,
+            16
+          ],
+          "kv_range": [
+            1,
+            2
+          ]
+        },
+        {
+          "rank": 2,
+          "q_range": [
+            16,
+            24
+          ],
+          "kv_range": [
+            2,
+            3
+          ]
+        },
+        {
+          "rank": 3,
+          "q_range": [
+            24,
+            32
+          ],
+          "kv_range": [
+            3,
+            4
+          ]
+        }
+      ],
+      "copies_per_kv_head": 1,
+      "kv_bytes_per_rank": 67108864,
+      "kv_bytes_group": 268435456,
+      "qkv_weight_bytes_per_rank_per_layer": 10485760,
+      "one_all_reduce": {
+        "send_per_rank": 12288,
+        "recv_per_rank": 12288,
+        "group_send": 49152,
+        "group_recv": 49152
+      }
+    },
+    {
+      "tp": 8,
+      "heads": [
+        {
+          "rank": 0,
+          "q_range": [
+            0,
+            4
+          ],
+          "kv_range": [
+            0,
+            1
+          ]
+        },
+        {
+          "rank": 1,
+          "q_range": [
+            4,
+            8
+          ],
+          "kv_range": [
+            0,
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "q_range": [
+            8,
+            12
+          ],
+          "kv_range": [
+            1,
+            2
+          ]
+        },
+        {
+          "rank": 3,
+          "q_range": [
+            12,
+            16
+          ],
+          "kv_range": [
+            1,
+            2
+          ]
+        },
+        {
+          "rank": 4,
+          "q_range": [
+            16,
+            20
+          ],
+          "kv_range": [
+            2,
+            3
+          ]
+        },
+        {
+          "rank": 5,
+          "q_range": [
+            20,
+            24
+          ],
+          "kv_range": [
+            2,
+            3
+          ]
+        },
+        {
+          "rank": 6,
+          "q_range": [
+            24,
+            28
+          ],
+          "kv_range": [
+            3,
+            4
+          ]
+        },
+        {
+          "rank": 7,
+          "q_range": [
+            28,
+            32
+          ],
+          "kv_range": [
+            3,
+            4
+          ]
+        }
+      ],
+      "copies_per_kv_head": 2,
+      "kv_bytes_per_rank": 67108864,
+      "kv_bytes_group": 536870912,
+      "qkv_weight_bytes_per_rank_per_layer": 6291456,
+      "one_all_reduce": {
+        "send_per_rank": 14336,
+        "recv_per_rank": 14336,
+        "group_send": 114688,
+        "group_recv": 114688
+      }
+    }
+  ]
+}
