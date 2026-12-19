@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="522" viewBox="0 0 1080 522" role="img" aria-labelledby="title desc">
+  <title id="title">等待者的日志相同，对端的证据不同</title>
+  <desc id="desc">在默认的退出和迟到场景下，rank 2 与 3 都在第 4 拍完成第一轮求和。rank 2 第 6 拍进入第二轮，第 10 拍超时。只有退出场景下，第 5 拍有 rank 3 的退出证据。迟到场景下，预计第 11 拍才进入，已超出观察窗口。</desc>
+  <rect x="1" y="1" width="1078" height="520" fill="white" rx="18" stroke="#bccada"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#193551">
+    <text x="34" y="47" font-weight="700" font-size="27">同一条超时记录，能否证明对端退出？</text>
+    <text x="35" y="85">组 [2, 3] 的两次演练。横轴每格为一个逻辑拍，等待预算为 4 拍。</text>
+    <rect x="500" y="143" width="416" height="262" rx="8" fill="#fff5e5"/>
+    <g stroke="#cbd8e4" stroke-width="1.5" stroke-dasharray="4 6">
+      <path d="M188 143V405M292 143V405M396 143V405M500 143V405M604 143V405M708 143V405M812 143V405M1020 143V405"/>
+    </g>
+    <path d="M916 143V405" stroke="#af510c" stroke-width="2" stroke-dasharray="5 5"/>
+    <g text-anchor="middle" font-size="19" fill="#526780">
+      <text x="188" y="129">3</text><text x="292" y="129">4</text>
+      <text x="396" y="129">5</text><text x="500" y="129">6</text>
+      <text x="604" y="129">7</text><text x="708" y="129">8</text>
+      <text x="812" y="129">9</text><text x="916" y="129">10</text><text x="1020" y="129">11</text>
+    </g>
+    <g font-weight="700">
+      <text x="34" y="207">rank 2</text><text x="34" y="293">rank 3</text><text x="34" y="381">rank 3</text>
+    </g>
+    <g font-size="17" fill="#526780">
+      <text x="34" y="231">两次都一样</text>
+      <text x="34" y="317">退出场景</text>
+      <text x="34" y="405">迟到场景</text>
+    </g>
+    <g stroke="#09776a" stroke-linecap="round" stroke-width="12">
+      <path d="M188 205H292M188 291H292M188 379H292"/>
+    </g>
+    <g text-anchor="middle" font-size="18" fill="#086558">
+      <text x="240" y="182">首轮得 7</text>
+      <text x="240" y="268">首轮得 7</text>
+      <text x="240" y="356">首轮得 7</text>
+    </g>
+    <path d="M500 205H916" stroke="#cd7420" stroke-width="10"/>
+    <circle cx="500" cy="205" r="8" fill="#af510c"/><circle cx="916" cy="205" r="8" fill="#af510c"/>
+    <g text-anchor="middle" fill="#904408" font-weight="700">
+      <text x="500" y="182">进入第 2 轮</text>
+      <text x="708" y="182">等待 4 拍</text>
+      <text x="916" y="182">超时</text>
+    </g>
+    <path d="M386 281L406 301M406 281L386 301" stroke="#ac3f2b" stroke-width="5" stroke-linecap="round"/>
+    <text x="421" y="299" fill="#9d3725" font-weight="700">有退出记录</text>
+    <path d="M308 379H1011" stroke="#64778d" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <circle cx="1020" cy="379" r="8" fill="white" stroke="#64778d" stroke-width="2"/>
+    <text x="527" y="360" fill="#526780">窗口内没有进入记录</text>
+    <text x="1039" y="339" text-anchor="end" font-size="17" fill="#526780">计划进入</text>
+    <rect x="34" y="436" width="1012" height="59" rx="10" fill="#eaf2ff"/>
+    <text x="540" y="473" text-anchor="middle" fill="#1554a2" font-weight="700">删去第 5 拍的退出记录，两个场景留下的事件完全相同。</text>
+  </g>
+</svg>

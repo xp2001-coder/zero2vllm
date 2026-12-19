@@ -68,6 +68,7 @@ jobs:
       - run: python -m scripts.experiments.lesson1107
       - run: python -m scripts.experiments.lesson1108
       - run: python -m scripts.experiments.lesson1109
+      - run: python -m scripts.experiments.lesson1110
       - run: python -m scripts.experiments.lesson1301
       - run: python -m scripts.experiments.lesson1302
       - run: python docs/chapters/part-09-quantization/04-quantization-algorithms-and-error-control/examples/walk_rounding.py
@@ -117,6 +118,14 @@ jobs:
             python -m torch.distributed.run --nnodes=1 --nproc-per-node="$workers" \
               --master-addr=127.0.0.1 --master-port="$((29500 + workers))" "$probe"
           done
+      - name: Check TP signatures and PP messages with four CPU workers
+        timeout-minutes: 3
+        env:
+          GLOO_SOCKET_IFNAME: lo
+        run: >-
+          python -m torch.distributed.run --nnodes=1 --nproc-per-node=4
+          --master-addr=127.0.0.1 --master-port=29510
+          docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/examples/check_launch.py
       - run: python -m scripts.experiments.lesson0902 --torch-check
       - run: python -m scripts.experiments.lesson0903 --torch-check
       - run: python -m scripts.experiments.lesson0904 --torch-check

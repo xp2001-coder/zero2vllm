@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 9/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 10/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
@@ -441,7 +441,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.7 [Decode Context Parallelism](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | DCP 重用进程组、GQA 与 MLA 缓存分片、LSE 合并、ag_rs 与 a2a、Q 投影复制 | ✅ 已发布 |
 | 11.8 [Sequence Parallelism 与 Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | SP 激活分行、TP 归约拆分、历史编译融合与 Async TP、MoE 分行路径 | ✅ 已发布 |
 | 11.9 [组合并行与拓扑规划](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | TP×PP×DP×PCP、DCP/EP 组复用、NVLink/PCIe/RDMA/NUMA、P/D 卡数与节点容量 | ✅ 已发布 |
-| 11.10 [分布式启动与排错](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | mp/Ray/external launcher、节点发现、通信超时、NCCL/P2P、故障 | 📋 |
+| 11.10 [分布式启动与排错](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | mp、Ray 与 external_launcher、资源和进程组核对、超时、NCCL/P2P 与故障定位 | ✅ 已发布 |
 
 来源与阅读入口：[Parallelism and Scaling](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [并行配置与度数校验](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py) · [Context Parallel Deployment](https://docs.vllm.ai/en/stable/serving/context_parallel_deployment/) · [Data Parallel Deployment](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/) · [Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/) · [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)。
 
@@ -647,6 +647,8 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 ## 当前进度
 
+**[第 11 篇 · 并行切分与分布式执行](docs/chapters/part-11-parallelism/README.md) 已发布 10/10 节。** 从矩阵分片学到集群拓扑，最后用[四个 CPU 进程](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/gloo.md)核对通信。多卡与多机性能待实测。
+
 第一篇已补充讲解、图解和短示例，重点加强 1.4—1.6；见[学习入口](docs/chapters/part-01-inference/README.md#后半篇怎样分段学习)。
 
 当前代码版本：**v0.1.0.dev0**。
@@ -679,6 +681,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.7 解码上下文并行 · 沿一个查询头对照两种归约路径和完整注意力 | [正文](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/07-decode-context-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/07-decode-context-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/07-decode-context-parallelism/exercises.md) |
 | 11.8 序列并行与 Async TP · 追踪激活行与通信顺序，核对不同版本的融合条件 | [正文](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/lab.md)、[源码导读](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/source-walk.md)、[练习](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/exercises.md) |
 | 11.9 组合并行与拓扑规划 · 解释角色隔离时 14 张卡为何要用三台八卡机 | [正文](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/lab.md)、[源码导读](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/source-walk.md)、[练习](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/exercises.md) |
+| 11.10 分布式启动与排错 · 用四个进程的事件记录排查分布式启动与通信故障 | [正文](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/lab.md)、[源码导读](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/source-walk.md)、[练习](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/exercises.md) |
 | 因果 Attention、KV Cache 与贪心生成 | [参考代码](zero2vllm/reference/attention.py)、[引导实验](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | 独立的逻辑块分配与回收模拟 | [块管理代码](zero2vllm/reference/blocks.py)；尚未接入 Attention |
 | 环境采集、A100/C500 配置检查 | [环境工具与配置说明](docs/platforms/README.md) |

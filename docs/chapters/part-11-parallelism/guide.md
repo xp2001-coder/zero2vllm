@@ -1,8 +1,10 @@
 # 并行、MoE 与分离式部署中的数据分工
 
-本导读串联 6.5、11.1—11.7、11.9、12.1—12.2、12.5、13.1、13.6、13.9 和 13.12。先掌握矩阵乘法，再结合缓存和调度理解模型的分工。
+本导读串联 6.5、11.1—11.10、12.1—12.2、12.5、13.1、13.6、13.9 和 13.12。先掌握矩阵乘法，再结合缓存和调度理解模型的分工。
 
 从 [11.1 的八进程布局](01-parallel-dimensions-and-communication-basics/README.md)开始，先在 [CPU 上推导组成员与通信量](01-parallel-dimensions-and-communication-basics/lab.md)，再[启动两个或四个 Gloo 进程](01-parallel-dimensions-and-communication-basics/distributed-lab.md)。A100 和 C500 各自作为单卡基线。跨卡通信性能需要在同一软件栈的多设备环境中另行验证。
+
+想检验一个具体部署方案，可以先对照 [11.7 的历史 KV](07-decode-context-parallelism/README.md) 与 [11.8 的激活行](08-sequence-parallelism-and-async-tp/README.md)，在 [11.9 的进程表](09-combining-parallelism-and-planning-topology/lab.md) 标记每次通信的成员，再用 [11.10 的四进程实验](10-distributed-launch-and-debugging/gloo.md) 检查伙伴和签名。
 
 ## 1. 每种并行究竟切了什么
 

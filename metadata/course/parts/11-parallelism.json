@@ -112,12 +112,12 @@
     {
       "id": "11.10",
       "title": "分布式启动与排错",
-      "topics": "mp/Ray/external launcher、节点发现、通信超时、NCCL/P2P、故障",
-      "exercise": "设计启动、卡数不足、断连与通信失败的排查流程",
-      "hardware": "多卡/多机",
-      "status": "planned",
+      "topics": "mp、Ray 与 external_launcher、资源和进程组核对、超时、NCCL/P2P 与故障定位",
+      "exercise": "对照多进程事件定位首个异常，区分卡数不足、通信不匹配和等待超时",
+      "hardware": "CPU 离线故障模拟、四进程 Gloo 实验，多机启动与 GPU 通信待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
   "directory": "docs/chapters/part-11-parallelism"

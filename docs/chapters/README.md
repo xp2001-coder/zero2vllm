@@ -254,7 +254,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 11.7 | [Decode Context Parallelism](part-11-parallelism/07-decode-context-parallelism/README.md) | 追踪分片 KV 的本地输出，复原完整注意力并核算逐卡缓存与通信字节 | CPU 数值与通信量模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.8 | [Sequence Parallelism 与 Async TP](part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | 核对分行前后的输出和通信，区分历史编译优化与当前 MoE 实现 | CPU 分行与通信模拟已验证，GPU 融合与性能待实测 | 🧩 |
 | 11.9 | [组合并行与拓扑规划](part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | 比较 16 个 rank 的两种放置，交付 P/D 资源、显存和链路预算 | CPU 拓扑与预算模拟已验证，多机链路待实测 | 🧩 |
-| 11.10 | [分布式启动与排错](part-11-parallelism/10-distributed-launch-and-debugging/README.md) | 设计启动、卡数不足、断连与通信失败的排查流程 | 多卡/多机 | 📋 |
+| 11.10 | [分布式启动与排错](part-11-parallelism/10-distributed-launch-and-debugging/README.md) | 对照多进程事件定位首个异常，区分卡数不足、通信不匹配和等待超时 | CPU 离线故障模拟、四进程 Gloo 实验，多机启动与 GPU 通信待实测 | 🧩 |
 
 源码与资料：[Parallelism and Scaling](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [并行配置与度数校验](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py) · [Context Parallel Deployment](https://docs.vllm.ai/en/stable/serving/context_parallel_deployment/) · [Data Parallel Deployment](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/) · [Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/) · [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)。
 

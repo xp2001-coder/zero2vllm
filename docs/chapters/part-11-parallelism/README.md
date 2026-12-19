@@ -2,7 +2,7 @@
 
 [课程总目录](../README.md) · [学习路线](../learning-paths.md)
 
-从 **11.1** 开始，只需要会算矩阵乘法。后续小节将结合 Part 3 和 Part 5—8 的引擎、缓存、调度与算子知识。11.1 已验证 CPU 多进程通信，后续已发布小节提供可复现的 CPU 模拟，GPU 多卡通信待实测。
+从 **11.1** 开始，只需要会算矩阵乘法。后续小节结合 Part 3 和 Part 5—8 的引擎、缓存、调度与算子知识。11.1 已验证 CPU 多进程通信，11.2 至 11.10 均提供可复现的 CPU 实验。全篇 10 节已发布，GPU 多卡通信与多机部署待实测。
 
 先跟着 [rank 5 找到自己的通信伙伴](01-parallel-dimensions-and-communication-basics/README.md)，再[手算四种集合通信](01-parallel-dimensions-and-communication-basics/collectives.md)。没有 GPU 也可以[启动四个 Gloo 进程](01-parallel-dimensions-and-communication-basics/distributed-lab.md)，复现选错组时形状正确、数值错误的现象。对照 [vLLM 源码](01-parallel-dimensions-and-communication-basics/source-walk.md)核对实际分组。
 
@@ -22,6 +22,8 @@
 
 - [11.9 组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) · 解释角色隔离时 14 张卡为何要用三台八卡机 · [实验](09-combining-parallelism-and-planning-topology/lab.md) · [源码](09-combining-parallelism-and-planning-topology/source-walk.md)
 
+- [11.10 分布式启动与排错](10-distributed-launch-and-debugging/README.md) · 用四个进程的事件记录排查分布式启动与通信故障 · [实验](10-distributed-launch-and-debugging/lab.md) · [源码](10-distributed-launch-and-debugging/source-walk.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -37,6 +39,6 @@
 | 11.7 | [Decode Context Parallelism](07-decode-context-parallelism/README.md) | 追踪分片 KV 的本地输出，复原完整注意力并核算逐卡缓存与通信字节 | 🧩 | 完整课程 |
 | 11.8 | [Sequence Parallelism 与 Async TP](08-sequence-parallelism-and-async-tp/README.md) | 核对分行前后的输出和通信，区分历史编译优化与当前 MoE 实现 | 🧩 | 完整课程 |
 | 11.9 | [组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) | 比较 16 个 rank 的两种放置，交付 P/D 资源、显存和链路预算 | 🧩 | 完整课程 |
-| 11.10 | [分布式启动与排错](10-distributed-launch-and-debugging/README.md) | 设计启动、卡数不足、断连与通信失败的排查流程 | 📋 | 教学骨架 |
+| 11.10 | [分布式启动与排错](10-distributed-launch-and-debugging/README.md) | 对照多进程事件定位首个异常，区分卡数不足、通信不匹配和等待超时 | 🧩 | 完整课程 |
 
 <!-- END part-index -->

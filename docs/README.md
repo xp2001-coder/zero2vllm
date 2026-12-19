@@ -74,6 +74,7 @@
 | [11.7 解码上下文并行](chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | 沿一个查询头对照两种归约路径和完整注意力 |
 | [11.8 序列并行与 Async TP](chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | 追踪激活行与通信顺序，核对不同版本的融合条件 |
 | [11.9 组合并行与拓扑规划](chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | 解释角色隔离时 14 张卡为何要用三台八卡机 |
+| [11.10 分布式启动与排错](chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | 用四个进程的事件记录排查分布式启动与通信故障 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

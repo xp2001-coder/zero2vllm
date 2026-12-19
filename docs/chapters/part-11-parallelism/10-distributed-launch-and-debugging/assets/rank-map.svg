@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+  <title id="title">两台机器上的四个进程，rank 2 在等谁？</title>
+  <desc id="desc">节点甲中 rank 0 与 1 归约得到 3，节点乙中 rank 2 与 3 得到 7。沿流水线传递激活时，rank 2 从甲的 rank 0 接收。两台机器上的本地编号都从零开始。</desc>
+  <defs>
+    <marker id="pipe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#2265b0"/></marker>
+    <marker id="tp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#087467"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1078" height="538" rx="18" fill="white" stroke="#bccada"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#193551">
+    <text x="35" y="50" font-size="28" font-weight="700">rank 2 在等谁？先看操作属于哪个组</text>
+    <text x="36" y="89">TP = 2，PP = 2。每张卡分配一个进程，探针输入取全局编号加 1。</text>
+    <g text-anchor="middle">
+      <rect x="34" y="120" width="365" height="318" rx="14" fill="#f4f8fc" stroke="#b8ccdf"/>
+      <rect x="681" y="120" width="365" height="318" rx="14" fill="#f4f8fc" stroke="#b8ccdf"/>
+      <g font-size="22" font-weight="700">
+        <text x="216" y="159">甲 · 节点 0 · 阶段 0</text>
+        <text x="863" y="159">乙 · 节点 1 · 阶段 1</text>
+      </g>
+      <g fill="#fff" stroke="#9bbbcf" stroke-width="1.5">
+        <rect x="62" y="184" width="308" height="64" rx="9"/>
+        <rect x="62" y="344" width="308" height="64" rx="9"/>
+        <rect x="710" y="184" width="308" height="64" rx="9" stroke="#cc701d" stroke-width="3"/>
+        <rect x="710" y="344" width="308" height="64" rx="9"/>
+      </g>
+      <text x="216" y="224">rank 0　 本地 0　 输入 1</text>
+      <text x="216" y="384">rank 1　 本地 1　 输入 2</text>
+      <text x="864" y="224" fill="#944208" font-weight="700">rank 2　 本地 0　 输入 3</text>
+      <text x="864" y="384">rank 3　 本地 1　 输入 4</text>
+      <g stroke="#087467" stroke-width="3" marker-start="url(#tp)" marker-end="url(#tp)">
+        <path d="M98 253V339"/><path d="M746 253V339"/>
+      </g>
+      <g fill="#086558" font-weight="700">
+        <text x="237" y="288">组内 TP 求和</text>
+        <text x="237" y="319">1 + 2 = 3</text>
+        <text x="885" y="288">组内 TP 求和</text>
+        <text x="885" y="319">3 + 4 = 7</text>
+      </g>
+      <g stroke="#2265b0" stroke-dasharray="9 5" stroke-width="3" marker-end="url(#pipe)">
+        <path d="M375 216H703"/><path d="M375 376H703"/>
+      </g>
+      <g fill="#195797" font-weight="700">
+        <text x="540" y="199">PP 传激活　0 → 2</text>
+        <text x="540" y="359">PP 传激活　1 → 3</text>
+      </g>
+      <rect x="34" y="463" width="1012" height="52" fill="#fff1dd" rx="9"/>
+      <text x="540" y="497" fill="#884109" font-weight="700">实验只跑实线对应的 TP 探针。跨机 PP 路径要另外验证。</text>
+    </g>
+  </g>
+</svg>

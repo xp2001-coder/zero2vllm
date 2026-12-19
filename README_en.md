@@ -228,7 +228,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 9/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 10/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
@@ -443,7 +443,7 @@ Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stab
 | 11.7 [Decode Context Parallelism](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | DCP group reuse, GQA and MLA cache sharding, LSE merging, ag_rs vs. a2a and query replication | ✅ Published |
 | 11.8 [Sequence Parallelism and Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | Activation sharding, split TP reductions, historical Async TP compiler passes and MoE sequence parallelism | ✅ Published |
 | 11.9 [Combining parallelism and planning topology](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | TP, PP, DP and PCP layout, DCP and EP groups, NVLink, PCIe, RDMA, NUMA and P/D capacity | ✅ Published |
-| 11.10 [Distributed launch and debugging](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | mp/Ray/external launchers, node discovery, communication timeouts, NCCL/P2P, and failures | 📋 |
+| 11.10 [Distributed launch and debugging](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | mp, Ray and external_launcher, resource checks, timeouts and NCCL/P2P troubleshooting | ✅ Published |
 
 Sources and further reading: [Parallelism and Scaling](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [Parallel Configuration and Degree Validation](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py) · [Context Parallel Deployment](https://docs.vllm.ai/en/stable/serving/context_parallel_deployment/) · [Data Parallel Deployment](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/) · [Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/) · [Compilation Modes and Fusion Passes](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py).
 
@@ -648,6 +648,8 @@ The teaching engine starts with checkable reference implementations and graduall
 
 ## Current progress
 
+**All 10 lessons in [Part 11 · Parallelism and Distributed Execution](docs/chapters/part-11-parallelism/README.md) are published.** Work from matrix shards to cluster topology, then [check communication with four CPU workers](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/gloo.md). Multi-GPU and multi-node performance measurements are pending.
+
 Part 1 now includes expanded explanations, diagrams, and short examples, with emphasis on lessons 1.4–1.6; see the [study guide](docs/chapters/part-01-inference/README.md#后半篇怎样分段学习).
 
 Current code version: **v0.1.0.dev0**.
@@ -680,6 +682,7 @@ Current code version: **v0.1.0.dev0**.
 | 11.7 Decode Context Parallelism · Follow a query head through two collective paths and check against full attention | [Lesson](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/07-decode-context-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/07-decode-context-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/07-decode-context-parallelism/exercises.md) |
 | 11.8 Sequence Parallelism and Async TP · Follow activation rows and compare fusion paths across versions | [Lesson](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md), [CPU lab](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/exercises.md) |
 | 11.9 Combining parallelism and planning topology · Explain why fourteen GPUs can require three eight-GPU nodes | [Lesson](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md), [CPU lab](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/exercises.md) |
+| 11.10 Distributed launch and debugging · Diagnose launch and communication failures from four worker traces | [Lesson](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md), [CPU lab](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/exercises.md) |
 | Causal attention, KV caching, and greedy generation | [Reference code](zero2vllm/reference/attention.py), [starter lab](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | Independent logical block allocation and reclamation simulation | [Block manager](zero2vllm/reference/blocks.py); not yet connected to attention |
 | Environment collection and A100/C500 configuration checks | [Environment tools and configuration](docs/platforms/README.md) |

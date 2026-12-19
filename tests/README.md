@@ -98,6 +98,8 @@
 
 11.9 用 `python -m unittest tests.reference.test_parallel_topology -v` 验证组合并行与拓扑规划实验。[实验说明](../docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/lab.md)
 
+11.10 用 `python -m unittest tests.reference.test_distributed_launch -v` 验证分布式启动与排错实验。[实验说明](../docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/lab.md)
+
 10.4 至 10.6 可用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查单卡启动参数、逐位置计数和方法名解析。测试在构造引擎前截取参数，无需安装 vLLM。
 
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。

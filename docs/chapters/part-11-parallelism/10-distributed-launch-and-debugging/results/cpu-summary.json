@@ -1,0 +1,1374 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic two-node MP layout, logical ticks. No workers or network.",
+  "world_size": 4,
+  "tp_groups": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "params": {
+    "target": 3,
+    "timeout": 4,
+    "delay": 5
+  },
+  "cases": {
+    "ok": {
+      "diagnosis": {
+        "finding": "passed"
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 3,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 2,
+          "seq": 1,
+          "result": 7
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 3,
+          "seq": 1,
+          "result": 7
+        }
+      ]
+    },
+    "capacity": {
+      "diagnosis": {
+        "finding": "insufficient_slots",
+        "nodes": [
+          1
+        ]
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 3,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 1,
+          "required": 2
+        }
+      ]
+    },
+    "split": {
+      "diagnosis": {
+        "finding": "different_endpoints",
+        "endpoints": [
+          "a:29501",
+          "other:29501"
+        ]
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "other:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "other:29501"
+        },
+        {
+          "tick": 5,
+          "event": "join_timeout",
+          "rank": 0
+        },
+        {
+          "tick": 5,
+          "event": "join_timeout",
+          "rank": 1
+        },
+        {
+          "tick": 5,
+          "event": "join_timeout",
+          "rank": 2
+        },
+        {
+          "tick": 5,
+          "event": "join_timeout",
+          "rank": 3
+        }
+      ]
+    },
+    "exit": {
+      "diagnosis": {
+        "finding": "worker_exited",
+        "ranks": [
+          3
+        ],
+        "group": [
+          2,
+          3
+        ],
+        "seq": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 5,
+          "event": "worker_exit",
+          "rank": 3
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 2,
+          "seq": 1
+        }
+      ]
+    },
+    "mismatch": {
+      "diagnosis": {
+        "finding": "signature_mismatch",
+        "group": [
+          2,
+          3
+        ],
+        "seq": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 3,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 2,
+          "value": 4
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 2,
+          "seq": 1
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 3,
+          "seq": 1
+        }
+      ]
+    },
+    "transport": {
+      "diagnosis": {
+        "finding": "link_error_reported",
+        "ranks": [
+          3
+        ],
+        "group": [
+          2,
+          3
+        ],
+        "seq": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 3,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "link_error",
+          "rank": 3,
+          "seq": 1
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 2,
+          "seq": 1
+        }
+      ]
+    },
+    "stall": {
+      "diagnosis": {
+        "finding": "completion_unconfirmed",
+        "group": [
+          2,
+          3
+        ],
+        "seq": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 3,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 2,
+          "seq": 1
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 3,
+          "seq": 1
+        }
+      ]
+    },
+    "delay": {
+      "diagnosis": {
+        "finding": "missing_entry",
+        "ranks": [
+          3
+        ],
+        "group": [
+          2,
+          3
+        ],
+        "seq": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 0,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 0,
+          "event": "inventory",
+          "node": 1,
+          "available": 2,
+          "required": 2
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 0,
+          "node": 0,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 1,
+          "node": 0,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 2,
+          "node": 1,
+          "local_rank": 0,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 1,
+          "event": "join",
+          "rank": 3,
+          "node": 1,
+          "local_rank": 1,
+          "endpoint": "a:29501"
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 0
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 1
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 2
+        },
+        {
+          "tick": 2,
+          "event": "joined",
+          "rank": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 0,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 1,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 2,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 3,
+          "event": "enter",
+          "rank": 3,
+          "seq": 0,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 4
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 0,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 1,
+          "seq": 0,
+          "result": 3
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 2,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 4,
+          "event": "done",
+          "rank": 3,
+          "seq": 0,
+          "result": 7
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 0,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 1
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 1,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 2
+        },
+        {
+          "tick": 6,
+          "event": "enter",
+          "rank": 2,
+          "seq": 1,
+          "op": "sum",
+          "dtype": "int32",
+          "count": 1,
+          "value": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 0,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 7,
+          "event": "done",
+          "rank": 1,
+          "seq": 1,
+          "result": 3
+        },
+        {
+          "tick": 10,
+          "event": "timeout",
+          "rank": 2,
+          "seq": 1
+        }
+      ]
+    }
+  }
+}

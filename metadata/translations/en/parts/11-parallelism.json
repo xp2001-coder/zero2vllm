@@ -42,7 +42,7 @@
     },
     "11.10": {
       "title": "Distributed launch and debugging",
-      "topics": "mp/Ray/external launchers, node discovery, communication timeouts, NCCL/P2P, and failures"
+      "topics": "mp, Ray and external_launcher, resource checks, timeouts and NCCL/P2P troubleshooting"
     }
   }
 }
