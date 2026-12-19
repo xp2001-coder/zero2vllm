@@ -248,7 +248,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 11.1 | [并行维度与通信基础](part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | 画出 rank 5 的各组成员，复现选错组导致的数值错误，计算每个 rank 与全组的通信量 | CPU 模拟与两进程、四进程 Gloo 已验证，GPU 多卡待实测 | 🧩 |
 | 11.2 | [Tensor Parallelism](part-11-parallelism/02-tensor-parallelism/README.md) | 用两层 MLP 定位偏置与分片错误，核算 TP=4 和 TP=8 的 KV 占用 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.3 | [Pipeline Parallelism](part-11-parallelism/03-pipeline-parallelism/README.md) | 重画三阶段时间线，解释按耗时分层与增加微批的效果 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
-| 11.4 | [Data Parallelism](part-11-parallelism/04-data-parallelism/README.md) | 比较请求路由、排队与副本扩展吞吐 | CPU/多卡 | 🧩 |
+| 11.4 | [Data Parallelism](part-11-parallelism/04-data-parallelism/README.md) | 比较轮询与按剩余工作量分配的等待时间、忙时和整批吞吐 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.5 | [Context Parallelism 概念](part-11-parallelism/05-context-parallelism-concepts/README.md) | 区分上下文并行、序列并行和分块预填充 | CPU/多卡 | 🧩 |
 | 11.6 | [Prefill Context Parallelism](part-11-parallelism/06-prefill-context-parallelism/README.md) | 推导 prefill 张量分工与通信，核对模型/runner 支持 | CPU/多卡 | 🧩 |
 | 11.7 | [Decode Context Parallelism](part-11-parallelism/07-decode-context-parallelism/README.md) | 推导每卡 KV 和输出归约，核对 DCP 合法度数 | CPU/多卡 | 🧩 |

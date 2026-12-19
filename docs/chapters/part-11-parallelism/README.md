@@ -10,6 +10,8 @@
 
 - [11.3 流水线并行](03-pipeline-parallelism/README.md) · 从 12 层模型的微批时间线找出瓶颈阶段 · [实验](03-pipeline-parallelism/lab.md) · [源码](03-pipeline-parallelism/source-walk.md)
 
+- [11.4 数据并行](04-data-parallelism/README.md) · 对照副本忙时、排队与整批吞吐 · [实验](04-data-parallelism/lab.md) · [源码](04-data-parallelism/source-walk.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -19,7 +21,7 @@
 | 11.1 | [并行维度与通信基础](01-parallel-dimensions-and-communication-basics/README.md) | 画出 rank 5 的各组成员，复现选错组导致的数值错误，计算每个 rank 与全组的通信量 | 🧩 | 完整课程 |
 | 11.2 | [Tensor Parallelism](02-tensor-parallelism/README.md) | 用两层 MLP 定位偏置与分片错误，核算 TP=4 和 TP=8 的 KV 占用 | 🧩 | 完整课程 |
 | 11.3 | [Pipeline Parallelism](03-pipeline-parallelism/README.md) | 重画三阶段时间线，解释按耗时分层与增加微批的效果 | 🧩 | 完整课程 |
-| 11.4 | [Data Parallelism](04-data-parallelism/README.md) | 比较请求路由、排队与副本扩展吞吐 | 🧩 | 教学骨架 |
+| 11.4 | [Data Parallelism](04-data-parallelism/README.md) | 比较轮询与按剩余工作量分配的等待时间、忙时和整批吞吐 | 🧩 | 完整课程 |
 | 11.5 | [Context Parallelism 概念](05-context-parallelism-concepts/README.md) | 区分上下文并行、序列并行和分块预填充 | 🧩 | 教学骨架 |
 | 11.6 | [Prefill Context Parallelism](06-prefill-context-parallelism/README.md) | 推导 prefill 张量分工与通信，核对模型/runner 支持 | 🧩 | 教学骨架 |
 | 11.7 | [Decode Context Parallelism](07-decode-context-parallelism/README.md) | 推导每卡 KV 和输出归约，核对 DCP 合法度数 | 🧩 | 教学骨架 |

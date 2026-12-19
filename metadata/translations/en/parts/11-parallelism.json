@@ -18,7 +18,7 @@
     },
     "11.4": {
       "title": "Data Parallelism",
-      "topics": "DP, replicas, internal/external/hybrid load balancing, and dense vs. MoE models"
+      "topics": "DP routing, queueing, throughput, internal, external and hybrid balancing, dense vs. MoE replicas"
     },
     "11.5": {
       "title": "Context Parallelism concepts",

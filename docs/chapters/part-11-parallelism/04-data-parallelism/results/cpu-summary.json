@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic dense FCFS queues in logical ticks. No batching or device timing.",
+  "input": {
+    "service": [
+      8,
+      2,
+      8,
+      2,
+      8,
+      2,
+      8,
+      2
+    ],
+    "gap": 0,
+    "dp": 2,
+    "local_size": 2
+  },
+  "policies": {
+    "round_robin": {
+      "counts": [
+        4,
+        4
+      ],
+      "busy_ticks": [
+        32,
+        8
+      ],
+      "span_ticks": 32,
+      "requests_per_tick": 0.25,
+      "mean_wait": 7.5,
+      "p95_wait": 24,
+      "busy_fraction": 0.625,
+      "trace": [
+        {
+          "request": 0,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 8,
+          "wait": 0
+        },
+        {
+          "request": 1,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 2,
+          "wait": 0
+        },
+        {
+          "request": 2,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 1,
+          "start": 8,
+          "finish": 16,
+          "wait": 8
+        },
+        {
+          "request": 3,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 1,
+          "start": 2,
+          "finish": 4,
+          "wait": 2
+        },
+        {
+          "request": 4,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 2,
+          "start": 16,
+          "finish": 24,
+          "wait": 16
+        },
+        {
+          "request": 5,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 2,
+          "start": 4,
+          "finish": 6,
+          "wait": 4
+        },
+        {
+          "request": 6,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 3,
+          "start": 24,
+          "finish": 32,
+          "wait": 24
+        },
+        {
+          "request": 7,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 3,
+          "start": 6,
+          "finish": 8,
+          "wait": 6
+        }
+      ]
+    },
+    "least_requests": {
+      "counts": [
+        4,
+        4
+      ],
+      "busy_ticks": [
+        32,
+        8
+      ],
+      "span_ticks": 32,
+      "requests_per_tick": 0.25,
+      "mean_wait": 7.5,
+      "p95_wait": 24,
+      "busy_fraction": 0.625,
+      "trace": [
+        {
+          "request": 0,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 8,
+          "wait": 0
+        },
+        {
+          "request": 1,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 2,
+          "wait": 0
+        },
+        {
+          "request": 2,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 1,
+          "start": 8,
+          "finish": 16,
+          "wait": 8
+        },
+        {
+          "request": 3,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 1,
+          "start": 2,
+          "finish": 4,
+          "wait": 2
+        },
+        {
+          "request": 4,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 2,
+          "start": 16,
+          "finish": 24,
+          "wait": 16
+        },
+        {
+          "request": 5,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 2,
+          "start": 4,
+          "finish": 6,
+          "wait": 4
+        },
+        {
+          "request": 6,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 3,
+          "start": 24,
+          "finish": 32,
+          "wait": 24
+        },
+        {
+          "request": 7,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 3,
+          "start": 6,
+          "finish": 8,
+          "wait": 6
+        }
+      ]
+    },
+    "least_work": {
+      "counts": [
+        4,
+        4
+      ],
+      "busy_ticks": [
+        20,
+        20
+      ],
+      "span_ticks": 20,
+      "requests_per_tick": 0.4,
+      "mean_wait": 7.5,
+      "p95_wait": 18,
+      "busy_fraction": 1.0,
+      "trace": [
+        {
+          "request": 0,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 8,
+          "wait": 0
+        },
+        {
+          "request": 1,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 0,
+          "start": 0,
+          "finish": 2,
+          "wait": 0
+        },
+        {
+          "request": 2,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 1,
+          "start": 2,
+          "finish": 10,
+          "wait": 2
+        },
+        {
+          "request": 3,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 1,
+          "start": 8,
+          "finish": 10,
+          "wait": 8
+        },
+        {
+          "request": 4,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 2,
+          "start": 10,
+          "finish": 18,
+          "wait": 10
+        },
+        {
+          "request": 5,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 2,
+          "start": 10,
+          "finish": 12,
+          "wait": 10
+        },
+        {
+          "request": 6,
+          "arrival": 0,
+          "rank": 1,
+          "inflight_before": 3,
+          "start": 12,
+          "finish": 20,
+          "wait": 12
+        },
+        {
+          "request": 7,
+          "arrival": 0,
+          "rank": 0,
+          "inflight_before": 3,
+          "start": 18,
+          "finish": 20,
+          "wait": 18
+        }
+      ]
+    }
+  },
+  "global_least_work": [
+    {
+      "dp": 1,
+      "span_ticks": 40,
+      "requests_per_tick": 0.2,
+      "speedup": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "dp": 2,
+      "span_ticks": 20,
+      "requests_per_tick": 0.4,
+      "speedup": 2.0,
+      "efficiency": 1.0
+    },
+    {
+      "dp": 4,
+      "span_ticks": 12,
+      "requests_per_tick": 0.6666666666666666,
+      "speedup": 3.3333333333333335,
+      "efficiency": 0.8333333333333334
+    },
+    {
+      "dp": 8,
+      "span_ticks": 8,
+      "requests_per_tick": 1.0,
+      "speedup": 5.0,
+      "efficiency": 0.625
+    }
+  ],
+  "fixed_snapshot": [
+    {
+      "waiting": 1,
+      "running": 1,
+      "kv_usage": 0.875,
+      "inflight": 1,
+      "clients": 2,
+      "score": 4.25
+    },
+    {
+      "waiting": 0,
+      "running": 3,
+      "kv_usage": 0.5,
+      "inflight": 2,
+      "clients": 2,
+      "score": 4.0
+    }
+  ],
+  "checks": {
+    "conserved_work": true,
+    "one_assignment_per_request": true,
+    "within_pool": true,
+    "span_bounds": true
+  }
+}

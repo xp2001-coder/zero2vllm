@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 538" width="1040" height="538" role="img" aria-labelledby="title desc">
+  <title id="title">八条请求同时到达，两个副本如何排队</title>
+  <desc id="desc">横轴为逻辑时间。轮询给副本零分配四条长请求，副本一在第八拍后空闲。按剩余工作量分配，两边各工作二十拍。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill: #162e45; font-size: 20px }
+    .heading { font-size: 24px; font-weight: 700 }
+    .axis text { text-anchor: middle; font-size: 17px; fill: #4e6379 }
+    .job text { text-anchor: middle; fill: #fff; font-weight: bold }
+    .job rect { stroke: #fff; stroke-width: 2; rx: 5 }
+    .long { fill: #22549b }
+    .short { fill: #067464 }
+    .idle { fill: #e8edf4 }
+  </style>
+  <rect width="1040" height="538" fill="#fbfdff" rx="18"/>
+  <text class="heading" x="36" y="42">同一批请求，两种分配结果</text>
+  <rect class="long" x="534" y="24" width="20" height="20" rx="4"/>
+  <text x="565" y="41">长请求 8 拍</text>
+  <rect class="short" x="719" y="24" width="20" height="20" rx="4"/>
+  <text x="750" y="41">短请求 2 拍</text>
+  <rect class="idle" x="895" y="24" width="20" height="20" rx="4"/>
+  <text x="926" y="41">空闲</text>
+  <path d="M36 64H1004" stroke="#cbd6e0"/>
+  <text x="36" y="102" class="heading">轮询</text>
+  <text x="138" y="102">两边各接 4 条，最后一条在第 32 拍结束</text>
+  <g class="job long">
+    <rect x="138" y="122" width="208" height="48"/><text x="242" y="153">A</text>
+    <rect x="346" y="122" width="208" height="48"/><text x="450" y="153">C</text>
+    <rect x="554" y="122" width="208" height="48"/><text x="658" y="153">E</text>
+    <rect x="762" y="122" width="208" height="48"/><text x="866" y="153">G</text>
+  </g>
+  <g class="job short">
+    <rect x="138" y="178" width="52" height="48"/><text x="164" y="209">B</text>
+    <rect x="190" y="178" width="52" height="48"/><text x="216" y="209">D</text>
+    <rect x="242" y="178" width="52" height="48"/><text x="268" y="209">F</text>
+    <rect x="294" y="178" width="52" height="48"/><text x="320" y="209">H</text>
+    <rect class="idle" x="346" y="178" width="624" height="48"/>
+  </g>
+  <text x="36" y="153">副本 0</text><text x="36" y="209">副本 1</text>
+  <text x="658" y="209" text-anchor="middle">空闲 24 拍</text>
+  <path d="M138 232v9H970v-9 M346 232v9 M554 232v9 M762 232v9" stroke="#7592a8" fill="none"/>
+  <g class="axis">
+    <text x="138" y="264">0</text><text x="346" y="264">8</text><text x="554" y="264">16</text>
+    <text x="762" y="264">24</text><text x="970" y="264">32</text>
+  </g>
+  <text x="36" y="319" class="heading">按剩余工作量分配</text>
+  <text x="304" y="319">两边各接 4 条，最后两条都在第 20 拍结束</text>
+  <g class="job">
+    <rect class="long" x="138" y="339" width="208" height="48"/><text x="242" y="370">A</text>
+    <rect class="short" x="346" y="339" width="52" height="48"/><text x="372" y="370">D</text>
+    <rect class="long" x="398" y="339" width="208" height="48"/><text x="502" y="370">E</text>
+    <rect class="short" x="606" y="339" width="52" height="48"/><text x="632" y="370">H</text>
+    <rect class="short" x="138" y="395" width="52" height="48"/><text x="164" y="426">B</text>
+    <rect class="long" x="190" y="395" width="208" height="48"/><text x="294" y="426">C</text>
+    <rect class="short" x="398" y="395" width="52" height="48"/><text x="424" y="426">F</text>
+    <rect class="long" x="450" y="395" width="208" height="48"/><text x="554" y="426">G</text>
+  </g>
+  <text x="36" y="370">副本 0</text><text x="36" y="426">副本 1</text>
+  <path d="M138 449v9H970v-9 M346 449v9 M554 449v9 M658 449v9 M762 449v9" stroke="#7592a8" fill="none"/>
+  <path d="M658 342V442" stroke="#162e45" stroke-dasharray="5 4" stroke-width="2"/>
+  <path d="M667 392H969 M667 385v14 M969 385v14" stroke="#067464" stroke-width="2"/>
+  <text x="818" y="378" text-anchor="middle">提前 12 拍完成</text>
+  <g class="axis">
+    <text x="138" y="481">0</text><text x="346" y="481">8</text><text x="554" y="481">16</text>
+    <text x="658" y="481">20</text><text x="762" y="481">24</text><text x="970" y="481">32</text>
+  </g>
+  <text x="554" y="517" text-anchor="middle">从第一条请求到达开始计时（拍）</text>
+</svg>

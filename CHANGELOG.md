@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [11.4 数据并行](docs/chapters/part-11-parallelism/04-data-parallelism/README.md)。对照副本忙时、排队与整批吞吐，附中文图解、可复现实验、vLLM 源码导读与练习解答。
+
 - 发布 [11.3 流水线并行](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md)。从 12 层模型的微批时间线找出瓶颈阶段，附中文图解、可复现实验、vLLM 源码导读与练习解答。
 
 - 发布 [11.2 张量并行](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md)。两层 MLP 的通信边界与 KV 复制，附中文图解、可复现实验、vLLM 源码导读与练习解答。

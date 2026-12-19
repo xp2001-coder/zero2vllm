@@ -47,13 +47,13 @@
     {
       "id": "11.4",
       "title": "Data Parallelism",
-      "topics": "DP、副本、内部/外部/混合负载均衡、dense 与 MoE 差异",
-      "exercise": "比较请求路由、排队与副本扩展吞吐",
-      "hardware": "CPU/多卡",
+      "topics": "DP 副本路由、排队与吞吐、内部/外部/混合负载均衡、稠密模型与 MoE",
+      "exercise": "比较轮询与按剩余工作量分配的等待时间、忙时和整批吞吐",
+      "hardware": "CPU 数值与分工模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/04-data-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.5",

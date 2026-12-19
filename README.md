@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 3/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 4/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
@@ -435,7 +435,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.1 [并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP 的切分轴、rank 与通信组、All-Reduce、All-Gather、Reduce-Scatter、All-to-All 和环形通信量 | ✅ 已发布 |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | 列并行与行并行、SwiGLU 分片、词表补齐、GQA 头复制与环形归约字节 | ✅ 已发布 |
 | 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | PP 层切分、阶段交接、不均匀分层、微批时间线、气泡与自回归依赖 | ✅ 已发布 |
-| 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP、副本、内部/外部/混合负载均衡、dense 与 MoE 差异 | 🧩 |
+| 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP 副本路由、排队与吞吐、内部/外部/混合负载均衡、稠密模型与 MoE | ✅ 已发布 |
 | 11.5 [Context Parallelism 概念](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | CP 沿上下文切分、长序列、Q/KV 分布、ring/all-gather 算法 | 🧩 |
 | 11.6 [Prefill Context Parallelism](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | PCP、prefill token 切分、rank 扩展、TP/PCP 组合、缓存布局 | 🧩 |
 | 11.7 [Decode Context Parallelism](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | DCP、decode KV 分片、复用进程组、MLA/GQA、ag_rs/a2a、Q replicate | 🧩 |
@@ -673,6 +673,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.1 并行维度与通信基础 · 进程组推导、通信量计算和 CPU 多进程实验 | [正文](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md)、[集合通信手算](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/collectives.md)、[Gloo 实验](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/distributed-lab.md)、[源码导读](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/source-walk.md) |
 | 11.2 张量并行 · 两层 MLP 的通信边界与 KV 复制 | [正文](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/02-tensor-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/02-tensor-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/02-tensor-parallelism/exercises.md) |
 | 11.3 流水线并行 · 从 12 层模型的微批时间线找出瓶颈阶段 | [正文](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/03-pipeline-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/03-pipeline-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/03-pipeline-parallelism/exercises.md) |
+| 11.4 数据并行 · 对照副本忙时、排队与整批吞吐 | [正文](docs/chapters/part-11-parallelism/04-data-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/04-data-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/04-data-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/04-data-parallelism/exercises.md) |
 | 因果 Attention、KV Cache 与贪心生成 | [参考代码](zero2vllm/reference/attention.py)、[引导实验](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | 独立的逻辑块分配与回收模拟 | [块管理代码](zero2vllm/reference/blocks.py)；尚未接入 Attention |
 | 环境采集、A100/C500 配置检查 | [环境工具与配置说明](docs/platforms/README.md) |
