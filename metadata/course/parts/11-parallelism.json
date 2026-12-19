@@ -58,13 +58,13 @@
     {
       "id": "11.5",
       "title": "Context Parallelism 概念",
-      "topics": "CP 沿上下文切分、长序列、Q/KV 分布、ring/all-gather 算法",
-      "exercise": "区分上下文并行、序列并行和分块预填充",
-      "hardware": "CPU/多卡",
+      "topics": "长序列 Q/KV 分布、因果掩码、All-Gather 与 Ring、分块 Softmax 合并、CP/SP/分块预填充",
+      "exercise": "用六个位置复现局部注意力等权平均的错误，核对两种通信方案",
+      "hardware": "CPU 数值与分工模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.6",

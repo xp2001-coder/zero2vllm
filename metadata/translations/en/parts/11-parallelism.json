@@ -22,7 +22,7 @@
     },
     "11.5": {
       "title": "Context Parallelism concepts",
-      "topics": "CP along the context dimension, long sequences, Q/KV distribution, and ring/all-gather algorithms"
+      "topics": "Q/KV ownership, causal masks, all-gather and ring attention, stable merging, CP vs. SP and chunked prefill"
     },
     "11.6": {
       "title": "Prefill Context Parallelism",

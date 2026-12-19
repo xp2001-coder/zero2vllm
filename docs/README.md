@@ -69,6 +69,7 @@
 | [11.2 张量并行](chapters/part-11-parallelism/02-tensor-parallelism/README.md) | 两层 MLP 的通信边界与 KV 复制 |
 | [11.3 流水线并行](chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | 从 12 层模型的微批时间线找出瓶颈阶段 |
 | [11.4 数据并行](chapters/part-11-parallelism/04-data-parallelism/README.md) | 对照副本忙时、排队与整批吞吐 |
+| [11.5 上下文并行](chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | 用六个位置检验分块注意力的合并公式 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

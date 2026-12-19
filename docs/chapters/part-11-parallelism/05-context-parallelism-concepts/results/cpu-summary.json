@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "scope": "CPU scalar causal attention simulation, logical KV rows, no device timing.",
+  "input": {
+    "tokens": 6,
+    "ranks": 3,
+    "probe": 4,
+    "q": 1,
+    "exp_k": [
+      1,
+      1,
+      3,
+      3,
+      1,
+      1
+    ],
+    "v": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "dense": [
+    0.0,
+    1.0,
+    2.8,
+    4.0,
+    4.4444444444,
+    5.0
+  ],
+  "all_gather": [
+    0.0,
+    1.0,
+    2.8,
+    4.0,
+    4.4444444444,
+    5.0
+  ],
+  "ring": [
+    0.0,
+    1.0,
+    2.8,
+    4.0,
+    4.4444444444,
+    5.0
+  ],
+  "local_only": [
+    0.0,
+    1.0,
+    4.0,
+    5.0,
+    8.0,
+    9.0
+  ],
+  "unweighted": [
+    0.0,
+    1.0,
+    2.5,
+    3.0,
+    4.6666666667,
+    5.0
+  ],
+  "ranks": [
+    {
+      "rank": 0,
+      "query_rows": [
+        0,
+        2
+      ],
+      "kv_order": [
+        0,
+        2,
+        1
+      ],
+      "visible_pairs": 3,
+      "send_kv_rows": 4,
+      "recv_kv_rows": 4
+    },
+    {
+      "rank": 1,
+      "query_rows": [
+        2,
+        4
+      ],
+      "kv_order": [
+        1,
+        0,
+        2
+      ],
+      "visible_pairs": 7,
+      "send_kv_rows": 4,
+      "recv_kv_rows": 4
+    },
+    {
+      "rank": 2,
+      "query_rows": [
+        4,
+        6
+      ],
+      "kv_order": [
+        2,
+        1,
+        0
+      ],
+      "visible_pairs": 11,
+      "send_kv_rows": 4,
+      "recv_kv_rows": 4
+    }
+  ],
+  "probe_trace": [
+    {
+      "step": 0,
+      "kv_owner": 2,
+      "visible": [
+        4
+      ],
+      "block_output": 8.0,
+      "block_lse": 0.0,
+      "running_output": 8.0,
+      "running_lse": 0.0
+    },
+    {
+      "step": 1,
+      "kv_owner": 1,
+      "visible": [
+        2,
+        3
+      ],
+      "block_output": 5.0,
+      "block_lse": 1.7917594692,
+      "running_output": 5.4285714286,
+      "running_lse": 1.9459101491
+    },
+    {
+      "step": 2,
+      "kv_owner": 0,
+      "visible": [
+        0,
+        1
+      ],
+      "block_output": 1.0,
+      "block_lse": 0.6931471806,
+      "running_output": 4.4444444444,
+      "running_lse": 2.1972245773
+    }
+  ],
+  "mismatch_rows": {
+    "all_gather": [],
+    "ring": [],
+    "local_only": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "unweighted": [
+      2,
+      3,
+      4
+    ]
+  },
+  "checks": {
+    "dense_matches_all_gather": true,
+    "dense_matches_ring": true,
+    "causal_pair_count": true,
+    "probe_exact_cover": true,
+    "ring_conservation": true
+  }
+}

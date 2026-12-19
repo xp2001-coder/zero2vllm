@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 626" role="img" aria-labelledby="title desc">
+  <title id="title">同一条请求分成三块，查询 4 能看见哪些键</title>
+  <desc id="desc">左侧六乘六因果注意力矩阵，每两行分给一个进程，各有三、七、十一对可见位置。右侧跟着查询 4，按 C、B、A 的顺序累计权重和与加权值，得到四十除以九。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#203750 }
+    .title { font-size:25px; font-weight:bold }
+    .label { font-weight:bold }
+    .sub { font-size:17px; fill:#506882 }
+    .blue { fill:#165b9b }
+    .green { fill:#086952 }
+    .orange { fill:#9c3f0b }
+    .num { font:bold 21px Consolas,"Liberation Mono",monospace }
+    .line { fill:none; stroke:#b8c8d7; stroke-width:1.5 }
+  </style>
+  <rect x="1" y="1" width="1078" height="624" rx="18" fill="#fff" stroke="#c8d6e2"/>
+  <text x="30" y="45" class="title">三个进程各算两行，位置 4 需要五个键</text>
+  <text x="30" y="81" class="sub">（a）行是查询位置，列是键位置。色块里的数字是指数权重。</text>
+  <text x="592" y="81" class="sub">（b）只跟踪位置 4，按收到 KV 的顺序累加。</text>
+  <path d="M563 94 V548" class="line"/>
+  <g text-anchor="middle">
+    <text x="202" y="124" class="label blue">A</text>
+    <text x="334" y="124" class="label green">B</text>
+    <text x="466" y="124" class="label orange">C</text>
+    <text x="169" y="157">0</text><text x="235" y="157">1</text>
+    <text x="301" y="157">2</text><text x="367" y="157">3</text>
+    <text x="433" y="157">4</text><text x="499" y="157">5</text>
+    <rect x="136" y="175" width="396" height="336" fill="#f2f5f8"/>
+    <path fill="#dceeff" d="M136 175h66v56h66v280H136Z"/>
+    <path fill="#d8f4e9" d="M268 287h66v56h66v168H268Z"/>
+    <path fill="#ffe3c9" d="M400 399h66v56h66v56H400Z"/>
+    <path d="M136 175h396v336H136Z M202 175v336 M268 175v336 M334 175v336 M400 175v336 M466 175v336 M136 231h396 M136 287h396 M136 343h396 M136 399h396 M136 455h396" class="line"/>
+    <path d="M136 287h396 M136 399h396 M268 175v336 M400 175v336" stroke="#869eb6" stroke-width="2" fill="none"/>
+    <rect x="132" y="397" width="336" height="60" rx="6" stroke="#163855" stroke-width="3.5" fill="none"/>
+    <text x="110" y="210">0</text><text x="110" y="266">1</text>
+    <text x="110" y="322">2</text><text x="110" y="378">3</text>
+    <text x="110" y="434" class="label">4</text><text x="110" y="490">5</text>
+    <text x="56" y="224" class="label">rank 0</text><text x="56" y="251" class="sub">3 对</text>
+    <text x="56" y="336" class="label">rank 1</text><text x="56" y="363" class="sub">7 对</text>
+    <text x="56" y="448" class="label">rank 2</text><text x="56" y="475" class="sub">11 对</text>
+    <text x="169" y="210" class="num blue">1</text>
+    <text x="169" y="266" class="num blue">1</text><text x="235" y="266" class="num blue">1</text>
+    <text x="169" y="322" class="num blue">1</text><text x="235" y="322" class="num blue">1</text>
+    <text x="169" y="378" class="num blue">1</text><text x="235" y="378" class="num blue">1</text>
+    <text x="169" y="434" class="num blue">1</text><text x="235" y="434" class="num blue">1</text>
+    <text x="169" y="490" class="num blue">1</text><text x="235" y="490" class="num blue">1</text>
+    <text x="301" y="322" class="num green">3</text>
+    <text x="301" y="378" class="num green">3</text><text x="367" y="378" class="num green">3</text>
+    <text x="301" y="434" class="num green">3</text><text x="367" y="434" class="num green">3</text>
+    <text x="301" y="490" class="num green">3</text><text x="367" y="490" class="num green">3</text>
+    <text x="433" y="434" class="num orange">1</text><text x="433" y="490" class="num orange">1</text>
+    <text x="499" y="490" class="num orange">1</text>
+    <text x="499" y="434" class="sub">遮住</text>
+    <text x="400" y="213" class="sub">未来位置</text>
+    <text x="110" y="544" class="label">V</text>
+    <text x="169" y="544">0</text><text x="235" y="544">2</text>
+    <text x="301" y="544">4</text><text x="367" y="544">6</text>
+    <text x="433" y="544">8</text><text x="499" y="544">10</text>
+  </g>
+  <rect x="595" y="115" width="452" height="107" rx="12" fill="#fff3e8" stroke="#e8bf99"/>
+  <text x="617" y="149" class="label orange">本地 C · 只读键 4</text>
+  <text x="617" y="188">加权值 8，权重和 1</text>
+  <text x="1024" y="189" class="num orange" text-anchor="end">8 / 1</text>
+  <path d="M821 229v29m-8-8 8 8 8-8" stroke="#55708a" stroke-width="2.5" fill="none"/>
+  <rect x="595" y="266" width="452" height="107" rx="12" fill="#eaf9f2" stroke="#aad6c2"/>
+  <text x="617" y="300" class="label green">收到 B · 再读键 2、3</text>
+  <text x="617" y="339">加权值加 30，权重和加 6</text>
+  <text x="1024" y="340" class="num green" text-anchor="end">38 / 7</text>
+  <path d="M821 380v29m-8-8 8 8 8-8" stroke="#55708a" stroke-width="2.5" fill="none"/>
+  <rect x="595" y="417" width="452" height="107" rx="12" fill="#edf5ff" stroke="#afcbe7"/>
+  <text x="617" y="451" class="label blue">收到 A · 最后读键 0、1</text>
+  <text x="617" y="490">加权值加 2，权重和加 2</text>
+  <text x="1024" y="491" class="num blue" text-anchor="end">40 / 9</text>
+  <path d="M31 565H1047" class="line"/>
+  <text x="31" y="600" class="label">五个键各出现一次。三个块贡献的权重和依次为 1、6、2，局部输出不能直接取平均。</text>
+</svg>
