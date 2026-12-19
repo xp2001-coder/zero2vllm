@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "scope": "CPU only. Independent MoE membership and dense GQA P/D examples. Synthetic inventory and rates, no hardware or backend validation.",
+  "grid": {
+    "degrees": {
+      "dp": 2,
+      "pp": 2,
+      "pcp": 2,
+      "tp": 2,
+      "dcp": 2
+    },
+    "workers_per_dp": 8,
+    "total_workers": 16,
+    "nodes": 2,
+    "cards_per_node": 8,
+    "cards_per_domain": 4,
+    "probe_rank": 5,
+    "probe_groups": {
+      "dp": [
+        5,
+        13
+      ],
+      "pp": [
+        1,
+        5
+      ],
+      "pcp": [
+        5,
+        7
+      ],
+      "tp": [
+        4,
+        5
+      ],
+      "dcp": [
+        5,
+        7
+      ],
+      "ep": [
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "packed": {
+      "workers": [
+        {
+          "rank": 0,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 0,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 1,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "node": 0,
+          "gpu": 1,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 2,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 2,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 3,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "node": 0,
+          "gpu": 3,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 4,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 4,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 5,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "node": 0,
+          "gpu": 5,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 6,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 6,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 7,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "node": 0,
+          "gpu": 7,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 8,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "node": 1,
+          "gpu": 0,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 9,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 1,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 10,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "node": 1,
+          "gpu": 2,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 11,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 3,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 12,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "node": 1,
+          "gpu": 4,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 13,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 5,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 14,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "node": 1,
+          "gpu": 6,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 15,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 7,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        }
+      ],
+      "groups_by_span": {
+        "dp": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 0,
+          "cross_node": 8
+        },
+        "pp": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 8,
+          "cross_node": 0
+        },
+        "pcp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "tp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "dcp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "ep": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 0,
+          "cross_node": 2
+        }
+      },
+      "probe_span": {
+        "dp": "cross_node",
+        "pp": "cross_domain",
+        "pcp": "one_domain",
+        "tp": "one_domain",
+        "dcp": "one_domain",
+        "ep": "cross_node"
+      }
+    },
+    "striped": {
+      "workers": [
+        {
+          "rank": 0,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 0,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 1,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 0,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 2,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 1,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 3,
+          "dp_pp_pcp_tp": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 1,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 4,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 2,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 5,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 2,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 6,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 3,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 7,
+          "dp_pp_pcp_tp": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 3,
+          "domain": 0,
+          "numa": 0,
+          "nic": "nic0"
+        },
+        {
+          "rank": 8,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 4,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 9,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 4,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 10,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 5,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 11,
+          "dp_pp_pcp_tp": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 5,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 12,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "node": 0,
+          "gpu": 6,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 13,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "node": 1,
+          "gpu": 6,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 14,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "node": 0,
+          "gpu": 7,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        },
+        {
+          "rank": 15,
+          "dp_pp_pcp_tp": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "node": 1,
+          "gpu": 7,
+          "domain": 1,
+          "numa": 1,
+          "nic": "nic1"
+        }
+      ],
+      "groups_by_span": {
+        "dp": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 8,
+          "cross_node": 0
+        },
+        "pp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "pcp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "tp": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 0,
+          "cross_node": 8
+        },
+        "dcp": {
+          "singleton": 0,
+          "one_domain": 8,
+          "cross_domain": 0,
+          "cross_node": 0
+        },
+        "ep": {
+          "singleton": 0,
+          "one_domain": 0,
+          "cross_domain": 0,
+          "cross_node": 2
+        }
+      },
+      "probe_span": {
+        "dp": "cross_domain",
+        "pp": "one_domain",
+        "pcp": "one_domain",
+        "tp": "cross_node",
+        "dcp": "one_domain",
+        "ep": "cross_node"
+      }
+    }
+  },
+  "pd": {
+    "request_rate": 8,
+    "headroom_percent": 20,
+    "target_req_s": 9.6,
+    "p": {
+      "q_req_s_per_instance": 10,
+      "tp": 2,
+      "instances": 1,
+      "cards": 2,
+      "nodes": 1,
+      "placements": [
+        {
+          "instance": 0,
+          "node": 0,
+          "gpu_by_tp_rank": [
+            0,
+            1
+          ]
+        }
+      ],
+      "active_per_instance": 4,
+      "tokens_reserved_per_request": 4096,
+      "base_mib_per_rank": 19456,
+      "kv_mib_per_rank": 1024,
+      "total_mib_per_rank": 20480
+    },
+    "d": {
+      "q_req_s_per_instance": 4,
+      "tp": 4,
+      "instances": 3,
+      "cards": 12,
+      "nodes": 2,
+      "placements": [
+        {
+          "instance": 0,
+          "node": 1,
+          "gpu_by_tp_rank": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "instance": 1,
+          "node": 1,
+          "gpu_by_tp_rank": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "instance": 2,
+          "node": 2,
+          "gpu_by_tp_rank": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "active_per_instance": 32,
+      "tokens_reserved_per_request": 8192,
+      "base_mib_per_rank": 14336,
+      "kv_mib_per_rank": 8192,
+      "total_mib_per_rank": 22528
+    },
+    "cards_per_node": 8,
+    "cards": 14,
+    "node_lower_bound": 2,
+    "dedicated_nodes": 3,
+    "unused_slots": 10,
+    "available_nodes": 3,
+    "limit_mib_per_rank": 24576,
+    "gqa": {
+      "layers": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "element_bytes": 2,
+      "kv_bytes_per_token": 131072
+    },
+    "one_handoff": [
+      {
+        "p_rank": 0,
+        "d_rank": 0,
+        "kv_heads": [
+          0,
+          1
+        ],
+        "mib": 128
+      },
+      {
+        "p_rank": 0,
+        "d_rank": 1,
+        "kv_heads": [
+          2,
+          3
+        ],
+        "mib": 128
+      },
+      {
+        "p_rank": 1,
+        "d_rank": 2,
+        "kv_heads": [
+          4,
+          5
+        ],
+        "mib": 128
+      },
+      {
+        "p_rank": 1,
+        "d_rank": 3,
+        "kv_heads": [
+          6,
+          7
+        ],
+        "mib": 128
+      }
+    ],
+    "payload_mib": 512,
+    "required_mib_s": 4915.2,
+    "link_mib_s": 6144,
+    "issues": [],
+    "screen": "candidate"
+  }
+}

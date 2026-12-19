@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="517" viewBox="0 0 1040 517" role="img" aria-labelledby="title description">
+<title id="title">14 张卡可以放进两台八卡机吗？</title><desc id="description">预填充端实例独占两张卡，三个解码实例各占四张卡。按角色隔离整机时，需要一台预填充机和两台解码机。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="1038" height="515" rx="18" fill="#ffffff" stroke="#c7d2df"/>
+<text x="34" y="49" font-size="28" fill="#1b324d" font-weight="700" text-anchor="start">14 张卡可以放进两台八卡机吗？</text>
+<text x="35" y="90" font-size="20" fill="#203550" font-weight="500" text-anchor="start">限定一台机器只放一种角色。每格代表一张卡，相同标签表示同一实例。</text>
+<text x="183" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 0</text>
+<text x="288" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 1</text>
+<text x="393" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 2</text>
+<text x="498" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 3</text>
+<text x="603" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 4</text>
+<text x="708" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 5</text>
+<text x="813" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 6</text>
+<text x="918" y="138" font-size="18" fill="#486484" font-weight="600" text-anchor="middle">卡 7</text>
+<text x="35" y="193" font-size="21" fill="#334d6b" font-weight="600" text-anchor="start">节点 0</text>
+<rect x="135" y="155" width="96" height="61" rx="9" fill="#ffeacc" stroke="none"/>
+<text x="183" y="195" font-size="22" fill="#98430e" font-weight="700" text-anchor="middle">P0</text>
+<rect x="240" y="155" width="96" height="61" rx="9" fill="#ffeacc" stroke="none"/>
+<text x="288" y="195" font-size="22" fill="#98430e" font-weight="700" text-anchor="middle">P0</text>
+<rect x="345" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="393" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="450" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="498" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="555" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="603" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="660" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="708" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="765" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="813" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="870" y="155" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="918" y="195" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<text x="35" y="278" font-size="21" fill="#334d6b" font-weight="600" text-anchor="start">节点 1</text>
+<rect x="135" y="240" width="96" height="61" rx="9" fill="#daedff" stroke="none"/>
+<text x="183" y="280" font-size="22" fill="#134f97" font-weight="700" text-anchor="middle">D0</text>
+<rect x="240" y="240" width="96" height="61" rx="9" fill="#daedff" stroke="none"/>
+<text x="288" y="280" font-size="22" fill="#134f97" font-weight="700" text-anchor="middle">D0</text>
+<rect x="345" y="240" width="96" height="61" rx="9" fill="#daedff" stroke="none"/>
+<text x="393" y="280" font-size="22" fill="#134f97" font-weight="700" text-anchor="middle">D0</text>
+<rect x="450" y="240" width="96" height="61" rx="9" fill="#daedff" stroke="none"/>
+<text x="498" y="280" font-size="22" fill="#134f97" font-weight="700" text-anchor="middle">D0</text>
+<rect x="555" y="240" width="96" height="61" rx="9" fill="#ebebff" stroke="none"/>
+<text x="603" y="280" font-size="22" fill="#483b94" font-weight="700" text-anchor="middle">D1</text>
+<rect x="660" y="240" width="96" height="61" rx="9" fill="#ebebff" stroke="none"/>
+<text x="708" y="280" font-size="22" fill="#483b94" font-weight="700" text-anchor="middle">D1</text>
+<rect x="765" y="240" width="96" height="61" rx="9" fill="#ebebff" stroke="none"/>
+<text x="813" y="280" font-size="22" fill="#483b94" font-weight="700" text-anchor="middle">D1</text>
+<rect x="870" y="240" width="96" height="61" rx="9" fill="#ebebff" stroke="none"/>
+<text x="918" y="280" font-size="22" fill="#483b94" font-weight="700" text-anchor="middle">D1</text>
+<text x="35" y="363" font-size="21" fill="#334d6b" font-weight="600" text-anchor="start">节点 2</text>
+<rect x="135" y="325" width="96" height="61" rx="9" fill="#cff4ed" stroke="none"/>
+<text x="183" y="365" font-size="22" fill="#08665a" font-weight="700" text-anchor="middle">D2</text>
+<rect x="240" y="325" width="96" height="61" rx="9" fill="#cff4ed" stroke="none"/>
+<text x="288" y="365" font-size="22" fill="#08665a" font-weight="700" text-anchor="middle">D2</text>
+<rect x="345" y="325" width="96" height="61" rx="9" fill="#cff4ed" stroke="none"/>
+<text x="393" y="365" font-size="22" fill="#08665a" font-weight="700" text-anchor="middle">D2</text>
+<rect x="450" y="325" width="96" height="61" rx="9" fill="#cff4ed" stroke="none"/>
+<text x="498" y="365" font-size="22" fill="#08665a" font-weight="700" text-anchor="middle">D2</text>
+<rect x="555" y="325" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="603" y="365" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="660" y="325" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="708" y="365" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="765" y="325" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="813" y="365" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="870" y="325" width="96" height="61" rx="9" fill="#f2f5f8" stroke="none"/>
+<text x="918" y="365" font-size="22" fill="#5a6d84" font-weight="500" text-anchor="middle">空</text>
+<rect x="30" y="420" width="980" height="69" rx="9" fill="#f0f5fa" stroke="none"/>
+<text x="520" y="462" font-size="21" fill="#203550" font-weight="650" text-anchor="middle">P 用 2 卡，D 用 12 卡。三台机器共留空 10 卡，不能用 P 机的空位补 D。</text>
+</g>
+</svg>

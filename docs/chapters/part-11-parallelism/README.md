@@ -20,6 +20,8 @@
 
 - [11.8 序列并行与 Async TP](08-sequence-parallelism-and-async-tp/README.md) · 追踪激活行与通信顺序，核对不同版本的融合条件 · [实验](08-sequence-parallelism-and-async-tp/lab.md) · [源码](08-sequence-parallelism-and-async-tp/source-walk.md)
 
+- [11.9 组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) · 解释角色隔离时 14 张卡为何要用三台八卡机 · [实验](09-combining-parallelism-and-planning-topology/lab.md) · [源码](09-combining-parallelism-and-planning-topology/source-walk.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -34,7 +36,7 @@
 | 11.6 | [Prefill Context Parallelism](06-prefill-context-parallelism/README.md) | 手算 TP 与 PCP 组合的进程分工，核对跨块位置与缓存槽位 | 🧩 | 完整课程 |
 | 11.7 | [Decode Context Parallelism](07-decode-context-parallelism/README.md) | 追踪分片 KV 的本地输出，复原完整注意力并核算逐卡缓存与通信字节 | 🧩 | 完整课程 |
 | 11.8 | [Sequence Parallelism 与 Async TP](08-sequence-parallelism-and-async-tp/README.md) | 核对分行前后的输出和通信，区分历史编译优化与当前 MoE 实现 | 🧩 | 完整课程 |
-| 11.9 | [组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) | 交付一份进程布局和容量预算，标明无法运行的组合 | 🧩 | 教学骨架 |
+| 11.9 | [组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) | 比较 16 个 rank 的两种放置，交付 P/D 资源、显存和链路预算 | 🧩 | 完整课程 |
 | 11.10 | [分布式启动与排错](10-distributed-launch-and-debugging/README.md) | 设计启动、卡数不足、断连与通信失败的排查流程 | 📋 | 教学骨架 |
 
 <!-- END part-index -->

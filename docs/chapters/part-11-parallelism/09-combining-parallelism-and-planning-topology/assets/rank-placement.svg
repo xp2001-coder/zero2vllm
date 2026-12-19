@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="625" viewBox="0 0 1040 625" role="img" aria-labelledby="title description">
+<title id="title">同一个 TP 组，换个放法就要跨机</title><desc id="description">每台机器有两个四卡高速域。连续放置时，rank 4 和 5 在节点 0 的同一个域。轮流放置时，两者分别落在节点 0 和节点 1。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="1038" height="623" rx="18" fill="#ffffff" stroke="#c7d2df"/>
+<text x="34" y="49" font-size="28" fill="#1b324d" font-weight="700" text-anchor="start">同一个 TP 组，换个放法就要跨机</text>
+<text x="35" y="88" font-size="20" fill="#203550" font-weight="500" text-anchor="start">每格是一张卡，格内是全局 rank。每台机器左、右各有一个四卡高速域。</text>
+<text x="35" y="141" font-size="23" fill="#203550" font-weight="700" text-anchor="start">A   按节点连续放置</text>
+<text x="581" y="141" font-size="21" fill="#006e61" font-weight="700" text-anchor="start">8 个 TP 组都在各自的高速域内</text>
+<text x="42" y="202" font-size="21" fill="#425973" font-weight="600" text-anchor="start">节点 0</text>
+<rect x="148" y="160" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="158" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="205" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">0</text>
+<rect x="258" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="305" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">1</text>
+<rect x="358" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="405" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">2</text>
+<rect x="458" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="505" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">3</text>
+<rect x="580" y="160" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="590" y="169" width="94" height="50" rx="9" fill="#006e61" stroke="none"/>
+<text x="637" y="203" font-size="25" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="690" y="169" width="94" height="50" rx="9" fill="#006e61" stroke="none"/>
+<text x="737" y="203" font-size="25" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="790" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="837" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">6</text>
+<rect x="890" y="169" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="937" y="203" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">7</text>
+<text x="42" y="285" font-size="21" fill="#425973" font-weight="600" text-anchor="start">节点 1</text>
+<rect x="148" y="243" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="158" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="205" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">8</text>
+<rect x="258" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="305" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">9</text>
+<rect x="358" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="405" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">10</text>
+<rect x="458" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="505" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">11</text>
+<rect x="580" y="243" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="590" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="637" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">12</text>
+<rect x="690" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="737" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">13</text>
+<rect x="790" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="837" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">14</text>
+<rect x="890" y="252" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="937" y="286" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">15</text>
+<path d="M681 194H705" fill="none" stroke="#006e61" stroke-width="4" stroke-linecap="round"/>
+<text x="35" y="381" font-size="23" fill="#203550" font-weight="700" text-anchor="start">B   按节点轮流放置</text>
+<text x="581" y="381" font-size="21" fill="#ac4817" font-weight="700" text-anchor="start">8 个 TP 组全跨机</text>
+<text x="42" y="442" font-size="21" fill="#425973" font-weight="600" text-anchor="start">节点 0</text>
+<rect x="148" y="400" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="158" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="205" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">0</text>
+<rect x="258" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="305" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">2</text>
+<rect x="358" y="409" width="94" height="50" rx="9" fill="#ac4817" stroke="none"/>
+<text x="405" y="443" font-size="25" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="458" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="505" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">6</text>
+<rect x="580" y="400" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="590" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="637" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">8</text>
+<rect x="690" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="737" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">10</text>
+<rect x="790" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="837" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">12</text>
+<rect x="890" y="409" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="937" y="443" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">14</text>
+<text x="42" y="525" font-size="21" fill="#425973" font-weight="600" text-anchor="start">节点 1</text>
+<rect x="148" y="483" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="158" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="205" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">1</text>
+<rect x="258" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="305" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">3</text>
+<rect x="358" y="492" width="94" height="50" rx="9" fill="#ac4817" stroke="none"/>
+<text x="405" y="526" font-size="25" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="458" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="505" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">7</text>
+<rect x="580" y="483" width="415" height="68" rx="12" fill="#f1f5fa" stroke="#c6d3e3"/>
+<rect x="590" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="637" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">9</text>
+<rect x="690" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="737" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">11</text>
+<rect x="790" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="837" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">13</text>
+<rect x="890" y="492" width="94" height="50" rx="9" fill="#ffffff" stroke="none"/>
+<text x="937" y="526" font-size="25" fill="#344968" font-weight="700" text-anchor="middle">15</text>
+<path d="M405 459V492" fill="none" stroke="#ac4817" stroke-width="4" stroke-linecap="round"/>
+<text x="520" y="596" font-size="21" fill="#203550" font-weight="600" text-anchor="middle">沿着 4 和 5 找通信路径。两种布局中，两个 EP 组都跨机。</text>
+</g>
+</svg>
