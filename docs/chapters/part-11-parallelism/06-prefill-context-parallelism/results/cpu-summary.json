@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "Single prefill, synthetic slots and payload. CPU only.",
+  "params": {
+    "tokens": 8,
+    "prefix": 2,
+    "tp": 2,
+    "pcp": 2,
+    "dcp": 1,
+    "block_size": 4,
+    "interleave": 2,
+    "row_bytes": 16
+  },
+  "world_size": 4,
+  "pcp_groups": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "chunk_size": 2,
+  "replicated_prefill": false,
+  "local_width": 4,
+  "ranks": [
+    {
+      "pcp_rank": 0,
+      "tp_group": [
+        0,
+        1
+      ],
+      "queries": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "causal_pairs": 26,
+      "slots_in_gather_order": [
+        30,
+        31,
+        36,
+        37,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "pcp_rank": 1,
+      "tp_group": [
+        2,
+        3
+      ],
+      "queries": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "causal_pairs": 26,
+      "slots_in_gather_order": [
+        30,
+        31,
+        36,
+        37,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "gathered_positions": [
+    2,
+    3,
+    8,
+    9,
+    4,
+    5,
+    6,
+    7
+  ],
+  "restore_index": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    2,
+    3
+  ],
+  "restored_positions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "block_table": [
+    7,
+    3,
+    9
+  ],
+  "one_gather": {
+    "send_per_rank": 64,
+    "recv_per_rank": 64,
+    "group_send": 128,
+    "group_recv": 128
+  }
+}

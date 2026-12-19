@@ -14,6 +14,8 @@
 
 - [11.5 上下文并行](05-context-parallelism-concepts/README.md) · 用六个位置检验分块注意力的合并公式 · [实验](05-context-parallelism-concepts/lab.md) · [源码](05-context-parallelism-concepts/source-walk.md)
 
+- [11.6 预填充上下文并行](06-prefill-context-parallelism/README.md) · 把长提示词的位置映射到进程组和 KV 槽位 · [实验](06-prefill-context-parallelism/lab.md) · [源码](06-prefill-context-parallelism/source-walk.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -25,7 +27,7 @@
 | 11.3 | [Pipeline Parallelism](03-pipeline-parallelism/README.md) | 重画三阶段时间线，解释按耗时分层与增加微批的效果 | 🧩 | 完整课程 |
 | 11.4 | [Data Parallelism](04-data-parallelism/README.md) | 比较轮询与按剩余工作量分配的等待时间、忙时和整批吞吐 | 🧩 | 完整课程 |
 | 11.5 | [Context Parallelism 概念](05-context-parallelism-concepts/README.md) | 用六个位置复现局部注意力等权平均的错误，核对两种通信方案 | 🧩 | 完整课程 |
-| 11.6 | [Prefill Context Parallelism](06-prefill-context-parallelism/README.md) | 推导 prefill 张量分工与通信，核对模型/runner 支持 | 🧩 | 教学骨架 |
+| 11.6 | [Prefill Context Parallelism](06-prefill-context-parallelism/README.md) | 手算 TP 与 PCP 组合的进程分工，核对跨块位置与缓存槽位 | 🧩 | 完整课程 |
 | 11.7 | [Decode Context Parallelism](07-decode-context-parallelism/README.md) | 推导每卡 KV 和输出归约，核对 DCP 合法度数 | 🧩 | 教学骨架 |
 | 11.8 | [Sequence Parallelism 与 Async TP](08-sequence-parallelism-and-async-tp/README.md) | 说明 SP 与 PCP/DCP 的缓存/通信目标差异 | 📋 | 教学骨架 |
 | 11.9 | [组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) | 交付一份进程布局和容量预算，标明无法运行的组合 | 🧩 | 教学骨架 |

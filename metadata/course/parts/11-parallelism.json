@@ -69,13 +69,13 @@
     {
       "id": "11.6",
       "title": "Prefill Context Parallelism",
-      "topics": "PCP、prefill token 切分、rank 扩展、TP/PCP 组合、缓存布局",
-      "exercise": "推导 prefill 张量分工与通信，核对模型/runner 支持",
-      "hardware": "CPU/多卡",
+      "topics": "PCP 位置切分、TP 与 PCP 进程组、缓存交错与块表、模型和执行器支持边界",
+      "exercise": "手算 TP 与 PCP 组合的进程分工，核对跨块位置与缓存槽位",
+      "hardware": "CPU 数值与分工模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.7",

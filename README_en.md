@@ -228,7 +228,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 5/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 6/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
@@ -439,7 +439,7 @@ Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stab
 | 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | Pipeline stages, handoffs, uneven layer partitions, microbatch bubbles and autoregressive dependencies | ✅ Published |
 | 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP routing, queueing, throughput, internal, external and hybrid balancing, dense vs. MoE replicas | ✅ Published |
 | 11.5 [Context Parallelism concepts](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | Q/KV ownership, causal masks, all-gather and ring attention, stable merging, CP vs. SP and chunked prefill | ✅ Published |
-| 11.6 [Prefill Context Parallelism](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | PCP, prefill-token partitioning, rank expansion, TP/PCP combinations, and cache layouts | 🧩 |
+| 11.6 [Prefill Context Parallelism](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | PCP token ownership, TP and PCP groups, interleaved KV slots, model and runner support | ✅ Published |
 | 11.7 [Decode Context Parallelism](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | DCP, decode KV sharding, process-group reuse, MLA/GQA, ag_rs/a2a, and Q replication | 🧩 |
 | 11.8 [Sequence Parallelism and Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | SP activation partitioning, integration with TP, fusion passes, and sequence-parallel MoE paths | 📋 |
 | 11.9 [Combining parallelism and planning topology](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | TP × PP × DP × PCP, DCP/EP group reuse, NVLink/PCIe/RDMA/NUMA; separate P/D resource groups, GPU counts and node counts, linked to 13.4/13.9 | 🧩 |
@@ -676,6 +676,7 @@ Current code version: **v0.1.0.dev0**.
 | 11.3 Pipeline Parallelism · Find the bottleneck in a twelve-layer pipeline | [Lesson](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/03-pipeline-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/03-pipeline-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/03-pipeline-parallelism/exercises.md) |
 | 11.4 Data Parallelism · Compare replica busy time, waiting and batch throughput | [Lesson](docs/chapters/part-11-parallelism/04-data-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/04-data-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/04-data-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/04-data-parallelism/exercises.md) |
 | 11.5 Context Parallelism concepts · Check the attention merge on six positions | [Lesson](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md), [CPU lab](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/exercises.md) |
+| 11.6 Prefill Context Parallelism · Map prompt positions to process groups and KV slots | [Lesson](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/exercises.md) |
 | Causal attention, KV caching, and greedy generation | [Reference code](zero2vllm/reference/attention.py), [starter lab](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | Independent logical block allocation and reclamation simulation | [Block manager](zero2vllm/reference/blocks.py); not yet connected to attention |
 | Environment collection and A100/C500 configuration checks | [Environment tools and configuration](docs/platforms/README.md) |

@@ -250,7 +250,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 11.3 | [Pipeline Parallelism](part-11-parallelism/03-pipeline-parallelism/README.md) | 重画三阶段时间线，解释按耗时分层与增加微批的效果 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.4 | [Data Parallelism](part-11-parallelism/04-data-parallelism/README.md) | 比较轮询与按剩余工作量分配的等待时间、忙时和整批吞吐 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.5 | [Context Parallelism 概念](part-11-parallelism/05-context-parallelism-concepts/README.md) | 用六个位置复现局部注意力等权平均的错误，核对两种通信方案 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
-| 11.6 | [Prefill Context Parallelism](part-11-parallelism/06-prefill-context-parallelism/README.md) | 推导 prefill 张量分工与通信，核对模型/runner 支持 | CPU/多卡 | 🧩 |
+| 11.6 | [Prefill Context Parallelism](part-11-parallelism/06-prefill-context-parallelism/README.md) | 手算 TP 与 PCP 组合的进程分工，核对跨块位置与缓存槽位 | CPU 数值与分工模拟已验证，GPU 多卡待实测 | 🧩 |
 | 11.7 | [Decode Context Parallelism](part-11-parallelism/07-decode-context-parallelism/README.md) | 推导每卡 KV 和输出归约，核对 DCP 合法度数 | CPU/多卡 | 🧩 |
 | 11.8 | [Sequence Parallelism 与 Async TP](part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | 说明 SP 与 PCP/DCP 的缓存/通信目标差异 | CPU/多卡 | 📋 |
 | 11.9 | [组合并行与拓扑规划](part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | 交付一份进程布局和容量预算，标明无法运行的组合 | CPU/多卡 | 🧩 |

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="502" viewBox="0 0 1040 502" role="img" aria-labelledby="t d"><title id="t">同样各领四行，最忙的一组要算多少对？</title><desc id="d">已缓存两个位置。八行新查询连续对半分时需要 18、34 对，首尾配对后各需要 26 对。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#405774"/></marker></defs>
+<rect x="1" y="1" width="1038" height="500" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+<text x="34" y="48" text-anchor="start" font-size="27" font-weight="700" fill="#263954">同样各领四行，最忙的一组要算多少对？</text>
+<text x="36" y="91" text-anchor="start" font-size="20" font-weight="500" fill="#263954">已有位置 0、1 的 KV。每个方格中的数是该行可见的键数。</text>
+<text x="242" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q2</text>
+<text x="334" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q3</text>
+<text x="426" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q4</text>
+<text x="518" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q5</text>
+<text x="610" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q6</text>
+<text x="702" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q7</text>
+<text x="794" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q8</text>
+<text x="886" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#263954">Q9</text>
+<text x="96" y="214" text-anchor="middle" font-size="23" font-weight="700" fill="#263954">连续对半</text>
+<rect x="200" y="172" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="242" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">3</text>
+<rect x="292" y="172" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="334" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">4</text>
+<rect x="384" y="172" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="426" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">5</text>
+<rect x="476" y="172" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="518" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">6</text>
+<rect x="568" y="172" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="610" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">7</text>
+<rect x="660" y="172" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="702" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">8</text>
+<rect x="752" y="172" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="794" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">9</text>
+<rect x="844" y="172" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="886" y="211.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">10</text>
+<text x="380" y="266" text-anchor="middle" font-size="19" font-weight="700" fill="#1554A2">蓝组   3 + 4 + 5 + 6 = 18</text>
+<text x="751" y="266" text-anchor="middle" font-size="19" font-weight="700" fill="#086459">绿组   7 + 8 + 9 + 10 = 34</text>
+<text x="96" y="338" text-anchor="middle" font-size="23" font-weight="700" fill="#263954">首尾配对</text>
+<rect x="200" y="296" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="242" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">3</text>
+<rect x="292" y="296" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="334" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">4</text>
+<rect x="384" y="296" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="426" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">5</text>
+<rect x="476" y="296" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="518" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">6</text>
+<rect x="568" y="296" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="610" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">7</text>
+<rect x="660" y="296" width="84" height="62" rx="10" fill="#DDF7F2"/>
+<text x="702" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#086459">8</text>
+<rect x="752" y="296" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="794" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">9</text>
+<rect x="844" y="296" width="84" height="62" rx="10" fill="#EAF2FF"/>
+<text x="886" y="335.75" text-anchor="middle" font-size="25" font-weight="650" fill="#1554A2">10</text>
+<text x="380" y="390" text-anchor="middle" font-size="19" font-weight="700" fill="#1554A2">蓝组   3 + 4 + 9 + 10 = 26</text>
+<text x="751" y="390" text-anchor="middle" font-size="19" font-weight="700" fill="#086459">绿组   5 + 6 + 7 + 8 = 26</text>
+<rect x="28" y="418" width="984" height="59" rx="10" fill="#FFF0D8"/>
+<text x="520" y="454.85" text-anchor="middle" font-size="21" font-weight="650" fill="#9B4A0D">两种分法都覆盖 52 对。最忙组的工作量从 34 对降到 26 对。</text>
+</g>
+</svg>
