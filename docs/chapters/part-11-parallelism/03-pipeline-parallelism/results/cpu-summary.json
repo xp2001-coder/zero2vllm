@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "scope": "Simulated FIFO forward passes, one tick per layer. No device timing.",
+  "inputs": {
+    "layers": 12,
+    "pp": 3,
+    "embed": 2,
+    "head": 4,
+    "send": 0,
+    "microbatches": 4,
+    "streams": 4
+  },
+  "plans": {
+    "default": {
+      "counts": [
+        4,
+        4,
+        4
+      ],
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "stage_ticks": [
+        6,
+        4,
+        8
+      ],
+      "timeline": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            18,
+            24
+          ]
+        ],
+        [
+          [
+            6,
+            10
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            24,
+            28
+          ]
+        ],
+        [
+          [
+            10,
+            18
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            34,
+            42
+          ]
+        ]
+      ],
+      "completion_ticks": [
+        18,
+        26,
+        34,
+        42
+      ],
+      "makespan": 42,
+      "idle_by_stage": [
+        18,
+        26,
+        10
+      ],
+      "idle_fraction": 0.42857142857142855
+    },
+    "balanced": {
+      "counts": [
+        4,
+        6,
+        2
+      ],
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          10,
+          12
+        ]
+      ],
+      "stage_ticks": [
+        6,
+        6,
+        6
+      ],
+      "timeline": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            18,
+            24
+          ]
+        ],
+        [
+          [
+            6,
+            12
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            24,
+            30
+          ]
+        ],
+        [
+          [
+            12,
+            18
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            30,
+            36
+          ]
+        ]
+      ],
+      "completion_ticks": [
+        18,
+        24,
+        30,
+        36
+      ],
+      "makespan": 36,
+      "idle_by_stage": [
+        12,
+        12,
+        12
+      ],
+      "idle_fraction": 0.3333333333333333
+    }
+  },
+  "checks": {
+    "default_work": true,
+    "default_idle": true,
+    "default_cadence": true,
+    "balanced_work": true,
+    "balanced_idle": true,
+    "balanced_cadence": true,
+    "optimal_peak": true
+  }
+}

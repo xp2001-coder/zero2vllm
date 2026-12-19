@@ -67,6 +67,7 @@
 | [10.9 接受率与真实收益](chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md) | 复算逐位置分母和起草成本临界点，按同一到达率比较输出吞吐与联合达标吞吐 |
 | [11.1 并行维度与通信基础](chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | 找出 rank 5 的通信伙伴，算清环形归约字节数，在四个 CPU 进程上复现选错通信组的错误 |
 | [11.2 张量并行](chapters/part-11-parallelism/02-tensor-parallelism/README.md) | 两层 MLP 的通信边界与 KV 复制 |
+| [11.3 流水线并行](chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | 从 12 层模型的微批时间线找出瓶颈阶段 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

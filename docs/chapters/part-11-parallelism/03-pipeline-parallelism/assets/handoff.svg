@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 484" role="img" aria-labelledby="title desc">
+  <title id="title">两个张量并行进程组成一个流水线阶段</title>
+  <desc id="desc">全局 rank 3 和 rank 2 共同处理层 4 至 7。沿流水线从 rank 1 接收中间张量，并把本段结果传给 rank 5。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #192d48 }
+    .title { font-size: 25px; font-weight: bold }
+    .label { font-size: 21px; font-weight: bold }
+    .note { font-size: 17px; fill: #445e77 }
+    .blue { fill: #115ba7 }
+    .green { fill: #00674f }
+    .orange { fill: #a33a0c }
+    .grid { stroke: #c5d3e2; stroke-width: 1.3; fill: none }
+    .edge { stroke: #196cb7; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#196cb7"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="482" rx="16" fill="white" stroke="#d8e1ec"/>
+  <text x="34" y="46" class="title">一次前向从左向右，依次经过三段</text>
+  <text x="34" y="79" class="note">每一列是一个 TP 组，每一行是一个 PP 组。其余并行度均为 1。</text>
+  <g text-anchor="middle">
+  <rect x="41" y="103" width="250" height="274" fill="#f2f7fc" rx="10" stroke="#b0c9e3"/>
+  <text x="166" y="138" class="label">PP 0 · 层 0—3</text>
+  <rect x="70" y="159" width="192" height="52" fill="#daebfe" rx="6" stroke="#74a8dc"/>
+  <text x="166" y="192" class="label blue">rank 0 · TP 0</text>
+  <path d="M166 213 v16 m0 33 v17" fill="none" stroke="#06765d" stroke-width="2"/>
+  <text x="166" y="251" class="green">层内协作</text>
+  <rect x="70" y="281" width="192" height="52" fill="#daf4eb" rx="6" stroke="#4fa691"/>
+  <text x="166" y="314" class="label green">rank 1 · TP 1</text>
+  <text x="166" y="362" class="note">输入处理和前四层</text>
+  <path d="M264 185 h121" class="edge"/>
+  <text x="342" y="172" class="note">传激活</text>
+  <path d="M264 307 h121" class="edge"/>
+  <text x="342" y="294" class="note">传激活</text>
+  <rect x="393" y="103" width="250" height="274" fill="#f2f7fc" rx="10" stroke="#b0c9e3"/>
+  <text x="518" y="138" class="label">PP 1 · 层 4—7</text>
+  <rect x="422" y="159" width="192" height="52" fill="#daebfe" rx="6" stroke="#74a8dc"/>
+  <text x="518" y="192" class="label blue">rank 2 · TP 0</text>
+  <path d="M518 213 v16 m0 33 v17" fill="none" stroke="#06765d" stroke-width="2"/>
+  <text x="518" y="251" class="green">层内协作</text>
+  <rect x="422" y="281" width="192" height="52" fill="#daf4eb" rx="6" stroke="#4fa691"/>
+  <text x="518" y="314" class="label green">rank 3 · TP 1</text>
+  <text x="518" y="362" class="note">接着处理四层</text>
+  <path d="M616 185 h121" class="edge"/>
+  <text x="694" y="172" class="note">传激活</text>
+  <path d="M616 307 h121" class="edge"/>
+  <text x="694" y="294" class="note">传激活</text>
+  <rect x="745" y="103" width="250" height="274" fill="#f2f7fc" rx="10" stroke="#b0c9e3"/>
+  <text x="870" y="138" class="label">PP 2 · 层 8—11</text>
+  <rect x="774" y="159" width="192" height="52" fill="#daebfe" rx="6" stroke="#74a8dc"/>
+  <text x="870" y="192" class="label blue">rank 4 · TP 0</text>
+  <path d="M870 213 v16 m0 33 v17" fill="none" stroke="#06765d" stroke-width="2"/>
+  <text x="870" y="251" class="green">层内协作</text>
+  <rect x="774" y="281" width="192" height="52" fill="#daf4eb" rx="6" stroke="#4fa691"/>
+  <text x="870" y="314" class="label green">rank 5 · TP 1</text>
+  <text x="870" y="362" class="note">后四层和输出处理</text>
+    <rect x="40" y="403" width="958" height="56" fill="#f3f6fa" rx="8"/>
+    <text x="519" y="439" class="label">从 rank 3 看，层内伙伴是 2，上一段是 1，下一段是 5。</text>
+  </g>
+</svg>

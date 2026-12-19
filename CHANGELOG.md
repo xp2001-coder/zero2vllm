@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [11.3 流水线并行](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md)。从 12 层模型的微批时间线找出瓶颈阶段，附中文图解、可复现实验、vLLM 源码导读与练习解答。
+
 - 发布 [11.2 张量并行](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md)。两层 MLP 的通信边界与 KV 复制，附中文图解、可复现实验、vLLM 源码导读与练习解答。
 
 - 发布 [11.1 并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md)。沿同一次矩阵乘法追踪张量分片、通信组与归约结果，配套三张中文图、四种集合通信手算、vLLM v0.34.0 源码导读和 CPU 多进程 Gloo 对照。

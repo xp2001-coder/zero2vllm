@@ -14,7 +14,7 @@
     },
     "11.3": {
       "title": "Pipeline Parallelism",
-      "topics": "PP, layer partitioning, uneven partitions, microbatches, and pipeline bubbles"
+      "topics": "Pipeline stages, handoffs, uneven layer partitions, microbatch bubbles and autoregressive dependencies"
     },
     "11.4": {
       "title": "Data Parallelism",

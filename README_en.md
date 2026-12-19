@@ -228,7 +228,7 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 2/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 3/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
@@ -436,7 +436,7 @@ Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stab
 | --- | --- | --- |
 | 11.1 [Parallel dimensions and communication basics](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP axes, ranks and process groups, all-reduce, all-gather, reduce-scatter, all-to-all and ring traffic | ✅ Published |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | Column and row parallelism, SwiGLU shards, vocabulary padding, GQA replication and ring traffic | ✅ Published |
-| 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | PP, layer partitioning, uneven partitions, microbatches, and pipeline bubbles | 🧩 |
+| 11.3 [Pipeline Parallelism](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md) | Pipeline stages, handoffs, uneven layer partitions, microbatch bubbles and autoregressive dependencies | ✅ Published |
 | 11.4 [Data Parallelism](docs/chapters/part-11-parallelism/04-data-parallelism/README.md) | DP, replicas, internal/external/hybrid load balancing, and dense vs. MoE models | 🧩 |
 | 11.5 [Context Parallelism concepts](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | CP along the context dimension, long sequences, Q/KV distribution, and ring/all-gather algorithms | 🧩 |
 | 11.6 [Prefill Context Parallelism](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | PCP, prefill-token partitioning, rank expansion, TP/PCP combinations, and cache layouts | 🧩 |
@@ -673,6 +673,7 @@ Current code version: **v0.1.0.dev0**.
 | Part 10 · All 9 speculative decoding lessons, CPU labs and vLLM source walkthroughs | [Part 10 index](docs/chapters/part-10-speculation/README.md), [Acceptance rates and actual gains](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/README.md), [Single-GPU lab](docs/chapters/part-10-speculation/09-acceptance-rates-and-actual-gains/gpu-lab.md) |
 | 11.1 Parallel dimensions and communication basics · rank groups, payload accounting and CPU workers | [Lesson](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md), [Collectives](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/collectives.md), [Gloo lab](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/distributed-lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/source-walk.md) |
 | 11.2 Tensor Parallelism · MLP communication boundaries and replicated KV heads | [Lesson](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/02-tensor-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/02-tensor-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/02-tensor-parallelism/exercises.md) |
+| 11.3 Pipeline Parallelism · Find the bottleneck in a twelve-layer pipeline | [Lesson](docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md), [CPU lab](docs/chapters/part-11-parallelism/03-pipeline-parallelism/lab.md), [Source walkthrough](docs/chapters/part-11-parallelism/03-pipeline-parallelism/source-walk.md), [Exercises](docs/chapters/part-11-parallelism/03-pipeline-parallelism/exercises.md) |
 | Causal attention, KV caching, and greedy generation | [Reference code](zero2vllm/reference/attention.py), [starter lab](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | Independent logical block allocation and reclamation simulation | [Block manager](zero2vllm/reference/blocks.py); not yet connected to attention |
 | Environment collection and A100/C500 configuration checks | [Environment tools and configuration](docs/platforms/README.md) |

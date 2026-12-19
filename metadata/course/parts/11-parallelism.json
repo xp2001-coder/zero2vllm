@@ -36,13 +36,13 @@
     {
       "id": "11.3",
       "title": "Pipeline Parallelism",
-      "topics": "PP、层切分、不均匀分层、microbatch、流水线气泡",
-      "exercise": "制作 pipeline 时间线并估算负载不均的影响",
-      "hardware": "CPU/多卡",
+      "topics": "PP 层切分、阶段交接、不均匀分层、微批时间线、气泡与自回归依赖",
+      "exercise": "重画三阶段时间线，解释按耗时分层与增加微批的效果",
+      "hardware": "CPU 数值与分工模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/03-pipeline-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.4",
