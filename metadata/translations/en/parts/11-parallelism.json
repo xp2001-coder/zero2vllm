@@ -30,7 +30,7 @@
     },
     "11.7": {
       "title": "Decode Context Parallelism",
-      "topics": "DCP, decode KV sharding, process-group reuse, MLA/GQA, ag_rs/a2a, and Q replication"
+      "topics": "DCP group reuse, GQA and MLA cache sharding, LSE merging, ag_rs vs. a2a and query replication"
     },
     "11.8": {
       "title": "Sequence Parallelism and Async TP",

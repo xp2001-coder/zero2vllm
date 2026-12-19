@@ -71,6 +71,7 @@
 | [11.4 数据并行](chapters/part-11-parallelism/04-data-parallelism/README.md) | 对照副本忙时、排队与整批吞吐 |
 | [11.5 上下文并行](chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | 用六个位置检验分块注意力的合并公式 |
 | [11.6 预填充上下文并行](chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | 把长提示词的位置映射到进程组和 KV 槽位 |
+| [11.7 解码上下文并行](chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | 沿一个查询头对照两种归约路径和完整注意力 |
 | [首次学习的短路线](chapters/learning-paths.md#先用现有材料走通一条短路线) | 从第一课继续完成缓存实验、调度手算、请求图和量化 Linear |
 | [CPU KV Cache 实验](chapters/part-01-inference/03-kv-cache/lab.md) | 比较 KV Cache 前后的逐步 logits 与计算工作量 |
 | [CPU INT4 Linear 实验](chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md) | 分组缩放、半字节打包、量化 Linear 与误差/存储分析 |

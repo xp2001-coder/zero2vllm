@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="544" viewBox="0 0 1040 544" role="img" aria-labelledby="t d"><title id="t">两条归约路径，同一组输出头</title><desc id="d">Q 按头收集后，每个成员处理自己的历史分片。一种方案先收集 LSE 再校正，另一种将输出与 LSE 一起发给头的所有者。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#405774"/></marker></defs>
+<rect x="1" y="1" width="1038" height="542" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+<text x="34" y="48" text-anchor="start" font-size="27" font-weight="700" fill="#263954">两条归约路径，同一组输出头</text>
+<rect x="35" y="77" width="461" height="55" rx="10" fill="#EAF2FF"/>
+<text x="265.5" y="111.85" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">rank 0 持有 Q0、Q1</text>
+<rect x="544" y="77" width="461" height="55" rx="10" fill="#DDF7F2"/>
+<text x="774.5" y="111.85" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">rank 1 持有 Q2、Q3</text>
+<path d="M265 132 V159" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M775 132 V159" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="35" y="163" width="970" height="53" rx="10" fill="#F1F4F8"/>
+<text x="520" y="196.85" text-anchor="middle" font-size="21" font-weight="650" fill="#263954">按头收集 Q     →     每人用本地历史算四个头的局部输出与 LSE</text>
+<path d="M266 216 V244" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="36" y="248" width="460" height="153" rx="10" fill="#FFF0D8"/>
+<text x="266" y="281" text-anchor="middle" font-size="24" font-weight="700" fill="#9B4A0D">ag_rs</text>
+<text x="266" y="321" text-anchor="middle" font-size="20" font-weight="500" fill="#9B4A0D">收集 LSE，给本地输出乘上权重</text>
+<text x="266" y="364" text-anchor="middle" font-size="20" font-weight="500" fill="#9B4A0D">Reduce-Scatter 按头求和并分发</text>
+<path d="M266 401 V425 H774 V446" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M774 216 V244" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="544" y="248" width="460" height="153" rx="10" fill="#F2EDFF"/>
+<text x="774" y="281" text-anchor="middle" font-size="24" font-weight="700" fill="#5A3AA2">a2a</text>
+<text x="774" y="321" text-anchor="middle" font-size="20" font-weight="500" fill="#5A3AA2">按头的归属打包输出和 LSE</text>
+<text x="774" y="364" text-anchor="middle" font-size="20" font-weight="500" fill="#5A3AA2">All-to-All 后，接收方加权合并</text>
+<path d="M774 401 V425 H266 V446" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="35" y="450" width="460" height="57" rx="10" fill="#EAF2FF"/>
+<text x="265" y="485.85" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">rank 0 取回头 0、1</text>
+<rect x="544" y="450" width="460" height="57" rx="10" fill="#DDF7F2"/>
+<text x="774" y="485.85" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">rank 1 取回头 2、3</text>
+</g>
+</svg>

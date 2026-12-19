@@ -91,6 +91,8 @@
 
 11.6 用 `python -m scripts.experiments.lesson1106` 运行预填充上下文并行实验。[参数与结果](../docs/chapters/part-11-parallelism/06-prefill-context-parallelism/lab.md)
 
+11.7 用 `python -m scripts.experiments.lesson1107` 运行解码上下文并行实验。[参数与结果](../docs/chapters/part-11-parallelism/07-decode-context-parallelism/lab.md)
+
 13.1：`python -m scripts.experiments.lesson1301`分析6组合成请求轨迹，支持自定义输入和SLO阈值；保留失败/未完成请求并检查声明的GPU预算。只做离线统计，不模拟GPU或估算稳态容量，见[实验手册](../docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/lab.md)。
 
 13.2：`python -m scripts.experiments.lesson1302`运行8组协议案例及客户端门限回放；`--input`审计单份同schema记录，结构错误/契约问题使用不同退出码。见[实验手册](../docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/lab.md)。

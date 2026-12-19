@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [11.7 解码上下文并行](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md)。沿一个查询头对照两种归约路径和完整注意力，附中文图解、可复现实验、vLLM 源码导读与练习解答。
+
 - 发布 [11.6 预填充上下文并行](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md)。把长提示词的位置映射到进程组和 KV 槽位，附中文图解、可复现实验、vLLM 源码导读与练习解答。
 
 - 发布 [11.5 上下文并行](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md)。用六个位置检验分块注意力的合并公式，附中文图解、可复现实验、vLLM 源码导读与练习解答。

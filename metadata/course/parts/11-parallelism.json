@@ -80,13 +80,13 @@
     {
       "id": "11.7",
       "title": "Decode Context Parallelism",
-      "topics": "DCP、decode KV 分片、复用进程组、MLA/GQA、ag_rs/a2a、Q replicate",
-      "exercise": "推导每卡 KV 和输出归约，核对 DCP 合法度数",
-      "hardware": "CPU/多卡",
+      "topics": "DCP 重用进程组、GQA 与 MLA 缓存分片、LSE 合并、ag_rs 与 a2a、Q 投影复制",
+      "exercise": "追踪分片 KV 的本地输出，复原完整注意力并核算逐卡缓存与通信字节",
+      "hardware": "CPU 数值与通信量模拟已验证，GPU 多卡待实测",
       "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.8",

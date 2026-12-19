@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="556" viewBox="0 0 1040 556" role="img" aria-labelledby="t d"><title id="t">一个查询头，要看两个成员保存的历史</title><desc id="d">条带宽度为二。左边两个位置与第五个位置在 rank 0，中间两项在 rank 1。合并历史后再加入当前项。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#405774"/></marker></defs>
+<rect x="1" y="1" width="1038" height="554" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+<text x="34" y="48" text-anchor="start" font-size="27" font-weight="700" fill="#263954">一个查询头，要看两个成员保存的历史</text>
+<text x="35" y="92" text-anchor="start" font-size="19" font-weight="500" fill="#263954">颜色标出历史 KV 的归属。橙色列是本轮新算的 K、V，单独参与最后一次合并。</text>
+<text x="98" y="150" text-anchor="middle" font-size="20" font-weight="650" fill="#263954">位置</text>
+<text x="98" y="198" text-anchor="middle" font-size="20" font-weight="650" fill="#263954">指数权重</text>
+<text x="98" y="246" text-anchor="middle" font-size="20" font-weight="650" fill="#263954">值 V</text>
+<rect x="180" y="118" width="118" height="146" rx="10" fill="#EAF2FF"/>
+<text x="239" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">0</text>
+<text x="239" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">1</text>
+<text x="239" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">0</text>
+<rect x="318" y="118" width="118" height="146" rx="10" fill="#EAF2FF"/>
+<text x="377" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">1</text>
+<text x="377" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">1</text>
+<text x="377" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">2</text>
+<rect x="456" y="118" width="118" height="146" rx="10" fill="#DDF7F2"/>
+<text x="515" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">2</text>
+<text x="515" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">3</text>
+<text x="515" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">4</text>
+<rect x="594" y="118" width="118" height="146" rx="10" fill="#DDF7F2"/>
+<text x="653" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">3</text>
+<text x="653" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">3</text>
+<text x="653" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#086459">6</text>
+<rect x="732" y="118" width="118" height="146" rx="10" fill="#EAF2FF"/>
+<text x="791" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">4</text>
+<text x="791" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">1</text>
+<text x="791" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#1554A2">8</text>
+<rect x="870" y="118" width="118" height="146" rx="10" fill="#FFF0D8"/>
+<text x="929" y="150" text-anchor="middle" font-size="21" font-weight="650" fill="#9B4A0D">5（当前）</text>
+<text x="929" y="198" text-anchor="middle" font-size="21" font-weight="650" fill="#9B4A0D">1</text>
+<text x="929" y="246" text-anchor="middle" font-size="21" font-weight="650" fill="#9B4A0D">10</text>
+<rect x="34" y="297" width="379" height="74" rx="10" fill="#EAF2FF"/>
+<rect x="431" y="297" width="379" height="74" rx="10" fill="#DDF7F2"/>
+<text x="223" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#1554A2">rank 0     ·     位置 0、1、4</text>
+<text x="223" y="355" text-anchor="middle" font-size="19" font-weight="500" fill="#1554A2">分子 10，分母 3</text>
+<text x="620" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#086459">rank 1     ·     位置 2、3</text>
+<text x="620" y="355" text-anchor="middle" font-size="19" font-weight="500" fill="#086459">分子 30，分母 6</text>
+<path d="M223 371 V400" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M620 371 V400" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="34" y="405" width="776" height="55" rx="10" fill="#F1F4F8"/>
+<text x="422" y="440.55" text-anchor="middle" font-size="23" font-weight="650" fill="#263954">历史输出    (10 + 30) / (3 + 6) = 40 / 9</text>
+<path d="M422 460 V486" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M929 266 V486" fill="none" stroke="#405774" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="34" y="490" width="972" height="49" rx="10" fill="#FFF0D8"/>
+<text x="520" y="522.2" text-anchor="middle" font-size="22" font-weight="650" fill="#9B4A0D">加入当前项     (40 + 1 × 10) / (9 + 1) = 5</text>
+</g>
+</svg>

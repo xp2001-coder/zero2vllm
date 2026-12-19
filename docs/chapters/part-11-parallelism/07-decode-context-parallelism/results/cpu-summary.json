@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "CPU scalar attention, separate BF16 byte model",
+  "params": {
+    "history": 5,
+    "tp": 4,
+    "dcp": 2,
+    "interleave": 2
+  },
+  "group": [
+    0,
+    1
+  ],
+  "tp_world": 4,
+  "positions": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "cache_before_step": {
+    "rows": [
+      3,
+      2
+    ],
+    "useful_bytes": [
+      49152,
+      32768
+    ],
+    "pages_per_rank": 1,
+    "reserved_bytes_per_rank": 65536
+  },
+  "current_owner": 0,
+  "head0_shards": [
+    {
+      "output": 3.3333333333333335,
+      "lse": 1.0986122886681098
+    },
+    {
+      "output": 5.0,
+      "lse": 1.791759469228055
+    }
+  ],
+  "wrong_mean_history": 4.166666666666667,
+  "heads": [
+    {
+      "head": 0,
+      "query": 1,
+      "owner": 0,
+      "history_output": 4.4444444444444455,
+      "history_lse": 2.197224577336219,
+      "ag_rs": 5.000000000000001,
+      "a2a": 5.0,
+      "dense": 5.000000000000001
+    },
+    {
+      "head": 1,
+      "query": -1,
+      "owner": 0,
+      "history_output": 3.6363636363636354,
+      "history_lse": 1.299282984130261,
+      "ag_rs": 4.999999999999998,
+      "a2a": 5.0,
+      "dense": 5.0
+    },
+    {
+      "head": 2,
+      "query": 0,
+      "owner": 1,
+      "history_output": 3.9999999999999996,
+      "history_lse": 1.6094379124341005,
+      "ag_rs": 4.999999999999999,
+      "a2a": 5.0,
+      "dense": 5.0
+    },
+    {
+      "head": 3,
+      "query": 2,
+      "owner": 1,
+      "history_output": 4.761904761904763,
+      "history_lse": 3.044522437723423,
+      "ag_rs": 5.000000000000001,
+      "a2a": 5.000000000000001,
+      "dense": 5.0
+    }
+  ],
+  "bytes_per_rank": {
+    "q_gather": 512,
+    "lse_gather": 8,
+    "output_rs": 512,
+    "packed_exchange": 520,
+    "total_per_path": 1032
+  }
+}
