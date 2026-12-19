@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
-| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 7/10 |
+| [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 8/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
@@ -439,7 +439,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.5 [Context Parallelism 概念](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md) | 长序列 Q/KV 分布、因果掩码、All-Gather 与 Ring、分块 Softmax 合并、CP/SP/分块预填充 | ✅ 已发布 |
 | 11.6 [Prefill Context Parallelism](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md) | PCP 位置切分、TP 与 PCP 进程组、缓存交错与块表、模型和执行器支持边界 | ✅ 已发布 |
 | 11.7 [Decode Context Parallelism](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md) | DCP 重用进程组、GQA 与 MLA 缓存分片、LSE 合并、ag_rs 与 a2a、Q 投影复制 | ✅ 已发布 |
-| 11.8 [Sequence Parallelism 与 Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | SP 激活切分、TP 配合、融合 pass、序列并行 MoE 路径 | 📋 |
+| 11.8 [Sequence Parallelism 与 Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md) | SP 激活分行、TP 归约拆分、历史编译融合与 Async TP、MoE 分行路径 | ✅ 已发布 |
 | 11.9 [组合并行与拓扑规划](docs/chapters/part-11-parallelism/09-combining-parallelism-and-planning-topology/README.md) | TP×PP×DP×PCP、DCP/EP 组复用、NVLink/PCIe/RDMA/NUMA；P/D资源组、卡数与节点数分开核算，衔接13.4/13.9 | 🧩 |
 | 11.10 [分布式启动与排错](docs/chapters/part-11-parallelism/10-distributed-launch-and-debugging/README.md) | mp/Ray/external launcher、节点发现、通信超时、NCCL/P2P、故障 | 📋 |
 
@@ -677,6 +677,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 11.5 上下文并行 · 用六个位置检验分块注意力的合并公式 | [正文](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/lab.md)、[源码导读](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/source-walk.md)、[练习](docs/chapters/part-11-parallelism/05-context-parallelism-concepts/exercises.md) |
 | 11.6 预填充上下文并行 · 把长提示词的位置映射到进程组和 KV 槽位 | [正文](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/exercises.md) |
 | 11.7 解码上下文并行 · 沿一个查询头对照两种归约路径和完整注意力 | [正文](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/07-decode-context-parallelism/lab.md)、[源码导读](docs/chapters/part-11-parallelism/07-decode-context-parallelism/source-walk.md)、[练习](docs/chapters/part-11-parallelism/07-decode-context-parallelism/exercises.md) |
+| 11.8 序列并行与 Async TP · 追踪激活行与通信顺序，核对不同版本的融合条件 | [正文](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md)、[CPU 实验](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/lab.md)、[源码导读](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/source-walk.md)、[练习](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/exercises.md) |
 | 因果 Attention、KV Cache 与贪心生成 | [参考代码](zero2vllm/reference/attention.py)、[引导实验](docs/chapters/part-01-inference/03-kv-cache/lab.md) |
 | 独立的逻辑块分配与回收模拟 | [块管理代码](zero2vllm/reference/blocks.py)；尚未接入 Attention |
 | 环境采集、A100/C500 配置检查 | [环境工具与配置说明](docs/platforms/README.md) |

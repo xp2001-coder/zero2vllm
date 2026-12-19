@@ -34,7 +34,7 @@
     },
     "11.8": {
       "title": "Sequence Parallelism and Async TP",
-      "topics": "SP activation partitioning, integration with TP, fusion passes, and sequence-parallel MoE paths"
+      "topics": "Activation sharding, split TP reductions, historical Async TP compiler passes and MoE sequence parallelism"
     },
     "11.9": {
       "title": "Combining parallelism and planning topology",

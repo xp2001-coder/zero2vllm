@@ -6,6 +6,8 @@
 
 ### 课程
 
+- 发布 [11.8 序列并行与 Async TP](docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md)。追踪激活行与通信顺序，核对不同版本的融合条件，附中文图解、可复现实验、vLLM 源码导读与练习解答。
+
 - 发布 [11.7 解码上下文并行](docs/chapters/part-11-parallelism/07-decode-context-parallelism/README.md)。沿一个查询头对照两种归约路径和完整注意力，附中文图解、可复现实验、vLLM 源码导读与练习解答。
 
 - 发布 [11.6 预填充上下文并行](docs/chapters/part-11-parallelism/06-prefill-context-parallelism/README.md)。把长提示词的位置映射到进程组和 KV 槽位，附中文图解、可复现实验、vLLM 源码导读与练习解答。

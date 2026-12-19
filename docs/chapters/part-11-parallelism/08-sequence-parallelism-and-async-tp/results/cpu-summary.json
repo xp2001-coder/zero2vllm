@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "scope": "CPU, H=2. Synthetic inputs, ideal ring payloads and hypothetical ticks.",
+  "params": {
+    "tokens": 5,
+    "tp": 2,
+    "element_bytes": 2,
+    "tiles": 4,
+    "comm": 3,
+    "gemm": 5,
+    "overhead": 2
+  },
+  "row_ids_by_rank": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      null
+    ]
+  ],
+  "padded_rows": 6,
+  "norm_input_bytes_per_rank": {
+    "replicated": 24,
+    "sharded": 12
+  },
+  "ring_send_bytes_per_rank": {
+    "all_reduce": 24,
+    "reduce_scatter": 12,
+    "all_gather": 12
+  },
+  "dense": {
+    "first_row_partials": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "sums_by_rank": [
+      [
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      [
+        [
+          12,
+          10
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "norm_after_gather": [
+      [
+        0.9701425,
+        0.9701425
+      ],
+      [
+        0.92313266,
+        1.05500876
+      ],
+      [
+        0.90166963,
+        1.08200356
+      ],
+      [
+        0.88970168,
+        1.09501746
+      ],
+      [
+        0.88210855,
+        1.10263569
+      ]
+    ],
+    "max_abs_error": 0.0,
+    "wrong_residual_max_abs_error": 0.2359439
+  },
+  "moe": {
+    "replicated_real_rows": 10,
+    "chunked_real_rows": 5,
+    "chunked_rows_including_pad": 6,
+    "gathered_before_trim": [
+      [
+        1,
+        25
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "restored": [
+      [
+        1,
+        25
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        1
+      ]
+    ],
+    "matches_direct": true
+  },
+  "timing_model": {
+    "trace": [
+      {
+        "transfer": [
+          2,
+          5
+        ],
+        "gemm": [
+          5,
+          10
+        ]
+      },
+      {
+        "transfer": [
+          5,
+          8
+        ],
+        "gemm": [
+          10,
+          15
+        ]
+      },
+      {
+        "transfer": [
+          8,
+          11
+        ],
+        "gemm": [
+          15,
+          20
+        ]
+      },
+      {
+        "transfer": [
+          11,
+          14
+        ],
+        "gemm": [
+          20,
+          25
+        ]
+      }
+    ],
+    "serial_ticks": 32,
+    "pipeline_ticks": 25,
+    "saved_ticks": 7
+  }
+}

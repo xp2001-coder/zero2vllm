@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="564" viewBox="0 0 1040 564" role="img" aria-labelledby="title desc">
+<title id="title">分行前后，谁负责归一化第 3 行？</title>
+<desc id="desc">同样的局部投影可以先全归约，每人归一化六行。也可求和分发，每人算三行再收集。</desc>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58728a"/></marker>
+</defs>
+<rect x="1" y="1" width="1038" height="562" rx="18" fill="#fff" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#182d47">
+  <text x="34" y="48" font-size="27" font-weight="700">分行前后，谁负责归一化第 3 行？</text>
+  <text x="35" y="88">格内是批次行号。每格都保留全部 H 列，灰格用于对齐。</text>
+  <rect x="24" y="115" width="990" height="155" rx="7" fill="#f7f9fc"/>
+  <rect x="24" y="292" width="990" height="163" rx="7" fill="#f7f9fc"/>
+  <text x="108" y="158" font-size="22" fill="#182d47" text-anchor="middle">全量路径</text>
+  <text x="108" y="199" font-size="18" fill="#182d47" text-anchor="middle">每人算 6 行</text>
+  <text x="108" y="335" font-size="22" fill="#182d47" text-anchor="middle">分行路径</text>
+  <text x="108" y="376" font-size="18" fill="#182d47" text-anchor="middle">每人算 3 行</text>
+  <text x="312" y="148" font-size="19" fill="#182d47" text-anchor="middle">AR 后的归一化输入</text>
+  <text x="312" y="325" font-size="19" fill="#182d47" text-anchor="middle">RS 后的归一化输入</text>
+  <text x="198" y="188" font-size="18" fill="#182d47" text-anchor="middle">rank 0</text>
+  <rect x="245" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="264" y="188" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="287" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="306" y="188" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="329" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="348" y="188" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="371" y="158" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="390" y="188" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="413" y="158" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="432" y="188" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="455" y="158" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="474" y="188" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="198" y="244" font-size="18" fill="#182d47" text-anchor="middle">rank 1</text>
+  <rect x="245" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="264" y="244" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="287" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="306" y="244" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="329" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="348" y="244" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="371" y="214" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="390" y="244" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="413" y="214" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="432" y="244" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="455" y="214" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="474" y="244" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="198" y="368" font-size="18" fill="#182d47" text-anchor="middle">rank 0</text>
+  <rect x="245" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="264" y="368" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="287" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="306" y="368" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="329" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="348" y="368" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <text x="198" y="424" font-size="18" fill="#182d47" text-anchor="middle">rank 1</text>
+  <rect x="245" y="394" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="264" y="424" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="287" y="394" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="306" y="424" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="329" y="394" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="348" y="424" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="851" y="148" font-size="19" fill="#182d47" text-anchor="middle">归一化结果</text>
+  <text x="851" y="325" font-size="19" fill="#182d47" text-anchor="middle">按编号收集的结果</text>
+  <text x="683" y="188" font-size="18" fill="#182d47" text-anchor="middle">rank 0</text>
+  <rect x="730" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="749" y="188" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="772" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="791" y="188" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="814" y="158" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="833" y="188" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="856" y="158" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="875" y="188" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="898" y="158" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="917" y="188" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="940" y="158" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="959" y="188" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="683" y="244" font-size="18" fill="#182d47" text-anchor="middle">rank 1</text>
+  <rect x="730" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="749" y="244" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="772" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="791" y="244" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="814" y="214" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="833" y="244" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="856" y="214" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="875" y="244" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="898" y="214" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="917" y="244" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="940" y="214" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="959" y="244" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="683" y="368" font-size="18" fill="#182d47" text-anchor="middle">rank 0</text>
+  <rect x="730" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="749" y="368" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="772" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="791" y="368" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="814" y="338" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="833" y="368" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="856" y="338" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="875" y="368" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="898" y="338" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="917" y="368" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="940" y="338" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="959" y="368" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <text x="683" y="424" font-size="18" fill="#182d47" text-anchor="middle">rank 1</text>
+  <rect x="730" y="394" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="749" y="424" font-size="21" fill="#1554a2" text-anchor="middle">0</text>
+  <rect x="772" y="394" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="791" y="424" font-size="21" fill="#1554a2" text-anchor="middle">1</text>
+  <rect x="814" y="394" width="38" height="45" rx="7" fill="#e2efff"/>
+  <text x="833" y="424" font-size="21" fill="#1554a2" text-anchor="middle">2</text>
+  <rect x="856" y="394" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="875" y="424" font-size="21" fill="#086459" text-anchor="middle">3</text>
+  <rect x="898" y="394" width="38" height="45" rx="7" fill="#d8f5ed"/>
+  <text x="917" y="424" font-size="21" fill="#086459" text-anchor="middle">4</text>
+  <rect x="940" y="394" width="38" height="45" rx="7" fill="#f0f2f5"/>
+  <text x="959" y="424" font-size="21" fill="#536273" text-anchor="middle">补</text>
+  <path d="M512 214h126" stroke="#58728a" stroke-width="2.5" marker-end="url(#tip)"/>
+  <text x="575" y="200" font-size="19" fill="#182d47" text-anchor="middle">加残差、归一化</text>
+  <path d="M402 395h236" stroke="#58728a" stroke-width="2.5" marker-end="url(#tip)"/>
+  <text x="520" y="381" font-size="19" fill="#182d47" text-anchor="middle">加本地残差、归一化、AG</text>
+  <rect x="24" y="476" width="990" height="65" rx="7" fill="#fff0d8"/>
+  <text x="519" y="516" font-size="21" fill="#93410e" text-anchor="middle">rank 1 的本地第 0 行对应批次第 3 行。残差必须取 R[3]，收集后再裁掉尾行。</text>
+</g>
+</svg>

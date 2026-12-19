@@ -91,12 +91,12 @@
     {
       "id": "11.8",
       "title": "Sequence Parallelism 与 Async TP",
-      "topics": "SP 激活切分、TP 配合、融合 pass、序列并行 MoE 路径",
-      "exercise": "说明 SP 与 PCP/DCP 的缓存/通信目标差异",
-      "hardware": "CPU/多卡",
-      "status": "planned",
+      "topics": "SP 激活分行、TP 归约拆分、历史编译融合与 Async TP、MoE 分行路径",
+      "exercise": "核对分行前后的输出和通信，区分历史编译优化与当前 MoE 实现",
+      "hardware": "CPU 分行与通信模拟已验证，GPU 融合与性能待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "11.9",

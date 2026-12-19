@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="514" viewBox="0 0 1040 514" role="img" aria-labelledby="title desc">
+<title id="title">从等齐四块到收到一块就开算</title>
+<desc id="desc">串行方案 32 拍结束。流水方案第 5 拍开始计算第一块，第 25 拍结束。</desc>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58728a"/></marker>
+</defs>
+<rect x="1" y="1" width="1038" height="512" rx="18" fill="#fff" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#182d47">
+  <text x="34" y="48" font-size="27" font-weight="700">从等齐四块到收到一块就开算</text>
+  <text x="35" y="86">每块传 3 拍、算 5 拍。流水方案额外付 2 拍启动成本。横轴为假设的时间单位。</text>
+  <path d="M160 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="160" y="123" font-size="18" fill="#182d47" text-anchor="middle">0</text>
+  <path d="M212 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="212" y="123" font-size="18" fill="#182d47" text-anchor="middle">2</text>
+  <path d="M290 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="290" y="123" font-size="18" fill="#182d47" text-anchor="middle">5</text>
+  <path d="M420 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="420" y="123" font-size="18" fill="#182d47" text-anchor="middle">10</text>
+  <path d="M472 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="472" y="123" font-size="18" fill="#182d47" text-anchor="middle">12</text>
+  <path d="M550 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="550" y="123" font-size="18" fill="#182d47" text-anchor="middle">15</text>
+  <path d="M680 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="680" y="123" font-size="18" fill="#182d47" text-anchor="middle">20</text>
+  <path d="M810 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="810" y="123" font-size="18" fill="#182d47" text-anchor="middle">25</text>
+  <path d="M940 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="940" y="123" font-size="18" fill="#182d47" text-anchor="middle">30</text>
+  <path d="M992 133v284" stroke="#b4c1d0" stroke-dasharray="4 5"/>
+  <text x="992" y="123" font-size="18" fill="#182d47" text-anchor="middle">32</text>
+  <text x="84" y="181" font-size="20" fill="#182d47" text-anchor="middle">串行 · 传输</text>
+  <text x="84" y="232" font-size="20" fill="#182d47" text-anchor="middle">串行 · 计算</text>
+  <text x="84" y="334" font-size="20" fill="#182d47" text-anchor="middle">流水 · 传输</text>
+  <text x="84" y="385" font-size="20" fill="#182d47" text-anchor="middle">流水 · 计算</text>
+  <rect x="160" y="153" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="198" y="181" font-size="18" fill="#182d47" text-anchor="middle">块 0</text>
+  <rect x="238" y="153" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="276" y="181" font-size="18" fill="#182d47" text-anchor="middle">块 1</text>
+  <rect x="316" y="153" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="354" y="181" font-size="18" fill="#182d47" text-anchor="middle">块 2</text>
+  <rect x="394" y="153" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="432" y="181" font-size="18" fill="#182d47" text-anchor="middle">块 3</text>
+  <rect x="472" y="204" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="536" y="232" font-size="18" fill="#182d47" text-anchor="middle">块 0</text>
+  <rect x="602" y="204" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="666" y="232" font-size="18" fill="#182d47" text-anchor="middle">块 1</text>
+  <rect x="732" y="204" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="796" y="232" font-size="18" fill="#182d47" text-anchor="middle">块 2</text>
+  <rect x="862" y="204" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="926" y="232" font-size="18" fill="#182d47" text-anchor="middle">块 3</text>
+  <rect x="160" y="306" width="50" height="42" rx="7" fill="#ffe4b8"/>
+  <text x="185" y="334" font-size="17" fill="#182d47" text-anchor="middle">启动</text>
+  <rect x="212" y="306" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="250" y="334" font-size="18" fill="#182d47" text-anchor="middle">块 0</text>
+  <rect x="290" y="306" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="328" y="334" font-size="18" fill="#182d47" text-anchor="middle">块 1</text>
+  <rect x="368" y="306" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="406" y="334" font-size="18" fill="#182d47" text-anchor="middle">块 2</text>
+  <rect x="446" y="306" width="76" height="42" rx="7" fill="#d8f5ed"/>
+  <text x="484" y="334" font-size="18" fill="#182d47" text-anchor="middle">块 3</text>
+  <rect x="290" y="357" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="354" y="385" font-size="18" fill="#182d47" text-anchor="middle">块 0</text>
+  <rect x="420" y="357" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="484" y="385" font-size="18" fill="#182d47" text-anchor="middle">块 1</text>
+  <rect x="550" y="357" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="614" y="385" font-size="18" fill="#182d47" text-anchor="middle">块 2</text>
+  <rect x="680" y="357" width="128" height="42" rx="7" fill="#e2efff"/>
+  <text x="744" y="385" font-size="18" fill="#182d47" text-anchor="middle">块 3</text>
+  <path d="M160 271H992" stroke="#c7d2df"/>
+  <path d="M810 364v23h182v-23" stroke-width="2" stroke="#ae5213" fill="none"/>
+  <text x="901" y="373" font-size="21" fill="#93410e" text-anchor="middle">节省 7 拍</text>
+  <rect x="24" y="429" width="990" height="62" rx="7" fill="#fff0d8"/>
+  <text x="519" y="467" font-size="21" fill="#93410e" text-anchor="middle">第 5 拍，块 0 已经就绪。它的矩阵乘法与块 1 的传输可以同时开始。</text>
+</g>
+</svg>

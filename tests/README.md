@@ -94,6 +94,8 @@
 
 11.7 用 `python -m unittest tests.reference.test_decode_parallel -v` 验证解码上下文并行实验。[实验说明](../docs/chapters/part-11-parallelism/07-decode-context-parallelism/lab.md)
 
+11.8 用 `python -m unittest tests.reference.test_sequence_parallel -v` 验证序列并行与 Async TP实验。[实验说明](../docs/chapters/part-11-parallelism/08-sequence-parallelism-and-async-tp/lab.md)
+
 10.4 至 10.6 可用 `python -m unittest tests.reference.test_speculation_probes -v` 在 CPU 上检查单卡启动参数、逐位置计数和方法名解析。测试在构造引擎前截取参数，无需安装 vLLM。
 
 13.1：`python -m unittest tests.reference.test_disaggregation -v`；22项标准库测试，覆盖联合SLO、首token/输出间隔、失败分母、窗口边界、同预算与非法数据。

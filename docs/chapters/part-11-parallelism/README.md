@@ -18,6 +18,8 @@
 
 - [11.7 解码上下文并行](07-decode-context-parallelism/README.md) · 沿一个查询头对照两种归约路径和完整注意力 · [实验](07-decode-context-parallelism/lab.md) · [源码](07-decode-context-parallelism/source-walk.md)
 
+- [11.8 序列并行与 Async TP](08-sequence-parallelism-and-async-tp/README.md) · 追踪激活行与通信顺序，核对不同版本的融合条件 · [实验](08-sequence-parallelism-and-async-tp/lab.md) · [源码](08-sequence-parallelism-and-async-tp/source-walk.md)
+
 ## 本篇章节
 
 <!-- BEGIN part-index -->
@@ -31,7 +33,7 @@
 | 11.5 | [Context Parallelism 概念](05-context-parallelism-concepts/README.md) | 用六个位置复现局部注意力等权平均的错误，核对两种通信方案 | 🧩 | 完整课程 |
 | 11.6 | [Prefill Context Parallelism](06-prefill-context-parallelism/README.md) | 手算 TP 与 PCP 组合的进程分工，核对跨块位置与缓存槽位 | 🧩 | 完整课程 |
 | 11.7 | [Decode Context Parallelism](07-decode-context-parallelism/README.md) | 追踪分片 KV 的本地输出，复原完整注意力并核算逐卡缓存与通信字节 | 🧩 | 完整课程 |
-| 11.8 | [Sequence Parallelism 与 Async TP](08-sequence-parallelism-and-async-tp/README.md) | 说明 SP 与 PCP/DCP 的缓存/通信目标差异 | 📋 | 教学骨架 |
+| 11.8 | [Sequence Parallelism 与 Async TP](08-sequence-parallelism-and-async-tp/README.md) | 核对分行前后的输出和通信，区分历史编译优化与当前 MoE 实现 | 🧩 | 完整课程 |
 | 11.9 | [组合并行与拓扑规划](09-combining-parallelism-and-planning-topology/README.md) | 交付一份进程布局和容量预算，标明无法运行的组合 | 🧩 | 教学骨架 |
 | 11.10 | [分布式启动与排错](10-distributed-launch-and-debugging/README.md) | 设计启动、卡数不足、断连与通信失败的排查流程 | 📋 | 教学骨架 |
 
