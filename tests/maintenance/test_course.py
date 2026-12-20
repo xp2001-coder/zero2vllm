@@ -171,7 +171,7 @@ class CourseDocsTests(unittest.TestCase):
 
     def test_english_drift_is_detected_and_manual_text_is_preserved(self):
         old = "English editorial note outside generated sections.\n\n" + self.read("README_en.md")
-        self.write("README_en.md", old.replace("This edition plans **", "Outdated outline **"))
+        self.write("README_en.md", old.replace("This edition includes **", "Outdated outline **"))
         report = maintain(self.root)
         self.assertFalse(report["passed"])
         self.assertEqual(report["changed_files"], ["README_en.md"])
@@ -245,6 +245,8 @@ class CourseDocsTests(unittest.TestCase):
 
     def test_scaffold_cannot_be_marked_complete_or_escape_its_part(self):
         original = json.loads(self.read('metadata/course/catalog.json'))
+        # Exercise the negative case even when the first lesson has already shipped.
+        original['parts'][0]['chapters'][0].update(content='scaffold', status='planned')
         inventory = json.loads(self.read('metadata/upstream/features.json'))
         for field, value in [('status', 'complete'), ('reading', '../README.md'),
                              ('reading', original['parts'][1]['chapters'][0]['reading'])]:
@@ -273,6 +275,10 @@ class CourseDocsTests(unittest.TestCase):
         self.assertIn('独立验收产出', self.read(catalog['parts'][2]['directory']+'/README.md'))
         self.assertIn('新增专题二', self.read(chapter['reading']))
         self.assertTrue(self.read(chapter['reading']).endswith(note))
+        lessons = [c for p in catalog['parts'] for c in p['chapters']]
+        count = sum(c['content'] == 'lesson' for c in lessons)
+        for file in ('README.md', 'README_en.md', 'docs/chapters/README.md'):
+            self.assertIn(f'{count}/{len(lessons)}', self.read(file))
 
 
 class DocumentRootTests(unittest.TestCase):
@@ -294,6 +300,12 @@ class DocumentRootTests(unittest.TestCase):
 
     def test_root_with_parent_component_preserves_links_and_anchors(self):
         self.assert_valid_links(self.root / "docs" / "..")
+
+    def test_link_case_must_match_repository_spelling(self):
+        for target in ("Docs/guide.md", "docs/Guide.md"):
+            (self.root / "README.md").write_text(f"[Guide]({target})\n", encoding="utf-8")
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "Broken local link"):
+                check_documents(self.root)
 
     @unittest.skipUnless(os.name == "nt", "Windows short-path alias")
     def test_windows_short_root_preserves_links_and_anchors(self):

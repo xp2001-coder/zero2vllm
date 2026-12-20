@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 5.1 | [PagedAttention 与缓存布局](01-pagedattention-and-cache-layouts/README.md) | 计算不同块大小的浪费并解释寻址过程 | 🧩 | 教学骨架 |
 | 5.2 | [Automatic Prefix Caching](02-automatic-prefix-caching/README.md) | 设计整块命中、尾块未命中、无共享、salt 隔离和容量逐出用例 | 🧩 | 教学骨架 |

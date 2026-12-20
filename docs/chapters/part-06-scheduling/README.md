@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 6.1 | [连续批处理与调度策略](01-continuous-batching-and-scheduling-policies/README.md) | 模拟长短请求混合并比较吞吐和尾延迟 | 🧩 | 教学骨架 |
 | 6.2 | [Chunked Prefill](02-chunked-prefill/README.md) | 扫描 chunk/token 预算，观察 TTFT 与 ITL 权衡 | 🧩 | 教学骨架 |

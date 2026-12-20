@@ -33,7 +33,7 @@ python -m scripts.experiments.lesson0303
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 3.1 | [vLLM 中一次请求的旅程](01-a-request-s-journey-through-vllm/README.md) | 核对固定提交的 25 个源文件、38 个函数与 4 类消息，绘制请求路径并解释取消回收 | ✅ | 完整课程 |
 | 3.2 | [vLLM 调度与 KV 管理](02-scheduling-and-kv-management-in-vllm/README.md) | 手算逐轮 token/块账本；运行 10 个计数案例并核验固定源码分支 | ✅ | 完整课程 |

@@ -29,7 +29,7 @@ PD分离、分布式KV存储、缓存感知调度可以组合，但各有收益�
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 13.1 | [PD 分离的收益、代价与适用边界](01-prefill-decode-disaggregation/README.md) | 运行离线比较器、复算请求指标并完成9组练习，交付同预算方案评审；GPU/集群收益另行实测 | ✅ | 完整课程 |
 | 13.2 | [P-only / D-only 测量与负载协议](02-isolated-measurement-and-workload-protocol/README.md) | 复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验 | ✅ | 完整课程 |

@@ -1,0 +1,23 @@
+{
+  "study_route": "cpu",
+  "cpu": {
+    "status": "passed",
+    "model": "TinyAttentionLM(seed=7)",
+    "prompt": [
+      1,
+      2,
+      3
+    ],
+    "output": [
+      10,
+      13,
+      13
+    ],
+    "full_positions": 12,
+    "cached_positions": 5
+  },
+  "gpu": {
+    "cuda": "not_run",
+    "maca": "not_run"
+  }
+}

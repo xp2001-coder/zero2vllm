@@ -146,11 +146,11 @@ def english_outline(catalog, translation):
         require(bool(part.get("readme_note")) == bool(translated.get("readme_note")),
                 f"Missing or extra English part note: {part['number']}")
     outline = [
-        f"This edition plans **{len(parts)} parts and {len(chapter_ids)} chapters**. The progress table counts published lessons against planned chapters. All chapters have a directory, and those awaiting a full lesson contain a teaching outline. The [detailed curriculum](docs/chapters/README.md) lists prerequisites, exercises, and hardware requirements. Lesson materials are primarily in Chinese.",
-        "**Lesson status.** ✅ Published, 🧩 teaching outline or partial materials, 📋 planned. The detailed curriculum records validation status and hardware requirements.",
+        f"This edition includes **{len(parts)} parts and {len(chapter_ids)} lessons**. See the [detailed curriculum](docs/chapters/README.md) for prerequisites, exercises and hardware requirements. Lessons are primarily in Chinese.",
+        "**Lesson status.** ✅ Published in this edition. The curriculum tracks experimental validation separately, including hardware runs still needed.",
         "[✅ CPU starter lab: checking correctness with and without KV cache](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
         "[✅ CPU quantization lab: INT4 packing, group scales, and Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
-        table(["Part", "Scope", "Lessons published / planned"],
+        table(["Part", "Scope", "Lessons published / total"],
               [[f"[Part {p['number']}]({p['directory']}/README.md)", translation["parts"][str(p["number"])]["title"],
                 lesson_progress(p["chapters"])] for p in parts]),
     ]
@@ -164,8 +164,8 @@ def english_outline(catalog, translation):
             rows.append([f"{chapter['id']} {title}", text["topics"],
                          publication_status(chapter, "✅ Published")])
         outline += [
-            f"<details>\n<summary>Part {part['number']} · {translated['title']} ({len(rows)} chapters)</summary>",
-            table(["Chapter", "Topics to cover", "Lesson status"], rows),
+            f"<details>\n<summary>Part {part['number']} · {translated['title']} ({len(rows)} lessons)</summary>",
+            table(["Lesson", "Topics", "Lesson status"], rows),
         ]
         if translated.get("readme_note"):
             outline.append(translated["readme_note"])
@@ -179,12 +179,13 @@ def rendered_sections(catalog, inventory, translation):
     validate_catalog(catalog, inventory)
     parts, sources = catalog["parts"], catalog["sources"]
     count = sum(len(p["chapters"]) for p in parts)
-    summary = f"{len(parts)} 篇、{count} 个正式章节规划"
-    readme = [f"本版共 **{summary}**。总表按已发布正文与规划节数统计，各节均有独立目录，待发布的正文先提供教学骨架。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。",
-              "**正文状态。** ✅ 已发布，🧩 教学骨架或部分材料，📋 计划中。详细课程目录另列实验验收状态和设备要求。",
+    summary = f"{len(parts)} 篇、{count} 节"
+    published = lesson_progress([c for part in parts for c in part["chapters"]])
+    readme = [f"本版共 **{summary}**。每节有独立目录。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。",
+              "**正文状态**　✅ 表示本版已收录完整正文。实验验收单独记录，涉及 GPU 和集群的项目以实测记录为准。",
               "[✅ CPU 引导实验：KV Cache 前后是否计算一致](docs/chapters/part-01-inference/03-kv-cache/lab.md)",
               "[✅ CPU 量化实验：INT4 打包、分组缩放与 Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)",
-              table(["篇", "专题范围", "正文已发布 / 规划"],
+              table(["篇", "专题范围", "正文已发布 / 总节数"],
                     [[f"[Part {p['number']}]({p['directory']}/README.md)", p["title"],
                       lesson_progress(p["chapters"])] for p in parts])]
     detailed = []
@@ -192,8 +193,8 @@ def rendered_sections(catalog, inventory, translation):
         chapters = part["chapters"]
         title = f"Part {part['number']} · {part['title']}"
         links = " · ".join(f"[{sources[key]['title']}]({sources[key]['url']})" for key in part["sources"])
-        readme += [f"<details>\n<summary>{title}（{len(chapters)} 章）</summary>",
-                   table(["章节", "必须覆盖的知识点", "正文状态"],
+        readme += [f"<details>\n<summary>{title}（{len(chapters)} 节）</summary>",
+                   table(["章节", "主要内容", "正文状态"],
                          [[f"{c['id']} " + (f"[{c['title']}]({c['reading']})" if c.get("reading") else c["title"]),
                            c["topics"], publication_status(c, "✅ 已发布")] for c in chapters])]
         if part.get("readme_note"):
@@ -220,10 +221,14 @@ def rendered_sections(catalog, inventory, translation):
                      "\n".join("- " + "、".join(f"`{name}`" for name in group["names"][i:i + 6]) + "。"
                                for i in range(0, len(group["names"]), 6))]
     sections = {
-        "README.md": {"course-outline": "\n\n".join(readme)},
-        "README_en.md": {"course-outline": english_outline(catalog, translation)},
+        "README.md": {
+            "lesson-count": f"**{len(parts)} 篇 · 正文 {published} 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)",
+            "course-outline": "\n\n".join(readme)},
+        "README_en.md": {
+            "lesson-count": f"**{len(parts)} parts · {published} lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)",
+            "course-outline": english_outline(catalog, translation)},
         "docs/chapters/README.md": {
-            "course-summary": f"本版：{summary}。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。",
+            "course-summary": f"本版共 {summary}，正文完成 **{published}**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。",
             "course-chapters": "\n\n".join(detailed)},
         "docs/references/README.md": {"course-sources": table(["索引", "官方来源 / 项目"],
             [[f"`{key}`", f"[{s['title']}]({s['url']})"] for key, s in sources.items()])},
@@ -235,7 +240,7 @@ def rendered_sections(catalog, inventory, translation):
         rows = [[c['id'], f"[{c['title']}]({posixpath.relpath(c['reading'], directory)})",
                  c['exercise'], STATUS[c['status']], '完整课程' if c['content'] == 'lesson' else '教学骨架']
                 for c in part['chapters']]
-        sections[index] = {'part-index': table(['节', '课程', '验收产出', '进度', '正文'], rows)}
+        sections[index] = {'part-index': table(['节', '课程', '验收产出', '实验验收', '正文'], rows)}
         for c in part['chapters']:
             if c['content'] == 'scaffold':
                 topics = [t.strip() for t in re.split('[、；]', c['topics']) if t.strip()]
@@ -302,6 +307,9 @@ class HTMLLinks(HTMLParser):
 def check_documents(root, replacements=None):
     # Compare canonical paths on both sides: Windows TEMP may use an 8.3 alias.
     root = root.resolve()
+    # Windows can open a differently cased name that a Linux checkout cannot.
+    # Compare the link spelling before resolve() normalizes on-disk casing.
+    directory_entries = {}
     replacements = replacements or {}
     links, fragments, rows, markdown, parsed = 0, 0, 0, 0, []
     for path in project_files(root):
@@ -344,6 +352,14 @@ def check_documents(root, replacements=None):
                 continue
             resolved = (path.parent / unquote(url.path)).resolve() if url.path else path
             require(resolved.is_relative_to(root) and resolved.exists(), f"Broken local link: {relative}: {target}")
+            if url.path:
+                requested = posixpath.normpath(posixpath.join(posixpath.dirname(relative), unquote(url.path)))
+                parent = root
+                for component in Path(requested).parts:
+                    if parent not in directory_entries:
+                        directory_entries[parent] = set(os.listdir(parent))
+                    require(component in directory_entries[parent], f"Broken local link: {relative}: {target}")
+                    parent /= component
             if public:
                 target_parts = resolved.relative_to(root).parts
                 require(not target_parts or target_parts[0] not in (LOCAL_ONLY | {'.local'}),
@@ -384,6 +400,7 @@ def maintain(root=ROOT, write=False):
             "inventory_groups": len(inventory["groups"]),
             "inventory_named_entries": sum(len(g["names"]) for g in inventory["groups"]),
             "chapters_with_reading": sum(bool(c.get("reading")) for p in catalog["parts"] for c in p["chapters"]),
+            "published_lessons": sum(c["content"] == "lesson" for p in catalog["parts"] for c in p["chapters"]),
             "completed_chapters": sum(c['status'] == 'complete' for p in catalog['parts'] for c in p['chapters']),
             "scaffold_entries": sum(c['content'] == 'scaffold' for p in catalog['parts'] for c in p['chapters']),
             "readme_languages": ["zh", "en"],

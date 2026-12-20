@@ -31,6 +31,12 @@
 
 [Documentation](docs/README.md) · [Roadmap](docs/engineering/roadmap.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
+<!-- BEGIN lesson-count -->
+
+**19 parts · 54/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+
+<!-- END lesson-count -->
+
 **Model architecture studies** connect real checkpoints to inference execution. The first article derives the 890 B/token global KV payload for DeepSeek-V4.1-Flash with a CPU lab and traces the relevant paths in vLLM and DeepInfer. [Series index (Chinese)](docs/topics/model-architectures/README.md) · [DeepSeek-V4.1-Flash (Chinese)](docs/topics/model-architectures/deepseek-v41-flash/README.md)
 
 **Part 9 · All 14 v1.0 quantization lessons are published.** The series covers algorithms, checkpoint formats, kernels, vLLM integration, and serving evaluation. CPU labs, pinned-source walkthroughs, and hardware lab instructions are available. A100 and C500 measurements are pending. [Part 9 index](docs/chapters/part-09-quantization/README.md) · [Final lesson](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
@@ -207,17 +213,17 @@ These commands collect environment information and check configuration. The temp
 
 <!-- BEGIN course-outline -->
 
-This edition plans **19 parts and 135 chapters**. The progress table counts published lessons against planned chapters. All chapters have a directory, and those awaiting a full lesson contain a teaching outline. The [detailed curriculum](docs/chapters/README.md) lists prerequisites, exercises, and hardware requirements. Lesson materials are primarily in Chinese.
+This edition includes **19 parts and 135 lessons**. See the [detailed curriculum](docs/chapters/README.md) for prerequisites, exercises and hardware requirements. Lessons are primarily in Chinese.
 
-**Lesson status.** ✅ Published, 🧩 teaching outline or partial materials, 📋 planned. The detailed curriculum records validation status and hardware requirements.
+**Lesson status.** ✅ Published in this edition. The curriculum tracks experimental validation separately, including hardware runs still needed.
 
 [✅ CPU starter lab: checking correctness with and without KV cache](docs/chapters/part-01-inference/03-kv-cache/lab.md)
 
 [✅ CPU quantization lab: INT4 packing, group scales, and Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)
 
-| Part | Scope | Lessons published / planned |
+| Part | Scope | Lessons published / total |
 | --- | --- | --- |
-| [Part 0](docs/chapters/part-00-orientation/README.md) | Before You Begin | 0/3 |
+| [Part 0](docs/chapters/part-00-orientation/README.md) | Before You Begin | 1/3 |
 | [Part 1](docs/chapters/part-01-inference/README.md) | Understanding LLM Inference | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | Building a Teaching Inference Engine from Scratch | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
@@ -238,11 +244,11 @@ This edition plans **19 parts and 135 chapters**. The progress table counts publ
 | [Part 18](docs/chapters/part-18-deployment/README.md) | Platform Extensions, Deployment, and Open-Source Contributions | 0/5 |
 
 <details>
-<summary>Part 0 · Before You Begin (3 chapters)</summary>
+<summary>Part 0 · Before You Begin (3 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
-| 0.1 [Learning paths and environment setup](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python, Linux, containers, driver/runtime/framework versions, CPU and two GPU backend paths | 🧩 |
+| 0.1 [Learning paths and environment setup](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python, Linux, containers, driver/runtime/framework versions, CPU and two GPU backend paths | ✅ Published |
 | 0.2 [Your first model generation](docs/chapters/part-00-orientation/02-your-first-model-generation/README.md) | Offline LLM inference, online serving, streaming requests, tokenizers, and chat templates | 📋 |
 | 0.3 [Working with experiments and source code](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | Pinned revisions, configurations/logs/call chains, minimal reproductions, and raw data | 📋 |
 
@@ -251,9 +257,9 @@ Sources and further reading: [Datawhale zero-to-sglang](https://github.com/dataw
 </details>
 
 <details>
-<summary>Part 1 · Understanding LLM Inference (6 chapters)</summary>
+<summary>Part 1 · Understanding LLM Inference (6 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 1.1 [From tokens to next-token prediction](docs/chapters/part-01-inference/01-next-token/README.md) | Tokenizers, embeddings, Transformers, causal attention, and the LM head | ✅ Published |
 | 1.2 [Prefill and decode](docs/chapters/part-01-inference/02-prefill-decode/README.md) | Compute-bound vs. bandwidth-bound work, HBM/SRAM, the roofline model, and arithmetic intensity | ✅ Published |
@@ -267,9 +273,9 @@ Sources and further reading: [Supported Models and Tasks](https://docs.vllm.ai/e
 </details>
 
 <details>
-<summary>Part 2 · Building a Teaching Inference Engine from Scratch (7 chapters)</summary>
+<summary>Part 2 · Building a Teaching Inference Engine from Scratch (7 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 2.1 [Building a minimal PyTorch model](docs/chapters/part-02-engine/01-pytorch-model/README.md) | Forward pass, generation loop, RMSNorm/RoPE/MLP, and agreement with the CPU reference | ✅ Published |
 | 2.2 [Loading real model weights](docs/chapters/part-02-engine/02-loading-real-model-weights/README.md) | Configuration and revisions, safetensors, weight mapping and tying, tokenizers, GQA/RoPE layouts, and layerwise checks | ✅ Published |
@@ -284,9 +290,9 @@ Sources and further reading: [Transformers](https://github.com/huggingface/trans
 </details>
 
 <details>
-<summary>Part 3 · Inside the Real vLLM (5 chapters)</summary>
+<summary>Part 3 · Inside the Real vLLM (5 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 3.1 [A request's journey through vLLM](docs/chapters/part-03-vllm/01-a-request-s-journey-through-vllm/README.md) | Pinned v0.8.5 request path; inputs, processes/threads/tasks, message structures, model iterations, output merging, and cancellation cleanup | ✅ Published |
 | 3.2 [Scheduling and KV management in vLLM](docs/chapters/part-03-vllm/02-scheduling-and-kv-management-in-vllm/README.md) | Pinned v0.8.5; token gaps and budgets, mixed scheduling, block allocation, prefix references, head-of-line blocking, recompute preemption, and execution feedback | ✅ Published |
@@ -301,9 +307,9 @@ Sources and further reading: [Architecture Overview](https://docs.vllm.ai/en/sta
 </details>
 
 <details>
-<summary>Part 4 · Single-GPU Baselines on CUDA and MACA (3 chapters)</summary>
+<summary>Part 4 · Single-GPU Baselines on CUDA and MACA (3 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 4.1 [The CUDA path and A100 baseline](docs/chapters/part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | Upstream vLLM, CUDA/PyTorch, GPU memory specifications, starting in eager mode, and offline/online inference | 🧩 |
 | 4.2 [The MACA path and C500 baseline](docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | vLLM-MetaX, MACA, mcoplib, official images, and version compatibility | 🧩 |
@@ -314,9 +320,9 @@ Sources and further reading: [GPU Installation and Hardware Requirements](https:
 </details>
 
 <details>
-<summary>Part 5 · KV Cache, Prefix Caching, and Long Contexts (9 chapters)</summary>
+<summary>Part 5 · KV Cache, Prefix Caching, and Long Contexts (9 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 5.1 [PagedAttention and cache layouts](docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | Page size, block tables, slot mapping, NHD/HND and newer layouts, and fragmentation | 🧩 |
 | 5.2 [Automatic Prefix Caching](docs/chapters/part-05-kv-cache/02-automatic-prefix-caching/README.md) | APC full-block matching, uncached suffix computation, prefill savings, final-token/logits boundaries; comparison with radix-based caching | 🧩 |
@@ -333,9 +339,9 @@ Sources and further reading: [Automatic Prefix Caching](https://docs.vllm.ai/en/
 </details>
 
 <details>
-<summary>Part 6 · Scheduling, Batching, and Overlapped Execution (6 chapters)</summary>
+<summary>Part 6 · Scheduling, Batching, and Overlapped Execution (6 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 6.1 [Continuous batching and scheduling policies](docs/chapters/part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | FCFS, priority, waiting/running queues, fairness, preemption, and starvation | 🧩 |
 | 6.2 [Chunked Prefill](docs/chapters/part-06-scheduling/02-chunked-prefill/README.md) | Chunked prefill, mixed prefill/decode, long-request thresholds, and partial-prefill budgets | 🧩 |
@@ -349,9 +355,9 @@ Sources and further reading: [Optimization and Tuning](https://docs.vllm.ai/en/s
 </details>
 
 <details>
-<summary>Part 7 · Attention and High-Performance Kernels (7 chapters)</summary>
+<summary>Part 7 · Attention and High-Performance Kernels (7 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 7.1 [FlashAttention principles](docs/chapters/part-07-attention/01-flashattention-principles/README.md) | IO-aware tiling, online softmax, SRAM reuse, and exact attention | 🧩 |
 | 7.2 [FlashAttention versions and integration](docs/chapters/part-07-attention/02-flashattention-versions-and-integration/README.md) | FA1/FA2/FA3/FA4, varlen, prefill/decode, and device/dtype requirements | 📋 |
@@ -366,9 +372,9 @@ Sources and further reading: [Attention Backend Registry](https://github.com/vll
 </details>
 
 <details>
-<summary>Part 8 · Compilation, CUDA Graphs, and Execution Optimization (7 chapters)</summary>
+<summary>Part 8 · Compilation, CUDA Graphs, and Execution Optimization (7 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 8.1 [torch.compile integration](docs/chapters/part-08-compilation/01-torch-compile-integration/README.md) | Dynamo/FX/Inductor and Triton TTIR/TTGIR/target code; guards, graph breaks, dynamic shapes, and piecewise compilation | 🧩 |
 | 8.2 [CUDA Graph execution modes](docs/chapters/part-08-compilation/02-cuda-graph-execution-modes/README.md) | NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE | 🧩 |
@@ -383,9 +389,9 @@ Sources and further reading: [torch.compile Integration](https://docs.vllm.ai/en
 </details>
 
 <details>
-<summary>Part 9 · Quantization Algorithms, Formats, Kernels, and Inference Systems (14 chapters)</summary>
+<summary>Part 9 · Quantization Algorithms, Formats, Kernels, and Inference Systems (14 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 9.1 [Quantization systems and terminology](docs/chapters/part-09-quantization/01-quantization-system-overview/README.md) | Separate algorithms, schemes, representations, formats, layouts, and kernels; affine Q/DQ/requantization with zero-points, repacking, a hand-computed Linear, and evidence-aware passports | ✅ Published |
 | 9.2 [Numerical representations, quantization formulas, and tensor contracts](docs/chapters/part-09-quantization/02-numerical-representations-and-tensor-contracts/README.md) | Integer and floating-point representations; affine grouped Q/DQ, axes, tails and scale precision; MX/NV block scales and effective bits per weight | ✅ Published |
@@ -411,9 +417,9 @@ Sources and further reading: [Quantization and Hardware Support](https://docs.vl
 </details>
 
 <details>
-<summary>Part 10 · Speculative Decoding (9 chapters)</summary>
+<summary>Part 10 · Speculative Decoding (9 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 10.1 [Drafting, verification, and rejection sampling](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | Align K+1 verification rows, derive the p/q acceptance rule and positive residual, and check first rejection, bonus tokens, stopping, and the joint distribution | ✅ Published |
 | 10.2 [N-gram and suffix methods](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | Prompt lookup, longest and rightmost match, frequency-based suffix branches, adaptive depth, ngram/ngram_gpu, and the GPU corpus | ✅ Published |
@@ -430,9 +436,9 @@ Sources and further reading: [Speculative Decoding](https://docs.vllm.ai/en/stab
 </details>
 
 <details>
-<summary>Part 11 · Parallelism and Distributed Execution (10 chapters)</summary>
+<summary>Part 11 · Parallelism and Distributed Execution (10 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 11.1 [Parallel dimensions and communication basics](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP axes, ranks and process groups, all-reduce, all-gather, reduce-scatter, all-to-all and ring traffic | ✅ Published |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | Column and row parallelism, SwiGLU shards, vocabulary padding, GQA replication and ring traffic | ✅ Published |
@@ -450,9 +456,9 @@ Sources and further reading: [Parallelism and Scaling](https://docs.vllm.ai/en/s
 </details>
 
 <details>
-<summary>Part 12 · MoE and Communication Optimization (6 chapters)</summary>
+<summary>Part 12 · MoE and Communication Optimization (6 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 12.1 [The MoE computation path](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Routers, top-k, shared/routed experts, dispatch, expert computation, and combine | 🧩 |
 | 12.2 [Expert Parallelism](docs/chapters/part-12-moe/02-expert-parallelism/README.md) | EP, expert partitioning, attention DP/TP and expert groups, placement, and redundant experts | 🧩 |
@@ -466,9 +472,9 @@ Sources and further reading: [Expert Parallel Deployment](https://docs.vllm.ai/e
 </details>
 
 <details>
-<summary>Part 13 · Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling (12 chapters)</summary>
+<summary>Part 13 · Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling (12 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 13.1 [When to disaggregate prefill and decode](docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | Equal-budget colocated/chunked-prefill/PD comparisons; KV costs and first-token ownership; joint per-request TTFT/TPOT/max-ITL SLOs; six synthetic trace audits and validity limits | ✅ Published |
 | 13.2 [Isolated P/D measurement and workload protocols](docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | One-output-token prefill and fake-decode boundaries; effective KV and first-query evidence; supplied versus newly decoded tokens; planned/sent/completed/drained windows; client-gate replay and eight protocol audits | ✅ Published |
@@ -488,9 +494,9 @@ Sources and further reading: [Disaggregated Prefilling](https://docs.vllm.ai/en/
 </details>
 
 <details>
-<summary>Part 14 · Model Types, Multimodality, and Adapters (7 chapters)</summary>
+<summary>Part 14 · Model Types, Multimodality, and Adapters (7 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 14.1 [Model registration and execution tasks](docs/chapters/part-14-model-types/01-model-registration-and-execution-tasks/README.md) | Generative/pooling models, runners/tasks, native implementations/Transformers backend, and encoder-decoder models | 🧩 |
 | 14.2 [Text generation and scoring](docs/chapters/part-14-model-types/02-text-generation-and-scoring/README.md) | Generation, logprobs/prompt logprobs, score, generative scoring, and version-specific beam search behavior | 📋 |
@@ -505,9 +511,9 @@ Sources and further reading: [Supported Models and Tasks](https://docs.vllm.ai/e
 </details>
 
 <details>
-<summary>Part 15 · Serving APIs and Generation Features (7 chapters)</summary>
+<summary>Part 15 · Serving APIs and Generation Features (7 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 15.1 [Offline and online entry points](docs/chapters/part-15-serving/01-offline-and-online-entry-points/README.md) | LLM/AsyncLLM, chat/complete/serve/run-batch, OpenAI Batch, and SSE streaming | 🧩 |
 | 15.2 [API feature map](docs/chapters/part-15-serving/02-api-feature-map/README.md) | Completions/Chat/Responses, Embeddings/Score/Rerank, audio/realtime APIs, and tokenize/detokenize | 📋 |
@@ -522,9 +528,9 @@ Sources and further reading: [OpenAI-compatible Server](https://docs.vllm.ai/en/
 </details>
 
 <details>
-<summary>Part 16 · Weight Loading, Memory, and the RL Inference Lifecycle (6 chapters)</summary>
+<summary>Part 16 · Weight Loading, Memory, and the RL Inference Lifecycle (6 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 16.1 [Model resolution and weight loading](docs/chapters/part-16-weight-loading/01-model-resolution-and-weight-loading/README.md) | Local/Hugging Face/ModelScope sources, revisions, safetensors, sharded state, and lazy loading | 🧩 |
 | 16.2 [Efficient loading and startup](docs/chapters/part-16-weight-loading/02-efficient-loading-and-startup/README.md) | fastsafetensors, Run:ai Streamer, Tensorizer, InstantTensor, loading concurrency, and JIT warmup | 📋 |
@@ -538,9 +544,9 @@ Sources and further reading: [Model Resolution](https://docs.vllm.ai/en/stable/c
 </details>
 
 <details>
-<summary>Part 17 · Evaluation, Profiling, and Optimization Methods (6 chapters)</summary>
+<summary>Part 17 · Evaluation, Profiling, and Optimization Methods (6 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 17.1 [Benchmark tools and workloads](docs/chapters/part-17-profiling/01-benchmark-tools-and-workloads/README.md) | bench latency/throughput/serve/startup/mm-processor, trace replay, and synthetic/real data; configured versus observed arrival/completion rates, load windows and measurement sufficiency | 🧩 |
 | 17.2 [Latency targets and parameter searches](docs/chapters/part-17-profiling/02-latency-targets-and-parameter-searches/README.md) | SLOs/goodput, concurrency, input/output distributions, sweeps, Pareto tradeoffs, and cold/warm caches; P/D performance tables and joint SLOs, optional scans and adaptive rate sweeps | 🧩 |
@@ -554,9 +560,9 @@ Sources and further reading: [Benchmark CLI](https://docs.vllm.ai/en/stable/benc
 </details>
 
 <details>
-<summary>Part 18 · Platform Extensions, Deployment, and Open-Source Contributions (5 chapters)</summary>
+<summary>Part 18 · Platform Extensions, Deployment, and Open-Source Contributions (5 lessons)</summary>
 
-| Chapter | Topics to cover | Lesson status |
+| Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 18.1 [Platforms and plugins](docs/chapters/part-18-deployment/01-platforms-and-plugins/README.md) | Out-of-tree platforms, model/operator/quantization/LoRA/I/O plugins, and capability detection | 📋 |
 | 18.2 [Adapting to C500](docs/chapters/part-18-deployment/02-adapting-to-c500/README.md) | MACA/mcoplib, attention/quantization/graph capabilities, configuration migration, and numerical/performance debugging | 📋 |

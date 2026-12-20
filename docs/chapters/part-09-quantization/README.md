@@ -29,7 +29,7 @@ Qwen3-8B W4A16 G128 贯穿主线；依次扩展 INT8 W8A8、硬件相关低精�
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 9.1 | [量化系统全景与术语分层](01-quantization-system-overview/README.md) | 20 个术语、17 个 CPU 案例、两份 Passport、6 张中文图与固定源码核验 | ✅ | 完整课程 |
 | 9.2 | [数值表示、量化公式与张量契约](02-numerical-representations-and-tensor-contracts/README.md) | 20 个 CPU 案例、两份参数 Passport、7 张中文图、16 组练习与 512 个 FP8 位模式对照 | ✅ | 完整课程 |

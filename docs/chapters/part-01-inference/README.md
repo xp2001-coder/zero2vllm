@@ -196,7 +196,7 @@ python -m scripts.docs.course --check
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 1.1 | [从 token 到下一步预测](01-next-token/README.md) | 手算小矩阵的 Attention 并标出张量维度 | ✅ | 完整课程 |
 | 1.2 | [Prefill 与 Decode](02-prefill-decode/README.md) | 估算两阶段的 FLOPs、访存量与主要瓶颈 | ✅ | 完整课程 |

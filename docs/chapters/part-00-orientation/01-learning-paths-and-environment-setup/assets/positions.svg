@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">下一步预测，哪些位置需要重新计算？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">0.1 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">下一步预测，哪些位置需要重新计算？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="215" y="139" font-size="23" fill="#1b5699" font-weight="700" text-anchor="start">每轮重算</text>
+    <text x="727" y="139" font-size="23" fill="#067465" font-weight="700" text-anchor="start">保留历史</text>
+    <text x="51" y="200" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">第 1 轮</text>
+    <rect x="214" y="161" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="242" y="194.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="280" y="161" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="308" y="194.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="346" y="161" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="374" y="194.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">3</text>
+    <rect x="728" y="161" width="56" height="50" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="756" y="194.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="794" y="161" width="56" height="50" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="822" y="194.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">2</text>
+    <rect x="860" y="161" width="56" height="50" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="888" y="194.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">3</text>
+    <text x="1040" y="197" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">取 10</text>
+    <text x="51" y="289" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">第 2 轮</text>
+    <rect x="214" y="250" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="242" y="283.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="280" y="250" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="308" y="283.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="346" y="250" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="374" y="283.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">3</text>
+    <rect x="412" y="250" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="440" y="283.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">10</text>
+    <rect x="728" y="250" width="56" height="50" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="756" y="283.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">10</text>
+    <text x="1040" y="286" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">取 13</text>
+    <text x="51" y="378" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">第 3 轮</text>
+    <rect x="214" y="339" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="242" y="372.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="280" y="339" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="308" y="372.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="346" y="339" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="374" y="372.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">3</text>
+    <rect x="412" y="339" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="440" y="372.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">10</text>
+    <rect x="478" y="339" width="56" height="50" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="506" y="372.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">13</text>
+    <rect x="728" y="339" width="56" height="50" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="756" y="372.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">13</text>
+    <text x="1040" y="375" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">取 13</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">完整重算投影 3 + 4 + 5 = 12 个位置，保留缓存后只需 3 + 1 + 1 = 5 个。</text>
+  </g>
+</svg>

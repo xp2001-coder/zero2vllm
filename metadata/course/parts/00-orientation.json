@@ -12,11 +12,11 @@
       "id": "0.1",
       "title": "读者路线与环境准备",
       "topics": "Python、Linux、容器、驱动/运行时/框架版本、CPU 与双后端路线",
-      "exercise": "运行 CPU 实验并填写环境清单，区分已验证与待验证",
-      "hardware": "CPU/GPU",
+      "exercise": "核对执行环境，手算缓存前后的前向位置数",
+      "hardware": "Python 3.11+ 标准库，设备与 GPU 软件栈待核验",
       "status": "partial",
       "reading": "docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "0.2",

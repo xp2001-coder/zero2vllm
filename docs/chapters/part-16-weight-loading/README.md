@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 16.1 | [模型解析与权重加载](01-model-resolution-and-weight-loading/README.md) | 分解读取、解码、拷贝和首次生成的时间 | 🧩 | 教学骨架 |
 | 16.2 | [高效加载与启动](02-efficient-loading-and-startup/README.md) | 比较冷/热文件缓存下启动时间与主机峰值内存 | 📋 | 教学骨架 |

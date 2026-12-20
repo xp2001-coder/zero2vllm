@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 7.1 | [FlashAttention 原理](01-flashattention-principles/README.md) | 分块计算 softmax 并与朴素实现对齐 | 🧩 | 教学骨架 |
 | 7.2 | [FlashAttention 版本与接入](02-flashattention-versions-and-integration/README.md) | 区分算法版本、安装包与 vLLM 实际选择的后端 | 📋 | 教学骨架 |

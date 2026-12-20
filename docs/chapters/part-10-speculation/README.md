@@ -28,7 +28,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 10.1 | [Draft、Verify 与拒绝采样](01-drafting-verification-and-rejection-sampling/README.md) | 三词表精确分解、六条固定轨迹、两 token 联合分布与 vLLM v0.34.0 源码追踪 | ✅ | 完整课程 |
 | 10.2 | [N-gram 与 Suffix](02-n-gram-and-suffix-methods/README.md) | 复算三窗口提议，比较重复与开放负载的命中、接受和提交，核对 vLLM v0.34.0 源码 | 🧩 | 完整课程 |

@@ -26,7 +26,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 2.1 | [构建最小 PyTorch 模型](01-pytorch-model/README.md) | 用同一组权重逐层比较 logits | ✅ | 完整课程 |
 | 2.2 | [加载真实模型权重](02-loading-real-model-weights/README.md) | 固定 SmolLM2-135M revision，映射权重并逐层对齐参考输出 | ✅ | 完整课程 |

@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 17.1 | [基准测试工具与负载](01-benchmark-tools-and-workloads/README.md) | 生成可重复输入并区分开环 QPS 与闭环并发 | 🧩 | 教学骨架 |
 | 17.2 | [延迟目标与参数搜索](02-latency-targets-and-parameter-searches/README.md) | 寻找满足尾延迟目标的配置，计入失败与超时 | 🧩 | 教学骨架 |

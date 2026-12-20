@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 14.1 | [模型注册与执行任务](01-model-registration-and-execution-tasks/README.md) | 识别架构与任务匹配，制作能力清单 | 🧩 | 教学骨架 |
 | 14.2 | [文本生成与评分](02-text-generation-and-scoring/README.md) | 区分生成结果与评分结果并验证 token 对齐 | 📋 | 教学骨架 |

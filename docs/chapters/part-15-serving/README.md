@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 15.1 | [离线与在线入口](01-offline-and-online-entry-points/README.md) | 保存同负载下不同入口的输入输出契约 | 🧩 | 教学骨架 |
 | 15.2 | [API 能力地图](02-api-feature-map/README.md) | 按版本列出 endpoint 与模型能力条件 | 📋 | 教学骨架 |

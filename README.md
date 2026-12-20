@@ -31,6 +31,12 @@
 
 [文档导航](docs/README.md) · [开发路线](docs/engineering/roadmap.md) · [更新记录](CHANGELOG.md) · [使用许可](LICENSE)
 
+<!-- BEGIN lesson-count -->
+
+**19 篇 · 正文 54/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+
+<!-- END lesson-count -->
+
 **模型架构解读**从真实模型出发，追踪架构如何影响计算、缓存和算子。首篇用 CPU 实验复算 DeepSeek-V4.1-Flash 的 890 B/token 全局 KV，并对照 vLLM 与 DeepInfer 的实现。 [专题目录](docs/topics/model-architectures/README.md) · [DeepSeek-V4.1-Flash](docs/topics/model-architectures/deepseek-v41-flash/README.md)
 
 **Part 9 量化篇 · v1.0 正文完结（14/14）。** 课程从算法、格式和算子讲到 vLLM 接入与服务验收。已发布 CPU 实验、固定版本源码追踪和双平台手册，A100/C500 实测仍待补齐。 [量化篇目录](docs/chapters/part-09-quantization/README.md) · [终章验收](docs/chapters/part-09-quantization/14-from-kernel-gains-to-end-to-end-acceleration/README.md)
@@ -205,17 +211,17 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 <!-- BEGIN course-outline -->
 
-本版共 **19 篇、135 个正式章节规划**。总表按已发布正文与规划节数统计，各节均有独立目录，待发布的正文先提供教学骨架。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。
+本版共 **19 篇、135 节**。每节有独立目录。前置知识、练习产出和设备条件见[详细课程目录](docs/chapters/README.md)。
 
-**正文状态。** ✅ 已发布，🧩 教学骨架或部分材料，📋 计划中。详细课程目录另列实验验收状态和设备要求。
+**正文状态**　✅ 表示本版已收录完整正文。实验验收单独记录，涉及 GPU 和集群的项目以实测记录为准。
 
 [✅ CPU 引导实验：KV Cache 前后是否计算一致](docs/chapters/part-01-inference/03-kv-cache/lab.md)
 
 [✅ CPU 量化实验：INT4 打包、分组缩放与 Linear](docs/chapters/part-09-quantization/08-bit-packing-serialization-and-repack/lab.md)
 
-| 篇 | 专题范围 | 正文已发布 / 规划 |
+| 篇 | 专题范围 | 正文已发布 / 总节数 |
 | --- | --- | --- |
-| [Part 0](docs/chapters/part-00-orientation/README.md) | 开始之前 | 0/3 |
+| [Part 0](docs/chapters/part-00-orientation/README.md) | 开始之前 | 1/3 |
 | [Part 1](docs/chapters/part-01-inference/README.md) | 理解大模型推理 | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | 从零构建教学推理引擎 | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
@@ -236,11 +242,11 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 18](docs/chapters/part-18-deployment/README.md) | 平台扩展、部署生态与开源贡献 | 0/5 |
 
 <details>
-<summary>Part 0 · 开始之前（3 章）</summary>
+<summary>Part 0 · 开始之前（3 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
-| 0.1 [读者路线与环境准备](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python、Linux、容器、驱动/运行时/框架版本、CPU 与双后端路线 | 🧩 |
+| 0.1 [读者路线与环境准备](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python、Linux、容器、驱动/运行时/框架版本、CPU 与双后端路线 | ✅ 已发布 |
 | 0.2 [第一次模型生成](docs/chapters/part-00-orientation/02-your-first-model-generation/README.md) | 离线 LLM、在线服务、流式请求、Tokenizer 与 chat template | 📋 |
 | 0.3 [实验与源码工作方法](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 固定 revision、阅读配置/日志/调用链、最小复现与原始数据 | 📋 |
 
@@ -249,9 +255,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 1 · 理解大模型推理（6 章）</summary>
+<summary>Part 1 · 理解大模型推理（6 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 1.1 [从 token 到下一步预测](docs/chapters/part-01-inference/01-next-token/README.md) | Tokenizer、Embedding、Transformer、因果 Attention、LM Head | ✅ 已发布 |
 | 1.2 [Prefill 与 Decode](docs/chapters/part-01-inference/02-prefill-decode/README.md) | 计算密集/带宽密集、HBM/SRAM、Roofline、算术强度 | ✅ 已发布 |
@@ -265,9 +271,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 2 · 从零构建教学推理引擎（7 章）</summary>
+<summary>Part 2 · 从零构建教学推理引擎（7 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 2.1 [构建最小 PyTorch 模型](docs/chapters/part-02-engine/01-pytorch-model/README.md) | 模型前向、生成循环、RMSNorm/RoPE/MLP、与 CPU 参考对齐 | ✅ 已发布 |
 | 2.2 [加载真实模型权重](docs/chapters/part-02-engine/02-loading-real-model-weights/README.md) | 配置与 revision、safetensors、权重映射与共享、Tokenizer、GQA/RoPE 布局、逐层对齐 | ✅ 已发布 |
@@ -282,9 +288,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 3 · 走进真实 vLLM（5 章）</summary>
+<summary>Part 3 · 走进真实 vLLM（5 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 3.1 [vLLM 中一次请求的旅程](docs/chapters/part-03-vllm/01-a-request-s-journey-through-vllm/README.md) | 固定 v0.8.5 请求路径；输入、进程/线程/任务、消息结构、模型迭代、输出合并与取消回收 | ✅ 已发布 |
 | 3.2 [vLLM 调度与 KV 管理](docs/chapters/part-03-vllm/02-scheduling-and-kv-management-in-vllm/README.md) | 固定 v0.8.5；token 缺口与预算、混合调度、块分配、前缀引用、队首阻塞、抢占重算与执行反馈 | ✅ 已发布 |
@@ -299,9 +305,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 4 · CUDA 与 MACA 单卡基线（3 章）</summary>
+<summary>Part 4 · CUDA 与 MACA 单卡基线（3 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 4.1 [CUDA 路径与 A100 基线](docs/chapters/part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | 上游 vLLM、CUDA/PyTorch、显存规格、eager 起步、离线/在线 | 🧩 |
 | 4.2 [MACA 路径与 C500 基线](docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | vLLM-MetaX、MACA、mcoplib、官方镜像、版本关系 | 🧩 |
@@ -312,9 +318,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 5 · KV Cache、Prefix Cache 与长上下文（9 章）</summary>
+<summary>Part 5 · KV Cache、Prefix Cache 与长上下文（9 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 5.1 [PagedAttention 与缓存布局](docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | 页大小、block table、slot mapping、NHD/HND 与新布局、碎片 | 🧩 |
 | 5.2 [Automatic Prefix Caching](docs/chapters/part-05-kv-cache/02-automatic-prefix-caching/README.md) | APC 完整块匹配、未命中后缀计算、prefill 节省、最后 token/logits 边界；Radix 对照 | 🧩 |
@@ -331,9 +337,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 6 · 调度、批处理与重叠执行（6 章）</summary>
+<summary>Part 6 · 调度、批处理与重叠执行（6 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 6.1 [连续批处理与调度策略](docs/chapters/part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | FCFS、priority、等待/运行队列、公平性、抢占与饥饿 | 🧩 |
 | 6.2 [Chunked Prefill](docs/chapters/part-06-scheduling/02-chunked-prefill/README.md) | 分块预填充、混合 prefill/decode、长请求阈值、部分 prefill 预算 | 🧩 |
@@ -347,9 +353,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 7 · Attention 与高性能算子（7 章）</summary>
+<summary>Part 7 · Attention 与高性能算子（7 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 7.1 [FlashAttention 原理](docs/chapters/part-07-attention/01-flashattention-principles/README.md) | IO-aware tiling、online softmax、SRAM 复用、精确注意力 | 🧩 |
 | 7.2 [FlashAttention 版本与接入](docs/chapters/part-07-attention/02-flashattention-versions-and-integration/README.md) | FA1/FA2/FA3/FA4、varlen、prefill/decode、设备与 dtype 条件 | 📋 |
@@ -364,9 +370,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 8 · 编译、CUDA Graph 与执行优化（7 章）</summary>
+<summary>Part 8 · 编译、CUDA Graph 与执行优化（7 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 8.1 [torch.compile 集成](docs/chapters/part-08-compilation/01-torch-compile-integration/README.md) | Dynamo/FX/Inductor 与 Triton TTIR/TTGIR/目标代码；guards、断图、动态 shape、piecewise compile | 🧩 |
 | 8.2 [CUDA Graph 执行模式](docs/chapters/part-08-compilation/02-cuda-graph-execution-modes/README.md) | NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE | 🧩 |
@@ -381,9 +387,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 9 · 量化算法、格式、算子与推理系统（14 章）</summary>
+<summary>Part 9 · 量化算法、格式、算子与推理系统（14 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 9.1 [量化系统全景与术语分层](docs/chapters/part-09-quantization/01-quantization-system-overview/README.md) | 算法/方案/表示/格式/布局/算子分层；含 zero-point 的 Q/DQ/RQ、repack 区别、Linear 手算与模型 Passport | ✅ 已发布 |
 | 9.2 [数值表示、量化公式与张量契约](docs/chapters/part-09-quantization/02-numerical-representations-and-tensor-contracts/README.md) | INT2/3/4/8 与 E4M3FN/E5M2/E2M1；MX/NV 块缩放；含 zero-point 的分组 Q/DQ、非方阵/尾组/scale 精度；effective bpw | ✅ 已发布 |
@@ -409,9 +415,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 10 · Speculative Decoding 推测解码（9 章）</summary>
+<summary>Part 10 · Speculative Decoding 推测解码（9 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 10.1 [Draft、Verify 与拒绝采样](docs/chapters/part-10-speculation/01-drafting-verification-and-rejection-sampling/README.md) | 因果验证的 K+1 行、p/q 接受率、正残差、首次拒绝、bonus、停止边界与分布保持 | ✅ 已发布 |
 | 10.2 [N-gram 与 Suffix](docs/chapters/part-10-speculation/02-n-gram-and-suffix-methods/README.md) | prompt lookup、最长和最近匹配、Suffix 分支频次、自适应深度、ngram/ngram_gpu 与 GPU corpus | ✅ 已发布 |
@@ -428,9 +434,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 11 · 并行切分与分布式执行（10 章）</summary>
+<summary>Part 11 · 并行切分与分布式执行（10 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 11.1 [并行维度与通信基础](docs/chapters/part-11-parallelism/01-parallel-dimensions-and-communication-basics/README.md) | TP/PP/DP/EP/CP/PCP/DCP/SP 的切分轴、rank 与通信组、All-Reduce、All-Gather、Reduce-Scatter、All-to-All 和环形通信量 | ✅ 已发布 |
 | 11.2 [Tensor Parallelism](docs/chapters/part-11-parallelism/02-tensor-parallelism/README.md) | 列并行与行并行、SwiGLU 分片、词表补齐、GQA 头复制与环形归约字节 | ✅ 已发布 |
@@ -448,9 +454,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 12 · MoE 与通信优化（6 章）</summary>
+<summary>Part 12 · MoE 与通信优化（6 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 12.1 [MoE 计算链路](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Router、top-k、shared/routed experts、dispatch、专家计算、combine | 🧩 |
 | 12.2 [Expert Parallelism](docs/chapters/part-12-moe/02-expert-parallelism/README.md) | EP、专家切分、Attention DP/TP 与专家组、placement、冗余专家 | 🧩 |
@@ -464,9 +470,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 13 · 分布式推理工程：PD 分离、KV 系统与集群调度（12 章）</summary>
+<summary>Part 13 · 分布式推理工程：PD 分离、KV 系统与集群调度（12 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 13.1 [PD 分离的收益、代价与适用边界](docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | 混部/Chunked Prefill/PD同预算对照；KV成本与首token归属；逐请求TTFT/TPOT/最大ITL联合SLO；6组合成轨迹审计与适用边界 | ✅ 已发布 |
 | 13.2 [P-only / D-only 测量与负载协议](docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | P输出1token与fake D边界；有效KV/首query位置证据；首token归属与D工作量；计划/发送/完成及排空窗口；并发门限回放与8组协议审计 | ✅ 已发布 |
@@ -486,9 +492,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 14 · 模型类型、多模态与适配器（7 章）</summary>
+<summary>Part 14 · 模型类型、多模态与适配器（7 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 14.1 [模型注册与执行任务](docs/chapters/part-14-model-types/01-model-registration-and-execution-tasks/README.md) | generative/pooling、runner/task、原生实现/Transformers backend、encoder-decoder | 🧩 |
 | 14.2 [文本生成与评分](docs/chapters/part-14-model-types/02-text-generation-and-scoring/README.md) | 生成、logprobs/prompt logprobs、score、generative scoring、beam search 版本差异 | 📋 |
@@ -503,9 +509,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 15 · 服务接口与生成能力（7 章）</summary>
+<summary>Part 15 · 服务接口与生成能力（7 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 15.1 [离线与在线入口](docs/chapters/part-15-serving/01-offline-and-online-entry-points/README.md) | LLM/AsyncLLM、chat/complete/serve/run-batch、OpenAI Batch、流式 SSE | 🧩 |
 | 15.2 [API 能力地图](docs/chapters/part-15-serving/02-api-feature-map/README.md) | Completions/Chat/Responses、Embeddings/Score/Rerank、音频/实时接口、tokenize/detokenize | 📋 |
@@ -520,9 +526,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 16 · 权重加载、内存与 RL 推理生命周期（6 章）</summary>
+<summary>Part 16 · 权重加载、内存与 RL 推理生命周期（6 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 16.1 [模型解析与权重加载](docs/chapters/part-16-weight-loading/01-model-resolution-and-weight-loading/README.md) | 本地/Hugging Face/ModelScope、revision、safetensors、sharded state、lazy loading | 🧩 |
 | 16.2 [高效加载与启动](docs/chapters/part-16-weight-loading/02-efficient-loading-and-startup/README.md) | fastsafetensors、Run:ai Streamer、Tensorizer、InstantTensor、加载并发、JIT warmup | 📋 |
@@ -536,9 +542,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 17 · 评测、性能分析与优化方法（6 章）</summary>
+<summary>Part 17 · 评测、性能分析与优化方法（6 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 17.1 [基准测试工具与负载](docs/chapters/part-17-profiling/01-benchmark-tools-and-workloads/README.md) | bench latency/throughput/serve/startup/mm-processor、trace replay、合成/真实数据；配置/实际到达/完成速率，供压窗口与测量充分性 | 🧩 |
 | 17.2 [延迟目标与参数搜索](docs/chapters/part-17-profiling/02-latency-targets-and-parameter-searches/README.md) | SLO/Goodput、并发、输入输出分布、sweep、Pareto、冷/热缓存；P/D单阶段性能表与联合SLO，scan可选，sweep拐点加密 | 🧩 |
@@ -552,9 +558,9 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 </details>
 
 <details>
-<summary>Part 18 · 平台扩展、部署生态与开源贡献（5 章）</summary>
+<summary>Part 18 · 平台扩展、部署生态与开源贡献（5 节）</summary>
 
-| 章节 | 必须覆盖的知识点 | 正文状态 |
+| 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
 | 18.1 [平台与插件机制](docs/chapters/part-18-deployment/01-platforms-and-plugins/README.md) | out-of-tree platform、模型/算子/量化/LoRA/I/O 插件、能力检测 | 📋 |
 | 18.2 [C500 适配专题](docs/chapters/part-18-deployment/02-adapting-to-c500/README.md) | MACA/mcoplib、Attention/量化/图执行能力、配置迁移、数值和性能排查 | 📋 |

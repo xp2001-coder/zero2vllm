@@ -8,7 +8,7 @@
 
 <!-- BEGIN part-index -->
 
-| 节 | 课程 | 验收产出 | 进度 | 正文 |
+| 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
 | 12.1 | [MoE 计算链路](01-the-moe-computation-path/README.md) | 手算 token 路由并统计各专家负载 | 🧩 | 教学骨架 |
 | 12.2 | [Expert Parallelism](02-expert-parallelism/README.md) | 画出 token 到专家的分发和汇总 | 🧩 | 教学骨架 |
