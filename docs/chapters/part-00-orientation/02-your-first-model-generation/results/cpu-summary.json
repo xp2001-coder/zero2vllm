@@ -1,0 +1,44 @@
+{
+  "text": "春夏",
+  "mode": "chat",
+  "prompt": [
+    0,
+    1,
+    3,
+    4,
+    2
+  ],
+  "steps": [
+    {
+      "position": 4,
+      "selected": 13,
+      "runner_up": 3,
+      "margin": 0.082326
+    },
+    {
+      "position": 5,
+      "selected": 5,
+      "runner_up": 13,
+      "margin": 0.003452
+    },
+    {
+      "position": 6,
+      "selected": 13,
+      "runner_up": 15,
+      "margin": 0.082819
+    },
+    {
+      "position": 7,
+      "selected": 13,
+      "runner_up": 5,
+      "margin": 0.101788
+    }
+  ],
+  "output": [
+    13,
+    5,
+    13,
+    13
+  ],
+  "decoded": "雨秋雨雨"
+}

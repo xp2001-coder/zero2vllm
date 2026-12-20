@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **54/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **55/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -41,7 +41,7 @@
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 0.1 | [读者路线与环境准备](part-00-orientation/01-learning-paths-and-environment-setup/README.md) | 核对执行环境，手算缓存前后的前向位置数 | Python 3.11+ 标准库，设备与 GPU 软件栈待核验 | 🧩 |
-| 0.2 | [第一次模型生成](part-00-orientation/02-your-first-model-generation/README.md) | 画出输入消息到生成文本的数据流，保存一次服务记录 | GPU | 📋 |
+| 0.2 | [第一次模型生成](part-00-orientation/02-your-first-model-generation/README.md) | 比较文本与消息的输入 ID，重放离线和 ASGI 生成 | Python 3.11+ 标准库，进程内 ASGI 已验证，外部模型服务另测 | ✅ |
 | 0.3 | [实验与源码工作方法](part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 建立个人实验目录和源码阅读笔记模板 | CPU | 📋 |
 
 源码与资料：[Datawhale zero-to-sglang](https://github.com/datawhalechina/zero-to-sglang) · [vLLM Quickstart](https://docs.vllm.ai/en/stable/getting_started/quickstart/) · [GPU 安装与设备条件](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/)。

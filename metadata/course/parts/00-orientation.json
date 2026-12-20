@@ -22,11 +22,11 @@
       "id": "0.2",
       "title": "第一次模型生成",
       "topics": "离线 LLM、在线服务、流式请求、Tokenizer 与 chat template",
-      "exercise": "画出输入消息到生成文本的数据流，保存一次服务记录",
-      "hardware": "GPU",
-      "status": "planned",
+      "exercise": "比较文本与消息的输入 ID，重放离线和 ASGI 生成",
+      "hardware": "Python 3.11+ 标准库，进程内 ASGI 已验证，外部模型服务另测",
+      "status": "complete",
       "reading": "docs/chapters/part-00-orientation/02-your-first-model-generation/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "0.3",

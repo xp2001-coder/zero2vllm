@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">相同的文字，下一次预测从哪个位置读？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">0.2 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">相同的文字，下一次预测从哪个位置读？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="315" y="146" font-size="19" fill="#4b5f72" font-weight="600" text-anchor="middle">位置 0</text>
+    <text x="414" y="146" font-size="19" fill="#4b5f72" font-weight="600" text-anchor="middle">位置 1</text>
+    <text x="513" y="146" font-size="19" fill="#4b5f72" font-weight="600" text-anchor="middle">位置 2</text>
+    <text x="612" y="146" font-size="19" fill="#4b5f72" font-weight="600" text-anchor="middle">位置 3</text>
+    <text x="711" y="146" font-size="19" fill="#4b5f72" font-weight="600" text-anchor="middle">位置 4</text>
+    <text x="48" y="215" font-size="25" fill="#4b5f72" font-weight="600" text-anchor="start">裸文本</text>
+    <rect x="273" y="178" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="315" y="216.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">3</text>
+    <rect x="372" y="178" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="414" y="216.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">4</text>
+    <text x="315" y="271" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">春</text>
+    <text x="414" y="271" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">夏</text>
+    <path d="M471 209L874 209" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="888" y="178" width="256" height="61" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1016" y="216.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">取第 1 行</text>
+    <text x="48" y="346" font-size="25" fill="#4b5f72" font-weight="600" text-anchor="start">消息模板</text>
+    <rect x="273" y="309" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="315" y="347.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">0</text>
+    <rect x="372" y="309" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="414" y="347.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="471" y="309" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="513" y="347.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">3</text>
+    <rect x="570" y="309" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="612" y="347.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">4</text>
+    <rect x="669" y="309" width="84" height="61" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="711" y="347.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <text x="315" y="402" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">始</text>
+    <text x="414" y="402" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">问</text>
+    <text x="513" y="402" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">春</text>
+    <text x="612" y="402" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">夏</text>
+    <text x="711" y="402" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="middle">答</text>
+    <path d="M768 340L874 340" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="888" y="309" width="256" height="61" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1016" y="347.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">取第 4 行</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">位置从 0 开始。生成第一个字时，两条路径都取各自最后一行的 16 个候选分数。</text>
+  </g>
+</svg>

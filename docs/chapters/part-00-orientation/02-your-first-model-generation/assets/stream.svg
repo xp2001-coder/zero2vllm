@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">一次生成的六条事件</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">0.2 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">一次生成的六条事件</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="73" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 0</text>
+    <rect x="55" y="195" width="148" height="70" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="129" y="239.1" font-size="26" fill="#067465" font-weight="600" text-anchor="middle">接收</text>
+    <path d="M203 230L235 230" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="129" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">accepted</text>
+    <text x="257" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 1</text>
+    <rect x="239" y="195" width="148" height="70" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="313" y="239.1" font-size="26" fill="#1b5699" font-weight="600" text-anchor="middle">雨</text>
+    <path d="M387 230L419 230" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="313" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">ID 13</text>
+    <text x="441" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 2</text>
+    <rect x="423" y="195" width="148" height="70" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="497" y="239.1" font-size="26" fill="#1b5699" font-weight="600" text-anchor="middle">秋</text>
+    <path d="M571 230L603 230" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="497" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">ID 5</text>
+    <text x="625" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 3</text>
+    <rect x="607" y="195" width="148" height="70" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="681" y="239.1" font-size="26" fill="#1b5699" font-weight="600" text-anchor="middle">雨</text>
+    <path d="M755 230L787 230" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="681" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">ID 13</text>
+    <text x="809" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 4</text>
+    <rect x="791" y="195" width="148" height="70" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="865" y="239.1" font-size="26" fill="#1b5699" font-weight="600" text-anchor="middle">雨</text>
+    <path d="M939 230L971 230" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="865" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">ID 13</text>
+    <text x="993" y="158" font-size="21" fill="#4b5f72" font-weight="500" text-anchor="start">序号 5</text>
+    <rect x="975" y="195" width="148" height="70" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1049" y="239.1" font-size="26" fill="#067465" font-weight="600" text-anchor="middle">完成</text>
+    <text x="1049" y="311" font-size="21" fill="#142d48" font-weight="600" text-anchor="middle">done</text>
+    <rect x="239" y="353" width="700" height="56" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="589" y="389.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">正文只追加四次，token 下标依次为 0、1、2、3</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">进程内服务记录。最后一条事件确认生成了 4 个 token，结束原因是达到长度上限。</text>
+  </g>
+</svg>
