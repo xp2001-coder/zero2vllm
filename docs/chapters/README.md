@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **58/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **59/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -111,7 +111,9 @@
 | --- | --- | --- | --- | --- |
 | 4.1 | [CUDA 路径与 A100 基线](part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | 核对 A100 环境，采集离线生成和流式请求 | Python 3.11+ 标准库，单卡 A100 待实测 | 🧩 |
 | 4.2 | [MACA 路径与 C500 基线](part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | 核对 MACA 插件与库版本，采集 C500 独立基线 | Python 3.11+ 标准库，单卡 C500 待实测 | 🧩 |
-| 4.3 | [两个平台上的同一个实验](part-04-backends/03-the-same-experiment-on-two-platforms/README.md) | 形成完整推理栈对照报告与失败记录 | 双平台 | 📋 |
+| 4.3 | [两个平台上的同一个实验](part-04-backends/03-the-same-experiment-on-two-platforms/README.md) | 对齐双端输入与采样，定位首个分叉后复核吞吐 | Python 3.11+ 标准库，双平台对照待实测 | 🧩 |
+
+默认实验检查配置、合成流和对照条件。A100 与 C500 的实际生成、吞吐和时延均待设备验证。
 
 源码与资料：[GPU 安装与设备条件](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) · [vLLM-MetaX](https://github.com/MetaX-MACA/vLLM-metax) · [MetaX 安装](https://vllm-metax.readthedocs.io/en/stable/getting_started/installation/maca.html) · [MetaX Quickstart](https://vllm-metax.readthedocs.io/en/stable/getting_started/quickstart.html)。
 

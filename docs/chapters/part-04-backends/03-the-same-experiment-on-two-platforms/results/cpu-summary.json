@@ -1,0 +1,89 @@
+{
+  "kind": "synthetic controls, not a device measurement",
+  "cases": {
+    "aligned": {
+      "alignment": "aligned_records",
+      "blockers": [],
+      "failures": [],
+      "mismatches": [],
+      "output_tokens_per_second": {
+        "cuda": 150.0,
+        "maca": 150.0
+      }
+    },
+    "weight": {
+      "alignment": "review",
+      "blockers": [
+        "model.revision"
+      ],
+      "failures": [],
+      "mismatches": [],
+      "output_tokens_per_second": null
+    },
+    "dtype": {
+      "alignment": "review",
+      "blockers": [
+        "model.dtype"
+      ],
+      "failures": [],
+      "mismatches": [],
+      "output_tokens_per_second": null
+    },
+    "prompt": {
+      "alignment": "review",
+      "blockers": [],
+      "failures": [],
+      "mismatches": [
+        {
+          "index": 0,
+          "field": "prompt_ids",
+          "first_position": 2
+        }
+      ],
+      "output_tokens_per_second": null
+    },
+    "output": {
+      "alignment": "review",
+      "blockers": [],
+      "failures": [],
+      "mismatches": [
+        {
+          "index": 0,
+          "field": "output_ids",
+          "first_position": 1
+        }
+      ],
+      "output_tokens_per_second": null
+    },
+    "failed": {
+      "alignment": "review",
+      "blockers": [],
+      "failures": [
+        {
+          "side": "maca",
+          "index": 0,
+          "error": "timeout"
+        }
+      ],
+      "mismatches": [],
+      "output_tokens_per_second": null
+    }
+  },
+  "logit_example": {
+    "absolute_errors": [
+      0.0008,
+      0.0004,
+      0.0001
+    ],
+    "thresholds": [
+      0.001,
+      0.011,
+      0.011002
+    ],
+    "outside": [],
+    "argmax": [
+      2,
+      1
+    ]
+  }
+}

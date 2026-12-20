@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 58/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 59/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -225,7 +225,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 1](docs/chapters/part-01-inference/README.md) | 理解大模型推理 | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | 从零构建教学推理引擎 | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
-| [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 2/3 |
+| [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 0/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
@@ -311,7 +311,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | --- | --- | --- |
 | 4.1 [CUDA 路径与 A100 基线](docs/chapters/part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | 上游 vLLM、CUDA/PyTorch、显存规格、eager 起步、离线/在线 | ✅ 已发布 |
 | 4.2 [MACA 路径与 C500 基线](docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | vLLM-MetaX、MACA、mcoplib、官方镜像、版本关系 | ✅ 已发布 |
-| 4.3 [两个平台上的同一个实验](docs/chapters/part-04-backends/03-the-same-experiment-on-two-platforms/README.md) | 同权重/输入/采样/负载、dtype、后端差异、误差容限 | 📋 |
+| 4.3 [两个平台上的同一个实验](docs/chapters/part-04-backends/03-the-same-experiment-on-two-platforms/README.md) | 同权重/输入/采样/负载、dtype、后端差异、误差容限 | ✅ 已发布 |
 
 来源与阅读入口：[GPU 安装与设备条件](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) · [vLLM-MetaX](https://github.com/MetaX-MACA/vLLM-metax) · [MetaX 安装](https://vllm-metax.readthedocs.io/en/stable/getting_started/installation/maca.html) · [MetaX Quickstart](https://vllm-metax.readthedocs.io/en/stable/getting_started/quickstart.html)。
 

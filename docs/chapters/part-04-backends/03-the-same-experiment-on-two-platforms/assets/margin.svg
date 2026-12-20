@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">三项分数都在容差内，第一名却换了</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">4.3 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">三项分数都在容差内，第一名却换了</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="65" y="116" width="370" height="58" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="250" y="153.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">参考端</text>
+    <rect x="766" y="116" width="370" height="58" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="951" y="153.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">候选端</text>
+    <rect x="65" y="202" width="370" height="56" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="250" y="238.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">ID 2     1.0002</text>
+    <rect x="766" y="202" width="370" height="56" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="951" y="238.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">ID 1     1.0004</text>
+    <path d="M454 230L744 307" fill="none" stroke="#1b5699" stroke-dasharray="none" stroke-width="4" marker-end="url(#tip)"/>
+    <rect x="65" y="279" width="370" height="56" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="250" y="315.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">ID 1     1.0000</text>
+    <rect x="766" y="279" width="370" height="56" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="951" y="315.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">ID 2     1.0001</text>
+    <path d="M454 307L744 230" fill="none" stroke="#067465" stroke-dasharray="none" stroke-width="4" marker-end="url(#tip)"/>
+    <rect x="65" y="356" width="370" height="56" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="250" y="392.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">ID 0     0.0000</text>
+    <rect x="766" y="356" width="370" height="56" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="951" y="392.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">ID 0     0.0008</text>
+    <path d="M454 384L744 384" fill="none" stroke="#a64218" stroke-dasharray="none" stroke-width="4" marker-end="url(#tip)"/>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">按分数从高到低排列，连线跟随同一个 ID。参考端前两名只相差 0.0002。</text>
+  </g>
+</svg>

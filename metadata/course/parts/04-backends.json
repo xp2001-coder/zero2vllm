@@ -33,12 +33,13 @@
       "id": "4.3",
       "title": "两个平台上的同一个实验",
       "topics": "同权重/输入/采样/负载、dtype、后端差异、误差容限",
-      "exercise": "形成完整推理栈对照报告与失败记录",
-      "hardware": "双平台",
-      "status": "planned",
+      "exercise": "对齐双端输入与采样，定位首个分叉后复核吞吐",
+      "hardware": "Python 3.11+ 标准库，双平台对照待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-04-backends/03-the-same-experiment-on-two-platforms/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
-  "directory": "docs/chapters/part-04-backends"
+  "directory": "docs/chapters/part-04-backends",
+  "curriculum_note": "默认实验检查配置、合成流和对照条件。A100 与 C500 的实际生成、吞吐和时延均待设备验证。"
 }
