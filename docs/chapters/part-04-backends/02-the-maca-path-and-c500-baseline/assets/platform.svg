@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">定位 C500 路径，逐层增加证据</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">4.2 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">定位 C500 路径，逐层增加证据</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="49" y="116" width="163" height="54" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="130.5" y="151.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">宿主</text>
+    <path d="M130 171L130 189" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="277" y="152" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">卡名、显存、驱动</text>
+    <text x="716" y="152" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">容器能看到它吗？</text>
+    <rect x="49" y="194" width="163" height="54" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="130.5" y="229.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">容器</text>
+    <path d="M130 249L130 267" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="277" y="230" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">镜像摘要、MACA、库</text>
+    <text x="716" y="230" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">当前解释器加载哪一份？</text>
+    <rect x="49" y="272" width="163" height="54" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="130.5" y="307.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">引擎</text>
+    <path d="M130 327L130 345" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="277" y="308" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">平台类、设备接口</text>
+    <text x="716" y="308" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">这个形状能执行吗？</text>
+    <rect x="49" y="350" width="163" height="54" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="130.5" y="385.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">请求</text>
+    <text x="277" y="386" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">真实输入和输出 ID</text>
+    <text x="716" y="386" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">多次执行是否一致？</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">看到 cuda:0 时，继续查平台类与设备清单。这里的设备接口名无法单独说明物理卡型。</text>
+  </g>
+</svg>

@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 57/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 58/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -227,7 +227,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 1](docs/chapters/part-01-inference/README.md) | Understanding LLM Inference | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | Building a Teaching Inference Engine from Scratch | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
-| [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 1/3 |
+| [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 2/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 0/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
@@ -312,7 +312,7 @@ Sources and further reading: [Architecture Overview](https://docs.vllm.ai/en/sta
 | Lesson | Topics | Lesson status |
 | --- | --- | --- |
 | 4.1 [The CUDA path and A100 baseline](docs/chapters/part-04-backends/01-the-cuda-path-and-a100-baseline/README.md) | Upstream vLLM, CUDA/PyTorch, GPU memory specifications, starting in eager mode, and offline/online inference | ✅ Published |
-| 4.2 [The MACA path and C500 baseline](docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | vLLM-MetaX, MACA, mcoplib, official images, and version compatibility | 🧩 |
+| 4.2 [The MACA path and C500 baseline](docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md) | vLLM-MetaX, MACA, mcoplib, official images, and version compatibility | ✅ Published |
 | 4.3 [The same experiment on two platforms](docs/chapters/part-04-backends/03-the-same-experiment-on-two-platforms/README.md) | Matched weights/inputs/sampling/workloads, dtype, backend differences, and error tolerances | 📋 |
 
 Sources and further reading: [GPU Installation and Hardware Requirements](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) · [vLLM-MetaX](https://github.com/MetaX-MACA/vLLM-metax) · [MetaX Installation](https://vllm-metax.readthedocs.io/en/stable/getting_started/installation/maca.html) · [MetaX Quickstart](https://vllm-metax.readthedocs.io/en/stable/getting_started/quickstart.html).

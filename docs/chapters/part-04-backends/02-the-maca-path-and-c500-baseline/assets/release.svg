@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">版本检查器为何要求实际补丁号</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">4.2 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">版本检查器为何要求实际补丁号</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="61" y="118" width="438" height="55" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="280" y="153.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">有字段缺失</text>
+    <path d="M522 145L645 145" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="670" y="118" width="470" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="905" y="153.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">记录未知项</text>
+    <rect x="61" y="195" width="438" height="55" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="280" y="230.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">核心包和插件版本不同</text>
+    <path d="M522 222L645 222" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="670" y="195" width="470" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="905" y="230.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">先解决版本冲突</text>
+    <rect x="61" y="272" width="438" height="55" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="280" y="307.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">同版本，属于其他发行行</text>
+    <path d="M522 299L645 299" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="670" y="272" width="470" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="905" y="307.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">查对应版本说明</text>
+    <rect x="61" y="349" width="438" height="55" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="280" y="384.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">均为 0.22.0</text>
+    <path d="M522 376L645 376" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="670" y="349" width="470" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="905" y="384.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">再查 MACA 补丁与 mcoplib</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">即便每项都符合示例行，也还缺宿主驱动、设备映射和真实的模型请求。</text>
+  </g>
+</svg>

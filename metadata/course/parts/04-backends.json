@@ -23,11 +23,11 @@
       "id": "4.2",
       "title": "MACA 路径与 C500 基线",
       "topics": "vLLM-MetaX、MACA、mcoplib、官方镜像、版本关系",
-      "exercise": "固定配套环境并保存单卡 C500 的独立验证记录",
-      "hardware": "GPU",
+      "exercise": "核对 MACA 插件与库版本，采集 C500 独立基线",
+      "hardware": "Python 3.11+ 标准库，单卡 C500 待实测",
       "status": "partial",
       "reading": "docs/chapters/part-04-backends/02-the-maca-path-and-c500-baseline/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "4.3",
