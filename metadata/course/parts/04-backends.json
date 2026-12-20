@@ -13,11 +13,11 @@
       "id": "4.1",
       "title": "CUDA 路径与 A100 基线",
       "topics": "上游 vLLM、CUDA/PyTorch、显存规格、eager 起步、离线/在线",
-      "exercise": "固定环境并保存单卡 A100 的正确性与性能基线",
-      "hardware": "GPU",
+      "exercise": "核对 A100 环境，采集离线生成和流式请求",
+      "hardware": "Python 3.11+ 标准库，单卡 A100 待实测",
       "status": "partial",
       "reading": "docs/chapters/part-04-backends/01-the-cuda-path-and-a100-baseline/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "4.2",

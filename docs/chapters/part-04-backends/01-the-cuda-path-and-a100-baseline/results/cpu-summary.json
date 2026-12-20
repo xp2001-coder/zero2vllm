@@ -1,0 +1,146 @@
+{
+  "backend": "cuda",
+  "mode": "plan",
+  "workload": {
+    "prompt": "The first three prime numbers are",
+    "temperature": 0,
+    "seed": 7,
+    "max_tokens": 8,
+    "ignore_eos": true,
+    "requests": 4,
+    "concurrency": 1
+  },
+  "declared": {
+    "schema_version": 1,
+    "backend": "cuda",
+    "hardware": {
+      "gpu_name": "NVIDIA A100",
+      "gpu_memory_gib": "",
+      "host_os": "",
+      "cpu_arch": ""
+    },
+    "runtime": {
+      "image": "",
+      "python": "",
+      "pytorch": "",
+      "vllm": "",
+      "driver": "",
+      "cuda": ""
+    },
+    "model": {
+      "id": "Qwen/Qwen3-0.6B",
+      "revision": "",
+      "path_in_container": "",
+      "dtype": "float16"
+    },
+    "serving": {
+      "tensor_parallel_size": 1,
+      "max_model_len": 1024,
+      "max_num_seqs": 4,
+      "gpu_memory_utilization": 0.7,
+      "enforce_eager": true,
+      "port": 8000
+    }
+  },
+  "configuration": {
+    "schema_version": 1,
+    "backend": "cuda",
+    "target_gpu": "NVIDIA A100",
+    "configuration_complete": false,
+    "gpu_execution_tested": false,
+    "missing_or_unlocked": [
+      "hardware.gpu_memory_gib",
+      "hardware.host_os",
+      "hardware.cpu_arch",
+      "runtime.image",
+      "runtime.python",
+      "runtime.pytorch",
+      "runtime.vllm",
+      "runtime.driver",
+      "runtime.cuda",
+      "model.revision",
+      "model.path_in_container"
+    ],
+    "command_argv": null,
+    "execution_context": "Inside the matching GPU container with exactly one full GPU visible.",
+    "note": "Configuration inspection only. No command was executed. Run clients in the same container or network namespace."
+  },
+  "execution": {
+    "status": "not_run"
+  },
+  "practice": {
+    "kind": "synthetic protocol fixture, no hardware",
+    "rows": [
+      {
+        "id": "demo-0",
+        "prompt_ids": [
+          2,
+          3,
+          5
+        ],
+        "output_ids": [
+          7,
+          8,
+          9
+        ],
+        "first_ids_ms": 12,
+        "end_ms": 20,
+        "deliveries": [
+          {
+            "ms": 12,
+            "ids": [
+              7
+            ]
+          },
+          {
+            "ms": 18,
+            "ids": [
+              8,
+              9
+            ]
+          }
+        ],
+        "reason": "length"
+      },
+      {
+        "id": "demo-1",
+        "prompt_ids": [
+          2,
+          3,
+          5
+        ],
+        "output_ids": [
+          7,
+          8,
+          9
+        ],
+        "first_ids_ms": 16,
+        "end_ms": 24,
+        "deliveries": [
+          {
+            "ms": 16,
+            "ids": [
+              7
+            ]
+          },
+          {
+            "ms": 22,
+            "ids": [
+              8,
+              9
+            ]
+          }
+        ],
+        "reason": "length"
+      }
+    ],
+    "summary": {
+      "attempts": 2,
+      "complete": 2,
+      "failed": 0,
+      "window_ms": 44,
+      "complete_output_tokens_s": 136.364,
+      "mean_first_ids_ms": 14
+    }
+  }
+}

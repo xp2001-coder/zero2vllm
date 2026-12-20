@@ -10,7 +10,7 @@
 
 | 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
-| 4.1 | [CUDA 路径与 A100 基线](01-the-cuda-path-and-a100-baseline/README.md) | 固定环境并保存单卡 A100 的正确性与性能基线 | 🧩 | 教学骨架 |
+| 4.1 | [CUDA 路径与 A100 基线](01-the-cuda-path-and-a100-baseline/README.md) | 核对 A100 环境，采集离线生成和流式请求 | 🧩 | 完整课程 |
 | 4.2 | [MACA 路径与 C500 基线](02-the-maca-path-and-c500-baseline/README.md) | 固定配套环境并保存单卡 C500 的独立验证记录 | 🧩 | 教学骨架 |
 | 4.3 | [两个平台上的同一个实验](03-the-same-experiment-on-two-platforms/README.md) | 形成完整推理栈对照报告与失败记录 | 📋 | 教学骨架 |
 

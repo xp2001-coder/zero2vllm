@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">同样生成 3 个 ID，客户端能看见哪些时间？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">4.1 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">同样生成 3 个 ID，客户端能看见哪些时间？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="43" y="121" width="144" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="115" y="160.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">离线</text>
+    <rect x="215" y="121" width="918" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="674" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">调用 generate，整批返回后才有完整序列</text>
+    <rect x="43" y="241" width="144" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="115" y="280.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">在线</text>
+    <rect x="215" y="241" width="174" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="302" y="280.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">发起</text>
+    <rect x="401" y="241" width="174" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="488" y="280.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">收到 7</text>
+    <rect x="587" y="241" width="174" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="674" y="280.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">收到 8、9</text>
+    <rect x="773" y="241" width="174" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="860" y="280.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">核用量</text>
+    <rect x="959" y="241" width="174" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="1046" y="280.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">结束</text>
+    <text x="302" y="344" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">0 ms</text>
+    <text x="488" y="344" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">12 ms</text>
+    <text x="674" y="344" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">18 ms</text>
+    <text x="860" y="344" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">19 ms</text>
+    <text x="1046" y="344" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">20 ms</text>
+    <path d="M302 370L488 370" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="393" y="411" font-size="22" fill="#067465" font-weight="600" text-anchor="middle">首 ID 计时</text>
+    <path d="M526 370L1046 370" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="786" y="411" font-size="22" fill="#1b5699" font-weight="600" text-anchor="middle">继续计到结束标记</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">图中使用合成时间，格宽不代表时长。一次交付两个 ID，仍然只有一个接收时间。</text>
+  </g>
+</svg>

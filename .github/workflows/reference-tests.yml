@@ -39,6 +39,7 @@ jobs:
       - run: python -m scripts.experiments.lesson0303 --mode metadata
       - run: python -m scripts.experiments.lesson0304
       - run: python -m scripts.experiments.lesson0305
+      - run: python -m scripts.experiments.lesson0401
       - run: python -m scripts.experiments.lesson0901
       - run: python -m scripts.experiments.lesson0902
       - run: python -m scripts.experiments.lesson0903

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">先算显存上界，再读引擎实际分块</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">4.1 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">先算显存上界，再读引擎实际分块</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="50" y="140" font-size="25" fill="#142d48" font-weight="500" text-anchor="start">示例整卡可见 40 GiB</text>
+    <rect x="50" y="167" width="175" height="72" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="137.5" y="211.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">预留 6 GiB</text>
+    <rect x="228" y="167" width="602" height="72" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="529" y="211.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">KV 余额约 22 GiB</text>
+    <rect x="833" y="167" width="318" height="72" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="992" y="211.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">目标外 12 GiB</text>
+    <path d="M52 258L830 258" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7"/>
+    <text x="440" y="295" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">40 × 0.70 = 28 GiB 目标</text>
+    <rect x="50" y="338" width="315" height="67" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="207.5" y="379.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">每位置 96 KiB</text>
+    <path d="M380 371L463 371" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="479" y="338" width="335" height="67" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="646.5" y="379.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">上界 240,298 个位置</text>
+    <path d="M831 371L890 371" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="905" y="338" width="246" height="67" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1028" y="379.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">读启动日志</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">这里假设了层数和 KV 头数。换一个模型，要重新读配置、算单位置字节并查实际分块。</text>
+  </g>
+</svg>
