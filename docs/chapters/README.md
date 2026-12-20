@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **55/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **56/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -42,7 +42,9 @@
 | --- | --- | --- | --- | --- |
 | 0.1 | [读者路线与环境准备](part-00-orientation/01-learning-paths-and-environment-setup/README.md) | 核对执行环境，手算缓存前后的前向位置数 | Python 3.11+ 标准库，设备与 GPU 软件栈待核验 | 🧩 |
 | 0.2 | [第一次模型生成](part-00-orientation/02-your-first-model-generation/README.md) | 比较文本与消息的输入 ID，重放离线和 ASGI 生成 | Python 3.11+ 标准库，进程内 ASGI 已验证，外部模型服务另测 | ✅ |
-| 0.3 | [实验与源码工作方法](part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 建立个人实验目录和源码阅读笔记模板 | CPU | 📋 |
+| 0.3 | [实验与源码工作方法](part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 保存并重放一次实验，核对原始记录与文件摘要 | Python 3.11+ 标准库，仅需 CPU | ✅ |
+
+基础实验只需 Python 3.11+。可选环境采集与进程内 ASGI 示例均有记录。实卡信息应从目标主机另采。
 
 源码与资料：[Datawhale zero-to-sglang](https://github.com/datawhalechina/zero-to-sglang) · [vLLM Quickstart](https://docs.vllm.ai/en/stable/getting_started/quickstart/) · [GPU 安装与设备条件](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/)。
 

@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 55/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 56/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -221,7 +221,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 | 篇 | 专题范围 | 正文已发布 / 总节数 |
 | --- | --- | --- |
-| [Part 0](docs/chapters/part-00-orientation/README.md) | 开始之前 | 2/3 |
+| [Part 0](docs/chapters/part-00-orientation/README.md) | 开始之前 | 3/3 |
 | [Part 1](docs/chapters/part-01-inference/README.md) | 理解大模型推理 | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | 从零构建教学推理引擎 | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
@@ -248,7 +248,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | --- | --- | --- |
 | 0.1 [读者路线与环境准备](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python、Linux、容器、驱动/运行时/框架版本、CPU 与双后端路线 | ✅ 已发布 |
 | 0.2 [第一次模型生成](docs/chapters/part-00-orientation/02-your-first-model-generation/README.md) | 离线 LLM、在线服务、流式请求、Tokenizer 与 chat template | ✅ 已发布 |
-| 0.3 [实验与源码工作方法](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 固定 revision、阅读配置/日志/调用链、最小复现与原始数据 | 📋 |
+| 0.3 [实验与源码工作方法](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | 固定 revision、阅读配置/日志/调用链、最小复现与原始数据 | ✅ 已发布 |
 
 来源与阅读入口：[Datawhale zero-to-sglang](https://github.com/datawhalechina/zero-to-sglang) · [vLLM Quickstart](https://docs.vllm.ai/en/stable/getting_started/quickstart/) · [GPU 安装与设备条件](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/)。
 

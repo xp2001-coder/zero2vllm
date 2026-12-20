@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 55/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 56/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -223,7 +223,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 
 | Part | Scope | Lessons published / total |
 | --- | --- | --- |
-| [Part 0](docs/chapters/part-00-orientation/README.md) | Before You Begin | 2/3 |
+| [Part 0](docs/chapters/part-00-orientation/README.md) | Before You Begin | 3/3 |
 | [Part 1](docs/chapters/part-01-inference/README.md) | Understanding LLM Inference | 6/6 |
 | [Part 2](docs/chapters/part-02-engine/README.md) | Building a Teaching Inference Engine from Scratch | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
@@ -250,7 +250,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | --- | --- | --- |
 | 0.1 [Learning paths and environment setup](docs/chapters/part-00-orientation/01-learning-paths-and-environment-setup/README.md) | Python, Linux, containers, driver/runtime/framework versions, CPU and two GPU backend paths | ✅ Published |
 | 0.2 [Your first model generation](docs/chapters/part-00-orientation/02-your-first-model-generation/README.md) | Offline LLM inference, online serving, streaming requests, tokenizers, and chat templates | ✅ Published |
-| 0.3 [Working with experiments and source code](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | Pinned revisions, configurations/logs/call chains, minimal reproductions, and raw data | 📋 |
+| 0.3 [Working with experiments and source code](docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md) | Pinned revisions, configurations/logs/call chains, minimal reproductions, and raw data | ✅ Published |
 
 Sources and further reading: [Datawhale zero-to-sglang](https://github.com/datawhalechina/zero-to-sglang) · [vLLM Quickstart](https://docs.vllm.ai/en/stable/getting_started/quickstart/) · [GPU Installation and Hardware Requirements](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
 

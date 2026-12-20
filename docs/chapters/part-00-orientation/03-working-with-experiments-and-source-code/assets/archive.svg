@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">重放结果和原文件，各检查一遍</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">0.3 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">重放结果和原文件，各检查一遍</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="49" y="146" width="286" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="192" y="185.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">输入与种子</text>
+    <rect x="49" y="308" width="286" height="62" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="192" y="347.4" font-size="24" fill="#4b5f72" font-weight="600" text-anchor="middle">原始观察记录</text>
+    <rect x="465" y="146" width="267" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="598.5" y="185.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">当前代码重跑</text>
+    <rect x="465" y="308" width="267" height="62" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="598.5" y="347.4" font-size="24" fill="#4b5f72" font-weight="600" text-anchor="middle">核对清单摘要</text>
+    <path d="M337 177L459 177" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <path d="M337 339L459 339" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <path d="M736 177L863 177" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <path d="M735 339L863 339" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="870" y="146" width="275" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1007.5" y="185.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">重算结果一致吗？</text>
+    <rect x="870" y="308" width="275" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1007.5" y="347.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">原文件改变了吗？</text>
+    <path d="M335 317L465 204" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <text x="484" y="262" font-size="23" fill="#4b5f72" font-weight="500" text-anchor="start">分别记录两项结论</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">笔记允许补充，原始记录留在首次实验目录。新参数使用新目录。</text>
+  </g>
+</svg>

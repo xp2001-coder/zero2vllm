@@ -32,12 +32,13 @@
       "id": "0.3",
       "title": "实验与源码工作方法",
       "topics": "固定 revision、阅读配置/日志/调用链、最小复现与原始数据",
-      "exercise": "建立个人实验目录和源码阅读笔记模板",
-      "hardware": "CPU",
-      "status": "planned",
+      "exercise": "保存并重放一次实验，核对原始记录与文件摘要",
+      "hardware": "Python 3.11+ 标准库，仅需 CPU",
+      "status": "complete",
       "reading": "docs/chapters/part-00-orientation/03-working-with-experiments-and-source-code/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
-  "directory": "docs/chapters/part-00-orientation"
+  "directory": "docs/chapters/part-00-orientation",
+  "curriculum_note": "基础实验只需 Python 3.11+。可选环境采集与进程内 ASGI 示例均有记录。实卡信息应从目标主机另采。"
 }

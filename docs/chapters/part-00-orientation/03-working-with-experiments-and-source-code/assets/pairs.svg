@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">每轮要访问多少对查询与键？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">0.3 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">每轮要访问多少对查询与键？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="58" y="153" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">第 1 轮</text>
+    <rect x="210" y="115" width="210" height="27" rx="4" fill="#e4effe" stroke="none"/>
+    <text x="434" y="137" font-size="20" fill="#1b5699" font-weight="600" text-anchor="start">6  对</text>
+    <rect x="210" y="149" width="210" height="27" rx="4" fill="#ddf6ef" stroke="none"/>
+    <text x="434" y="171" font-size="20" fill="#067465" font-weight="600" text-anchor="start">6  对</text>
+    <text x="58" y="231" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">第 2 轮</text>
+    <rect x="210" y="193" width="350" height="27" rx="4" fill="#e4effe" stroke="none"/>
+    <text x="574" y="215" font-size="20" fill="#1b5699" font-weight="600" text-anchor="start">10  对</text>
+    <rect x="210" y="227" width="140" height="27" rx="4" fill="#ddf6ef" stroke="none"/>
+    <text x="364" y="249" font-size="20" fill="#067465" font-weight="600" text-anchor="start">4  对</text>
+    <text x="58" y="309" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">第 3 轮</text>
+    <rect x="210" y="271" width="525" height="27" rx="4" fill="#e4effe" stroke="none"/>
+    <text x="749" y="293" font-size="20" fill="#1b5699" font-weight="600" text-anchor="start">15  对</text>
+    <rect x="210" y="305" width="175" height="27" rx="4" fill="#ddf6ef" stroke="none"/>
+    <text x="399" y="327" font-size="20" fill="#067465" font-weight="600" text-anchor="start">5  对</text>
+    <text x="58" y="387" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">第 4 轮</text>
+    <rect x="210" y="349" width="735" height="27" rx="4" fill="#e4effe" stroke="none"/>
+    <text x="959" y="371" font-size="20" fill="#1b5699" font-weight="600" text-anchor="start">21  对</text>
+    <rect x="210" y="383" width="210" height="27" rx="4" fill="#ddf6ef" stroke="none"/>
+    <text x="434" y="405" font-size="20" fill="#067465" font-weight="600" text-anchor="start">6  对</text>
+    <text x="915" y="145" font-size="22" fill="#1b5699" font-weight="500" text-anchor="start">上方  完整重算</text>
+    <text x="915" y="182" font-size="22" fill="#067465" font-weight="500" text-anchor="start">下方  缓存复用</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">完整重算合计 52 对，缓存路径合计 21 对。缓存仍然要读取越来越长的历史。</text>
+  </g>
+</svg>

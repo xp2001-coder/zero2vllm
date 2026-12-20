@@ -1,0 +1,37 @@
+{
+  "input": {
+    "prompt": [
+      1,
+      2,
+      3
+    ],
+    "seed": 7,
+    "max_tokens": 4
+  },
+  "rows": [
+    {
+      "cache": false,
+      "tokens": [
+        10,
+        13,
+        13,
+        13
+      ],
+      "positions": 18,
+      "pairs": 52
+    },
+    {
+      "cache": true,
+      "tokens": [
+        10,
+        13,
+        13,
+        13
+      ],
+      "positions": 6,
+      "pairs": 21
+    }
+  ],
+  "same_tokens": true,
+  "saved_positions": 12
+}
