@@ -2,60 +2,59 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 5.1](../01-pagedattention-and-cache-layouts/README.md) · [下一节 5.3](../03-cache-keys-and-sharing-isolation/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[离线实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [默认报告](results/cpu-summary.json)
 
-## 学习目标
+一份会议记录有 8192 个 token。第一次送给模型要求摘要，第二次附上不同的问题。两次使用同一服务，却可能一个位置都没有复用。反过来，在提示完全相同时，增加一个新 token 还有可能让第二次计算量变小。要解释这种现象，得知道前缀缓存究竟保留了什么。
 
-APC 完整块匹配、未命中后缀计算、prefill 节省、最后 token/logits 边界；Radix 对照。
+本节限定为单实例、普通因果全注意力、完整块匹配、无推测解码，生成请求需要末位置的 logits。用 vLLM v0.34.0 对照这条主路径。混合模型的细粒度选项另有条件。
 
-## 前置知识与设备
+## 1. 复用必须从头连续
 
-- 前置：Part 1—3。
-- 设备：CPU/GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+Automatic Prefix Caching（APC）允许后来的请求引用前面请求已算好的前缀 KV。对第 i 个位置，因果掩码保证它看不到后文。在相同模型、相同计算条件下，改变结尾的问题不会改变前面已确定的 K/V。把同一句话从文章末尾挪到开头却改变了上下文，不能靠查找重复句子来复用。
 
-## 正文安排
+因此先比较模板与分词后的 token ID。若系统消息在最前面插入当前时间，同一份会议记录也可能从第一块开始失配。即使文字 ID 都一样，还要核对缓存域、适配器、媒体和实例。不同副本不天然共享显存。最后确认这些块仍驻留，并且允许当前请求读取。
 
-<!-- BEGIN lesson-plan -->
+设共有 c 个相同起始 ID，块大小 B。假定身份相同且所有完整前缀块仍在，候选长度最多为 `B × floor(c/B)`。若第 2 块已逐出，只命中第 1 块，即使第 3 块还有索引也不能在全注意力上跨过缺口。部分填充的尾页有实际 KV，并不意味着已建立对外可用的整块索引。
 
-1. APC 完整块匹配：补充概念、推导、例子及实现边界。
-2. 未命中后缀计算：补充概念、推导、例子及实现边界。
-3. prefill 节省：补充概念、推导、例子及实现边界。
-4. 最后 token/logits 边界：补充概念、推导、例子及实现边界。
-5. Radix 对照：补充概念、推导、例子及实现边界。
+## 2. 有 KV 还缺什么
 
-<!-- END lesson-plan -->
+![完全重复和多追加一位的对照](assets/boundary.png)
 
-## 代码与实验
+生成第一个输出需要提示末位置的隐藏状态经输出头得到 logits。只有每层 K/V 时，无法直接把它们当作最后一行输出。令提示长度 n 大于零，m 为连续可匹配的完整块覆盖长度。这个实验实际跳过
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+```text
+s = min(m, B × floor((n−1)/B))
+本轮仍需执行 n−s 个位置
+```
 
-## 练习与验收
+这是对整块路径的结果描述。引擎可以在查表前先应用 n−1 的上限，无需真的读出所有候选再丢掉一块。
 
-<!-- BEGIN lesson-exercise -->
+| B=4，第二次输入 | m | s | 剩余位置数 |
+| --- | --- | --- | --- |
+| 8 个 ID 完全相同 | 8 | 4 | 4 |
+| 9 个 ID 完全相同 | 8 | 8 | 1 |
+| 总长 10，仅前 7 位相同 | 4 | 4 | 6 |
+| 总长 10，前 9 位相同 | 8 | 8 | 2 |
+| ID 相同，salt 改变 | 0 | 0 | 10 |
 
-目标产出：**设计整块命中、尾块未命中、无共享、salt 隔离和容量逐出用例**。
+长度为 B 的完全重复提示，在这些条件下节省量为零。要求逐位置的 prompt logprobs 时还可能需要更早的输出，不能机械套用 n−1。对照[源码导读](source-walk.md)中的读限制。
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+## 3. 节省量有三种口径
 
-<!-- END lesson-exercise -->
+![保留的两行仍读取历史 KV](assets/pairs.png)
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+第一种按新算位置数。n=10，s=8，新算比例 20%。投影和前馈网络等按位置执行的工作会随之减少。
 
-## 已有材料
+第二种按一个头的因果注意力有效 QK 对数。冷路径为 `10×11/2=55` 对，跳过前 8 行节省 `8×9/2=36` 对，末两行仍需 9+10=19 对。如果只对后缀内部的两个位置算三对，第一步就丢掉了对会议记录的访问。实验用等权注意力回读历史值，逐项核对最后一个输出。
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+第三种按用户等待时间。排队、模板处理、查表和数据移动仍在。decode 依旧需要读取历史 KV，输出很长时首 token 变快对总时间的影响可能很小。有效对数也没有包含内核分块、补齐、访存和并行重叠，不能用 55/19 直接预报加速比。
 
-## 参考资料
+## 4. 哈希块与 Radix 的对照
 
-- [Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)
-- [Prefix Caching 设计](https://docs.vllm.ai/en/stable/design/prefix_caching/)
-- [缓存配置与 dtype 清单](https://github.com/vllm-project/vllm/blob/main/vllm/config/cache.py)
-- [Hybrid KV Cache Manager](https://docs.vllm.ai/en/stable/design/hybrid_kv_cache_manager/)
-- [KV Offloading](https://docs.vllm.ai/en/stable/features/kv_offloading_usage/)
-- [Context Extension](https://docs.vllm.ai/en/stable/features/context_extension/)
-- [IndexCache](https://docs.vllm.ai/en/stable/features/index_cache/)
+给两条序列 `ABCDEFX` 和 `ABCDEGY`。以整块链式键组织，B=4 时只共享 ABCD，第二块还没满。一个按 token 比较的压缩基数树可把共同边拆到 ABCDE，再分出 FX 与 GY。前者把祖先信息并入键，后者把祖先关系放在路径上。两者都得处理活跃引用、可回收空间和分叉后的独立写入。
+
+树能表达某个分叉点，不保证后端能直接复用到该位置。实际系统还要看页对齐和逐出规则。对照 [SGLang 的 Radix 缓存逐出文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/radix_eviction_policy.mdx) 时要单独注明版本。反过来，固定版 vLLM 也有受条件约束的子块命中路径。
+
+## 5. 设计一次有效的热缓存比较
+
+先用无关输入预热执行环境，隔离前缀缓存状态。依次比较关闭、开启但冷、开启且热、等长无共享，再加 salt 和容量压力两组负对照。每次固定服务副本、模板、实际输入 ID、输出预算、并发与到达间隔。将指标按窗口取增量，分别报缓存查询 token、命中 token、实际执行位置、TTFT 分位数和输出长度。若统计计入预热请求，就无法用第二次请求的手算值对照。

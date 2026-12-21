@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **60/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **61/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -126,7 +126,7 @@
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 5.1 | [PagedAttention 与缓存布局](part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | 核对六种页布局的字节寻址和尾块浪费 | Python 3.11+ 标准库，A100 与 C500 的实际步长和内核性能待测 | 🧩 |
-| 5.2 | [Automatic Prefix Caching](part-05-kv-cache/02-automatic-prefix-caching/README.md) | 设计整块命中、尾块未命中、无共享、salt 隔离和容量逐出用例 | CPU/GPU | 🧩 |
+| 5.2 | [Automatic Prefix Caching](part-05-kv-cache/02-automatic-prefix-caching/README.md) | 回放整块 APC，核对末 token 和逐出后的重算 | Python 3.11+ 标准库，双平台 APC 命中及 TTFT 待测 | 🧩 |
 | 5.3 | [缓存键与共享隔离](part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md) | 设计共享与不应共享的请求用例，检查命中正确性 | CPU/GPU | 🧩 |
 | 5.4 | [缓存生命周期与路由](part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | 回放容量不足轨迹并解释命中率和排队变化 | CPU/GPU | 🧩 |
 | 5.5 | [混合模型缓存管理](part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | 绘制混合层的内存分配与有效缓存范围 | CPU/GPU | 📋 |
