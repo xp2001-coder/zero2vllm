@@ -38,12 +38,12 @@
       "id": "5.3",
       "title": "缓存键与共享隔离",
       "topics": "链式哈希、token/多模态/LoRA 标识、cache salt、哈希算法",
-      "exercise": "设计共享与不应共享的请求用例，检查命中正确性",
-      "hardware": "CPU/GPU",
+      "exercise": "逐块检查媒体、LoRA 和 salt 改变后的共享边界",
+      "hardware": "Python 3.11+ 标准库，双平台多模态和 LoRA 隔离待测",
       "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.4",

@@ -1,0 +1,194 @@
+{
+  "block": 4,
+  "offset": 5,
+  "trace": [
+    {
+      "start": 0,
+      "end": 4,
+      "extra": [
+        [
+          "lora",
+          "catalog",
+          "revision-1"
+        ],
+        [
+          "cache_salt",
+          "demo-A"
+        ]
+      ],
+      "digest": "913ca7c561681d8c653f1ef4808baedc2d2ead36d23d0917192fba65ccb2a6e8",
+      "group": 0
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "extra": [
+        [
+          "lora",
+          "catalog",
+          "revision-1"
+        ],
+        [
+          "mm",
+          "blue",
+          1
+        ]
+      ],
+      "digest": "a6e252b886ac3b9bd4b57e4fd782c6841290c98107992ac0137000b3b296daed",
+      "group": 0
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "extra": [
+        [
+          "lora",
+          "catalog",
+          "revision-1"
+        ],
+        [
+          "mm",
+          "blue",
+          -3
+        ]
+      ],
+      "digest": "210e72c58a01312349e1bea0b2dc5021e7c82b3737c08f4f148c1bf2139dc07e",
+      "group": 0
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "extra": [
+        [
+          "lora",
+          "catalog",
+          "revision-1"
+        ]
+      ],
+      "digest": "23f776a50eb44d712c75ae881b15fb6b2e1f16e5b72847ee79b7916575ced089",
+      "group": 0
+    }
+  ],
+  "cases": {
+    "repeat": {
+      "keys_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "shared_tokens": 16,
+      "same_digest": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "first_id": {
+      "keys_equal": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 0,
+      "same_digest": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "last_id": {
+      "keys_equal": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "shared_tokens": 12,
+      "same_digest": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "media_id": {
+      "keys_equal": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 4,
+      "same_digest": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "media_shift": {
+      "keys_equal": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 4,
+      "same_digest": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "adapter_path": {
+      "keys_equal": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 0,
+      "same_digest": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "domain": {
+      "keys_equal": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 0,
+      "same_digest": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "group": {
+      "keys_equal": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "shared_tokens": 0,
+      "same_digest": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 61/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 62/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -228,7 +228,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 2](docs/chapters/part-02-engine/README.md) | Building a Teaching Inference Engine from Scratch | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 3/3 |
-| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 2/9 |
+| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 3/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
@@ -326,7 +326,7 @@ Sources and further reading: [GPU Installation and Hardware Requirements](https:
 | --- | --- | --- |
 | 5.1 [PagedAttention and cache layouts](docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | Page size, block tables, slot mapping, NHD/HND and newer layouts, and fragmentation | ✅ Published |
 | 5.2 [Automatic Prefix Caching](docs/chapters/part-05-kv-cache/02-automatic-prefix-caching/README.md) | APC full-block matching, uncached suffix computation, prefill savings, final-token/logits boundaries; comparison with radix-based caching | ✅ Published |
-| 5.3 [Cache keys and sharing isolation](docs/chapters/part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md) | Chained hashes, token/multimodal/LoRA identities, cache salts, and hash algorithms | 🧩 |
+| 5.3 [Cache keys and sharing isolation](docs/chapters/part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md) | Chained hashes, token/multimodal/LoRA identities, cache salts, and hash algorithms | ✅ Published |
 | 5.4 [Cache lifecycle and routing](docs/chapters/part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | Reference counts, LRU, eviction, preemption/recomputation, reset, KV events, and affinity routing | 🧩 |
 | 5.5 [Cache management for hybrid models](docs/chapters/part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | Full/SWA/SSM groups, Hybrid KV Cache Manager, page alignment, and shared layers | 📋 |
 | 5.6 [State caching for Mamba and linear models](docs/chapters/part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md) | Mamba1/2, GDN, convolution/SSM states, checkpoints, ReplaySSM, and RecoverSSM | 📋 |

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" role="img">
+<rect x="0" y="0" width="1240" height="580" fill="#f5f9fd" rx="18"/>
+<rect x="0" y="0" width="12" height="580" fill="#0c807c" rx="6"/>
+<text x="42" y="56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#132f4c">一次局部变化为何传到结尾</text>
+<text x="42" y="100" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#456075">四个完整块。每列计算一个摘要，上一列的结果是下一列的输入。</text>
+<text x="1104" y="53" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#0c807c">KV  /  5.3</text>
+<text x="44" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">本块 ID</text>
+<rect x="236" y="132" width="236" height="68" fill="#e2eef9" rx="12"/>
+<text x="354" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1 到 4</text>
+<rect x="479" y="132" width="236" height="68" fill="#e2eef9" rx="12"/>
+<text x="597" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">四个 0</text>
+<rect x="721" y="132" width="236" height="68" fill="#e2eef9" rx="12"/>
+<text x="839" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">四个 0</text>
+<rect x="964" y="132" width="236" height="68" fill="#e2eef9" rx="12"/>
+<text x="1082" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">5 到 8</text>
+<text x="44" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">基础请求</text>
+<rect x="236" y="223" width="236" height="68" fill="#b9ede4" rx="12"/>
+<text x="354" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">h₀</text>
+<rect x="479" y="223" width="236" height="68" fill="#b9ede4" rx="12"/>
+<text x="597" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">h₁</text>
+<rect x="721" y="223" width="236" height="68" fill="#b9ede4" rx="12"/>
+<text x="839" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">h₂</text>
+<rect x="964" y="223" width="236" height="68" fill="#b9ede4" rx="12"/>
+<text x="1082" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">h₃</text>
+<text x="44" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">换图片</text>
+<rect x="236" y="314" width="236" height="68" fill="#b9ede4" rx="12"/>
+<text x="354" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">h₀</text>
+<rect x="479" y="314" width="236" height="68" fill="#ffe2b7" rx="12"/>
+<text x="597" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">新图进入</text>
+<rect x="721" y="314" width="236" height="68" fill="#ffe2b7" rx="12"/>
+<text x="839" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">新图跨块</text>
+<rect x="964" y="314" width="236" height="68" fill="#ffdcd3" rx="12"/>
+<text x="1082" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">父键变化</text>
+<text x="44" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">换共享域</text>
+<rect x="236" y="405" width="236" height="68" fill="#ffe2b7" rx="12"/>
+<text x="354" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">新 salt</text>
+<rect x="479" y="405" width="236" height="68" fill="#ffdcd3" rx="12"/>
+<text x="597" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">父键变化</text>
+<rect x="721" y="405" width="236" height="68" fill="#ffdcd3" rx="12"/>
+<text x="839" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">父键变化</text>
+<rect x="964" y="405" width="236" height="68" fill="#ffdcd3" rx="12"/>
+<text x="1082" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">父键变化</text>
+<rect x="36" y="507" width="1168" height="55" fill="#153a56" rx="12"/>
+<text x="57" y="543" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#ffffff">绿色表示可沿用原摘要。最终能否查到同一块，还要检查缓存组。</text>
+</svg>
