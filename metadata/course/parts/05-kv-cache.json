@@ -49,12 +49,12 @@
       "id": "5.4",
       "title": "缓存生命周期与路由",
       "topics": "引用计数、LRU、逐出、抢占重算、reset、KV events、亲和路由",
-      "exercise": "回放容量不足轨迹并解释命中率和排队变化",
-      "hardware": "CPU/GPU",
+      "exercise": "回放共享引用、抢占重算和两副本排队",
+      "hardware": "Python 3.11+ 标准库，双平台 KV 事件和路由时延待测",
       "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/04-cache-lifecycle-and-routing/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.5",

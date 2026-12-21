@@ -1,0 +1,253 @@
+{
+  "capacity": 3,
+  "events": [
+    {
+      "action": "admit",
+      "refs": {
+        "X": 1,
+        "XA": 1
+      },
+      "idle": [],
+      "request": "A",
+      "hits": [],
+      "evicted": [],
+      "recompute": [
+        "X",
+        "XA"
+      ]
+    },
+    {
+      "action": "admit",
+      "refs": {
+        "X": 2,
+        "XA": 1,
+        "XB": 1
+      },
+      "idle": [],
+      "request": "B",
+      "hits": [
+        "X"
+      ],
+      "evicted": [],
+      "recompute": [
+        "XB"
+      ]
+    },
+    {
+      "action": "reset",
+      "refs": {
+        "X": 2,
+        "XA": 1,
+        "XB": 1
+      },
+      "idle": [],
+      "success": false
+    },
+    {
+      "action": "blocked",
+      "refs": {
+        "X": 2,
+        "XA": 1,
+        "XB": 1
+      },
+      "idle": [],
+      "request": "C"
+    },
+    {
+      "action": "preempt",
+      "refs": {
+        "X": 1,
+        "XA": 1,
+        "XB": 0
+      },
+      "idle": [
+        "XB"
+      ],
+      "request": "B"
+    },
+    {
+      "action": "admit",
+      "refs": {
+        "X": 1,
+        "XA": 1,
+        "Y": 1
+      },
+      "idle": [],
+      "request": "C",
+      "hits": [],
+      "evicted": [
+        "XB"
+      ],
+      "recompute": [
+        "Y"
+      ]
+    },
+    {
+      "action": "finish",
+      "refs": {
+        "X": 1,
+        "XA": 1,
+        "Y": 0
+      },
+      "idle": [
+        "Y"
+      ],
+      "request": "C"
+    },
+    {
+      "action": "finish",
+      "refs": {
+        "X": 0,
+        "XA": 0,
+        "Y": 0
+      },
+      "idle": [
+        "Y",
+        "XA",
+        "X"
+      ],
+      "request": "A"
+    },
+    {
+      "action": "admit",
+      "refs": {
+        "X": 1,
+        "XA": 0,
+        "XB": 1
+      },
+      "idle": [
+        "XA"
+      ],
+      "request": "B",
+      "hits": [
+        "X"
+      ],
+      "evicted": [
+        "Y"
+      ],
+      "recompute": [
+        "XB"
+      ]
+    },
+    {
+      "action": "finish",
+      "refs": {
+        "X": 0,
+        "XA": 0,
+        "XB": 0
+      },
+      "idle": [
+        "XA",
+        "XB",
+        "X"
+      ],
+      "request": "B"
+    },
+    {
+      "action": "reset",
+      "refs": {},
+      "idle": [],
+      "success": true
+    }
+  ],
+  "routing": {
+    "affinity": {
+      "rows": [
+        {
+          "arrival": 0,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 0,
+          "finish": 2
+        },
+        {
+          "arrival": 1,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 1,
+          "finish": 4
+        },
+        {
+          "arrival": 2,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 2,
+          "finish": 6
+        },
+        {
+          "arrival": 3,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 3,
+          "finish": 8
+        },
+        {
+          "arrival": 4,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 4,
+          "finish": 10
+        },
+        {
+          "arrival": 5,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 5,
+          "finish": 12
+        }
+      ],
+      "hits": 6,
+      "total_wait": 15,
+      "makespan": 12
+    },
+    "earliest": {
+      "rows": [
+        {
+          "arrival": 0,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 0,
+          "finish": 2
+        },
+        {
+          "arrival": 1,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 1,
+          "finish": 4
+        },
+        {
+          "arrival": 2,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 2,
+          "finish": 6
+        },
+        {
+          "arrival": 3,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 3,
+          "finish": 8
+        },
+        {
+          "arrival": 4,
+          "worker": 1,
+          "hit_at_arrival": false,
+          "wait": 0,
+          "finish": 9
+        },
+        {
+          "arrival": 5,
+          "worker": 0,
+          "hit_at_arrival": true,
+          "wait": 3,
+          "finish": 10
+        }
+      ],
+      "hits": 5,
+      "total_wait": 9,
+      "makespan": 10
+    }
+  }
+}

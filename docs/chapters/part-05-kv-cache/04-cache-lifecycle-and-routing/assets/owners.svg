@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="671" viewBox="0 0 1240 671" role="img">
+<rect x="0" y="0" width="1240" height="671" fill="#f5f9fd" rx="18"/>
+<rect x="0" y="0" width="12" height="671" fill="#0c807c" rx="6"/>
+<text x="42" y="56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#132f4c">三块空间，两个请求，一个新到达者</text>
+<text x="42" y="100" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#456075">每列是一块物理空间。数字表示活跃引用数。</text>
+<text x="1104" y="53" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#0c807c">KV  /  5.4</text>
+<text x="44" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">接纳 A</text>
+<rect x="236" y="132" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">X × 1</text>
+<rect x="559" y="132" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="718" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XA × 1</text>
+<rect x="883" y="132" width="317" height="68" fill="#edf1f5" rx="12"/>
+<text x="1041" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">空</text>
+<text x="44" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">再接纳 B</text>
+<rect x="236" y="223" width="317" height="68" fill="#b9ede4" rx="12"/>
+<text x="395" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">X × 2</text>
+<rect x="559" y="223" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="718" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XA × 1</text>
+<rect x="883" y="223" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="1041" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XB × 1</text>
+<text x="44" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">抢占 B</text>
+<rect x="236" y="314" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">X × 1</text>
+<rect x="559" y="314" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="718" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XA × 1</text>
+<rect x="883" y="314" width="317" height="68" fill="#ffe2b7" rx="12"/>
+<text x="1041" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XB × 0</text>
+<text x="44" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">接纳 C</text>
+<rect x="236" y="405" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">X × 1</text>
+<rect x="559" y="405" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="718" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XA × 1</text>
+<rect x="883" y="405" width="317" height="68" fill="#ffdcd3" rx="12"/>
+<text x="1041" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">Y × 1</text>
+<text x="44" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">B 恢复时</text>
+<rect x="236" y="496" width="317" height="68" fill="#b9ede4" rx="12"/>
+<text x="395" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">命中 X</text>
+<rect x="559" y="496" width="317" height="68" fill="#edf1f5" rx="12"/>
+<text x="718" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">XA 可回收</text>
+<rect x="883" y="496" width="317" height="68" fill="#ffe2b7" rx="12"/>
+<text x="1041" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">重算 XB</text>
+<rect x="36" y="598" width="1168" height="55" fill="#153a56" rx="12"/>
+<text x="57" y="634" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#ffffff">B 释放两个引用，只让一块进入可回收队列。最后一行假设 C 和 A 已依次结束。</text>
+</svg>
