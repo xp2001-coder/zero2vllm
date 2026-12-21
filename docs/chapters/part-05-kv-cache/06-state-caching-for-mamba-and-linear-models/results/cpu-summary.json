@@ -1,0 +1,63 @@
+{
+  "inputs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "target": 6,
+  "next_x": 9,
+  "stride": 4,
+  "snapshots": [
+    {
+      "length": 0,
+      "last": 0,
+      "memory": 0
+    },
+    {
+      "length": 4,
+      "last": 4,
+      "memory": 37
+    }
+  ],
+  "restore_from": 4,
+  "replay": [
+    5,
+    6
+  ],
+  "variants": {
+    "cold": {
+      "last": 6,
+      "memory": 177,
+      "next_memory": 369
+    },
+    "restored": {
+      "last": 6,
+      "memory": 177,
+      "next_memory": 369
+    },
+    "stale": {
+      "last": 7,
+      "memory": 367,
+      "next_memory": 750
+    },
+    "missing_conv": {
+      "last": 6,
+      "memory": 169,
+      "next_memory": 353
+    }
+  },
+  "trajectory": [
+    0,
+    1,
+    5,
+    15,
+    37,
+    83,
+    177,
+    367
+  ]
+}

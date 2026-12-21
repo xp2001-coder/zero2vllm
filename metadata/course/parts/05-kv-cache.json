@@ -70,11 +70,11 @@
       "id": "5.6",
       "title": "Mamba 与线性模型状态缓存",
       "topics": "Mamba1/2、GDN、卷积/SSM 状态、检查点、ReplaySSM/RecoverSSM",
-      "exercise": "用状态递推模拟说明缓存与回滚为何不同于普通 KV",
-      "hardware": "CPU/GPU",
-      "status": "planned",
+      "exercise": "回放卷积与递推状态，检验草稿回滚后的下一步",
+      "hardware": "Python 3.11+ 标准库，Mamba2、GDN 和 KDA 内核待测",
+      "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.7",
