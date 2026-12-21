@@ -1,0 +1,74 @@
+{
+  "objects": [
+    {
+      "tier": "cpu",
+      "mib": 1
+    },
+    {
+      "tier": "cpu",
+      "mib": 1
+    },
+    {
+      "tier": "cpu",
+      "mib": 1
+    },
+    {
+      "tier": "remote",
+      "mib": 8
+    },
+    {
+      "tier": "miss",
+      "mib": 5
+    },
+    {
+      "tier": "cpu",
+      "mib": 1
+    }
+  ],
+  "lookup": {
+    "objects": 6,
+    "hit_objects": 5,
+    "bytes": 17825792,
+    "hit_bytes": 12582912,
+    "object_rate": 0.833333,
+    "byte_rate": 0.705882
+  },
+  "remote_mib_per_ms": 2,
+  "hide_us": 0,
+  "plans": {
+    "cold": {
+      "prefix_objects": 0,
+      "network_bytes": 0,
+      "h2d_bytes": 0,
+      "fetch_us": 0.0,
+      "copy_us": 0.0,
+      "exposed_us": 0.0,
+      "suffix_us": 4250,
+      "total_us": 4250.0
+    },
+    "local": {
+      "prefix_objects": 3,
+      "network_bytes": 0,
+      "h2d_bytes": 3145728,
+      "fetch_us": 0.0,
+      "copy_us": 337.5,
+      "exposed_us": 337.5,
+      "suffix_us": 3500,
+      "total_us": 3837.5
+    },
+    "tiered": {
+      "prefix_objects": 4,
+      "network_bytes": 8388608,
+      "h2d_bytes": 11534336,
+      "fetch_us": 4250.0,
+      "copy_us": 887.5,
+      "exposed_us": 5137.5,
+      "suffix_us": 1500,
+      "total_us": 6637.5
+    }
+  },
+  "gpu_budget_bytes": 20971520,
+  "gpu_required_bytes": 17825792,
+  "fits": true,
+  "choice": "local"
+}

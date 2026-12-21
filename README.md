@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 65/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 66/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 2](docs/chapters/part-02-engine/README.md) | 从零构建教学推理引擎 | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
-| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 6/9 |
+| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 7/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
@@ -328,7 +328,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 5.4 [缓存生命周期与路由](docs/chapters/part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | 引用计数、LRU、逐出、抢占重算、reset、KV events、亲和路由 | ✅ 已发布 |
 | 5.5 [混合模型缓存管理](docs/chapters/part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | Full/SWA/SSM 分组、Hybrid KV Cache Manager、页对齐、共享层 | ✅ 已发布 |
 | 5.6 [Mamba 与线性模型状态缓存](docs/chapters/part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md) | Mamba1/2、GDN、卷积/SSM 状态、检查点、ReplaySSM/RecoverSSM | ✅ 已发布 |
-| 5.7 [KV Offloading 与分层缓存](docs/chapters/part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | 原生/LMCache、GPU↔CPU、异步换入换出、存储与连接器；对象/字节命中与远端读取成本，衔接13.5/13.8 | 📋 |
+| 5.7 [KV Offloading 与分层缓存](docs/chapters/part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | 原生/LMCache、GPU↔CPU、异步换入换出、存储与连接器；对象/字节命中与远端读取成本，衔接13.5/13.8 | ✅ 已发布 |
 | 5.8 [上下文扩展与 KV Sharing](docs/chapters/part-05-kv-cache/08-context-extension-and-kv-sharing/README.md) | RoPE scaling/YaRN、模型长度、滑窗、跨层 KV sharing/fast prefill | 📋 |
 | 5.9 [IndexCache 与稀疏索引缓存](docs/chapters/part-05-kv-cache/09-indexcache-and-sparse-index-caching/README.md) | DSA top-k 索引跨层复用、复用频率、稀疏注意力精度 | 📋 |
 

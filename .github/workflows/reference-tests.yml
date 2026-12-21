@@ -48,6 +48,7 @@ jobs:
       - run: python -m scripts.experiments.lesson0504
       - run: python -m scripts.experiments.lesson0505
       - run: python -m scripts.experiments.lesson0506
+      - run: python -m scripts.experiments.lesson0507
       - run: python -m scripts.experiments.lesson0901
       - run: python -m scripts.experiments.lesson0902
       - run: python -m scripts.experiments.lesson0903

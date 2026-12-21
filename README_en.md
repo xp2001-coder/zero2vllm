@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 65/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 66/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -228,7 +228,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 2](docs/chapters/part-02-engine/README.md) | Building a Teaching Inference Engine from Scratch | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 3/3 |
-| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 6/9 |
+| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 7/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
@@ -330,7 +330,7 @@ Sources and further reading: [GPU Installation and Hardware Requirements](https:
 | 5.4 [Cache lifecycle and routing](docs/chapters/part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | Reference counts, LRU, eviction, preemption/recomputation, reset, KV events, and affinity routing | ✅ Published |
 | 5.5 [Cache management for hybrid models](docs/chapters/part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | Full/SWA/SSM groups, Hybrid KV Cache Manager, page alignment, and shared layers | ✅ Published |
 | 5.6 [State caching for Mamba and linear models](docs/chapters/part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md) | Mamba1/2, GDN, convolution/SSM states, checkpoints, ReplaySSM, and RecoverSSM | ✅ Published |
-| 5.7 [KV offloading and tiered caching](docs/chapters/part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | Native offloading/LMCache, GPU ↔ CPU transfers, async swap-in/swap-out, storage, and connectors; object/byte hit rates and remote-read costs, linked to 13.5/13.8 | 📋 |
+| 5.7 [KV offloading and tiered caching](docs/chapters/part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | Native offloading/LMCache, GPU ↔ CPU transfers, async swap-in/swap-out, storage, and connectors; object/byte hit rates and remote-read costs, linked to 13.5/13.8 | ✅ Published |
 | 5.8 [Context extension and KV sharing](docs/chapters/part-05-kv-cache/08-context-extension-and-kv-sharing/README.md) | RoPE scaling/YaRN, model length, sliding windows, and cross-layer KV sharing/fast prefill | 📋 |
 | 5.9 [IndexCache and sparse index caching](docs/chapters/part-05-kv-cache/09-indexcache-and-sparse-index-caching/README.md) | Cross-layer reuse of DSA top-k indices, reuse frequency, and sparse-attention accuracy | 📋 |
 
