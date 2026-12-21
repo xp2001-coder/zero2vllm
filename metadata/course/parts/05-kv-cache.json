@@ -90,11 +90,11 @@
       "id": "5.8",
       "title": "上下文扩展与 KV Sharing",
       "topics": "RoPE scaling/YaRN、模型长度、滑窗、跨层 KV sharing/fast prefill",
-      "exercise": "设计长上下文质量评估并区分容量与有效理解长度",
-      "hardware": "CPU/GPU",
-      "status": "planned",
+      "exercise": "区分长度准入、显存预算、滑窗可见性与跨层共享",
+      "hardware": "Python 3.11+ 标准库，长上下文任务质量和快速预填充待测",
+      "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/08-context-extension-and-kv-sharing/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.9",

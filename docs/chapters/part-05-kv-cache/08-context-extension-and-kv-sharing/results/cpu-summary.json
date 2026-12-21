@@ -1,0 +1,174 @@
+{
+  "window": 24,
+  "limit": 128,
+  "slots": 96,
+  "grid": [
+    {
+      "total": 32,
+      "prompt": 28,
+      "reserve": 4,
+      "status": "admitted",
+      "visible_from": 4,
+      "probes": [
+        {
+          "depth": 10,
+          "position": 2,
+          "distance": 25,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 50,
+          "position": 13,
+          "distance": 14,
+          "direct": true,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 90,
+          "position": 24,
+          "distance": 3,
+          "direct": true,
+          "observed_exact_match": null
+        }
+      ],
+      "rows": {
+        "kv_owner_rows": 112,
+        "independent_kv_rows": 168,
+        "normal_query_rows": 168,
+        "fast_query_rows": 114
+      },
+      "visible_count": 2
+    },
+    {
+      "total": 64,
+      "prompt": 60,
+      "reserve": 4,
+      "status": "admitted",
+      "visible_from": 36,
+      "probes": [
+        {
+          "depth": 10,
+          "position": 5,
+          "distance": 54,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 50,
+          "position": 29,
+          "distance": 30,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 90,
+          "position": 53,
+          "distance": 6,
+          "direct": true,
+          "observed_exact_match": null
+        }
+      ],
+      "rows": {
+        "kv_owner_rows": 240,
+        "independent_kv_rows": 360,
+        "normal_query_rows": 360,
+        "fast_query_rows": 242
+      },
+      "visible_count": 1
+    },
+    {
+      "total": 96,
+      "prompt": 92,
+      "reserve": 4,
+      "status": "admitted",
+      "visible_from": 68,
+      "probes": [
+        {
+          "depth": 10,
+          "position": 9,
+          "distance": 82,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 50,
+          "position": 45,
+          "distance": 46,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 90,
+          "position": 81,
+          "distance": 10,
+          "direct": true,
+          "observed_exact_match": null
+        }
+      ],
+      "rows": {
+        "kv_owner_rows": 368,
+        "independent_kv_rows": 552,
+        "normal_query_rows": 552,
+        "fast_query_rows": 370
+      },
+      "visible_count": 1
+    },
+    {
+      "total": 128,
+      "prompt": 124,
+      "reserve": 4,
+      "status": "over_budget",
+      "visible_from": 100,
+      "probes": [
+        {
+          "depth": 10,
+          "position": 12,
+          "distance": 111,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 50,
+          "position": 61,
+          "distance": 62,
+          "direct": false,
+          "observed_exact_match": null
+        },
+        {
+          "depth": 90,
+          "position": 110,
+          "distance": 13,
+          "direct": true,
+          "observed_exact_match": null
+        }
+      ],
+      "rows": {
+        "kv_owner_rows": 496,
+        "independent_kv_rows": 744,
+        "normal_query_rows": 744,
+        "fast_query_rows": 498
+      },
+      "visible_count": null
+    }
+  ],
+  "distance": 64,
+  "factor": 4,
+  "phases": [
+    {
+      "weight": 1,
+      "radians": 4.0,
+      "cosine": -0.65364362
+    },
+    {
+      "weight": 0.5,
+      "radians": 2.5,
+      "cosine": -0.80114362
+    },
+    {
+      "weight": 0,
+      "radians": 1.0,
+      "cosine": 0.54030231
+    }
+  ]
+}

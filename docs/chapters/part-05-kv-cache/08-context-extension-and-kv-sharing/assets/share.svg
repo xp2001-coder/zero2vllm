@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="671" viewBox="0 0 1240 671" role="img">
+<rect x="0" y="0" width="1240" height="671" fill="#f5f9fd" rx="18"/>
+<rect x="0" y="0" width="12" height="671" fill="#0c807c" rx="6"/>
+<text x="42" y="56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#132f4c">共享两层 KV，可再少算多少查询</text>
+<text x="42" y="100" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#456075">六层、60 个提示位置，每格是一层的行数。最后两层读前面已有的 K/V。</text>
+<text x="1104" y="53" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#0c807c">KV  /  5.8</text>
+<text x="44" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">层号</text>
+<rect x="236" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="314" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0</text>
+<rect x="398" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="475" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="559" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="637" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">2</text>
+<rect x="721" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="799" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">3</text>
+<rect x="883" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="960" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4</text>
+<rect x="1044" y="132" width="155" height="68" fill="#edf1f5" rx="12"/>
+<text x="1122" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">5</text>
+<text x="44" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">独立写 KV</text>
+<rect x="236" y="223" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="314" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="398" y="223" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="475" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="559" y="223" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="637" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="721" y="223" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="799" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="883" y="223" width="155" height="68" fill="#ecedfa" rx="12"/>
+<text x="960" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">共享</text>
+<rect x="1044" y="223" width="155" height="68" fill="#ecedfa" rx="12"/>
+<text x="1122" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">共享</text>
+<text x="44" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">通常查 Q</text>
+<rect x="236" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="314" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="398" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="475" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="559" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="637" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="721" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="799" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="883" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="960" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="1044" y="314" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="1122" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<text x="44" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">快速预填充</text>
+<rect x="236" y="405" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="314" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="398" y="405" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="475" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="559" y="405" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="637" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="721" y="405" width="155" height="68" fill="#e2eef9" rx="12"/>
+<text x="799" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">60</text>
+<rect x="883" y="405" width="155" height="68" fill="#b9ede4" rx="12"/>
+<text x="960" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="1044" y="405" width="155" height="68" fill="#b9ede4" rx="12"/>
+<text x="1122" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<text x="44" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">合计</text>
+<rect x="236" y="496" width="479" height="68" fill="#ecedfa" rx="12"/>
+<text x="476" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">独立 KV 行 240</text>
+<rect x="721" y="496" width="479" height="68" fill="#b9ede4" rx="12"/>
+<text x="961" y="539" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">查询行从 360 降至 242</text>
+<rect x="36" y="598" width="1168" height="55" fill="#153a56" rx="12"/>
+<text x="57" y="634" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#ffffff">只保留一个输出行是示例前提。请求需要全部提示位置输出时，行数节省会消失。</text>
+</svg>

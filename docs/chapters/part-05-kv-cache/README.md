@@ -17,7 +17,7 @@
 | 5.5 | [混合模型缓存管理](05-cache-management-for-hybrid-models/README.md) | 核算混合层有效区间、页对齐和共同恢复边界 | 🧩 | 完整课程 |
 | 5.6 | [Mamba 与线性模型状态缓存](06-state-caching-for-mamba-and-linear-models/README.md) | 回放卷积与递推状态，检验草稿回滚后的下一步 | 🧩 | 完整课程 |
 | 5.7 | [KV Offloading 与分层缓存](07-kv-offloading-and-tiered-caching/README.md) | 比较重算、本机换入和远端分层读取的关键路径 | 🧩 | 完整课程 |
-| 5.8 | [上下文扩展与 KV Sharing](08-context-extension-and-kv-sharing/README.md) | 设计长上下文质量评估并区分容量与有效理解长度 | 📋 | 教学骨架 |
+| 5.8 | [上下文扩展与 KV Sharing](08-context-extension-and-kv-sharing/README.md) | 区分长度准入、显存预算、滑窗可见性与跨层共享 | 🧩 | 完整课程 |
 | 5.9 | [IndexCache 与稀疏索引缓存](09-indexcache-and-sparse-index-caching/README.md) | 分析索引复用成本与质量变化；不把它当 APC | 📋 | 教学骨架 |
 
 <!-- END part-index -->
