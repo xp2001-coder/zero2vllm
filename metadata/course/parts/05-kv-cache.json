@@ -60,11 +60,11 @@
       "id": "5.5",
       "title": "混合模型缓存管理",
       "topics": "Full/SWA/SSM 分组、Hybrid KV Cache Manager、页对齐、共享层",
-      "exercise": "绘制混合层的内存分配与有效缓存范围",
-      "hardware": "CPU/GPU",
-      "status": "planned",
+      "exercise": "核算混合层有效区间、页对齐和共同恢复边界",
+      "hardware": "Python 3.11+ 标准库，双平台混合分组和驻留页待测",
+      "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/05-cache-management-for-hybrid-models/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.6",

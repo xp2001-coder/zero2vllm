@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **63/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **64/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -129,7 +129,7 @@
 | 5.2 | [Automatic Prefix Caching](part-05-kv-cache/02-automatic-prefix-caching/README.md) | 回放整块 APC，核对末 token 和逐出后的重算 | Python 3.11+ 标准库，双平台 APC 命中及 TTFT 待测 | 🧩 |
 | 5.3 | [缓存键与共享隔离](part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md) | 逐块检查媒体、LoRA 和 salt 改变后的共享边界 | Python 3.11+ 标准库，双平台多模态和 LoRA 隔离待测 | 🧩 |
 | 5.4 | [缓存生命周期与路由](part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | 回放共享引用、抢占重算和两副本排队 | Python 3.11+ 标准库，双平台 KV 事件和路由时延待测 | 🧩 |
-| 5.5 | [混合模型缓存管理](part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | 绘制混合层的内存分配与有效缓存范围 | CPU/GPU | 📋 |
+| 5.5 | [混合模型缓存管理](part-05-kv-cache/05-cache-management-for-hybrid-models/README.md) | 核算混合层有效区间、页对齐和共同恢复边界 | Python 3.11+ 标准库，双平台混合分组和驻留页待测 | 🧩 |
 | 5.6 | [Mamba 与线性模型状态缓存](part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md) | 用状态递推模拟说明缓存与回滚为何不同于普通 KV | CPU/GPU | 📋 |
 | 5.7 | [KV Offloading 与分层缓存](part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | 比较重算和传输成本；核对命中、传输字节与显存 | GPU/多机 | 📋 |
 | 5.8 | [上下文扩展与 KV Sharing](part-05-kv-cache/08-context-extension-and-kv-sharing/README.md) | 设计长上下文质量评估并区分容量与有效理解长度 | CPU/GPU | 📋 |
