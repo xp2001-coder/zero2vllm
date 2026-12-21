@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" role="img">
+<rect x="0" y="0" width="1240" height="580" fill="#f5f9fd" rx="18"/>
+<rect x="0" y="0" width="12" height="580" fill="#0c807c" rx="6"/>
+<text x="42" y="56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#132f4c">位置 6 在哪一页？</text>
+<text x="42" y="100" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#456075">每页 4 个位置。先除以 4，再把逻辑页号当作块表的下标。</text>
+<text x="1104" y="53" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#0c807c">KV  /  5.1</text>
+<text x="44" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">逻辑位置</text>
+<rect x="236" y="132" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0   1   2   3</text>
+<rect x="559" y="132" width="317" height="68" fill="#b9ede4" rx="12"/>
+<text x="718" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4   5   6   7</text>
+<rect x="883" y="132" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="1041" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">8   9   10   11</text>
+<text x="44" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">块表下标</text>
+<rect x="236" y="223" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0 → 页 7</text>
+<rect x="559" y="223" width="317" height="68" fill="#b9ede4" rx="12"/>
+<text x="718" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1 → 页 2</text>
+<rect x="883" y="223" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="1041" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">2 → 页 9</text>
+<text x="44" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">物理槽号</text>
+<rect x="236" y="314" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="395" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">28   29   30   31</text>
+<rect x="559" y="314" width="317" height="68" fill="#b9ede4" rx="12"/>
+<text x="718" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">8   9   10   11</text>
+<rect x="883" y="314" width="317" height="68" fill="#e2eef9" rx="12"/>
+<text x="1041" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">36   37   38   39</text>
+<text x="44" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">定位结果</text>
+<rect x="236" y="405" width="317" height="68" fill="#edf1f5" rx="12"/>
+<text x="395" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">6 = 1 × 4 + 2</text>
+<rect x="559" y="405" width="317" height="68" fill="#ffe2b7" rx="12"/>
+<text x="718" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">页 2 内偏移 2</text>
+<rect x="883" y="405" width="317" height="68" fill="#ffe2b7" rx="12"/>
+<text x="1041" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">槽号 10</text>
+<rect x="36" y="507" width="1168" height="55" fill="#153a56" rx="12"/>
+<text x="57" y="543" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#ffffff">槽号只选页和页内位置。还需要层、头、内容与字节步长。</text>
+</svg>

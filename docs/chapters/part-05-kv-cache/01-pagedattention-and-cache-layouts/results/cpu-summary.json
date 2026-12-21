@@ -1,0 +1,245 @@
+{
+  "lengths": [
+    3,
+    8,
+    9,
+    14
+  ],
+  "token_bytes": 131072,
+  "capacity": [
+    {
+      "block": 4,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slots": 40,
+      "tails": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "waste_fraction": 0.15,
+      "waste_bytes": 786432,
+      "table_bytes": 40
+    },
+    {
+      "block": 8,
+      "pages": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "slots": 48,
+      "tails": [
+        5,
+        0,
+        7,
+        2
+      ],
+      "waste_fraction": 0.291667,
+      "waste_bytes": 1835008,
+      "table_bytes": 24
+    },
+    {
+      "block": 16,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slots": 64,
+      "tails": [
+        13,
+        8,
+        7,
+        2
+      ],
+      "waste_fraction": 0.46875,
+      "waste_bytes": 3932160,
+      "table_bytes": 16
+    }
+  ],
+  "mapping": {
+    "table": [
+      7,
+      2,
+      9
+    ],
+    "position": 6,
+    "shape": {
+      "L": 2,
+      "B": 10,
+      "H": 2,
+      "N": 4,
+      "C": 8
+    },
+    "logical": 1,
+    "page": 2,
+    "offset": 2,
+    "slot": 10
+  },
+  "layouts": [
+    {
+      "layout": "LBHNC",
+      "byte_strides": {
+        "L": 640,
+        "B": 64,
+        "H": 32,
+        "N": 8,
+        "C": 1
+      },
+      "probe": 816,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    },
+    {
+      "layout": "LBNHC",
+      "byte_strides": {
+        "L": 640,
+        "B": 64,
+        "N": 16,
+        "H": 8,
+        "C": 1
+      },
+      "probe": 808,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    },
+    {
+      "layout": "LHBNC",
+      "byte_strides": {
+        "L": 640,
+        "H": 320,
+        "B": 32,
+        "N": 8,
+        "C": 1
+      },
+      "probe": 1040,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    },
+    {
+      "layout": "BLHNC",
+      "byte_strides": {
+        "B": 128,
+        "L": 64,
+        "H": 32,
+        "N": 8,
+        "C": 1
+      },
+      "probe": 368,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    },
+    {
+      "layout": "BLNHC",
+      "byte_strides": {
+        "B": 128,
+        "L": 64,
+        "N": 16,
+        "H": 8,
+        "C": 1
+      },
+      "probe": 360,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    },
+    {
+      "layout": "BHLNC",
+      "byte_strides": {
+        "B": 128,
+        "H": 64,
+        "L": 32,
+        "N": 8,
+        "C": 1
+      },
+      "probe": 368,
+      "gathered": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "matches": true
+    }
+  ]
+}

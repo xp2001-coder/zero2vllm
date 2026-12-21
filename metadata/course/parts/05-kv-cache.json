@@ -16,12 +16,12 @@
       "id": "5.1",
       "title": "PagedAttention 与缓存布局",
       "topics": "页大小、block table、slot mapping、NHD/HND 与新布局、碎片",
-      "exercise": "计算不同块大小的浪费并解释寻址过程",
-      "hardware": "CPU/GPU",
+      "exercise": "核对六种页布局的字节寻址和尾块浪费",
+      "hardware": "Python 3.11+ 标准库，A100 与 C500 的实际步长和内核性能待测",
       "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "5.2",

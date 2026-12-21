@@ -10,7 +10,7 @@
 
 | 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
-| 5.1 | [PagedAttention 与缓存布局](01-pagedattention-and-cache-layouts/README.md) | 计算不同块大小的浪费并解释寻址过程 | 🧩 | 教学骨架 |
+| 5.1 | [PagedAttention 与缓存布局](01-pagedattention-and-cache-layouts/README.md) | 核对六种页布局的字节寻址和尾块浪费 | 🧩 | 完整课程 |
 | 5.2 | [Automatic Prefix Caching](02-automatic-prefix-caching/README.md) | 设计整块命中、尾块未命中、无共享、salt 隔离和容量逐出用例 | 🧩 | 教学骨架 |
 | 5.3 | [缓存键与共享隔离](03-cache-keys-and-sharing-isolation/README.md) | 设计共享与不应共享的请求用例，检查命中正确性 | 🧩 | 教学骨架 |
 | 5.4 | [缓存生命周期与路由](04-cache-lifecycle-and-routing/README.md) | 回放容量不足轨迹并解释命中率和排队变化 | 🧩 | 教学骨架 |

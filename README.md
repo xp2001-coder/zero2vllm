@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 59/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 60/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -226,7 +226,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 2](docs/chapters/part-02-engine/README.md) | 从零构建教学推理引擎 | 7/7 |
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
-| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 0/9 |
+| [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 1/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 0/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
@@ -322,7 +322,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 | 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
-| 5.1 [PagedAttention 与缓存布局](docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | 页大小、block table、slot mapping、NHD/HND 与新布局、碎片 | 🧩 |
+| 5.1 [PagedAttention 与缓存布局](docs/chapters/part-05-kv-cache/01-pagedattention-and-cache-layouts/README.md) | 页大小、block table、slot mapping、NHD/HND 与新布局、碎片 | ✅ 已发布 |
 | 5.2 [Automatic Prefix Caching](docs/chapters/part-05-kv-cache/02-automatic-prefix-caching/README.md) | APC 完整块匹配、未命中后缀计算、prefill 节省、最后 token/logits 边界；Radix 对照 | 🧩 |
 | 5.3 [缓存键与共享隔离](docs/chapters/part-05-kv-cache/03-cache-keys-and-sharing-isolation/README.md) | 链式哈希、token/多模态/LoRA 标识、cache salt、哈希算法 | 🧩 |
 | 5.4 [缓存生命周期与路由](docs/chapters/part-05-kv-cache/04-cache-lifecycle-and-routing/README.md) | 引用计数、LRU、逐出、抢占重算、reset、KV events、亲和路由 | 🧩 |
