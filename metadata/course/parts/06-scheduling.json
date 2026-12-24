@@ -13,12 +13,12 @@
       "id": "6.1",
       "title": "连续批处理与调度策略",
       "topics": "FCFS、priority、等待/运行队列、公平性、抢占与饥饿",
-      "exercise": "模拟长短请求混合并比较吞吐和尾延迟",
-      "hardware": "CPU/GPU",
+      "exercise": "重放长短请求并核对排队、公平性、抢占重算与吞吐",
+      "hardware": "Python 3.11+ 标准库，真实请求的调度轨迹、KV 压力和分组尾延迟待实测",
       "status": "partial",
       "reading": "docs/chapters/part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "6.2",

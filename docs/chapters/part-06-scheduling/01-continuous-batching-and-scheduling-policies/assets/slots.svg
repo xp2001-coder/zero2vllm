@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">批次边界决定何时补位</title><desc id="desc">每格是一轮。A、B 在 0 到达，C 在 1 到达。图只画前 9 轮。。时刻 4 到 9，静态批的第二个槽闲置。连续批已经完成 C、S0 和 S1。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">批次边界决定何时补位</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">每格是一轮。A、B 在 0 到达，C 在 1 到达。图只画前 9 轮。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">时刻 4 到 9，静态批的第二个槽闲置。连续批已经完成 C、S0 和 S1。</text>
+<text x="251" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">0 → 1</text>
+<text x="356" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">1 → 2</text>
+<text x="461" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">2 → 3</text>
+<text x="566" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">3 → 4</text>
+<text x="671" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">4 → 5</text>
+<text x="776" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">5 → 6</text>
+<text x="881" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">6 → 7</text>
+<text x="986" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">7 → 8</text>
+<text x="1091" y="147" fill="#52677E" text-anchor="middle" font-size="18" font-weight="400">8 → 9</text>
+<text x="48" y="196" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">静态 · 槽 1</text>
+<rect x="202" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="251" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="307" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="356" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="412" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="461" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="517" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="566" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="622" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="671" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="727" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="776" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="832" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="881" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="937" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="986" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="1042" y="163" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="1091" y="195.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<text x="48" y="259" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">静态 · 槽 2</text>
+<rect x="202" y="226" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="251" y="258.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="307" y="226" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="356" y="258.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="412" y="226" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="461" y="258.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="517" y="226" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="566" y="258.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="622" y="226" width="98" height="51" rx="8" fill="#DCE6F2"/>
+<text x="671" y="258.98" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">空</text>
+<rect x="727" y="226" width="98" height="51" rx="8" fill="#DCE6F2"/>
+<text x="776" y="258.98" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">空</text>
+<rect x="832" y="226" width="98" height="51" rx="8" fill="#DCE6F2"/>
+<text x="881" y="258.98" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">空</text>
+<rect x="937" y="226" width="98" height="51" rx="8" fill="#DCE6F2"/>
+<text x="986" y="258.98" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">空</text>
+<rect x="1042" y="226" width="98" height="51" rx="8" fill="#DCE6F2"/>
+<text x="1091" y="258.98" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">空</text>
+<text x="48" y="338" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">连续 · 槽 1</text>
+<rect x="202" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="251" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="307" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="356" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="412" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="461" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="517" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="566" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="622" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="671" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="727" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="776" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="832" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="881" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="937" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="986" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<rect x="1042" y="305" width="98" height="51" rx="8" fill="#0F766E"/>
+<text x="1091" y="337.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A</text>
+<text x="48" y="401" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">连续 · 槽 2</text>
+<rect x="202" y="368" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="251" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="307" y="368" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="356" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="412" y="368" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="461" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="517" y="368" width="98" height="51" rx="8" fill="#245CA5"/>
+<text x="566" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">B</text>
+<rect x="622" y="368" width="98" height="51" rx="8" fill="#AA4E16"/>
+<text x="671" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">C</text>
+<rect x="727" y="368" width="98" height="51" rx="8" fill="#AA4E16"/>
+<text x="776" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">C</text>
+<rect x="832" y="368" width="98" height="51" rx="8" fill="#AA4E16"/>
+<text x="881" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">C</text>
+<rect x="937" y="368" width="98" height="51" rx="8" fill="#7851A9"/>
+<text x="986" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">S0</text>
+<rect x="1042" y="368" width="98" height="51" rx="8" fill="#7851A9"/>
+<text x="1091" y="400.98" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">S1</text>
+</g>
+</svg>

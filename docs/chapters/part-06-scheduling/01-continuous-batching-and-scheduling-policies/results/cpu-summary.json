@@ -1,0 +1,1394 @@
+{
+  "unit": "synthetic iteration",
+  "slots": 2,
+  "jobs": [
+    {
+      "name": "A",
+      "arrival": 0,
+      "length": 9,
+      "priority": 3
+    },
+    {
+      "name": "B",
+      "arrival": 0,
+      "length": 4,
+      "priority": 3
+    },
+    {
+      "name": "C",
+      "arrival": 1,
+      "length": 3,
+      "priority": 3
+    },
+    {
+      "name": "S0",
+      "arrival": 2,
+      "length": 1,
+      "priority": 0
+    },
+    {
+      "name": "S1",
+      "arrival": 3,
+      "length": 1,
+      "priority": 0
+    },
+    {
+      "name": "S2",
+      "arrival": 4,
+      "length": 1,
+      "priority": 0
+    },
+    {
+      "name": "S3",
+      "arrival": 5,
+      "length": 1,
+      "priority": 0
+    },
+    {
+      "name": "S4",
+      "arrival": 6,
+      "length": 1,
+      "priority": 0
+    },
+    {
+      "name": "S5",
+      "arrival": 7,
+      "length": 1,
+      "priority": 0
+    }
+  ],
+  "runs": {
+    "static": {
+      "metrics": {
+        "A": {
+          "ttft": 1,
+          "latency": 9,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "B": {
+          "ttft": 1,
+          "latency": 4,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "ttft": 9,
+          "latency": 11,
+          "waiting": 8,
+          "ticks": [
+            10,
+            11,
+            12
+          ]
+        },
+        "S0": {
+          "ttft": 8,
+          "latency": 8,
+          "waiting": 7,
+          "ticks": [
+            10
+          ]
+        },
+        "S1": {
+          "ttft": 10,
+          "latency": 10,
+          "waiting": 9,
+          "ticks": [
+            13
+          ]
+        },
+        "S2": {
+          "ttft": 9,
+          "latency": 9,
+          "waiting": 8,
+          "ticks": [
+            13
+          ]
+        },
+        "S3": {
+          "ttft": 9,
+          "latency": 9,
+          "waiting": 8,
+          "ticks": [
+            14
+          ]
+        },
+        "S4": {
+          "ttft": 8,
+          "latency": 8,
+          "waiting": 7,
+          "ticks": [
+            14
+          ]
+        },
+        "S5": {
+          "ttft": 8,
+          "latency": 8,
+          "waiting": 7,
+          "ticks": [
+            15
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "step": 0,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 1,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 2,
+          "waiting": [
+            "C",
+            "S0"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "waiting": [
+            "C",
+            "S0",
+            "S1"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "waiting": [
+            "C",
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 5,
+          "waiting": [
+            "C",
+            "S0",
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 6,
+          "waiting": [
+            "C",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 7,
+          "waiting": [
+            "C",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 8,
+          "waiting": [
+            "C",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 9,
+          "waiting": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C",
+            "S0"
+          ]
+        },
+        {
+          "step": 10,
+          "waiting": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        },
+        {
+          "step": 11,
+          "waiting": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        },
+        {
+          "step": 12,
+          "waiting": [
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "step": 13,
+          "waiting": [
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "step": 14,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S5"
+          ]
+        }
+      ],
+      "summary": {
+        "elapsed": 15,
+        "tokens_per_step": 1.4667,
+        "p95_latency": 11,
+        "max_wait": 9,
+        "replay_steps": 0,
+        "idle_slots": 8
+      }
+    },
+    "fcfs": {
+      "metrics": {
+        "A": {
+          "ttft": 1,
+          "latency": 9,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "B": {
+          "ttft": 1,
+          "latency": 4,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "ttft": 4,
+          "latency": 6,
+          "waiting": 3,
+          "ticks": [
+            5,
+            6,
+            7
+          ]
+        },
+        "S0": {
+          "ttft": 6,
+          "latency": 6,
+          "waiting": 5,
+          "ticks": [
+            8
+          ]
+        },
+        "S1": {
+          "ttft": 6,
+          "latency": 6,
+          "waiting": 5,
+          "ticks": [
+            9
+          ]
+        },
+        "S2": {
+          "ttft": 6,
+          "latency": 6,
+          "waiting": 5,
+          "ticks": [
+            10
+          ]
+        },
+        "S3": {
+          "ttft": 5,
+          "latency": 5,
+          "waiting": 4,
+          "ticks": [
+            10
+          ]
+        },
+        "S4": {
+          "ttft": 5,
+          "latency": 5,
+          "waiting": 4,
+          "ticks": [
+            11
+          ]
+        },
+        "S5": {
+          "ttft": 4,
+          "latency": 4,
+          "waiting": 3,
+          "ticks": [
+            11
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "step": 0,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 1,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 2,
+          "waiting": [
+            "C",
+            "S0"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "waiting": [
+            "C",
+            "S0",
+            "S1"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "waiting": [
+            "S0",
+            "S1",
+            "S2"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "step": 5,
+          "waiting": [
+            "S0",
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "step": 6,
+          "waiting": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "step": 7,
+          "waiting": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S0"
+          ]
+        },
+        {
+          "step": 8,
+          "waiting": [
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S1"
+          ]
+        },
+        {
+          "step": 9,
+          "waiting": [
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "step": 10,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S4",
+            "S5"
+          ]
+        }
+      ],
+      "summary": {
+        "elapsed": 11,
+        "tokens_per_step": 2.0,
+        "p95_latency": 9,
+        "max_wait": 5,
+        "replay_steps": 0,
+        "idle_slots": 0
+      }
+    },
+    "priority": {
+      "metrics": {
+        "A": {
+          "ttft": 1,
+          "latency": 9,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "B": {
+          "ttft": 1,
+          "latency": 4,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "ttft": 9,
+          "latency": 11,
+          "waiting": 8,
+          "ticks": [
+            10,
+            11,
+            12
+          ]
+        },
+        "S0": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            5
+          ]
+        },
+        "S1": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            6
+          ]
+        },
+        "S2": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            7
+          ]
+        },
+        "S3": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            8
+          ]
+        },
+        "S4": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            9
+          ]
+        },
+        "S5": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            10
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "step": 0,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 1,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 2,
+          "waiting": [
+            "S0",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "waiting": [
+            "S0",
+            "S1",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "waiting": [
+            "S1",
+            "S2",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S0"
+          ]
+        },
+        {
+          "step": 5,
+          "waiting": [
+            "S2",
+            "S3",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S1"
+          ]
+        },
+        {
+          "step": 6,
+          "waiting": [
+            "S3",
+            "S4",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S2"
+          ]
+        },
+        {
+          "step": 7,
+          "waiting": [
+            "S4",
+            "S5",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S3"
+          ]
+        },
+        {
+          "step": 8,
+          "waiting": [
+            "S5",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S4"
+          ]
+        },
+        {
+          "step": 9,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "S5",
+            "C"
+          ]
+        },
+        {
+          "step": 10,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        },
+        {
+          "step": 11,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        }
+      ],
+      "summary": {
+        "elapsed": 12,
+        "tokens_per_step": 1.8333,
+        "p95_latency": 11,
+        "max_wait": 8,
+        "replay_steps": 0,
+        "idle_slots": 2
+      }
+    },
+    "interrupt": {
+      "metrics": {
+        "A": {
+          "ttft": 1,
+          "latency": 9,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "B": {
+          "ttft": 1,
+          "latency": 12,
+          "waiting": 6,
+          "ticks": [
+            1,
+            2,
+            11,
+            12
+          ]
+        },
+        "C": {
+          "ttft": 9,
+          "latency": 11,
+          "waiting": 8,
+          "ticks": [
+            10,
+            11,
+            12
+          ]
+        },
+        "S0": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            3
+          ]
+        },
+        "S1": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            4
+          ]
+        },
+        "S2": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            5
+          ]
+        },
+        "S3": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            6
+          ]
+        },
+        "S4": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            7
+          ]
+        },
+        "S5": {
+          "ttft": 1,
+          "latency": 1,
+          "waiting": 0,
+          "ticks": [
+            8
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "step": 0,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 1,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 2,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [
+            "B"
+          ],
+          "replay": [],
+          "produce": [
+            "A",
+            "S0"
+          ]
+        },
+        {
+          "step": 3,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S1"
+          ]
+        },
+        {
+          "step": 4,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S2"
+          ]
+        },
+        {
+          "step": 5,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S3"
+          ]
+        },
+        {
+          "step": 6,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S4"
+          ]
+        },
+        {
+          "step": 7,
+          "waiting": [
+            "B",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S5"
+          ]
+        },
+        {
+          "step": 8,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [
+            "B"
+          ],
+          "produce": [
+            "A"
+          ]
+        },
+        {
+          "step": 9,
+          "waiting": [],
+          "evicted": [],
+          "replay": [
+            "B"
+          ],
+          "produce": [
+            "C"
+          ]
+        },
+        {
+          "step": 10,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "step": 11,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "summary": {
+        "elapsed": 12,
+        "tokens_per_step": 1.8333,
+        "p95_latency": 12,
+        "max_wait": 8,
+        "replay_steps": 2,
+        "idle_slots": 0
+      }
+    },
+    "aging": {
+      "metrics": {
+        "A": {
+          "ttft": 1,
+          "latency": 9,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "B": {
+          "ttft": 1,
+          "latency": 4,
+          "waiting": 0,
+          "ticks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "ttft": 9,
+          "latency": 11,
+          "waiting": 8,
+          "ticks": [
+            10,
+            11,
+            12
+          ]
+        },
+        "S0": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            5
+          ]
+        },
+        "S1": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            6
+          ]
+        },
+        "S2": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            7
+          ]
+        },
+        "S3": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            8
+          ]
+        },
+        "S4": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            9
+          ]
+        },
+        "S5": {
+          "ttft": 3,
+          "latency": 3,
+          "waiting": 2,
+          "ticks": [
+            10
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "step": 0,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 1,
+          "waiting": [
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 2,
+          "waiting": [
+            "S0",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 3,
+          "waiting": [
+            "S0",
+            "S1",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "step": 4,
+          "waiting": [
+            "S1",
+            "S2",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S0"
+          ]
+        },
+        {
+          "step": 5,
+          "waiting": [
+            "S2",
+            "S3",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S1"
+          ]
+        },
+        {
+          "step": 6,
+          "waiting": [
+            "S3",
+            "S4",
+            "C"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S2"
+          ]
+        },
+        {
+          "step": 7,
+          "waiting": [
+            "C",
+            "S4",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S3"
+          ]
+        },
+        {
+          "step": 8,
+          "waiting": [
+            "C",
+            "S5"
+          ],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "A",
+            "S4"
+          ]
+        },
+        {
+          "step": 9,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C",
+            "S5"
+          ]
+        },
+        {
+          "step": 10,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        },
+        {
+          "step": 11,
+          "waiting": [],
+          "evicted": [],
+          "replay": [],
+          "produce": [
+            "C"
+          ]
+        }
+      ],
+      "summary": {
+        "elapsed": 12,
+        "tokens_per_step": 1.8333,
+        "p95_latency": 11,
+        "max_wait": 8,
+        "replay_steps": 0,
+        "idle_slots": 2
+      }
+    }
+  },
+  "summary": {
+    "static": {
+      "elapsed": 15,
+      "tokens_per_step": 1.4667,
+      "p95_latency": 11,
+      "max_wait": 9,
+      "replay_steps": 0,
+      "idle_slots": 8
+    },
+    "fcfs": {
+      "elapsed": 11,
+      "tokens_per_step": 2.0,
+      "p95_latency": 9,
+      "max_wait": 5,
+      "replay_steps": 0,
+      "idle_slots": 0
+    },
+    "priority": {
+      "elapsed": 12,
+      "tokens_per_step": 1.8333,
+      "p95_latency": 11,
+      "max_wait": 8,
+      "replay_steps": 0,
+      "idle_slots": 2
+    },
+    "interrupt": {
+      "elapsed": 12,
+      "tokens_per_step": 1.8333,
+      "p95_latency": 12,
+      "max_wait": 8,
+      "replay_steps": 2,
+      "idle_slots": 0
+    },
+    "aging": {
+      "elapsed": 12,
+      "tokens_per_step": 1.8333,
+      "p95_latency": 11,
+      "max_wait": 8,
+      "replay_steps": 0,
+      "idle_slots": 2
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">一次抢占如何延长输出间隔</title><desc id="desc">单槽反例。a 需要 4 个输出，时刻 2 到达的 b 需要 1 个输出，允许即时抢占。。a 的相邻输出间隔为 1、4、1 轮。用户只收到四枚，恢复时没有重复计数。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">一次抢占如何延长输出间隔</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">单槽反例。a 需要 4 个输出，时刻 2 到达的 b 需要 1 个输出，允许即时抢占。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">a 的相邻输出间隔为 1、4、1 轮。用户只收到四枚，恢复时没有重复计数。</text>
+<text x="264" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 1 轮</text>
+<rect x="200" y="180" width="128" height="80" rx="8" fill="#0F766E"/>
+<text x="264" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">a₁</text>
+<rect x="200" y="295" width="128" height="60" rx="8" fill="#E4F1ED"/>
+<text x="264" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">1 枚</text>
+<text x="402" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 2 轮</text>
+<rect x="338" y="180" width="128" height="80" rx="8" fill="#0F766E"/>
+<text x="402" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">a₂</text>
+<rect x="338" y="295" width="128" height="60" rx="8" fill="#E4F1ED"/>
+<text x="402" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">2 枚</text>
+<text x="540" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 3 轮</text>
+<rect x="476" y="180" width="128" height="80" rx="8" fill="#245CA5"/>
+<text x="540" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">b₁</text>
+<rect x="476" y="295" width="128" height="60" rx="8" fill="#E4F1ED"/>
+<text x="540" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">2 枚</text>
+<text x="678" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 4 轮</text>
+<rect x="614" y="180" width="128" height="80" rx="8" fill="#AA4E16"/>
+<text x="678" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">重算 1</text>
+<rect x="614" y="295" width="128" height="60" rx="8" fill="#FBECDA"/>
+<text x="678" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">2 枚</text>
+<text x="816" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 5 轮</text>
+<rect x="752" y="180" width="128" height="80" rx="8" fill="#AA4E16"/>
+<text x="816" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">重算 2</text>
+<rect x="752" y="295" width="128" height="60" rx="8" fill="#FBECDA"/>
+<text x="816" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">2 枚</text>
+<text x="954" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 6 轮</text>
+<rect x="890" y="180" width="128" height="80" rx="8" fill="#0F766E"/>
+<text x="954" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">a₃</text>
+<rect x="890" y="295" width="128" height="60" rx="8" fill="#E4F1ED"/>
+<text x="954" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">3 枚</text>
+<text x="1092" y="157" fill="#52677E" text-anchor="middle" font-size="20" font-weight="400">第 7 轮</text>
+<rect x="1028" y="180" width="128" height="80" rx="8" fill="#0F766E"/>
+<text x="1092" y="227.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">a₄</text>
+<rect x="1028" y="295" width="128" height="60" rx="8" fill="#E4F1ED"/>
+<text x="1092" y="332.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">4 枚</text>
+<text x="43" y="225" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">槽上工作</text>
+<text x="43" y="335" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">a 已交付</text>
+<text x="200" y="408" fill="#1C3248" text-anchor="start" font-size="24" font-weight="400">有效输出 5 个位置   +   重建历史 2 个位置   =   总服务 7 轮</text>
+</g>
+</svg>

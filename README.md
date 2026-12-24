@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 68/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 69/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -227,7 +227,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 9/9 |
-| [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 0/6 |
+| [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 1/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
@@ -341,7 +341,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 | 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
-| 6.1 [连续批处理与调度策略](docs/chapters/part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | FCFS、priority、等待/运行队列、公平性、抢占与饥饿 | 🧩 |
+| 6.1 [连续批处理与调度策略](docs/chapters/part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | FCFS、priority、等待/运行队列、公平性、抢占与饥饿 | ✅ 已发布 |
 | 6.2 [Chunked Prefill](docs/chapters/part-06-scheduling/02-chunked-prefill/README.md) | 分块预填充、混合 prefill/decode、长请求阈值、部分 prefill 预算 | 🧩 |
 | 6.3 [Token 预算与显存预算](docs/chapters/part-06-scheduling/03-token-and-gpu-memory-budgets/README.md) | max_num_seqs、max_num_batched_tokens、版本中的 scheduled-token 上限、max_model_len、KV/encoder/推测预算 | 🧩 |
 | 6.4 [异步调度与输出处理](docs/chapters/part-06-scheduling/04-async-scheduling-and-output-processing/README.md) | CPU/GPU overlap、输入准备、采样反馈、异步输出、取消边界 | 📋 |

@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **68/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **69/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -147,7 +147,7 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
-| 6.1 | [连续批处理与调度策略](part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | 模拟长短请求混合并比较吞吐和尾延迟 | CPU/GPU | 🧩 |
+| 6.1 | [连续批处理与调度策略](part-06-scheduling/01-continuous-batching-and-scheduling-policies/README.md) | 重放长短请求并核对排队、公平性、抢占重算与吞吐 | Python 3.11+ 标准库，真实请求的调度轨迹、KV 压力和分组尾延迟待实测 | 🧩 |
 | 6.2 | [Chunked Prefill](part-06-scheduling/02-chunked-prefill/README.md) | 扫描 chunk/token 预算，观察 TTFT 与 ITL 权衡 | CPU/GPU | 🧩 |
 | 6.3 | [Token 预算与显存预算](part-06-scheduling/03-token-and-gpu-memory-budgets/README.md) | 手算 4096 token 预算中两个 decode 加一个长 prefill，标记理想上限与真实约束 | CPU/GPU | 🧩 |
 | 6.4 | [异步调度与输出处理](part-06-scheduling/04-async-scheduling-and-output-processing/README.md) | 阅读时间线并定位 CPU 空洞和同步点 | GPU | 📋 |
