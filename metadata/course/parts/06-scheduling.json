@@ -24,12 +24,12 @@
       "id": "6.2",
       "title": "Chunked Prefill",
       "topics": "分块预填充、混合 prefill/decode、长请求阈值、部分 prefill 预算",
-      "exercise": "扫描 chunk/token 预算，观察 TTFT 与 ITL 权衡",
-      "hardware": "CPU/GPU",
+      "exercise": "扫描分块阈值与每步预算，比较首 token 和逐 token 延迟",
+      "hardware": "Python 3.11+ 标准库，混合负载下的 TTFT、ITL 与实际调度块长待实测",
       "status": "partial",
       "reading": "docs/chapters/part-06-scheduling/02-chunked-prefill/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "6.3",

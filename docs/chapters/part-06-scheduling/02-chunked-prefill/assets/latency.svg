@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">同一个首 token 时间，用户也可能看到不同的停顿</title><desc id="desc">左栏为总预算 / 单请求阈值。绿色和橙色分别使用独立的横轴比例，单位均为合成时间。。预算 16 下，阈值 12 把长文均分成四块，消除了阈值为零时的峰值间隔。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">同一个首 token 时间，用户也可能看到不同的停顿</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">左栏为总预算 / 单请求阈值。绿色和橙色分别使用独立的横轴比例，单位均为合成时间。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">预算 16 下，阈值 12 把长文均分成四块，消除了阈值为零时的峰值间隔。</text>
+<text x="245" y="148" fill="#0F766E" text-anchor="start" font-size="21" font-weight="400">长文 TTFT</text>
+<text x="760" y="148" fill="#AA4E16" text-anchor="start" font-size="21" font-weight="400">最大 ITL</text>
+<text x="58" y="194" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">8 / 0</text>
+<rect x="245" y="170" width="303.36" height="30" rx="8" fill="#0F766E"/>
+<rect x="760" y="170" width="105.60000000000001" height="30" rx="8" fill="#AA4E16"/>
+<text x="561.36" y="194" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">192</text>
+<text x="879.6" y="194" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">24</text>
+<text x="58" y="244" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">16 / 4</text>
+<rect x="245" y="220" width="379.20000000000005" height="30" rx="8" fill="#0F766E"/>
+<rect x="760" y="220" width="88" height="30" rx="8" fill="#AA4E16"/>
+<text x="637.2" y="244" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">240</text>
+<text x="862" y="244" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">20</text>
+<text x="58" y="294" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">16 / 12</text>
+<rect x="245" y="270" width="227.52" height="30" rx="8" fill="#0F766E"/>
+<rect x="760" y="270" width="158.4" height="30" rx="8" fill="#AA4E16"/>
+<text x="485.52" y="294" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">144</text>
+<text x="932.4" y="294" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">36</text>
+<text x="58" y="344" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">16 / 0</text>
+<rect x="245" y="320" width="227.52" height="30" rx="8" fill="#0F766E"/>
+<rect x="760" y="320" width="176" height="30" rx="8" fill="#AA4E16"/>
+<text x="485.52" y="344" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">144</text>
+<text x="950" y="344" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">40</text>
+<text x="58" y="394" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">32 / 0</text>
+<rect x="245" y="370" width="189.60000000000002" height="30" rx="8" fill="#0F766E"/>
+<rect x="760" y="370" width="316.8" height="30" rx="8" fill="#AA4E16"/>
+<text x="447.6" y="394" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">120</text>
+<text x="1090.8" y="394" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">72</text>
+</g>
+</svg>

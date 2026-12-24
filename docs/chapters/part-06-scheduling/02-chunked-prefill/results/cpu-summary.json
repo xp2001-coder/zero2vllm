@@ -1,0 +1,968 @@
+{
+  "unit": "synthetic tick",
+  "prompts": [
+    48,
+    6
+  ],
+  "decode": 2,
+  "partial": 1,
+  "adaptive": false,
+  "cases": [
+    {
+      "summary": {
+        "budget": 8,
+        "threshold": 4,
+        "rounds": 14,
+        "ttft": [
+          240,
+          276
+        ],
+        "decode_itl_p95": 20,
+        "decode_itl_max": 20,
+        "idle_tokens": 30
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 20
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 40
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 60
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 80
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 100
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 140
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 160
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 180
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 200
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 220
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 240
+        },
+        {
+          "chunks": {
+            "1": 4
+          },
+          "unused": 2,
+          "cap": 4,
+          "duration": 20,
+          "end": 260
+        },
+        {
+          "chunks": {
+            "1": 2
+          },
+          "unused": 4,
+          "cap": 4,
+          "duration": 16,
+          "end": 276
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 8,
+        "threshold": 12,
+        "rounds": 9,
+        "ttft": [
+          192,
+          216
+        ],
+        "decode_itl_p95": 24,
+        "decode_itl_max": 24,
+        "idle_tokens": 0
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 24
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 48
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 72
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 96
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 144
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 168
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 192
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 216
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 8,
+        "threshold": 0,
+        "rounds": 9,
+        "ttft": [
+          192,
+          216
+        ],
+        "decode_itl_p95": 24,
+        "decode_itl_max": 24,
+        "idle_tokens": 0
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 24
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 48
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 72
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 96
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 144
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 168
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 192
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 0,
+          "cap": 8,
+          "duration": 24,
+          "end": 216
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 16,
+        "threshold": 4,
+        "rounds": 14,
+        "ttft": [
+          240,
+          276
+        ],
+        "decode_itl_p95": 20,
+        "decode_itl_max": 20,
+        "idle_tokens": 142
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 20
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 40
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 60
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 80
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 100
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 140
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 160
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 180
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 200
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 220
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 240
+        },
+        {
+          "chunks": {
+            "1": 4
+          },
+          "unused": 10,
+          "cap": 4,
+          "duration": 20,
+          "end": 260
+        },
+        {
+          "chunks": {
+            "1": 2
+          },
+          "unused": 12,
+          "cap": 4,
+          "duration": 16,
+          "end": 276
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 16,
+        "threshold": 12,
+        "rounds": 5,
+        "ttft": [
+          144,
+          168
+        ],
+        "decode_itl_p95": 36,
+        "decode_itl_max": 36,
+        "idle_tokens": 16
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 2,
+          "cap": 12,
+          "duration": 36,
+          "end": 36
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 2,
+          "cap": 12,
+          "duration": 36,
+          "end": 72
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 2,
+          "cap": 12,
+          "duration": 36,
+          "end": 108
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 2,
+          "cap": 12,
+          "duration": 36,
+          "end": 144
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 8,
+          "cap": 12,
+          "duration": 24,
+          "end": 168
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 16,
+        "threshold": 0,
+        "rounds": 5,
+        "ttft": [
+          144,
+          168
+        ],
+        "decode_itl_p95": 40,
+        "decode_itl_max": 40,
+        "idle_tokens": 16
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 14
+          },
+          "unused": 0,
+          "cap": 16,
+          "duration": 40,
+          "end": 40
+        },
+        {
+          "chunks": {
+            "0": 14
+          },
+          "unused": 0,
+          "cap": 16,
+          "duration": 40,
+          "end": 80
+        },
+        {
+          "chunks": {
+            "0": 14
+          },
+          "unused": 0,
+          "cap": 16,
+          "duration": 40,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 6
+          },
+          "unused": 8,
+          "cap": 16,
+          "duration": 24,
+          "end": 144
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 8,
+          "cap": 16,
+          "duration": 24,
+          "end": 168
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 32,
+        "threshold": 4,
+        "rounds": 14,
+        "ttft": [
+          240,
+          276
+        ],
+        "decode_itl_p95": 20,
+        "decode_itl_max": 20,
+        "idle_tokens": 366
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 20
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 40
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 60
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 80
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 100
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 140
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 160
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 180
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 200
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 220
+        },
+        {
+          "chunks": {
+            "0": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 240
+        },
+        {
+          "chunks": {
+            "1": 4
+          },
+          "unused": 26,
+          "cap": 4,
+          "duration": 20,
+          "end": 260
+        },
+        {
+          "chunks": {
+            "1": 2
+          },
+          "unused": 28,
+          "cap": 4,
+          "duration": 16,
+          "end": 276
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 32,
+        "threshold": 12,
+        "rounds": 5,
+        "ttft": [
+          144,
+          168
+        ],
+        "decode_itl_p95": 36,
+        "decode_itl_max": 36,
+        "idle_tokens": 96
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 18,
+          "cap": 12,
+          "duration": 36,
+          "end": 36
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 18,
+          "cap": 12,
+          "duration": 36,
+          "end": 72
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 18,
+          "cap": 12,
+          "duration": 36,
+          "end": 108
+        },
+        {
+          "chunks": {
+            "0": 12
+          },
+          "unused": 18,
+          "cap": 12,
+          "duration": 36,
+          "end": 144
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 24,
+          "cap": 12,
+          "duration": 24,
+          "end": 168
+        }
+      ]
+    },
+    {
+      "summary": {
+        "budget": 32,
+        "threshold": 0,
+        "rounds": 3,
+        "ttft": [
+          120,
+          144
+        ],
+        "decode_itl_p95": 72,
+        "decode_itl_max": 72,
+        "idle_tokens": 36
+      },
+      "timeline": [
+        {
+          "chunks": {
+            "0": 30
+          },
+          "unused": 0,
+          "cap": 32,
+          "duration": 72,
+          "end": 72
+        },
+        {
+          "chunks": {
+            "0": 18
+          },
+          "unused": 12,
+          "cap": 32,
+          "duration": 48,
+          "end": 120
+        },
+        {
+          "chunks": {
+            "1": 6
+          },
+          "unused": 24,
+          "cap": 32,
+          "duration": 24,
+          "end": 144
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "budget": 8,
+      "threshold": 4,
+      "rounds": 14,
+      "ttft": [
+        240,
+        276
+      ],
+      "decode_itl_p95": 20,
+      "decode_itl_max": 20,
+      "idle_tokens": 30
+    },
+    {
+      "budget": 8,
+      "threshold": 12,
+      "rounds": 9,
+      "ttft": [
+        192,
+        216
+      ],
+      "decode_itl_p95": 24,
+      "decode_itl_max": 24,
+      "idle_tokens": 0
+    },
+    {
+      "budget": 8,
+      "threshold": 0,
+      "rounds": 9,
+      "ttft": [
+        192,
+        216
+      ],
+      "decode_itl_p95": 24,
+      "decode_itl_max": 24,
+      "idle_tokens": 0
+    },
+    {
+      "budget": 16,
+      "threshold": 4,
+      "rounds": 14,
+      "ttft": [
+        240,
+        276
+      ],
+      "decode_itl_p95": 20,
+      "decode_itl_max": 20,
+      "idle_tokens": 142
+    },
+    {
+      "budget": 16,
+      "threshold": 12,
+      "rounds": 5,
+      "ttft": [
+        144,
+        168
+      ],
+      "decode_itl_p95": 36,
+      "decode_itl_max": 36,
+      "idle_tokens": 16
+    },
+    {
+      "budget": 16,
+      "threshold": 0,
+      "rounds": 5,
+      "ttft": [
+        144,
+        168
+      ],
+      "decode_itl_p95": 40,
+      "decode_itl_max": 40,
+      "idle_tokens": 16
+    },
+    {
+      "budget": 32,
+      "threshold": 4,
+      "rounds": 14,
+      "ttft": [
+        240,
+        276
+      ],
+      "decode_itl_p95": 20,
+      "decode_itl_max": 20,
+      "idle_tokens": 366
+    },
+    {
+      "budget": 32,
+      "threshold": 12,
+      "rounds": 5,
+      "ttft": [
+        144,
+        168
+      ],
+      "decode_itl_p95": 36,
+      "decode_itl_max": 36,
+      "idle_tokens": 96
+    },
+    {
+      "budget": 32,
+      "threshold": 0,
+      "rounds": 3,
+      "ttft": [
+        120,
+        144
+      ],
+      "decode_itl_p95": 72,
+      "decode_itl_max": 72,
+      "idle_tokens": 36
+    }
+  ]
+}
