@@ -1,0 +1,947 @@
+{
+  "unit": "positions and 16-position blocks",
+  "cases": {
+    "base": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 4094,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 0,
+            "scheduled": 0,
+            "batched": 0,
+            "blocks": 255,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 0,
+        "scheduled": 0,
+        "batched": 0,
+        "blocks": 255,
+        "encoder": 64
+      }
+    },
+    "lower_issue": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 3072,
+        "slots": 3,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 3072,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 3072,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 3071,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 3071,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 3071,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 3070,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 3070,
+            "input": 4094
+          },
+          "candidate": 3070,
+          "new_pages": 192,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 3070,
+          "before": {
+            "slots": 1,
+            "scheduled": 3070,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 0,
+            "scheduled": 0,
+            "batched": 1024,
+            "blocks": 319,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 0,
+        "scheduled": 0,
+        "batched": 1024,
+        "blocks": 319,
+        "encoder": 64
+      }
+    },
+    "spec": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 2,
+        "lookahead": 2,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4094
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4093,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4091
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4093,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4090,
+            "blocks": 510,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4088
+          },
+          "candidate": 4088,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 4088,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4090,
+            "blocks": 510,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 0,
+            "scheduled": 6,
+            "batched": 0,
+            "blocks": 254,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 0,
+        "scheduled": 6,
+        "batched": 0,
+        "blocks": 254,
+        "encoder": 64
+      }
+    },
+    "slot": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 2,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 1,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 0,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [
+            "slot"
+          ],
+          "issued": 0,
+          "before": {
+            "slots": 0,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 0,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 0,
+        "scheduled": 4094,
+        "batched": 4094,
+        "blocks": 511,
+        "encoder": 64
+      }
+    },
+    "kv": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 256,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 256,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 256,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 256,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 255,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [
+            "kv"
+          ],
+          "issued": 0,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 255,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 255,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 1,
+        "scheduled": 4094,
+        "batched": 4094,
+        "blocks": 255,
+        "encoder": 64
+      }
+    },
+    "encoder": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 65,
+          "rejected": [
+            "encoder"
+          ],
+          "issued": 0,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 1,
+        "scheduled": 4094,
+        "batched": 4094,
+        "blocks": 511,
+        "encoder": 64
+      }
+    },
+    "length": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 512,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 4096
+      },
+      "prompt": 6000,
+      "reserve_full": false,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 512,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [
+            "length"
+          ],
+          "issued": 0,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 511,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 1,
+        "scheduled": 4094,
+        "batched": 4094,
+        "blocks": 511,
+        "encoder": 64
+      }
+    },
+    "full": {
+      "limits": {
+        "batched": 4096,
+        "scheduled": 4096,
+        "slots": 3,
+        "blocks": 257,
+        "encoder": 64,
+        "draft": 0,
+        "lookahead": 0,
+        "model_len": 8192
+      },
+      "prompt": 6000,
+      "reserve_full": true,
+      "rows": [
+        {
+          "id": "D1",
+          "context": 31,
+          "caps": {
+            "request": 1,
+            "scheduled": 4096,
+            "input": 4096
+          },
+          "candidate": 1,
+          "new_pages": 0,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 3,
+            "scheduled": 4096,
+            "batched": 4096,
+            "blocks": 257,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 257,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "D2",
+          "context": 32,
+          "caps": {
+            "request": 1,
+            "scheduled": 4095,
+            "input": 4095
+          },
+          "candidate": 1,
+          "new_pages": 1,
+          "encoder_cost": 0,
+          "rejected": [],
+          "issued": 1,
+          "before": {
+            "slots": 2,
+            "scheduled": 4095,
+            "batched": 4095,
+            "blocks": 257,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 256,
+            "encoder": 64
+          }
+        },
+        {
+          "id": "P",
+          "context": 0,
+          "caps": {
+            "request": 6000,
+            "scheduled": 4094,
+            "input": 4094
+          },
+          "candidate": 4094,
+          "new_pages": 256,
+          "encoder_cost": 0,
+          "rejected": [
+            "full_prompt"
+          ],
+          "issued": 0,
+          "before": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 256,
+            "encoder": 64
+          },
+          "after": {
+            "slots": 1,
+            "scheduled": 4094,
+            "batched": 4094,
+            "blocks": 256,
+            "encoder": 64
+          }
+        }
+      ],
+      "remaining": {
+        "slots": 1,
+        "scheduled": 4094,
+        "batched": 4094,
+        "blocks": 256,
+        "encoder": 64
+      }
+    }
+  },
+  "summary": {
+    "base": {
+      "issued": [
+        1,
+        1,
+        4094
+      ],
+      "prompt_failed": []
+    },
+    "lower_issue": {
+      "issued": [
+        1,
+        1,
+        3070
+      ],
+      "prompt_failed": []
+    },
+    "spec": {
+      "issued": [
+        1,
+        1,
+        4088
+      ],
+      "prompt_failed": []
+    },
+    "slot": {
+      "issued": [
+        1,
+        1,
+        0
+      ],
+      "prompt_failed": [
+        "slot"
+      ]
+    },
+    "kv": {
+      "issued": [
+        1,
+        1,
+        0
+      ],
+      "prompt_failed": [
+        "kv"
+      ]
+    },
+    "encoder": {
+      "issued": [
+        1,
+        1,
+        0
+      ],
+      "prompt_failed": [
+        "encoder"
+      ]
+    },
+    "length": {
+      "issued": [
+        1,
+        1,
+        0
+      ],
+      "prompt_failed": [
+        "length"
+      ]
+    },
+    "full": {
+      "issued": [
+        1,
+        1,
+        0
+      ],
+      "prompt_failed": [
+        "full_prompt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">同一轮的两本 token 账</title><desc id="desc">每格上方是列名。格内顺序为调度余额 / 输入余额，右端给出 P 的实际位置数。。推测对照共为三条请求各留两格输入。调度余额还有 6，输入余额已用尽。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">同一轮的两本 token 账</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">每格上方是列名。格内顺序为调度余额 / 输入余额，右端给出 P 的实际位置数。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">推测对照共为三条请求各留两格输入。调度余额还有 6，输入余额已用尽。</text>
+<text x="273" y="151" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">初始</text>
+<text x="469" y="151" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">D1 之后</text>
+<text x="665" y="151" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">D2 之后</text>
+<text x="861" y="151" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">P 之后</text>
+<text x="1057" y="151" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">P 获批</text>
+<text x="40" y="212" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">基础</text>
+<rect x="183" y="174" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="273.5" y="210.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4096 / 4096</text>
+<rect x="379" y="174" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="469.5" y="210.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4095 / 4095</text>
+<rect x="575" y="174" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="665.5" y="210.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4094 / 4094</text>
+<rect x="771" y="174" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="861.5" y="210.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">0 / 0</text>
+<rect x="967" y="174" width="181" height="59" rx="8" fill="#0F766E"/>
+<text x="1057.5" y="210.64" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">4094</text>
+<text x="40" y="298" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">限制下发</text>
+<rect x="183" y="260" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="273.5" y="296.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">3072 / 4096</text>
+<rect x="379" y="260" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="469.5" y="296.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">3071 / 4095</text>
+<rect x="575" y="260" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="665.5" y="296.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">3070 / 4094</text>
+<rect x="771" y="260" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="861.5" y="296.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">0 / 1024</text>
+<rect x="967" y="260" width="181" height="59" rx="8" fill="#245CA5"/>
+<text x="1057.5" y="296.64" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">3070</text>
+<text x="40" y="384" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">预留输入</text>
+<rect x="183" y="346" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="273.5" y="382.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4096 / 4096</text>
+<rect x="379" y="346" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="469.5" y="382.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4095 / 4093</text>
+<rect x="575" y="346" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="665.5" y="382.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">4094 / 4090</text>
+<rect x="771" y="346" width="181" height="59" rx="8" fill="#F3F7FB"/>
+<text x="861.5" y="382.64" fill="#1C3248" text-anchor="middle" font-size="21" font-weight="700">6 / 0</text>
+<rect x="967" y="346" width="181" height="59" rx="8" fill="#AA4E16"/>
+<text x="1057.5" y="382.64" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">4088</text>
+</g>
+</svg>

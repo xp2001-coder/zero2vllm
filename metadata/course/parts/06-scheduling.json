@@ -35,12 +35,12 @@
       "id": "6.3",
       "title": "Token 预算与显存预算",
       "topics": "max_num_seqs、max_num_batched_tokens、版本中的 scheduled-token 上限、max_model_len、KV/encoder/推测预算",
-      "exercise": "手算 4096 token 预算中两个 decode 加一个长 prefill，标记理想上限与真实约束",
-      "hardware": "CPU/GPU",
+      "exercise": "逐项核算请求槽、调度 token、KV 块和编码器余量",
+      "hardware": "Python 3.11+ 标准库，真实池容量、推测占位、编码器以及抢占轨迹待实测",
       "status": "partial",
       "reading": "docs/chapters/part-06-scheduling/03-token-and-gpu-memory-budgets/README.md",
       "guide": "docs/chapters/part-05-kv-cache/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "6.4",

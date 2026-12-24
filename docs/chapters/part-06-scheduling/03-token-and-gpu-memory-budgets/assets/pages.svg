@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">历史长度只差一格，新增块数就会改变</title><desc id="desc">省略已经填满的第一块。蓝色表示原有位置，橙色是本轮要写入的新位置。。每块有 16 个位置。D1 复用第二块最后一格，D2 必须再分配一整块。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">历史长度只差一格，新增块数就会改变</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">省略已经填满的第一块。蓝色表示原有位置，橙色是本轮要写入的新位置。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">每块有 16 个位置。D1 复用第二块最后一格，D2 必须再分配一整块。</text>
+<text x="388" y="168" fill="#52677E" text-anchor="middle" font-size="22" font-weight="400">第 2 块</text>
+<text x="35" y="240" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">D1  ·  31</text>
+<rect x="160" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="190" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="220" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="250" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="280" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="310" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="340" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="370" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="400" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="430" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="460" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="490" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="520" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="550" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="580" y="199" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="610" y="199" width="25" height="70" rx="4" fill="#AA4E16"/>
+<text x="35" y="360" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">D2  ·  32</text>
+<rect x="160" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="190" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="220" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="250" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="280" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="310" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="340" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="370" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="400" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="430" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="460" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="490" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="520" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="550" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="580" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<rect x="610" y="319" width="25" height="70" rx="4" fill="#245CA5"/>
+<text x="896" y="168" fill="#52677E" text-anchor="middle" font-size="22" font-weight="400">第 3 块</text>
+<rect x="669" y="199" width="475" height="70" rx="8" fill="#F3F7FB"/>
+<text x="906.5" y="241.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">无须分配</text>
+<rect x="668" y="319" width="25" height="70" rx="4" fill="#AA4E16"/>
+<rect x="698" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="728" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="758" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="788" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="818" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="848" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="878" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="908" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="938" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="968" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="998" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="1028" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="1058" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="1088" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+<rect x="1118" y="319" width="25" height="70" rx="4" fill="#DCE6F2"/>
+</g>
+</svg>
