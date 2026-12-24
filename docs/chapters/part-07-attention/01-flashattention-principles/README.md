@@ -2,58 +2,68 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 6.6](../../part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) · [下一节 7.2](../02-flashattention-versions-and-integration/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[CPU 实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [默认结果](results/cpu-summary.json)
 
-## 学习目标
+一个头，8192 个位置，头宽 128。每个元素用 2 字节，Q、K、V 各占 2 MiB。分数表却要 **128 MiB**，再留一张同精度概率表又要 128 MiB。模型最后只取走 2 MiB 输出。能否让这两张大表都留在纸上的公式里？
 
-IO-aware tiling、online softmax、SRAM 复用、精确注意力。
+## 1. 明确哪些值一定要返回
 
-## 前置知识与设备
+令 $Q\in\mathbb R^{M\times d}$，$K\in\mathbb R^{N\times d}$，$V\in\mathbb R^{N\times d_v}$。固定查询行 $i$，在允许访问的键集合 $J_i$ 上计算
 
-- 前置：Part 1、3、5；补充 GPU 编程。
-- 设备：CPU/GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+$$
+s_j=q_i k_j^\top/\sqrt d + b_{ij},\qquad
+o_i=\frac{\sum_{j\in J_i}\exp(s_j)v_j}{\sum_{j\in J_i}\exp(s_j)}.
+$$
 
-## 正文安排
+分母是标量，分子是 $d_v$ 维向量。这里讨论推理、不丢弃概率、每个有效分数有限。普通注意力层只要求 $o_i$。若接口还要求返回所有注意力权重，光存这些权重就有 $MN$ 个数，不能套用同一显存结论。
 
-<!-- BEGIN lesson-plan -->
+矩阵写法先算 $S$，逐行做 softmax 得 $P$，再算 $PV$。若三次独立调用各自读写显存，中间两表各写一次、读一次，以上例的同精度假设合计 512 MiB 逻辑流量，还没算输入输出。融合、缓存、原位覆盖和因果专用实现都会影响实测。峰值容量、逻辑字节和 HBM 事务需要分别报告。
 
-1. IO-aware tiling：补充概念、推导、例子及实现边界。
-2. online softmax：补充概念、推导、例子及实现边界。
-3. SRAM 复用：补充概念、推导、例子及实现边界。
-4. 精确注意力：补充概念、推导、例子及实现边界。
+![两张全尺寸中间表与单块片上更新的读写对照](assets/traffic.png)
 
-<!-- END lesson-plan -->
+[图 1 矢量源稿](assets/traffic.svg) · 只画中间表，省略了两条路径都要读取的 Q、K、V。
 
-## 代码与实验
+## 2. 旧块不知道未来最大值，怎么办
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+直接在循环里累加指数有溢出风险。朴素稳定版先求整行最大值 $m$，将指数改写为 $\exp(s_j-m)$。分子和分母同乘一个常数，比例不变。在线算法用以下三个量保存已看过的有效键。
 
-## 练习与验收
+| 状态 | 数学含义 | 存储 |
+| --- | --- | --- |
+| $m$ | 已见最大值 | 每行一个数 |
+| $\ell$ | $\sum_j\exp(s_j-m)$ | 每行一个数 |
+| $u$ | $\sum_j\exp(s_j-m)v_j$ | 每行一个向量 |
 
-<!-- BEGIN lesson-exercise -->
+读到非空新块 $B$，取 $m'=\max(m,\max_{j\in B}s_j)$，$\alpha=\exp(m-m')$。任一旧项都有 $\exp(s_j-m')=\alpha\exp(s_j-m)$。把公共因子提出求和，即得
 
-目标产出：**分块计算 softmax 并与朴素实现对齐**。
+$$
+\ell'=\alpha\ell+\sum_{j\in B} e^{s_j-m'},\qquad
+u'=\alpha u+\sum_{j\in B} e^{s_j-m'}v_j.
+$$
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+把第一块直接按局部最大值初始化，后续按递推归纳，每一步都保持表中定义。最后只除一次 $o=u/\ell$，结果与整行稳定 softmax 在实数下相同。也可以并行算出两个状态，各自向共同最大值缩放后相加。
 
-<!-- END lesson-exercise -->
+**全遮挡块**可以原样跳过。若第一块为空，直接代入负无穷相减会产生 NaN。参考代码用 `None` 标记未初始化行。整行都无有效键时分母为零，返回空输出并标记该行，不能把它算作误差为零的成功样本。生产接口可能约定零向量或保证没有此类行。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+## 3. 找到漏掉的乘法
 
-## 已有材料
+设分数为 $[0,0,42,\log 4,0]$，位置 2 被遮挡。值向量依次为 $(1,0),(3,1),(99,99),(8,2),(6,5)$。按两个位置一块切开，第一块 $m=0,\ell=2,u=(4,1)$。第二块先去掉 42，最大值更新到 $\log 4$。旧分母变为 0.5，旧分子变为 $(1,0.25)$，再加新项。
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+![第二块最大值升高时，旧分母与旧分子同乘四分之一](assets/rescale.png)
 
-## 参考资料
+[图 2 矢量源稿](assets/rescale.svg) · 三个块依次消费 2、1、1 个有效键。
 
-- [Attention 后端注册表](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py)
-- [Attention Backend 支持矩阵](https://docs.vllm.ai/en/stable/design/attention_backends/)
-- [FlashAttention 官方实现与版本](https://github.com/Dao-AILab/flash-attention)
-- [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py)
-- [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/)
-- [Triton Fused Attention 教程](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
+末块只剩一项，贡献 $0.25$ 和 $(1.5,1.25)$。输出 $(10.5,3.5)/1.75=(6,2)$。按原始权重验算，四个有效位置的权重是 1、1、4、1，总和为 7。若更新分母却忘了缩放旧分子，第一维会变成 $(4+8+1.5)/1.75\approx7.7143$。仅测概率和等于 1 无法发现这个错误。另一种隐蔽错误是把遮挡项的分数清零，结果它又以 $e^0=1$ 参加了竞争。
+
+## 4. 从一行映射到片上分块
+
+以查询块常驻的前向实现为例。线程块保留 $B_r$ 行查询及累加器，依次取 $B_c$ 行 K 和 V。矩阵乘产生 $B_r\times B_c$ 分数片段，按行更新统计量，再把指数片段与 V 相乘。完成一块后，分数存储可以复用。多个查询行复用同一份 K、V，提高每次读取支持的乘加数。原始论文讨论了另一种循环次序，外层沿 KV 扫描时需要考虑读回查询和运行状态的代价。
+
+取 $B_r=64,B_c=128,d=d_v=128$，Q、K、V 用两字节，输出累加、分数片段、两个行统计量用四字节。假设同时保留各一份，Q 占 16 KiB，K 和 V 合计 64 KiB，累加器 32 KiB，分数 32 KiB，统计量 512 字节。这是活跃数据量估算。寄存器与共享内存的容量限制分别生效，双缓冲会让部分数据有两份，不能据此直接指定启动参数。
+
+把 $B_r$ 加倍有机会减少 KV 重读，也会增加寄存器压力、降低能同时驻留的线程块数。因果注意力可跳过全在未来的块，对角块仍需逐元素检查。查询只有一行的 decode 缺少行间复用，可能要沿 KV 维增加并行度。改变块形状前应记录有效长度、并发头数、片上资源与尾块比例。
+
+## 5. “精确”如何验收
+
+FlashAttention 通过重排计算与访存保留所有应参与的键。稠密场景下两个矩阵乘的主项仍约 $2MN(d+d_v)$ FLOP。它省去了整张中间表的往返，未消除模型持久的 KV cache。真实低精度乘法、指数近似和归约顺序可产生不同舍入，需单独报告误差。
+
+先跑[实验](lab.md)核对概率和每个输出维度，再读[源码导读](source-walk.md)看哪一步乘回旧累加值。进一步可对照 [FlashAttention 原论文](https://arxiv.org/abs/2205.14135) 和 [Triton 融合注意力示例](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)，分别标出循环外层、暂存状态和写回位置。

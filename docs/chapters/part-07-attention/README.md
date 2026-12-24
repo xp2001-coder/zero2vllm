@@ -10,7 +10,7 @@
 
 | 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
-| 7.1 | [FlashAttention 原理](01-flashattention-principles/README.md) | 分块计算 softmax 并与朴素实现对齐 | 🧩 | 教学骨架 |
+| 7.1 | [FlashAttention 原理](01-flashattention-principles/README.md) | 分块归约注意力并核对概率、输出与掩码 | 🧩 | 完整课程 |
 | 7.2 | [FlashAttention 版本与接入](02-flashattention-versions-and-integration/README.md) | 区分算法版本、安装包与 vLLM 实际选择的后端 | 📋 | 教学骨架 |
 | 7.3 | [注意力后端选择](03-selecting-an-attention-backend/README.md) | 建立 head size、dtype、KV 格式、图执行的能力矩阵 | 🧩 | 教学骨架 |
 | 7.4 | [MLA 与稀疏 Attention](04-mla-and-sparse-attention/README.md) | 分析压缩 KV、索引选择和 attention kernel 的分工 | 📋 | 教学骨架 |

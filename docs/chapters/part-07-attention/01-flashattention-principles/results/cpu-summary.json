@@ -1,0 +1,139 @@
+{
+  "scores": [
+    0.0,
+    0.0,
+    42.0,
+    1.3862943611198906,
+    0.0
+  ],
+  "values": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      99,
+      99
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "visible": [
+    true,
+    true,
+    false,
+    true,
+    true
+  ],
+  "tile": 2,
+  "row": {
+    "trace": [
+      {
+        "stop": 2,
+        "valid": 2,
+        "alpha": 1.0,
+        "peak": 0.0,
+        "mass": 2.0,
+        "numerator": [
+          4.0,
+          1.0
+        ]
+      },
+      {
+        "stop": 4,
+        "valid": 1,
+        "alpha": 0.25,
+        "peak": 1.3862943611198906,
+        "mass": 1.5,
+        "numerator": [
+          9.0,
+          2.25
+        ]
+      },
+      {
+        "stop": 5,
+        "valid": 1,
+        "alpha": 1.0,
+        "peak": 1.3862943611198906,
+        "mass": 1.75,
+        "numerator": [
+          10.5,
+          3.5
+        ]
+      }
+    ],
+    "output": [
+      6.0,
+      2.0
+    ],
+    "probabilities": [
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.5714285714285714,
+      0.14285714285714285
+    ],
+    "dense": [
+      6.0,
+      1.9999999999999998
+    ],
+    "error": 2.220446049250313e-16
+  },
+  "fully_masked": {
+    "trace": [
+      {
+        "stop": 2,
+        "valid": 0,
+        "alpha": 1.0,
+        "peak": null,
+        "mass": 0.0,
+        "numerator": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "stop": 4,
+        "valid": 0,
+        "alpha": 1.0,
+        "peak": null,
+        "mass": 0.0,
+        "numerator": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "stop": 5,
+        "valid": 0,
+        "alpha": 1.0,
+        "peak": null,
+        "mass": 0.0,
+        "numerator": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "output": null,
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dense": null,
+    "error": null
+  }
+}

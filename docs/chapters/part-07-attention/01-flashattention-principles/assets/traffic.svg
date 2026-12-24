@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>8192 × 8192 分数表写去哪里？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">8192 × 8192 分数表写去哪里？</text>
+<rect x="50" y="110" width="210" height="145" rx="14" fill="#173352"/>
+<text x="155" y="171.625" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">分步计算</text>
+<text x="155" y="210.375" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">显存</text>
+<rect x="315" y="110" width="350" height="145" rx="14" fill="#f9dce0"/>
+<text x="490" y="171.625" text-anchor="middle" fill="#173352" font-size="25" font-weight="700">分数 S   128 MiB</text>
+<text x="490" y="210.375" text-anchor="middle" fill="#173352" font-size="25" font-weight="400">写出 → 读回</text>
+<path d="M680 183 L790 183" fill="none" stroke="#527186" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="810" y="110" width="400" height="145" rx="14" fill="#f9dce0"/>
+<text x="1010" y="171.625" text-anchor="middle" fill="#173352" font-size="25" font-weight="700">概率 P   128 MiB</text>
+<text x="1010" y="210.375" text-anchor="middle" fill="#173352" font-size="25" font-weight="400">写出 → 读回</text>
+<rect x="50" y="302" width="210" height="150" rx="14" fill="#173352"/>
+<text x="155" y="366.125" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">分块计算</text>
+<text x="155" y="404.875" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">片上</text>
+<rect x="315" y="302" width="350" height="150" rx="14" fill="#d1f4ef"/>
+<text x="490" y="366.125" text-anchor="middle" fill="#173352" font-size="25" font-weight="700">当前分数片段</text>
+<text x="490" y="404.875" text-anchor="middle" fill="#173352" font-size="25" font-weight="400">计算后复用空间</text>
+<path d="M680 377 L790 377" fill="none" stroke="#527186" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="810" y="302" width="400" height="150" rx="14" fill="#ffebc4"/>
+<text x="1010" y="366.125" text-anchor="middle" fill="#173352" font-size="25" font-weight="700">每行保留 m、ℓ、u</text>
+<text x="1010" y="404.875" text-anchor="middle" fill="#173352" font-size="25" font-weight="400">完成时写回输出</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">全表路径仅两张中间表就有 4 × 128 MiB 逻辑读写</text>
+</svg>

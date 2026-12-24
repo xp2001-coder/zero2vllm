@@ -15,12 +15,12 @@
       "id": "7.1",
       "title": "FlashAttention 原理",
       "topics": "IO-aware tiling、online softmax、SRAM 复用、精确注意力",
-      "exercise": "分块计算 softmax 并与朴素实现对齐",
-      "hardware": "CPU/GPU",
+      "exercise": "分块归约注意力并核对概率、输出与掩码",
+      "hardware": "Python 3.11+ 标准库，GPU 访存与误差待实测",
       "status": "partial",
       "reading": "docs/chapters/part-07-attention/01-flashattention-principles/README.md",
       "guide": "docs/chapters/part-07-attention/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.2",

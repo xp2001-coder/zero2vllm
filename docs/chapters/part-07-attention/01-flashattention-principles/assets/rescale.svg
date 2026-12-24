@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>同一次缩放，作用在两个累加量上</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">同一次缩放，作用在两个累加量上</text>
+<rect x="50" y="98" width="229" height="80" rx="14" fill="#173352"/>
+<text x="164.5" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">当前块</text>
+<rect x="286" y="98" width="229" height="80" rx="14" fill="#173352"/>
+<text x="400.5" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">保留分数</text>
+<rect x="522" y="98" width="229" height="80" rx="14" fill="#173352"/>
+<text x="636.5" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">旧项系数</text>
+<rect x="758" y="98" width="229" height="80" rx="14" fill="#173352"/>
+<text x="872.5" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">累计分母</text>
+<rect x="994" y="98" width="229" height="80" rx="14" fill="#173352"/>
+<text x="1108.5" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">累计分子</text>
+<rect x="50" y="195" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">位置 0、1</text>
+<rect x="286" y="195" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="400.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0，0</text>
+<rect x="522" y="195" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="636.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">初始</text>
+<rect x="758" y="195" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="872.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">2</text>
+<rect x="994" y="195" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="1108.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">(4, 1)</text>
+<rect x="50" y="292" width="229" height="80" rx="14" fill="#ffebc4"/>
+<text x="164.5" y="340.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">位置 2、3</text>
+<rect x="286" y="292" width="229" height="80" rx="14" fill="#ffebc4"/>
+<text x="400.5" y="340.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">仅 ln 4</text>
+<rect x="522" y="292" width="229" height="80" rx="14" fill="#f9dce0"/>
+<text x="636.5" y="340.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">× 0.25</text>
+<rect x="758" y="292" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="872.5" y="340.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1.5</text>
+<rect x="994" y="292" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="1108.5" y="340.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">(9, 2.25)</text>
+<rect x="50" y="389" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="437.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">位置 4</text>
+<rect x="286" y="389" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="400.5" y="437.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0</text>
+<rect x="522" y="389" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="636.5" y="437.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">× 1</text>
+<rect x="758" y="389" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="872.5" y="437.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1.75</text>
+<rect x="994" y="389" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="1108.5" y="437.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">(10.5, 3.5)</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">最终除法   (10.5, 3.5) ÷ 1.75 = (6, 2)</text>
+</svg>
