@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 72/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 73/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -229,7 +229,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 3](docs/chapters/part-03-vllm/README.md) | Inside the Real vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 9/9 |
-| [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 4/6 |
+| [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 5/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
@@ -347,7 +347,7 @@ Sources and further reading: [Automatic Prefix Caching](https://docs.vllm.ai/en/
 | 6.2 [Chunked Prefill](docs/chapters/part-06-scheduling/02-chunked-prefill/README.md) | Chunked prefill, mixed prefill/decode, long-request thresholds, and partial-prefill budgets | ✅ Published |
 | 6.3 [Token and GPU memory budgets](docs/chapters/part-06-scheduling/03-token-and-gpu-memory-budgets/README.md) | max_num_seqs, max_num_batched_tokens, version-specific scheduled-token limits, max_model_len, and KV/encoder/speculation budgets | ✅ Published |
 | 6.4 [Async scheduling and output processing](docs/chapters/part-06-scheduling/04-async-scheduling-and-output-processing/README.md) | CPU/GPU overlap, input preparation, sampling feedback, async output, and cancellation boundaries | ✅ Published |
-| 6.5 [Comparing DBO and TBO](docs/chapters/part-06-scheduling/05-comparing-dbo-and-tbo/README.md) | vLLM Dual Batch Overlap, ubatches, compute/communication overlap; comparison with SGLang TBO/SBO | 🧩 |
+| 6.5 [Comparing DBO and TBO](docs/chapters/part-06-scheduling/05-comparing-dbo-and-tbo/README.md) | vLLM Dual Batch Overlap, ubatches, compute/communication overlap; comparison with SGLang TBO/SBO | ✅ Published |
 | 6.6 [Scheduling combinations and evolution](docs/chapters/part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) | Async scheduling × speculative decoding × graphs × PP/LoRA; historical multi-step/best-of behavior; equal-budget colocated/PD comparisons and batching/queueing effects on phase capacity | 📋 |
 
 Sources and further reading: [Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/) · [Scheduler Configuration](https://github.com/vllm-project/vllm/blob/main/vllm/config/scheduler.py) · [Dual Batch Overlap](https://docs.vllm.ai/en/stable/design/dbo/) · [SGLang EP: TBO/SBO](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/expert_parallelism.mdx).

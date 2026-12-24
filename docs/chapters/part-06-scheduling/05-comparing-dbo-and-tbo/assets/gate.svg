@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">两个 rank 都允许切分，还要看门槛</title><desc id="desc">先按全体请求类型选择阈值，再检查最小 token 数。这里暂不考虑图的额外填充。。均匀解码时 32 刚好达标。混入预填后门槛升至 512，不能沿用解码判断。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">两个 rank 都允许切分，还要看门槛</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">先按全体请求类型选择阈值，再检查最小 token 数。这里暂不考虑图的额外填充。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">均匀解码时 32 刚好达标。混入预填后门槛升至 512，不能沿用解码判断。</text>
+<text x="140" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">批次</text>
+<text x="321" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">rank 0</text>
+<text x="502" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">rank 1</text>
+<text x="683" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">最小值</text>
+<text x="864" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">阈值</text>
+<text x="1045" y="154" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">判定</text>
+<rect x="54" y="170" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="140" y="204.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">均匀解码</text>
+<rect x="235" y="170" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="321" y="204.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">64</text>
+<rect x="416" y="170" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="502" y="204.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">31</text>
+<rect x="597" y="170" width="172" height="54" rx="8" fill="#DCE6F2"/>
+<text x="683" y="204.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">31</text>
+<rect x="778" y="170" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="864" y="204.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="959" y="170" width="172" height="54" rx="8" fill="#AA4E16"/>
+<text x="1045" y="204.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">不通过</text>
+<rect x="54" y="236" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="140" y="270.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">均匀解码</text>
+<rect x="235" y="236" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="321" y="270.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">64</text>
+<rect x="416" y="236" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="502" y="270.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="597" y="236" width="172" height="54" rx="8" fill="#DCE6F2"/>
+<text x="683" y="270.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="778" y="236" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="864" y="270.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="959" y="236" width="172" height="54" rx="8" fill="#0F766E"/>
+<text x="1045" y="270.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">通过</text>
+<rect x="54" y="302" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="140" y="336.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">均匀解码</text>
+<rect x="235" y="302" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="321" y="336.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">64</text>
+<rect x="416" y="302" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="502" y="336.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">48</text>
+<rect x="597" y="302" width="172" height="54" rx="8" fill="#DCE6F2"/>
+<text x="683" y="336.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">48</text>
+<rect x="778" y="302" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="864" y="336.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="959" y="302" width="172" height="54" rx="8" fill="#0F766E"/>
+<text x="1045" y="336.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">通过</text>
+<rect x="54" y="368" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="140" y="402.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">混合输入</text>
+<rect x="235" y="368" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="321" y="402.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">64</text>
+<rect x="416" y="368" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="502" y="402.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">48</text>
+<rect x="597" y="368" width="172" height="54" rx="8" fill="#DCE6F2"/>
+<text x="683" y="402.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">48</text>
+<rect x="778" y="368" width="172" height="54" rx="8" fill="#F3F7FB"/>
+<text x="864" y="402.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">512</text>
+<rect x="959" y="368" width="172" height="54" rx="8" fill="#AA4E16"/>
+<text x="1045" y="402.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">不通过</text>
+</g>
+</svg>

@@ -1,0 +1,190 @@
+{
+  "unit": "synthetic tick",
+  "gate": {
+    "rank_tokens": [
+      64,
+      48
+    ],
+    "contains_prefill": false,
+    "query": 1,
+    "threshold": 32,
+    "pad_per_rank": 64,
+    "padding_total": 16,
+    "eligible": true
+  },
+  "counterfactuals": {
+    "two_lanes": {
+      "events": [
+        {
+          "batch": 0,
+          "name": "attention",
+          "lane": "compute",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "batch": 1,
+          "name": "attention",
+          "lane": "compute",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "batch": 0,
+          "name": "dispatch",
+          "lane": "comm",
+          "start": 4,
+          "end": 7
+        },
+        {
+          "batch": 1,
+          "name": "dispatch",
+          "lane": "comm",
+          "start": 8,
+          "end": 11
+        },
+        {
+          "batch": 0,
+          "name": "expert",
+          "lane": "compute",
+          "start": 8,
+          "end": 13
+        },
+        {
+          "batch": 1,
+          "name": "expert",
+          "lane": "compute",
+          "start": 13,
+          "end": 18
+        },
+        {
+          "batch": 0,
+          "name": "combine",
+          "lane": "comm",
+          "start": 13,
+          "end": 16
+        },
+        {
+          "batch": 1,
+          "name": "combine",
+          "lane": "comm",
+          "start": 18,
+          "end": 21
+        }
+      ],
+      "intersections": [
+        {
+          "start": 4,
+          "end": 7,
+          "compute_batch": 1,
+          "comm_batch": 0
+        },
+        {
+          "start": 8,
+          "end": 11,
+          "compute_batch": 0,
+          "comm_batch": 1
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "compute_batch": 1,
+          "comm_batch": 0
+        }
+      ],
+      "summary": {
+        "serial_work": 30,
+        "intersection": 9,
+        "both_idle": 0,
+        "core_span": 21,
+        "overhead": 2,
+        "total": 23,
+        "net_saved": 7
+      }
+    },
+    "forced_serial": {
+      "events": [
+        {
+          "batch": 0,
+          "name": "attention",
+          "lane": "compute",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "batch": 1,
+          "name": "attention",
+          "lane": "compute",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "batch": 0,
+          "name": "dispatch",
+          "lane": "comm",
+          "start": 8,
+          "end": 11
+        },
+        {
+          "batch": 1,
+          "name": "dispatch",
+          "lane": "comm",
+          "start": 11,
+          "end": 14
+        },
+        {
+          "batch": 0,
+          "name": "expert",
+          "lane": "compute",
+          "start": 14,
+          "end": 19
+        },
+        {
+          "batch": 1,
+          "name": "expert",
+          "lane": "compute",
+          "start": 19,
+          "end": 24
+        },
+        {
+          "batch": 0,
+          "name": "combine",
+          "lane": "comm",
+          "start": 24,
+          "end": 27
+        },
+        {
+          "batch": 1,
+          "name": "combine",
+          "lane": "comm",
+          "start": 27,
+          "end": 30
+        }
+      ],
+      "intersections": [],
+      "summary": {
+        "serial_work": 30,
+        "intersection": 0,
+        "both_idle": 0,
+        "core_span": 30,
+        "overhead": 2,
+        "total": 32,
+        "net_saved": -2
+      }
+    }
+  },
+  "summary": {
+    "eligible": true,
+    "threshold": 32,
+    "if_split": {
+      "serial_work": 30,
+      "intersection": 9,
+      "both_idle": 0,
+      "core_span": 21,
+      "overhead": 2,
+      "total": 23,
+      "net_saved": 7
+    },
+    "selected_time": 23
+  }
+}

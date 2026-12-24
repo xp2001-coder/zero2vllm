@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">两条通道怎样交错完成两个微批次</title><desc id="desc">绿色代表微批次 0，蓝色代表微批次 1。下方橙色标出同时忙碌的区间。。最后一次回传从 18 持续到 21，已没有独立计算可以覆盖它。切分开销另计。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">两条通道怎样交错完成两个微批次</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">绿色代表微批次 0，蓝色代表微批次 1。下方橙色标出同时忙碌的区间。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">最后一次回传从 18 持续到 21，已没有独立计算可以覆盖它。切分开销另计。</text>
+<text x="174" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">0</text>
+<text x="358" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">4</text>
+<text x="496" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">7</text>
+<text x="542" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">8</text>
+<text x="680" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">11</text>
+<text x="772" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">13</text>
+<text x="910" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">16</text>
+<text x="1002" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">18</text>
+<text x="1140" y="155" fill="#52677E" text-anchor="middle" font-size="19" font-weight="400">21</text>
+<text x="54" y="215" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">计算</text>
+<rect x="174" y="176" width="966" height="60" rx="8" fill="#F3F7FB"/>
+<text x="54" y="301" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">通信</text>
+<rect x="174" y="262" width="966" height="60" rx="8" fill="#F3F7FB"/>
+<text x="54" y="387" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">交集</text>
+<rect x="174" y="348" width="966" height="60" rx="8" fill="#F3F7FB"/>
+<rect x="174" y="176" width="182" height="60" rx="8" fill="#0F766E"/>
+<text x="265" y="213.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A0</text>
+<rect x="358" y="176" width="182" height="60" rx="8" fill="#245CA5"/>
+<text x="449" y="213.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">A1</text>
+<rect x="542" y="176" width="228" height="60" rx="8" fill="#0F766E"/>
+<text x="656" y="213.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">E0</text>
+<rect x="772" y="176" width="228" height="60" rx="8" fill="#245CA5"/>
+<text x="886" y="213.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">E1</text>
+<rect x="358" y="262" width="136" height="60" rx="8" fill="#0F766E"/>
+<text x="426" y="299.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">D0</text>
+<rect x="542" y="262" width="136" height="60" rx="8" fill="#245CA5"/>
+<text x="610" y="299.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">D1</text>
+<rect x="772" y="262" width="136" height="60" rx="8" fill="#0F766E"/>
+<text x="840" y="299.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">C0</text>
+<rect x="1002" y="262" width="136" height="60" rx="8" fill="#245CA5"/>
+<text x="1070" y="299.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">C1</text>
+<rect x="358" y="348" width="136" height="60" rx="8" fill="#AA4E16"/>
+<text x="426" y="385.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">3</text>
+<rect x="542" y="348" width="136" height="60" rx="8" fill="#AA4E16"/>
+<text x="610" y="385.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">3</text>
+<rect x="772" y="348" width="136" height="60" rx="8" fill="#AA4E16"/>
+<text x="840" y="385.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">3</text>
+</g>
+</svg>

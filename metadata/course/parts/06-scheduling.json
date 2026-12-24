@@ -56,12 +56,12 @@
       "id": "6.5",
       "title": "DBO 与 TBO 对照",
       "topics": "vLLM Dual Batch Overlap、ubatch、计算/通信重叠；SGLang TBO/SBO 对照",
-      "exercise": "画两微批次时间线，检查阈值和重叠是否真实发生",
-      "hardware": "多卡",
+      "exercise": "计算微批次通信交集并核对阈值与关键路径",
+      "hardware": "Python 3.11+ 标准库，多卡 DBO、TBO、SBO 的路由分布与重叠收益待实测",
       "status": "partial",
       "reading": "docs/chapters/part-06-scheduling/05-comparing-dbo-and-tbo/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "6.6",
