@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">取消在时刻 24 生效</title><desc id="desc">末端恰好与取消同刻的结果不再交付。已经提交的工作仍要等到可以安全清理。。四步分别落入已交付、同刻拦截、在途清理、提交前撤回四种情况。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">取消在时刻 24 生效</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">末端恰好与取消同刻的结果不再交付。已经提交的工作仍要等到可以安全清理。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">四步分别落入已交付、同刻拦截、在途清理、提交前撤回四种情况。</text>
+<text x="100" y="150" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">步骤</text>
+<text x="285" y="150" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">准备</text>
+<text x="505" y="150" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">设备</text>
+<text x="725" y="150" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">输出结束</text>
+<text x="987" y="150" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">处理决定</text>
+<rect x="54" y="166" width="93" height="50" rx="8" fill="#0F766E"/>
+<text x="100.5" y="198.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="189" y="166" width="192" height="50" rx="8" fill="#F3F7FB"/>
+<text x="285" y="198.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">0 至 3</text>
+<rect x="407" y="166" width="196" height="50" rx="8" fill="#F3F7FB"/>
+<text x="505" y="198.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">3 至 11</text>
+<rect x="626" y="166" width="198" height="50" rx="8" fill="#F3F7FB"/>
+<text x="725" y="198.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">16</text>
+<rect x="848" y="166" width="283" height="50" rx="8" fill="#0F766E"/>
+<text x="989.5" y="198.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">已交付</text>
+<rect x="54" y="231" width="93" height="50" rx="8" fill="#245CA5"/>
+<text x="100.5" y="263.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">2</text>
+<rect x="189" y="231" width="192" height="50" rx="8" fill="#F3F7FB"/>
+<text x="285" y="263.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">3 至 6</text>
+<rect x="407" y="231" width="196" height="50" rx="8" fill="#F3F7FB"/>
+<text x="505" y="263.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">11 至 19</text>
+<rect x="626" y="231" width="198" height="50" rx="8" fill="#FBECDA"/>
+<text x="725" y="263.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">24</text>
+<rect x="848" y="231" width="283" height="50" rx="8" fill="#245CA5"/>
+<text x="989.5" y="263.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">同刻拦截</text>
+<rect x="54" y="296" width="93" height="50" rx="8" fill="#AA4E16"/>
+<text x="100.5" y="328.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">3</text>
+<rect x="189" y="296" width="192" height="50" rx="8" fill="#F3F7FB"/>
+<text x="285" y="328.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">13 至 16</text>
+<rect x="407" y="296" width="196" height="50" rx="8" fill="#FBECDA"/>
+<text x="505" y="328.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">19 至 27</text>
+<rect x="626" y="296" width="198" height="50" rx="8" fill="#F3F7FB"/>
+<text x="725" y="328.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">32</text>
+<rect x="848" y="296" width="283" height="50" rx="8" fill="#AA4E16"/>
+<text x="989.5" y="328.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">完成后清理</text>
+<rect x="54" y="361" width="93" height="50" rx="8" fill="#7851A9"/>
+<text x="100.5" y="393.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">4</text>
+<rect x="189" y="361" width="192" height="50" rx="8" fill="#F3F7FB"/>
+<text x="285" y="393.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">21 至 24</text>
+<rect x="407" y="361" width="196" height="50" rx="8" fill="#F3F7FB"/>
+<text x="505" y="393.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">未提交</text>
+<rect x="626" y="361" width="198" height="50" rx="8" fill="#F3F7FB"/>
+<text x="725" y="393.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">无</text>
+<rect x="848" y="361" width="283" height="50" rx="8" fill="#7851A9"/>
+<text x="989.5" y="393.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">撤回准备</text>
+</g>
+</svg>

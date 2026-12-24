@@ -1,0 +1,465 @@
+{
+  "unit": "synthetic tick",
+  "steps": 4,
+  "prepare": 3,
+  "device": 8,
+  "feedback": 2,
+  "output": 3,
+  "cancel": 24,
+  "cases": {
+    "sync": {
+      "rows": [
+        {
+          "id": 0,
+          "prepare": [
+            0,
+            3
+          ],
+          "device": [
+            3,
+            11
+          ],
+          "feedback": [
+            11,
+            13
+          ],
+          "output": [
+            13,
+            16
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 1,
+          "prepare": [
+            16,
+            19
+          ],
+          "device": [
+            19,
+            27
+          ],
+          "feedback": [
+            27,
+            29
+          ],
+          "output": [
+            29,
+            32
+          ],
+          "gap": 8,
+          "gate": "input",
+          "delivered": true
+        },
+        {
+          "id": 2,
+          "prepare": [
+            32,
+            35
+          ],
+          "device": [
+            35,
+            43
+          ],
+          "feedback": [
+            43,
+            45
+          ],
+          "output": [
+            45,
+            48
+          ],
+          "gap": 8,
+          "gate": "input",
+          "delivered": true
+        },
+        {
+          "id": 3,
+          "prepare": [
+            48,
+            51
+          ],
+          "device": [
+            51,
+            59
+          ],
+          "feedback": [
+            59,
+            61
+          ],
+          "output": [
+            61,
+            64
+          ],
+          "gap": 8,
+          "gate": "input",
+          "delivered": true
+        }
+      ],
+      "summary": {
+        "submitted": 4,
+        "visible": [
+          16,
+          32,
+          48,
+          64
+        ],
+        "late": 0,
+        "prepared_only": 0,
+        "gaps": 24,
+        "device_done": 59,
+        "drained": 64
+      }
+    },
+    "overlap": {
+      "rows": [
+        {
+          "id": 0,
+          "prepare": [
+            0,
+            3
+          ],
+          "device": [
+            3,
+            11
+          ],
+          "feedback": [
+            11,
+            13
+          ],
+          "output": [
+            13,
+            16
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 1,
+          "prepare": [
+            3,
+            6
+          ],
+          "device": [
+            11,
+            19
+          ],
+          "feedback": [
+            19,
+            21
+          ],
+          "output": [
+            21,
+            24
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 2,
+          "prepare": [
+            13,
+            16
+          ],
+          "device": [
+            19,
+            27
+          ],
+          "feedback": [
+            27,
+            29
+          ],
+          "output": [
+            29,
+            32
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 3,
+          "prepare": [
+            21,
+            24
+          ],
+          "device": [
+            27,
+            35
+          ],
+          "feedback": [
+            35,
+            37
+          ],
+          "output": [
+            37,
+            40
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        }
+      ],
+      "summary": {
+        "submitted": 4,
+        "visible": [
+          16,
+          24,
+          32,
+          40
+        ],
+        "late": 0,
+        "prepared_only": 0,
+        "gaps": 0,
+        "device_done": 35,
+        "drained": 40
+      }
+    },
+    "barrier": {
+      "rows": [
+        {
+          "id": 0,
+          "prepare": [
+            0,
+            3
+          ],
+          "device": [
+            3,
+            11
+          ],
+          "feedback": [
+            11,
+            13
+          ],
+          "output": [
+            13,
+            16
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 1,
+          "prepare": [
+            3,
+            6
+          ],
+          "device": [
+            13,
+            21
+          ],
+          "feedback": [
+            21,
+            23
+          ],
+          "output": [
+            23,
+            26
+          ],
+          "gap": 2,
+          "gate": "feedback",
+          "delivered": true
+        },
+        {
+          "id": 2,
+          "prepare": [
+            13,
+            16
+          ],
+          "device": [
+            23,
+            31
+          ],
+          "feedback": [
+            31,
+            33
+          ],
+          "output": [
+            33,
+            36
+          ],
+          "gap": 2,
+          "gate": "feedback",
+          "delivered": true
+        },
+        {
+          "id": 3,
+          "prepare": [
+            23,
+            26
+          ],
+          "device": [
+            33,
+            41
+          ],
+          "feedback": [
+            41,
+            43
+          ],
+          "output": [
+            43,
+            46
+          ],
+          "gap": 2,
+          "gate": "feedback",
+          "delivered": true
+        }
+      ],
+      "summary": {
+        "submitted": 4,
+        "visible": [
+          16,
+          26,
+          36,
+          46
+        ],
+        "late": 0,
+        "prepared_only": 0,
+        "gaps": 6,
+        "device_done": 41,
+        "drained": 46
+      }
+    },
+    "cancel": {
+      "rows": [
+        {
+          "id": 0,
+          "prepare": [
+            0,
+            3
+          ],
+          "device": [
+            3,
+            11
+          ],
+          "feedback": [
+            11,
+            13
+          ],
+          "output": [
+            13,
+            16
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": true
+        },
+        {
+          "id": 1,
+          "prepare": [
+            3,
+            6
+          ],
+          "device": [
+            11,
+            19
+          ],
+          "feedback": [
+            19,
+            21
+          ],
+          "output": [
+            21,
+            24
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": false
+        },
+        {
+          "id": 2,
+          "prepare": [
+            13,
+            16
+          ],
+          "device": [
+            19,
+            27
+          ],
+          "feedback": [
+            27,
+            29
+          ],
+          "output": [
+            29,
+            32
+          ],
+          "gap": 0,
+          "gate": null,
+          "delivered": false
+        }
+      ],
+      "summary": {
+        "submitted": 3,
+        "visible": [
+          16
+        ],
+        "late": 2,
+        "prepared_only": 1,
+        "gaps": 0,
+        "device_done": 27,
+        "drained": 32
+      }
+    }
+  },
+  "summary": {
+    "sync": {
+      "submitted": 4,
+      "visible": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "late": 0,
+      "prepared_only": 0,
+      "gaps": 24,
+      "device_done": 59,
+      "drained": 64
+    },
+    "overlap": {
+      "submitted": 4,
+      "visible": [
+        16,
+        24,
+        32,
+        40
+      ],
+      "late": 0,
+      "prepared_only": 0,
+      "gaps": 0,
+      "device_done": 35,
+      "drained": 40
+    },
+    "barrier": {
+      "submitted": 4,
+      "visible": [
+        16,
+        26,
+        36,
+        46
+      ],
+      "late": 0,
+      "prepared_only": 0,
+      "gaps": 6,
+      "device_done": 41,
+      "drained": 46
+    },
+    "cancel": {
+      "submitted": 3,
+      "visible": [
+        16
+      ],
+      "late": 2,
+      "prepared_only": 1,
+      "gaps": 0,
+      "device_done": 27,
+      "drained": 32
+    }
+  }
+}
