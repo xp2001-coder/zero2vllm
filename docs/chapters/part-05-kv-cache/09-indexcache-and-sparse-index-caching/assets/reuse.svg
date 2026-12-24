@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" role="img">
+<rect x="0" y="0" width="1240" height="580" fill="#f5f9fd" rx="18"/>
+<rect x="0" y="0" width="12" height="580" fill="#0c807c" rx="6"/>
+<text x="42" y="56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="700" text-anchor="start" fill="#132f4c">同一个查询，八层分别从哪里取索引</text>
+<text x="42" y="100" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#456075">F 重新选择，S 读取上游选择结果。频率为 3，偏移为 2。</text>
+<text x="1104" y="53" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#0c807c">KV  /  5.9</text>
+<text x="44" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">层号</text>
+<rect x="236" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="294" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0</text>
+<rect x="357" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="415" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="479" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="536" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">2</text>
+<rect x="600" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="657" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">3</text>
+<rect x="721" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="779" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4</text>
+<rect x="842" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="900" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">5</text>
+<rect x="964" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="1021" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">6</text>
+<rect x="1085" y="132" width="115" height="68" fill="#edf1f5" rx="12"/>
+<text x="1142" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">7</text>
+<text x="44" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">执行方式</text>
+<rect x="236" y="223" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="294" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">F</text>
+<rect x="357" y="223" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="415" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">F</text>
+<rect x="479" y="223" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="536" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">S</text>
+<rect x="600" y="223" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="657" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">S</text>
+<rect x="721" y="223" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="779" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">F</text>
+<rect x="842" y="223" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="900" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">S</text>
+<rect x="964" y="223" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="1021" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">S</text>
+<rect x="1085" y="223" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="1142" y="266" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">F</text>
+<text x="44" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">索引来源</text>
+<rect x="236" y="314" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="294" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0</text>
+<rect x="357" y="314" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="415" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="479" y="314" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="536" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="600" y="314" width="115" height="68" fill="#b9ede4" rx="12"/>
+<text x="657" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">1</text>
+<rect x="721" y="314" width="115" height="68" fill="#ecedfa" rx="12"/>
+<text x="779" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4</text>
+<rect x="842" y="314" width="115" height="68" fill="#ecedfa" rx="12"/>
+<text x="900" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4</text>
+<rect x="964" y="314" width="115" height="68" fill="#ecedfa" rx="12"/>
+<text x="1021" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4</text>
+<rect x="1085" y="314" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="1142" y="357" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">7</text>
+<text x="44" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#234862">选中位置</text>
+<rect x="236" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="294" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0,1</text>
+<rect x="357" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="415" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0,1</text>
+<rect x="479" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="536" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0,1</text>
+<rect x="600" y="405" width="115" height="68" fill="#ffe2b7" rx="12"/>
+<text x="657" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">0,1</text>
+<rect x="721" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="779" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4,3</text>
+<rect x="842" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="900" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4,3</text>
+<rect x="964" y="405" width="115" height="68" fill="#ffe2b7" rx="12"/>
+<text x="1021" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">4,3</text>
+<rect x="1085" y="405" width="115" height="68" fill="#e2eef9" rx="12"/>
+<text x="1142" y="448" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="500" text-anchor="middle" fill="#142f48">2,5</text>
+<rect x="36" y="507" width="1168" height="55" fill="#153a56" rx="12"/>
+<text x="57" y="543" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="500" text-anchor="start" fill="#ffffff">橙色层与逐层选择的集合不同。每层仍用自己的权重计算注意力输出。</text>
+</svg>

@@ -1,0 +1,457 @@
+{
+  "k": 2,
+  "frequency": 3,
+  "offset": 2,
+  "values": [
+    1,
+    2,
+    -3,
+    4,
+    -5,
+    6
+  ],
+  "baseline": {
+    "pattern": "FFFFFFFF",
+    "index_calls": 8,
+    "score_entries": 48,
+    "index_bits": 64,
+    "cost": 64,
+    "overlap": 1.0,
+    "mean_abs_error": 0.0,
+    "worst_layer": 0,
+    "rows": [
+      {
+        "layer": 0,
+        "mode": "F",
+        "source": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 1,
+        "mode": "F",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 2,
+        "mode": "F",
+        "source": 2,
+        "selected": [
+          1,
+          0
+        ],
+        "fresh": [
+          1,
+          0
+        ],
+        "common": 2,
+        "output": 1.66666667,
+        "baseline": 1.66666667,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 3,
+        "mode": "F",
+        "source": 3,
+        "selected": [
+          1,
+          4
+        ],
+        "fresh": [
+          1,
+          4
+        ],
+        "common": 2,
+        "output": -0.33333333,
+        "baseline": -0.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 4,
+        "mode": "F",
+        "source": 4,
+        "selected": [
+          4,
+          3
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 2,
+        "output": -2.0,
+        "baseline": -2.0,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 5,
+        "mode": "F",
+        "source": 5,
+        "selected": [
+          4,
+          3
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 2,
+        "output": -2.0,
+        "baseline": -2.0,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 6,
+        "mode": "F",
+        "source": 6,
+        "selected": [
+          4,
+          2
+        ],
+        "fresh": [
+          4,
+          2
+        ],
+        "common": 2,
+        "output": -4.33333333,
+        "baseline": -4.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 7,
+        "mode": "F",
+        "source": 7,
+        "selected": [
+          2,
+          5
+        ],
+        "fresh": [
+          2,
+          5
+        ],
+        "common": 2,
+        "output": 0.0,
+        "baseline": 0.0,
+        "abs_error": 0.0
+      }
+    ]
+  },
+  "candidate": {
+    "pattern": "FFSSFSSF",
+    "index_calls": 4,
+    "score_entries": 24,
+    "index_bits": 64,
+    "cost": 44,
+    "overlap": 0.875,
+    "mean_abs_error": 0.40833333,
+    "worst_layer": 3,
+    "rows": [
+      {
+        "layer": 0,
+        "mode": "F",
+        "source": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 1,
+        "mode": "F",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 2,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          1,
+          0
+        ],
+        "common": 2,
+        "output": 1.66666667,
+        "baseline": 1.66666667,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 3,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          1,
+          4
+        ],
+        "common": 1,
+        "output": 1.8,
+        "baseline": -0.33333333,
+        "abs_error": 2.13333333
+      },
+      {
+        "layer": 4,
+        "mode": "F",
+        "source": 4,
+        "selected": [
+          4,
+          3
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 2,
+        "output": -2.0,
+        "baseline": -2.0,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 5,
+        "mode": "S",
+        "source": 4,
+        "selected": [
+          4,
+          3
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 2,
+        "output": -2.0,
+        "baseline": -2.0,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 6,
+        "mode": "S",
+        "source": 4,
+        "selected": [
+          4,
+          3
+        ],
+        "fresh": [
+          4,
+          2
+        ],
+        "common": 1,
+        "output": -3.2,
+        "baseline": -4.33333333,
+        "abs_error": 1.13333333
+      },
+      {
+        "layer": 7,
+        "mode": "F",
+        "source": 7,
+        "selected": [
+          2,
+          5
+        ],
+        "fresh": [
+          2,
+          5
+        ],
+        "common": 2,
+        "output": 0.0,
+        "baseline": 0.0,
+        "abs_error": 0.0
+      }
+    ]
+  },
+  "stress": {
+    "pattern": "FFSSSSSS",
+    "index_calls": 2,
+    "score_entries": 12,
+    "index_bits": 64,
+    "cost": 34,
+    "overlap": 0.4375,
+    "mean_abs_error": 2.18611111,
+    "worst_layer": 6,
+    "rows": [
+      {
+        "layer": 0,
+        "mode": "F",
+        "source": 0,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 1,
+        "mode": "F",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          0,
+          1
+        ],
+        "common": 2,
+        "output": 1.33333333,
+        "baseline": 1.33333333,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 2,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          1,
+          0
+        ],
+        "common": 2,
+        "output": 1.66666667,
+        "baseline": 1.66666667,
+        "abs_error": 0.0
+      },
+      {
+        "layer": 3,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          1,
+          4
+        ],
+        "common": 1,
+        "output": 1.8,
+        "baseline": -0.33333333,
+        "abs_error": 2.13333333
+      },
+      {
+        "layer": 4,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 0,
+        "output": 1.88888889,
+        "baseline": -2.0,
+        "abs_error": 3.88888889
+      },
+      {
+        "layer": 5,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          4,
+          3
+        ],
+        "common": 0,
+        "output": 1.66666667,
+        "baseline": -2.0,
+        "abs_error": 3.66666667
+      },
+      {
+        "layer": 6,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          4,
+          2
+        ],
+        "common": 0,
+        "output": 1.8,
+        "baseline": -4.33333333,
+        "abs_error": 6.13333333
+      },
+      {
+        "layer": 7,
+        "mode": "S",
+        "source": 1,
+        "selected": [
+          0,
+          1
+        ],
+        "fresh": [
+          2,
+          5
+        ],
+        "common": 0,
+        "output": 1.66666667,
+        "baseline": 0.0,
+        "abs_error": 1.66666667
+      }
+    ]
+  }
+}

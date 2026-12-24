@@ -100,12 +100,13 @@
       "id": "5.9",
       "title": "IndexCache 与稀疏索引缓存",
       "topics": "DSA top-k 索引跨层复用、复用频率、稀疏注意力精度",
-      "exercise": "分析索引复用成本与质量变化；不把它当 APC",
-      "hardware": "专项",
-      "status": "planned",
+      "exercise": "追踪 DSA 跨层索引来源，衡量选择重叠和输出偏差",
+      "hardware": "Python 3.11+ 标准库，兼容 DSA 模型的质量和内核耗时待测",
+      "status": "partial",
       "reading": "docs/chapters/part-05-kv-cache/09-indexcache-and-sparse-index-caching/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
-  "directory": "docs/chapters/part-05-kv-cache"
+  "directory": "docs/chapters/part-05-kv-cache",
+  "curriculum_note": "CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命中收益与迁移带宽以实际后端记录为准。"
 }

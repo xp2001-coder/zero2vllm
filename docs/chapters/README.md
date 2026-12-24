@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **67/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **68/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -133,7 +133,9 @@
 | 5.6 | [Mamba 与线性模型状态缓存](part-05-kv-cache/06-state-caching-for-mamba-and-linear-models/README.md) | 回放卷积与递推状态，检验草稿回滚后的下一步 | Python 3.11+ 标准库，Mamba2、GDN 和 KDA 内核待测 | 🧩 |
 | 5.7 | [KV Offloading 与分层缓存](part-05-kv-cache/07-kv-offloading-and-tiered-caching/README.md) | 比较重算、本机换入和远端分层读取的关键路径 | Python 3.11+ 标准库，双平台及跨节点链路和显存占用待测 | 🧩 |
 | 5.8 | [上下文扩展与 KV Sharing](part-05-kv-cache/08-context-extension-and-kv-sharing/README.md) | 区分长度准入、显存预算、滑窗可见性与跨层共享 | Python 3.11+ 标准库，长上下文任务质量和快速预填充待测 | 🧩 |
-| 5.9 | [IndexCache 与稀疏索引缓存](part-05-kv-cache/09-indexcache-and-sparse-index-caching/README.md) | 分析索引复用成本与质量变化；不把它当 APC | 专项 | 📋 |
+| 5.9 | [IndexCache 与稀疏索引缓存](part-05-kv-cache/09-indexcache-and-sparse-index-caching/README.md) | 追踪 DSA 跨层索引来源，衡量选择重叠和输出偏差 | Python 3.11+ 标准库，兼容 DSA 模型的质量和内核耗时待测 | 🧩 |
+
+CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命中收益与迁移带宽以实际后端记录为准。
 
 源码与资料：[Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/) · [Prefix Caching 设计](https://docs.vllm.ai/en/stable/design/prefix_caching/) · [缓存配置与 dtype 清单](https://github.com/vllm-project/vllm/blob/main/vllm/config/cache.py) · [Hybrid KV Cache Manager](https://docs.vllm.ai/en/stable/design/hybrid_kv_cache_manager/) · [KV Offloading](https://docs.vllm.ai/en/stable/features/kv_offloading_usage/) · [Context Extension](https://docs.vllm.ai/en/stable/features/context_extension/) · [IndexCache](https://docs.vllm.ai/en/stable/features/index_cache/)。
 
