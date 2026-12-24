@@ -1,0 +1,1463 @@
+{
+  "version": "v0.34.0",
+  "evidence": "subset of source guards; synthetic queue",
+  "gpus": 4,
+  "batch": 4,
+  "period_ms": 12,
+  "transfer_ms": 10,
+  "matrix": {
+    "baseline": {
+      "requested": {
+        "asynchronous": "auto",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "off",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "verify",
+      "blocked": [],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": 2
+    },
+    "explicit": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": false,
+        "graph": "FULL",
+        "spec": "off",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "reject",
+      "blocked": [
+        "executor lacks async"
+      ],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": null
+    },
+    "auto": {
+      "requested": {
+        "asynchronous": "auto",
+        "executor_async": false,
+        "graph": "FULL",
+        "spec": "off",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "fallback",
+      "blocked": [],
+      "changes": [
+        "auto disables async for pooling or unsupported executor"
+      ],
+      "async_candidate": false,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": 1
+    },
+    "pool": {
+      "requested": {
+        "asynchronous": "auto",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "off",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": true
+      },
+      "state": "fallback",
+      "blocked": [],
+      "changes": [
+        "auto disables async for pooling or unsupported executor",
+        "pooling drops full graph"
+      ],
+      "async_candidate": false,
+      "graph_candidate": "PIECEWISE",
+      "concurrency_if_valid": 1
+    },
+    "fixed": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "fixed",
+        "pp": 2,
+        "lora": true,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "verify",
+      "blocked": [],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": 3
+    },
+    "adaptive": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "dspark_adaptive",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "verify",
+      "blocked": [],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": 2
+    },
+    "adapter": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "dspark_adaptive",
+        "pp": 1,
+        "lora": true,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "reject",
+      "blocked": [
+        "adaptive verification with LoRA"
+      ],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": null
+    },
+    "pipeline": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "dspark_adaptive",
+        "pp": 2,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "reject",
+      "blocked": [
+        "adaptive verification with PP"
+      ],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": null
+    },
+    "partial_graph": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "PIECEWISE",
+        "spec": "dspark_adaptive",
+        "pp": 1,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "reject",
+      "blocked": [
+        "adaptive verification needs full graphs"
+      ],
+      "changes": [],
+      "async_candidate": true,
+      "graph_candidate": "PIECEWISE",
+      "concurrency_if_valid": null
+    },
+    "eager": {
+      "requested": {
+        "asynchronous": "on",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "dspark_adaptive",
+        "pp": 1,
+        "lora": false,
+        "eager": true,
+        "pooling": false
+      },
+      "state": "reject",
+      "blocked": [
+        "adaptive verification needs full graphs"
+      ],
+      "changes": [
+        "eager disables graphs"
+      ],
+      "async_candidate": true,
+      "graph_candidate": "NONE",
+      "concurrency_if_valid": null
+    },
+    "sync": {
+      "requested": {
+        "asynchronous": "off",
+        "executor_async": true,
+        "graph": "FULL",
+        "spec": "off",
+        "pp": 2,
+        "lora": false,
+        "eager": false,
+        "pooling": false
+      },
+      "state": "verify",
+      "blocked": [],
+      "changes": [],
+      "async_candidate": false,
+      "graph_candidate": "FULL",
+      "concurrency_if_valid": 2
+    }
+  },
+  "runs": [
+    {
+      "stage_rps": {
+        "colocated": 347.826
+      },
+      "summary": {
+        "prefill_gpus": 0,
+        "capacity_rps": 347.826,
+        "bottleneck": "colocated",
+        "p95_ms": 46,
+        "last_wait_ms": 0
+      },
+      "trace": [
+        {
+          "arrival": 0,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 0,
+              "wait": 0,
+              "start": 0,
+              "end": 46
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 12,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 1,
+              "wait": 0,
+              "start": 12,
+              "end": 58
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 24,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 2,
+              "wait": 0,
+              "start": 24,
+              "end": 70
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 36,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 3,
+              "wait": 0,
+              "start": 36,
+              "end": 82
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 48,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 0,
+              "wait": 0,
+              "start": 48,
+              "end": 94
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 60,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 1,
+              "wait": 0,
+              "start": 60,
+              "end": 106
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 72,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 2,
+              "wait": 0,
+              "start": 72,
+              "end": 118
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 84,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 3,
+              "wait": 0,
+              "start": 84,
+              "end": 130
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 96,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 0,
+              "wait": 0,
+              "start": 96,
+              "end": 142
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 108,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 1,
+              "wait": 0,
+              "start": 108,
+              "end": 154
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 120,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 2,
+              "wait": 0,
+              "start": 120,
+              "end": 166
+            }
+          ],
+          "latency": 46
+        },
+        {
+          "arrival": 132,
+          "events": [
+            {
+              "stage": "colocated",
+              "worker": 3,
+              "wait": 0,
+              "start": 132,
+              "end": 178
+            }
+          ],
+          "latency": 46
+        }
+      ]
+    },
+    {
+      "stage_rps": {
+        "prefill": 285.714,
+        "link": 400.0,
+        "decode": 375.0
+      },
+      "summary": {
+        "prefill_gpus": 1,
+        "capacity_rps": 285.714,
+        "bottleneck": "prefill",
+        "p95_ms": 78,
+        "last_wait_ms": 22
+      },
+      "trace": [
+        {
+          "arrival": 0,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 0,
+              "end": 14
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 14,
+              "end": 24
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 24,
+              "end": 56
+            }
+          ],
+          "latency": 56
+        },
+        {
+          "arrival": 12,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 2,
+              "start": 14,
+              "end": 28
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 28,
+              "end": 38
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 0,
+              "start": 38,
+              "end": 70
+            }
+          ],
+          "latency": 58
+        },
+        {
+          "arrival": 24,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 4,
+              "start": 28,
+              "end": 42
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 42,
+              "end": 52
+            },
+            {
+              "stage": "decode",
+              "worker": 2,
+              "wait": 0,
+              "start": 52,
+              "end": 84
+            }
+          ],
+          "latency": 60
+        },
+        {
+          "arrival": 36,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 6,
+              "start": 42,
+              "end": 56
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 56,
+              "end": 66
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 66,
+              "end": 98
+            }
+          ],
+          "latency": 62
+        },
+        {
+          "arrival": 48,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 8,
+              "start": 56,
+              "end": 70
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 70,
+              "end": 80
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 0,
+              "start": 80,
+              "end": 112
+            }
+          ],
+          "latency": 64
+        },
+        {
+          "arrival": 60,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 10,
+              "start": 70,
+              "end": 84
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 84,
+              "end": 94
+            },
+            {
+              "stage": "decode",
+              "worker": 2,
+              "wait": 0,
+              "start": 94,
+              "end": 126
+            }
+          ],
+          "latency": 66
+        },
+        {
+          "arrival": 72,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 12,
+              "start": 84,
+              "end": 98
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 98,
+              "end": 108
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 108,
+              "end": 140
+            }
+          ],
+          "latency": 68
+        },
+        {
+          "arrival": 84,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 14,
+              "start": 98,
+              "end": 112
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 112,
+              "end": 122
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 0,
+              "start": 122,
+              "end": 154
+            }
+          ],
+          "latency": 70
+        },
+        {
+          "arrival": 96,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 16,
+              "start": 112,
+              "end": 126
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 126,
+              "end": 136
+            },
+            {
+              "stage": "decode",
+              "worker": 2,
+              "wait": 0,
+              "start": 136,
+              "end": 168
+            }
+          ],
+          "latency": 72
+        },
+        {
+          "arrival": 108,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 18,
+              "start": 126,
+              "end": 140
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 140,
+              "end": 150
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 150,
+              "end": 182
+            }
+          ],
+          "latency": 74
+        },
+        {
+          "arrival": 120,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 20,
+              "start": 140,
+              "end": 154
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 154,
+              "end": 164
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 0,
+              "start": 164,
+              "end": 196
+            }
+          ],
+          "latency": 76
+        },
+        {
+          "arrival": 132,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 22,
+              "start": 154,
+              "end": 168
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 168,
+              "end": 178
+            },
+            {
+              "stage": "decode",
+              "worker": 2,
+              "wait": 0,
+              "start": 178,
+              "end": 210
+            }
+          ],
+          "latency": 78
+        }
+      ]
+    },
+    {
+      "stage_rps": {
+        "prefill": 571.429,
+        "link": 400.0,
+        "decode": 250.0
+      },
+      "summary": {
+        "prefill_gpus": 2,
+        "capacity_rps": 250.0,
+        "bottleneck": "decode",
+        "p95_ms": 96,
+        "last_wait_ms": 40
+      },
+      "trace": [
+        {
+          "arrival": 0,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 0,
+              "end": 14
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 14,
+              "end": 24
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 24,
+              "end": 56
+            }
+          ],
+          "latency": 56
+        },
+        {
+          "arrival": 12,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 12,
+              "end": 26
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 26,
+              "end": 36
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 0,
+              "start": 36,
+              "end": 68
+            }
+          ],
+          "latency": 56
+        },
+        {
+          "arrival": 24,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 24,
+              "end": 38
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 38,
+              "end": 48
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 8,
+              "start": 56,
+              "end": 88
+            }
+          ],
+          "latency": 64
+        },
+        {
+          "arrival": 36,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 36,
+              "end": 50
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 50,
+              "end": 60
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 8,
+              "start": 68,
+              "end": 100
+            }
+          ],
+          "latency": 64
+        },
+        {
+          "arrival": 48,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 48,
+              "end": 62
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 62,
+              "end": 72
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 16,
+              "start": 88,
+              "end": 120
+            }
+          ],
+          "latency": 72
+        },
+        {
+          "arrival": 60,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 60,
+              "end": 74
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 74,
+              "end": 84
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 16,
+              "start": 100,
+              "end": 132
+            }
+          ],
+          "latency": 72
+        },
+        {
+          "arrival": 72,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 72,
+              "end": 86
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 86,
+              "end": 96
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 24,
+              "start": 120,
+              "end": 152
+            }
+          ],
+          "latency": 80
+        },
+        {
+          "arrival": 84,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 84,
+              "end": 98
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 98,
+              "end": 108
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 24,
+              "start": 132,
+              "end": 164
+            }
+          ],
+          "latency": 80
+        },
+        {
+          "arrival": 96,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 96,
+              "end": 110
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 110,
+              "end": 120
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 32,
+              "start": 152,
+              "end": 184
+            }
+          ],
+          "latency": 88
+        },
+        {
+          "arrival": 108,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 108,
+              "end": 122
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 122,
+              "end": 132
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 32,
+              "start": 164,
+              "end": 196
+            }
+          ],
+          "latency": 88
+        },
+        {
+          "arrival": 120,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 120,
+              "end": 134
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 134,
+              "end": 144
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 40,
+              "start": 184,
+              "end": 216
+            }
+          ],
+          "latency": 96
+        },
+        {
+          "arrival": 132,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 132,
+              "end": 146
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 146,
+              "end": 156
+            },
+            {
+              "stage": "decode",
+              "worker": 1,
+              "wait": 40,
+              "start": 196,
+              "end": 228
+            }
+          ],
+          "latency": 96
+        }
+      ]
+    },
+    {
+      "stage_rps": {
+        "prefill": 857.143,
+        "link": 400.0,
+        "decode": 125.0
+      },
+      "summary": {
+        "prefill_gpus": 3,
+        "capacity_rps": 125.0,
+        "bottleneck": "decode",
+        "p95_ms": 276,
+        "last_wait_ms": 220
+      },
+      "trace": [
+        {
+          "arrival": 0,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 0,
+              "end": 14
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 14,
+              "end": 24
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 0,
+              "start": 24,
+              "end": 56
+            }
+          ],
+          "latency": 56
+        },
+        {
+          "arrival": 12,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 12,
+              "end": 26
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 26,
+              "end": 36
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 20,
+              "start": 56,
+              "end": 88
+            }
+          ],
+          "latency": 76
+        },
+        {
+          "arrival": 24,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 2,
+              "wait": 0,
+              "start": 24,
+              "end": 38
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 38,
+              "end": 48
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 40,
+              "start": 88,
+              "end": 120
+            }
+          ],
+          "latency": 96
+        },
+        {
+          "arrival": 36,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 36,
+              "end": 50
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 50,
+              "end": 60
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 60,
+              "start": 120,
+              "end": 152
+            }
+          ],
+          "latency": 116
+        },
+        {
+          "arrival": 48,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 48,
+              "end": 62
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 62,
+              "end": 72
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 80,
+              "start": 152,
+              "end": 184
+            }
+          ],
+          "latency": 136
+        },
+        {
+          "arrival": 60,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 2,
+              "wait": 0,
+              "start": 60,
+              "end": 74
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 74,
+              "end": 84
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 100,
+              "start": 184,
+              "end": 216
+            }
+          ],
+          "latency": 156
+        },
+        {
+          "arrival": 72,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 72,
+              "end": 86
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 86,
+              "end": 96
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 120,
+              "start": 216,
+              "end": 248
+            }
+          ],
+          "latency": 176
+        },
+        {
+          "arrival": 84,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 84,
+              "end": 98
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 98,
+              "end": 108
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 140,
+              "start": 248,
+              "end": 280
+            }
+          ],
+          "latency": 196
+        },
+        {
+          "arrival": 96,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 2,
+              "wait": 0,
+              "start": 96,
+              "end": 110
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 110,
+              "end": 120
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 160,
+              "start": 280,
+              "end": 312
+            }
+          ],
+          "latency": 216
+        },
+        {
+          "arrival": 108,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 0,
+              "wait": 0,
+              "start": 108,
+              "end": 122
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 122,
+              "end": 132
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 180,
+              "start": 312,
+              "end": 344
+            }
+          ],
+          "latency": 236
+        },
+        {
+          "arrival": 120,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 1,
+              "wait": 0,
+              "start": 120,
+              "end": 134
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 134,
+              "end": 144
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 200,
+              "start": 344,
+              "end": 376
+            }
+          ],
+          "latency": 256
+        },
+        {
+          "arrival": 132,
+          "events": [
+            {
+              "stage": "prefill",
+              "worker": 2,
+              "wait": 0,
+              "start": 132,
+              "end": 146
+            },
+            {
+              "stage": "link",
+              "worker": 0,
+              "wait": 0,
+              "start": 146,
+              "end": 156
+            },
+            {
+              "stage": "decode",
+              "worker": 0,
+              "wait": 220,
+              "start": 376,
+              "end": 408
+            }
+          ],
+          "latency": 276
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "decisions": {
+      "baseline": "verify",
+      "explicit": "reject",
+      "auto": "fallback",
+      "pool": "fallback",
+      "fixed": "verify",
+      "adaptive": "verify",
+      "adapter": "reject",
+      "pipeline": "reject",
+      "partial_graph": "reject",
+      "eager": "reject",
+      "sync": "verify"
+    },
+    "arrival_rps": 333.333,
+    "layouts": [
+      {
+        "prefill_gpus": 0,
+        "capacity_rps": 347.826,
+        "bottleneck": "colocated",
+        "p95_ms": 46,
+        "last_wait_ms": 0
+      },
+      {
+        "prefill_gpus": 1,
+        "capacity_rps": 285.714,
+        "bottleneck": "prefill",
+        "p95_ms": 78,
+        "last_wait_ms": 22
+      },
+      {
+        "prefill_gpus": 2,
+        "capacity_rps": 250.0,
+        "bottleneck": "decode",
+        "p95_ms": 96,
+        "last_wait_ms": 40
+      },
+      {
+        "prefill_gpus": 3,
+        "capacity_rps": 125.0,
+        "bottleneck": "decode",
+        "p95_ms": 276,
+        "last_wait_ms": 220
+      }
+    ]
+  }
+}

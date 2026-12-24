@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">配置矩阵需要留下哪几种证据</title><desc id="desc">以 v0.34.0 的部分检查为例。每一行都要保留原始请求、触发条件和后续动作。。静态检查最多得到待验证。经过真实启动、路径核对与输出验收后，才填写设备结论。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">配置矩阵需要留下哪几种证据</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">以 v0.34.0 的部分检查为例。每一行都要保留原始请求、触发条件和后续动作。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">静态检查最多得到待验证。经过真实启动、路径核对与输出验收后，才填写设备结论。</text>
+<text x="185" y="157" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">请求</text>
+<text x="490" y="157" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">发现的条件</text>
+<text x="750" y="157" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">分支</text>
+<text x="1000" y="157" fill="#52677E" text-anchor="middle" font-size="21" font-weight="400">下一份证据</text>
+<rect x="53" y="178" width="264" height="58" rx="8" fill="#F3F7FB"/>
+<text x="185" y="214.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">强制开启异步</text>
+<rect x="340" y="178" width="300" height="58" rx="8" fill="#DCE6F2"/>
+<text x="490" y="214.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">执行器不支持异步</text>
+<rect x="664" y="178" width="172" height="58" rx="8" fill="#AA4E16"/>
+<text x="750" y="214.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">拒绝</text>
+<rect x="860" y="178" width="280" height="58" rx="8" fill="#E4F1ED"/>
+<text x="1000" y="214.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">错误与版本</text>
+<rect x="53" y="259" width="264" height="58" rx="8" fill="#F3F7FB"/>
+<text x="185" y="295.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">自动选择异步</text>
+<rect x="340" y="259" width="300" height="58" rx="8" fill="#DCE6F2"/>
+<text x="490" y="295.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">执行器不支持异步</text>
+<rect x="664" y="259" width="172" height="58" rx="8" fill="#7851A9"/>
+<text x="750" y="295.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">回退</text>
+<rect x="860" y="259" width="280" height="58" rx="8" fill="#E4F1ED"/>
+<text x="1000" y="295.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">最终配置</text>
+<rect x="53" y="340" width="264" height="58" rx="8" fill="#F3F7FB"/>
+<text x="185" y="376.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">自适应验证</text>
+<rect x="340" y="340" width="300" height="58" rx="8" fill="#DCE6F2"/>
+<text x="490" y="376.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">完整图且无已知冲突</text>
+<rect x="664" y="340" width="172" height="58" rx="8" fill="#245CA5"/>
+<text x="750" y="376.48" fill="#fff" text-anchor="middle" font-size="22" font-weight="700">待验证</text>
+<rect x="860" y="340" width="280" height="58" rx="8" fill="#E4F1ED"/>
+<text x="1000" y="376.48" fill="#1C3248" text-anchor="middle" font-size="22" font-weight="700">捕获与运行轨迹</text>
+</g>
+</svg>

@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 73/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 74/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -227,7 +227,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 3](docs/chapters/part-03-vllm/README.md) | 走进真实 vLLM | 5/5 |
 | [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 9/9 |
-| [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 5/6 |
+| [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 6/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 0/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
@@ -346,7 +346,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 6.3 [Token 预算与显存预算](docs/chapters/part-06-scheduling/03-token-and-gpu-memory-budgets/README.md) | max_num_seqs、max_num_batched_tokens、版本中的 scheduled-token 上限、max_model_len、KV/encoder/推测预算 | ✅ 已发布 |
 | 6.4 [异步调度与输出处理](docs/chapters/part-06-scheduling/04-async-scheduling-and-output-processing/README.md) | CPU/GPU overlap、输入准备、采样反馈、异步输出、取消边界 | ✅ 已发布 |
 | 6.5 [DBO 与 TBO 对照](docs/chapters/part-06-scheduling/05-comparing-dbo-and-tbo/README.md) | vLLM Dual Batch Overlap、ubatch、计算/通信重叠；SGLang TBO/SBO 对照 | ✅ 已发布 |
-| 6.6 [调度功能组合与演进](docs/chapters/part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) | async scheduling × spec decode × graphs × PP/LoRA；旧 multi-step/best-of；混部与PD同预算对照，批处理/排队对阶段容量的影响 | 📋 |
+| 6.6 [调度功能组合与演进](docs/chapters/part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) | async scheduling × spec decode × graphs × PP/LoRA；旧 multi-step/best-of；混部与PD同预算对照，批处理/排队对阶段容量的影响 | ✅ 已发布 |
 
 来源与阅读入口：[Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/) · [调度配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/scheduler.py) · [Dual Batch Overlap](https://docs.vllm.ai/en/stable/design/dbo/) · [SGLang EP：TBO/SBO](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/expert_parallelism.mdx)。
 

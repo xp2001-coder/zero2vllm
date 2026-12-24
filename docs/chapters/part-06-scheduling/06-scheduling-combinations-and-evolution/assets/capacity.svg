@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" role="img" aria-labelledby="title desc">
+<title id="title">四张卡怎样分，决定哪个阶段先排队</title><desc id="desc">条形为合成阶段容量的最小值，单位为请求 / 秒。橙线表示到达率 333.333。。每 12 毫秒到达 4 条。混部不排队，1P + 3D 先堵在预填，继续增加 P 卡则堵在解码。</desc>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="512" rx="0" fill="#fff"/>
+<rect x="34" y="34" width="9" height="65" rx="4" fill="#0F766E"/>
+<text x="60" y="61" fill="#1C3248" text-anchor="start" font-size="32" font-weight="700">四张卡怎样分，决定哪个阶段先排队</text>
+<text x="60" y="98" fill="#52677E" text-anchor="start" font-size="21" font-weight="400">条形为合成阶段容量的最小值，单位为请求 / 秒。橙线表示到达率 333.333。</text>
+<rect x="32" y="442" width="1136" height="50" rx="8" fill="#F3F7FB"/>
+<text x="52" y="475" fill="#1C3248" text-anchor="start" font-size="21" font-weight="400">每 12 毫秒到达 4 条。混部不排队，1P + 3D 先堵在预填，继续增加 P 卡则堵在解码。</text>
+<text x="50" y="176" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">混部</text>
+<rect x="205" y="144" width="755" height="46" rx="8" fill="#F3F7FB"/>
+<rect x="205" y="144" width="719.99982" height="46" rx="8" fill="#0F766E"/>
+<text x="225" y="175" fill="#fff" text-anchor="start" font-size="22" font-weight="400">347.826</text>
+<text x="994" y="175" fill="#52677E" text-anchor="start" font-size="22" font-weight="400">同卡串行</text>
+<text x="50" y="248" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">1P + 3D</text>
+<rect x="205" y="216" width="755" height="46" rx="8" fill="#F3F7FB"/>
+<rect x="205" y="216" width="591.4279799999999" height="46" rx="8" fill="#245CA5"/>
+<text x="225" y="247" fill="#fff" text-anchor="start" font-size="22" font-weight="400">285.714</text>
+<text x="994" y="247" fill="#52677E" text-anchor="start" font-size="22" font-weight="400">预填</text>
+<text x="50" y="320" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">2P + 2D</text>
+<rect x="205" y="288" width="755" height="46" rx="8" fill="#F3F7FB"/>
+<rect x="205" y="288" width="517.5" height="46" rx="8" fill="#245CA5"/>
+<text x="225" y="319" fill="#fff" text-anchor="start" font-size="22" font-weight="400">250</text>
+<text x="994" y="319" fill="#52677E" text-anchor="start" font-size="22" font-weight="400">解码</text>
+<text x="50" y="392" fill="#1C3248" text-anchor="start" font-size="22" font-weight="400">3P + 1D</text>
+<rect x="205" y="360" width="755" height="46" rx="8" fill="#F3F7FB"/>
+<rect x="205" y="360" width="258.75" height="46" rx="8" fill="#245CA5"/>
+<text x="225" y="391" fill="#fff" text-anchor="start" font-size="22" font-weight="400">125</text>
+<text x="994" y="391" fill="#52677E" text-anchor="start" font-size="22" font-weight="400">解码</text>
+<rect x="893" y="130" width="5" height="291" rx="0" fill="#AA4E16"/>
+</g>
+</svg>

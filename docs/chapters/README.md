@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **73/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **74/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -152,7 +152,9 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 | 6.3 | [Token 预算与显存预算](part-06-scheduling/03-token-and-gpu-memory-budgets/README.md) | 逐项核算请求槽、调度 token、KV 块和编码器余量 | Python 3.11+ 标准库，真实池容量、推测占位、编码器以及抢占轨迹待实测 | 🧩 |
 | 6.4 | [异步调度与输出处理](part-06-scheduling/04-async-scheduling-and-output-processing/README.md) | 重建输入准备、执行、反馈与取消的依赖时间线 | Python 3.11+ 标准库，异步执行的设备时间线、输出顺序与取消清理待实测 | 🧩 |
 | 6.5 | [DBO 与 TBO 对照](part-06-scheduling/05-comparing-dbo-and-tbo/README.md) | 计算微批次通信交集并核对阈值与关键路径 | Python 3.11+ 标准库，多卡 DBO、TBO、SBO 的路由分布与重叠收益待实测 | 🧩 |
-| 6.6 | [调度功能组合与演进](part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) | 制作所选版本组合矩阵，记录拒绝/回退原因 | CPU/GPU/多卡 | 📋 |
+| 6.6 | [调度功能组合与演进](part-06-scheduling/06-scheduling-combinations-and-evolution/README.md) | 核验固定版本组合规则并按同卡数比较混部与分离容量 | Python 3.11+ 标准库，启动日志、图回退、组合正确性和同预算端到端压测待实测 | 🧩 |
+
+按轮复算请求预算与调度行为。线上负载、设备重叠和尾延迟仍需单独采集。
 
 源码与资料：[Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/) · [调度配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/scheduler.py) · [Dual Batch Overlap](https://docs.vllm.ai/en/stable/design/dbo/) · [SGLang EP：TBO/SBO](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/expert_parallelism.mdx)。
 
