@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>把投影从历史键值移到查询与输出</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">把投影从历史键值移到查询与输出</text>
+<rect x="50" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="194" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">计算路径</text>
+<rect x="345" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="489" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">点积之前</text>
+<rect x="640" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="784" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">概率加权</text>
+<rect x="935" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="1079" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">最后输出</text>
+<rect x="50" y="205" width="288" height="110" rx="14" fill="#e6eef9"/>
+<text x="194" y="268.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">展开历史</text>
+<rect x="345" y="205" width="288" height="110" rx="14" fill="#ffebc4"/>
+<text x="489" y="268.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">逐位置恢复键值</text>
+<rect x="640" y="205" width="288" height="110" rx="14" fill="#ffebc4"/>
+<text x="784" y="268.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">对值向量求和</text>
+<rect x="935" y="205" width="288" height="110" rx="14" fill="#e6eef9"/>
+<text x="1079" y="268.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">直接读出</text>
+<rect x="50" y="343" width="288" height="110" rx="14" fill="#e6eef9"/>
+<text x="194" y="406.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">吸收投影</text>
+<rect x="345" y="343" width="288" height="110" rx="14" fill="#d1f4ef"/>
+<text x="489" y="406.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">只变换查询</text>
+<rect x="640" y="343" width="288" height="110" rx="14" fill="#d1f4ef"/>
+<text x="784" y="406.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">对潜变量求和</text>
+<rect x="935" y="343" width="288" height="110" rx="14" fill="#d1f4ef"/>
+<text x="1079" y="406.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">做一次值投影</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">两条路径都保留相同的位置项，再做同一集合上的 softmax</text>
+</svg>

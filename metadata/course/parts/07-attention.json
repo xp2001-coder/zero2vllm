@@ -47,11 +47,11 @@
       "id": "7.4",
       "title": "MLA 与稀疏 Attention",
       "topics": "FlashMLA、CUTLASS MLA、FlashInfer MLA、DSA/MSA、模型专用后端",
-      "exercise": "分析压缩 KV、索引选择和 attention kernel 的分工",
-      "hardware": "专项",
-      "status": "planned",
+      "exercise": "验证潜变量吸收等价性并量化稀疏选取误差",
+      "hardware": "Python 3.11+ 标准库，MLA 与稀疏后端待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-07-attention/04-mla-and-sparse-attention/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.5",

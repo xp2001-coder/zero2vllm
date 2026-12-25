@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>同样五个位置，谁进入了前两名？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">同样五个位置，谁进入了前两名？</text>
+<rect x="50" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="144.83333333333331" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">位置</text>
+<rect x="246.66666666666666" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="341.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">0</text>
+<rect x="443.3333333333333" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="538.1666666666666" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">1</text>
+<rect x="640" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="734.8333333333334" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">2</text>
+<rect x="836.6666666666666" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="931.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">3</text>
+<rect x="1033.3333333333333" y="100" width="189.66666666666666" height="80" rx="14" fill="#173352"/>
+<text x="1128.1666666666665" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">4</text>
+<rect x="50" y="195" width="189.66666666666666" height="80" rx="14" fill="#e8e3fb"/>
+<text x="144.83333333333331" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">索引分</text>
+<rect x="246.66666666666666" y="195" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="341.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0</text>
+<rect x="443.3333333333333" y="195" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="538.1666666666666" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1</text>
+<rect x="640" y="195" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="734.8333333333334" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">3</text>
+<rect x="836.6666666666666" y="195" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="931.5" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0</text>
+<rect x="1033.3333333333333" y="195" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="1128.1666666666665" y="243.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">2</text>
+<rect x="50" y="290" width="189.66666666666666" height="80" rx="14" fill="#e8e3fb"/>
+<text x="144.83333333333331" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">注意力分</text>
+<rect x="246.66666666666666" y="290" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="341.5" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0</text>
+<rect x="443.3333333333333" y="290" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="538.1666666666666" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1</text>
+<rect x="640" y="290" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="734.8333333333334" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">−1</text>
+<rect x="836.6666666666666" y="290" width="189.66666666666666" height="80" rx="14" fill="#f9dce0"/>
+<text x="931.5" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">3</text>
+<rect x="1033.3333333333333" y="290" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="1128.1666666666665" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">−2</text>
+<rect x="50" y="385" width="189.66666666666666" height="80" rx="14" fill="#e8e3fb"/>
+<text x="144.83333333333331" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">最终集合</text>
+<rect x="246.66666666666666" y="385" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="341.5" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">跳过</text>
+<rect x="443.3333333333333" y="385" width="189.66666666666666" height="80" rx="14" fill="#e6eef9"/>
+<text x="538.1666666666666" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">跳过</text>
+<rect x="640" y="385" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="734.8333333333334" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">保留</text>
+<rect x="836.6666666666666" y="385" width="189.66666666666666" height="80" rx="14" fill="#f9dce0"/>
+<text x="931.5" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">跳过</text>
+<rect x="1033.3333333333333" y="385" width="189.66666666666666" height="80" rx="14" fill="#d1f4ef"/>
+<text x="1128.1666666666665" y="433.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">保留</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">位置 3 的注意力分最高，却没有进入索引器的前两名</text>
+</svg>
