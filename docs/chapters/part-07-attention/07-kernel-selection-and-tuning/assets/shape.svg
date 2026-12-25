@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>对齐检查发生在本地分片上</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">对齐检查发生在本地分片上</text>
+<rect x="50" y="102" width="1173" height="92" rx="14" fill="#173352"/>
+<text x="636.5" y="156.5" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">单卡   N = 384   可分为三个 128 列块</text>
+<rect x="50" y="224" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="194" y="272.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">分片 0   96</text>
+<rect x="345" y="224" width="288" height="80" rx="14" fill="#ffebc4"/>
+<text x="489" y="272.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">分片 1   96</text>
+<rect x="640" y="224" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="784" y="272.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">分片 2   96</text>
+<rect x="935" y="224" width="288" height="80" rx="14" fill="#ffebc4"/>
+<text x="1079" y="272.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">分片 3   96</text>
+<rect x="50" y="345" width="583" height="120" rx="14" fill="#f9dce0"/>
+<text x="341.5" y="394.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">wide   需要 128 对齐</text>
+<text x="341.5" y="431.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">不满足</text>
+<rect x="640" y="345" width="583" height="120" rx="14" fill="#d1f4ef"/>
+<text x="931.5" y="394.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">narrow   需要 32 对齐</text>
+<text x="931.5" y="431.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">每片三个块</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">96 是 32 的倍数，却不是 128 的倍数</text>
+</svg>

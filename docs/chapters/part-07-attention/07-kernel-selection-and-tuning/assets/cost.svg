@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>每次节省 4 微秒，何时收回 400 微秒？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">每次节省 4 微秒，何时收回 400 微秒？</text>
+<rect x="50" y="98" width="288" height="80" rx="14" fill="#173352"/>
+<text x="194" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">调用次数</text>
+<rect x="345" y="98" width="288" height="80" rx="14" fill="#173352"/>
+<text x="489" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">默认总计</text>
+<rect x="640" y="98" width="288" height="80" rx="14" fill="#173352"/>
+<text x="784" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">调优总计</text>
+<rect x="935" y="98" width="288" height="80" rx="14" fill="#173352"/>
+<text x="1079" y="146.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">净节省</text>
+<rect x="50" y="194" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="194" y="242.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">50</text>
+<rect x="345" y="194" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="489" y="242.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">600</text>
+<rect x="640" y="194" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="784" y="242.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">800</text>
+<rect x="935" y="194" width="288" height="80" rx="14" fill="#f9dce0"/>
+<text x="1079" y="242.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">−200 微秒</text>
+<rect x="50" y="290" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="194" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">100</text>
+<rect x="345" y="290" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="489" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1200</text>
+<rect x="640" y="290" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="784" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1200</text>
+<rect x="935" y="290" width="288" height="80" rx="14" fill="#ffebc4"/>
+<text x="1079" y="338.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0 微秒</text>
+<rect x="50" y="386" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="194" y="434.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">101</text>
+<rect x="345" y="386" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="489" y="434.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1212</text>
+<rect x="640" y="386" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="784" y="434.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1208</text>
+<rect x="935" y="386" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="1079" y="434.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">4 微秒</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">只有调用次数超过 100，调优后总耗时才更低</text>
+</svg>

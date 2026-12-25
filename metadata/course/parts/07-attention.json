@@ -79,13 +79,14 @@
       "id": "7.7",
       "title": "Kernel 选择与调优",
       "topics": "Marlin、Machete、DeepGEMM、Humming、FlashInfer、b12x、autotune/JIT",
-      "exercise": "解释形状、架构和量化格式如何影响调度与回退",
-      "hardware": "GPU/专项",
+      "exercise": "复核量化布局、切分形状与调优成本",
+      "hardware": "Python 3.11+ 标准库，设备端 JIT 与调优收益待实测",
       "status": "partial",
       "reading": "docs/chapters/part-07-attention/07-kernel-selection-and-tuning/README.md",
       "guide": "docs/chapters/part-07-attention/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
-  "directory": "docs/chapters/part-07-attention"
+  "directory": "docs/chapters/part-07-attention",
+  "curriculum_note": "用 CPU 参考与固定源码核对计算和分派条件。硬件算子支持、误差与吞吐须按真实形状验证。"
 }

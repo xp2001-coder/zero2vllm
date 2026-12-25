@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 80/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 81/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -230,7 +230,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 6/6 |
-| [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 6/7 |
+| [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 7/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
@@ -365,7 +365,7 @@ Sources and further reading: [Optimization and Tuning](https://docs.vllm.ai/en/s
 | 7.4 [MLA and sparse attention](docs/chapters/part-07-attention/04-mla-and-sparse-attention/README.md) | FlashMLA, CUTLASS MLA, FlashInfer MLA, DSA/MSA, and model-specific backends | ✅ Published |
 | 7.5 [Decode and shared-prefix attention](docs/chapters/part-07-attention/05-decode-and-shared-prefix-attention/README.md) | Partitioned reduction, split-K, variable-length/paged attention, cascade attention, and shared prefixes | ✅ Published |
 | 7.6 [Linear layers and fused kernels](docs/chapters/part-07-attention/06-linear-layers-and-fused-kernels/README.md) | Triton vector add → reduction/softmax → matmul → attention; GEMM/GEMV, RMSNorm, RoPE, SwiGLU, CUDA/CUTLASS/CuTeDSL | ✅ Published |
-| 7.7 [Kernel selection and tuning](docs/chapters/part-07-attention/07-kernel-selection-and-tuning/README.md) | Marlin, Machete, DeepGEMM, Humming, FlashInfer, b12x, autotuning, and JIT | 🧩 |
+| 7.7 [Kernel selection and tuning](docs/chapters/part-07-attention/07-kernel-selection-and-tuning/README.md) | Marlin, Machete, DeepGEMM, Humming, FlashInfer, b12x, autotuning, and JIT | ✅ Published |
 
 Sources and further reading: [Attention Backend Registry](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py) · [Attention Backend Support Matrix](https://docs.vllm.ai/en/stable/design/attention_backends/) · [FlashAttention Implementation and Versions](https://github.com/Dao-AILab/flash-attention) · [Linear/MoE Kernel Configuration](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py) · [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/) · [Triton Fused Attention Tutorial](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html).
 

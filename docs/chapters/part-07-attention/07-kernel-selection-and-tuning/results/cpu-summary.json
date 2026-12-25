@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "shape_mkn": [
+    1,
+    1024,
+    384
+  ],
+  "global_n": 384,
+  "tp": 1,
+  "arch": 90,
+  "quant": "int4",
+  "group": 128,
+  "prefer": "auto",
+  "calls": 100,
+  "preference_absent": false,
+  "trace": [
+    {
+      "kernel": {
+        "name": "wide",
+        "quant": "int4",
+        "arch": 90,
+        "n_multiple": 128,
+        "group": 128,
+        "small_us": 12,
+        "large_us": 20
+      },
+      "reasons": []
+    },
+    {
+      "kernel": {
+        "name": "narrow",
+        "quant": "int4",
+        "arch": 80,
+        "n_multiple": 32,
+        "group": 0,
+        "small_us": 8,
+        "large_us": 30
+      },
+      "reasons": []
+    }
+  ],
+  "eligible": [
+    {
+      "name": "wide",
+      "us": 12
+    },
+    {
+      "name": "narrow",
+      "us": 8
+    }
+  ],
+  "schedule": {
+    "default": "wide",
+    "fastest": "narrow",
+    "setup_us": 400,
+    "default_total_us": 1200,
+    "tuned_total_us": 1200,
+    "first_profitable_call": 101,
+    "choice": "default"
+  }
+}
