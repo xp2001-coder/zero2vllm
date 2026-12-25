@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>长度 4099，块宽 4，最后一个程序能写哪里？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">长度 4099，块宽 4，最后一个程序能写哪里？</text>
+<rect x="50" y="105" width="229" height="80" rx="14" fill="#173352"/>
+<text x="164.5" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">块内编号</text>
+<rect x="286" y="105" width="229" height="80" rx="14" fill="#173352"/>
+<text x="400.5" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">0</text>
+<rect x="522" y="105" width="229" height="80" rx="14" fill="#173352"/>
+<text x="636.5" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">1</text>
+<rect x="758" y="105" width="229" height="80" rx="14" fill="#173352"/>
+<text x="872.5" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">2</text>
+<rect x="994" y="105" width="229" height="80" rx="14" fill="#173352"/>
+<text x="1108.5" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">3</text>
+<rect x="50" y="200" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">逻辑下标</text>
+<rect x="286" y="200" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="400.5" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">4096</text>
+<rect x="522" y="200" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">4097</text>
+<rect x="758" y="200" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="872.5" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">4098</text>
+<rect x="994" y="200" width="229" height="80" rx="14" fill="#f9dce0"/>
+<text x="1108.5" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">4099</text>
+<rect x="50" y="295" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="343.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理偏移</text>
+<rect x="286" y="295" width="229" height="80" rx="14" fill="#ffebc4"/>
+<text x="400.5" y="343.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">8192</text>
+<rect x="522" y="295" width="229" height="80" rx="14" fill="#ffebc4"/>
+<text x="636.5" y="343.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">8194</text>
+<rect x="758" y="295" width="229" height="80" rx="14" fill="#ffebc4"/>
+<text x="872.5" y="343.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">8196</text>
+<rect x="994" y="295" width="229" height="80" rx="14" fill="#f9dce0"/>
+<text x="1108.5" y="343.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">禁止访问</text>
+<rect x="50" y="390" width="229" height="80" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="438.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">写回</text>
+<rect x="286" y="390" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="400.5" y="438.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">写</text>
+<rect x="522" y="390" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="438.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">写</text>
+<rect x="758" y="390" width="229" height="80" rx="14" fill="#d1f4ef"/>
+<text x="872.5" y="438.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">写</text>
+<rect x="994" y="390" width="229" height="80" rx="14" fill="#f9dce0"/>
+<text x="1108.5" y="438.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">跳过</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">无效位置不读取，也不写回；相邻有效偏移相差 2</text>
+</svg>

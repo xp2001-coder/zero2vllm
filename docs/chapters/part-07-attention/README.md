@@ -15,7 +15,7 @@
 | 7.3 | [注意力后端选择](03-selecting-an-attention-backend/README.md) | 构造能力矩阵并追踪自动选择与显式拒绝 | 🧩 | 完整课程 |
 | 7.4 | [MLA 与稀疏 Attention](04-mla-and-sparse-attention/README.md) | 验证潜变量吸收等价性并量化稀疏选取误差 | 🧩 | 完整课程 |
 | 7.5 | [Decode 与共享前缀注意力](05-decode-and-shared-prefix-attention/README.md) | 对照分页分区和共享前缀归约，扫描长度和批量 | 🧩 | 完整课程 |
-| 7.6 | [线性层与融合算子](06-linear-layers-and-fused-kernels/README.md) | 逐级完成数值参考、mask/stride/尾块检查，再选择一个小算子做 microbenchmark | 🧩 | 教学骨架 |
+| 7.6 | [线性层与融合算子](06-linear-layers-and-fused-kernels/README.md) | 从向量加到注意力逐级检查尾块与步长，计时小算子 | 🧩 | 完整课程 |
 | 7.7 | [Kernel 选择与调优](07-kernel-selection-and-tuning/README.md) | 解释形状、架构和量化格式如何影响调度与回退 | 🧩 | 教学骨架 |
 
 <!-- END part-index -->

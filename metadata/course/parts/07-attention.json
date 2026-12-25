@@ -68,12 +68,12 @@
       "id": "7.6",
       "title": "线性层与融合算子",
       "topics": "Triton vector add→reduction/Softmax→Matmul→Attention；GEMM/GEMV、RMSNorm、RoPE、SwiGLU、CUDA/CUTLASS/CuTeDSL",
-      "exercise": "逐级完成数值参考、mask/stride/尾块检查，再选择一个小算子做 microbenchmark",
-      "hardware": "GPU",
+      "exercise": "从向量加到注意力逐级检查尾块与步长，计时小算子",
+      "hardware": "Python 3.11+ 标准库，GPU 融合内核与带宽待实测",
       "status": "partial",
       "reading": "docs/chapters/part-07-attention/06-linear-layers-and-fused-kernels/README.md",
       "guide": "docs/chapters/part-07-attention/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.7",

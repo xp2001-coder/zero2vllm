@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>一次注意力里有三种边界</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">一次注意力里有三种边界</text>
+<rect x="50" y="100" width="386.3333333333333" height="80" rx="14" fill="#173352"/>
+<text x="243.16666666666666" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">点积收缩轴 3</text>
+<rect x="443.3333333333333" y="100" width="386.3333333333333" height="80" rx="14" fill="#173352"/>
+<text x="636.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">分数列 5</text>
+<rect x="836.6666666666666" y="100" width="386.3333333333333" height="80" rx="14" fill="#173352"/>
+<text x="1029.8333333333333" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">输出列 2</text>
+<rect x="50" y="200" width="386.3333333333333" height="136" rx="14" fill="#e6eef9"/>
+<text x="243.16666666666666" y="257.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">Q 与 K 的第 4 项</text>
+<text x="243.16666666666666" y="294.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">读取时填 0</text>
+<rect x="443.3333333333333" y="200" width="386.3333333333333" height="136" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="257.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">首行只允许 3 个键</text>
+<text x="636.5" y="294.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">另外两个键不计入分母</text>
+<rect x="836.6666666666666" y="200" width="386.3333333333333" height="136" rx="14" fill="#ffebc4"/>
+<text x="1029.8333333333333" y="257.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">每行只写两项</text>
+<text x="1029.8333333333333" y="294.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">不访问填充列</text>
+<rect x="50" y="370" width="386.3333333333333" height="80" rx="14" fill="#e6eef9"/>
+<text x="243.16666666666666" y="418.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">贡献零乘积</text>
+<rect x="443.3333333333333" y="370" width="386.3333333333333" height="80" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="418.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">指数权重为零</text>
+<rect x="836.6666666666666" y="370" width="386.3333333333333" height="80" rx="14" fill="#ffebc4"/>
+<text x="1029.8333333333333" y="418.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">保护相邻地址</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">点积尾部补零，分数遮挡排除，输出越界不写</text>
+</svg>

@@ -2,60 +2,74 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 7.5](../05-decode-and-shared-prefix-attention/README.md) · [下一节 7.7](../07-kernel-selection-and-tuning/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[CPU 实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [默认结果](results/cpu-summary.json)
 
-## 学习目标
+向量加在长度 4096 时通过，改成 4099 就错。把尾部补零后矩阵乘正确了，同样的处理放进 softmax，结果却全变成零。这些问题都发生在最后一个块，但修复方法取决于**无效位置后面接什么运算**。
 
-Triton vector add→reduction/Softmax→Matmul→Attention；GEMM/GEMV、RMSNorm、RoPE、SwiGLU、CUDA/CUTLASS/CuTeDSL。
+本节按向量加、行归约、矩阵乘、注意力的顺序建立 CPU 数值参照，再把其中一个小算子写成 Triton。每次只引入一种新的风险。最后回到模型里的线性层和融合操作，判断减少中间读写能否抵消新增开销。
 
-## 前置知识与设备
+## 1. 向量加先验证地址
 
-- 前置：Part 1、3、5；补充 GPU 编程。
-- 设备：GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+一个 Triton program 可以处理一组元素。设块宽 $B$，程序编号 $p$，块内位置 $t$，逻辑下标 $i=pB+t$。长度 $L$ 需要 $\lceil L/B\rceil$ 个程序。给定起点和以元素为单位的步长 $s$，有效访问为 `base + i*s`。每个输入输出可能有不同步长，切片还可能改变起点。比较 `i < L` 后才允许 load 和 store。
 
-## 正文安排
+取 $L=4099,B=4,s=2$。最后一个程序从 4096 开始，合法下标为 4096、4097、4098，地址偏移为 8192、8194、8196。最后一个位置不能写，即使预分配的物理空间恰好足够。实验给空隙填 NaN、输出空隙留 None。只比较连续的前 4099 个物理元素会漏掉一半真正的答案。
 
-<!-- BEGIN lesson-plan -->
+![最后一个程序只有三个合法元素，步长为二](assets/stride.png)
 
-1. Triton vector add→reduction/Softmax→Matmul→Attention：补充概念、推导、例子及实现边界。
-2. GEMM/GEMV：补充概念、推导、例子及实现边界。
-3. RMSNorm：补充概念、推导、例子及实现边界。
-4. RoPE：补充概念、推导、例子及实现边界。
-5. SwiGLU：补充概念、推导、例子及实现边界。
-6. CUDA/CUTLASS/CuTeDSL：补充概念、推导、例子及实现边界。
+[图 1 矢量源稿](assets/stride.svg) · 逻辑下标用于边界判断，物理偏移用于读写。
 
-<!-- END lesson-plan -->
+先测连续数组，再测隔行切片、奇数长度和比块更小的输入。为发现两个合法位置互换，测试值应随位置变化。单测额外使用 [1,2] 加 [3,4]，这样即使校验和没变，逐项对照仍能抓到错位。
 
-## 代码与实验
+## 2. 归约需要正确的单位元
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+求和的无效项填 0，求最大值的无效项填负无穷。稳定 softmax 先减有效行最大值，再计算指数和。若有效分数都是 −1002，第三项 999 被遮掉，第四项越界，正确答案为 [0.5,0.5,0]。两个无效项填零会把最大值从 −1002 提到 0，指数计算下溢，还可能把无效位置当成概率质量。
 
-## 练习与验收
+```python
+# Triton 函数体内的单行示意，BLOCK 覆盖整行
+idx = tl.arange(0, BLOCK)
+valid = (idx < width) & (idx < visible)
+scores = tl.load(row + idx * stride, mask=valid, other=-float("inf"))
+peak = tl.max(scores, axis=0)
+w = tl.exp(scores - peak)
+tl.store(dst + idx, w / tl.sum(w, axis=0), mask=idx < width)
+```
 
-<!-- BEGIN lesson-exercise -->
+示意假设至少一个有效键。写回掩码只排除越界，行内被遮的位置仍须写出零，否则可能留下旧值。若一行超出片上容量，局部 softmax 各除各的分母会出错，应先合并块间最大值和指数和，或用在线归约。
 
-目标产出：**逐级完成数值参考、mask/stride/尾块检查，再选择一个小算子做 microbenchmark**。
+## 3. 矩阵乘同时处理三条尾边
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+线性层常写成 $Y=XW^\top$，$X$ 为 $[M,K]$，权重存为 $[N,K]$。一般矩阵乘法（GEMM）要计算 $M\times N$ 个长度 K 的点积。按输出块划分程序，每个程序循环遍历 K 轴并累加。一份权重片段能供多行 X 使用。
 
-<!-- END lesson-exercise -->
+| 越界维 | 读取阶段 | 写回阶段 |
+| --- | --- | --- |
+| M，输入行 | 保护 A 的行地址 | 不写无效输出行 |
+| N，输出列 | 保护 B 的列地址 | 不写无效输出列 |
+| K，收缩维 | 末块无效乘积贡献 0 | 不能靠最终写回掩码补救 |
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+权重转置若只改变视图，B 的逻辑列步长可能是原权重的行跨度。写成 `k*N+n` 只适用于特定连续布局。CPU 实验以 `zip(*k)` 表示逻辑转置，不假定底层连续。实际 Triton 点积要核对支持的数据类型、块形状和累加精度。
 
-## 已有材料
+当 $M=1$，该计算在数学上退化为矩阵向量乘（GEMV）。取 $K=N=4096$，半精度权重占 32 MiB。若权重只读一次，略去其余流量，每批约 $2MKN$ FLOP，除以 $2KN$ 字节得每字节约 $M$ FLOP。M 从 1 增至 64 时权重复用潜力提高。真实实现可能仍使用专门分块的 GEMM，且输入输出、尺度、缓存和重复读取都会改变估计。
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+## 4. 将两次点积连接成注意力
 
-## 参考资料
+实验取 $Q[3,3]$、$K[5,3]$、$V[5,2]$。首个乘法得 $[3,5]$ 分数，缩放 $1/\sqrt3$ 后按行分别允许前 3、4、5 个键。第二次乘法输出 $[3,2]$。三列的点积尾部可以补零，五列分数的不可见部分需要排除，最终只有两列可写。三处逻辑不可交换。
 
-- [Attention 后端注册表](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py)
-- [Attention Backend 支持矩阵](https://docs.vllm.ai/en/stable/design/attention_backends/)
-- [FlashAttention 官方实现与版本](https://github.com/Dao-AILab/flash-attention)
-- [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py)
-- [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/)
-- [Triton Fused Attention 教程](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
+![宽度为三的点积、五列分数与两列输出分别处理尾部](assets/masks.png)
+
+[图 2 矢量源稿](assets/masks.svg) · 首个查询能看三个键，最后一个能看五个。
+
+V 第 $j$ 行定义为 $(j,1-j)$，每行和为 1。概率的行和也为 1，所以输出的两维相加必须为 1。这是便宜的必要检查，即使掩码错了一格也可能通过。脚本另按真实可见前缀直接展开标量公式，检查每个分量。这个实现保留了整张分数表，便于定位错误。进一步融合时可让每块分数立即参与在线归约。
+
+## 5. 融合前先问中间值是否还有读者
+
+**RMSNorm** 对行向量计算 $y_i=w_i x_i/\sqrt{\sum_j x_j^2/d+\epsilon}$。若先加残差，分母和分子都必须用相加后的结果。某些后续层还要读取残差和，融合实现仍需保留它。以 $x=(3,4)$、单位权重、暂忽略 epsilon 为例，分母为 $\sqrt{12.5}$，不是范数 5。平方和的累加精度也很重要。
+
+**RoPE** 将一对通道 $(a,b)$ 变换为 $(a\cos\theta-b\sin\theta,a\sin\theta+b\cos\theta)$。角度为直角时 $(3,4)$ 变成 $(−4,3)$。原位写回前应同时读取原始 a、b。检查相邻配对和前后半区配对的约定、只旋转部分通道时的直通尾部，以及查询和键的逻辑位置。
+
+**SwiGLU** 常将 gate 和 up 拼接投影，再计算 $\operatorname{SiLU}(g)\odot u$。若将独立的激活与乘法融合，可省掉激活中间值一次写回和一次读入。4096 个两字节元素即 16 KiB 逻辑流量。若把两半顺序交换，形状和带宽统计仍会正确，输出却改变。用 $g=0,u=2$ 和 $g=1,u=-1$ 一起测，避免全零或对称样例掩盖顺序问题。
+
+## 6. 怎样决定用什么写
+
+Triton 适合从块和掩码表达规则的访存与归约。CUDA C++ 允许更直接地指定线程协同与同步。CUTLASS 提供矩阵乘与尾部处理的可组合构件，CuTe DSL 可以在 Python 侧描述布局、分块和硬件相关操作。语言选择本身不能保证加速。先用相同输入与精度比较编译和运行成本，再查是否因活跃变量增加而降低驻留度或出现寄存器溢出。
+
+[实验](lab.md)包含标准库测试、CPU 计时和可选 Triton 向量加。[源码导读](source-walk.md)沿三个模型算子追踪输入布局、残差返回和原位修改。

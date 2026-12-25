@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **79/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **80/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -171,7 +171,7 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 | 7.3 | [注意力后端选择](part-07-attention/03-selecting-an-attention-backend/README.md) | 构造能力矩阵并追踪自动选择与显式拒绝 | Python 3.11+ 标准库，多平台后端与图执行待实测 | 🧩 |
 | 7.4 | [MLA 与稀疏 Attention](part-07-attention/04-mla-and-sparse-attention/README.md) | 验证潜变量吸收等价性并量化稀疏选取误差 | Python 3.11+ 标准库，MLA 与稀疏后端待实测 | 🧩 |
 | 7.5 | [Decode 与共享前缀注意力](part-07-attention/05-decode-and-shared-prefix-attention/README.md) | 对照分页分区和共享前缀归约，扫描长度和批量 | Python 3.11+ 标准库，GPU 算子时延待实测 | 🧩 |
-| 7.6 | [线性层与融合算子](part-07-attention/06-linear-layers-and-fused-kernels/README.md) | 逐级完成数值参考、mask/stride/尾块检查，再选择一个小算子做 microbenchmark | GPU | 🧩 |
+| 7.6 | [线性层与融合算子](part-07-attention/06-linear-layers-and-fused-kernels/README.md) | 从向量加到注意力逐级检查尾块与步长，计时小算子 | Python 3.11+ 标准库，GPU 融合内核与带宽待实测 | 🧩 |
 | 7.7 | [Kernel 选择与调优](part-07-attention/07-kernel-selection-and-tuning/README.md) | 解释形状、架构和量化格式如何影响调度与回退 | GPU/专项 | 🧩 |
 
 源码与资料：[Attention 后端注册表](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py) · [Attention Backend 支持矩阵](https://docs.vllm.ai/en/stable/design/attention_backends/) · [FlashAttention 官方实现与版本](https://github.com/Dao-AILab/flash-attention) · [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py) · [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/) · [Triton Fused Attention 教程](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)。
