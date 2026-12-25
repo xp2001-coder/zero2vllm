@@ -26,11 +26,11 @@
       "id": "7.2",
       "title": "FlashAttention 版本与接入",
       "topics": "FA1/FA2/FA3/FA4、varlen、prefill/decode、设备与 dtype 条件",
-      "exercise": "区分算法版本、安装包与 vLLM 实际选择的后端",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "exercise": "校验变长因果边界并区分包、后端与内核证据",
+      "hardware": "Python 3.11+ 标准库，设备端 FA 版本与变长调用待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-07-attention/02-flashattention-versions-and-integration/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.3",

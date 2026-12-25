@@ -2,54 +2,55 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 7.1](../01-flashattention-principles/README.md) · [下一节 7.3](../03-selecting-an-attention-backend/README.md)
 
-> 📋 教学骨架；正文与实验待编写。目录存在不表示内容已经完成。
+[CPU 实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [默认结果](results/cpu-summary.json)
 
-## 学习目标
+“机器上能导入 flash_attn，为什么打开 ALiBi 后没有走 FA3？”先把问题拆成三件事。这个 Python 进程加载了哪个扩展？目标层选中了哪种注意力后端？这一批请求实际调用了哪个版本、用了哪些长度和掩码参数？其中任一项都不能单独回答另外两项。
 
-FA1/FA2/FA3/FA4、varlen、prefill/decode、设备与 dtype 条件。
+## 1. 四代算法分别解决哪一段等待
 
-## 前置知识与设备
+| 工作 | 要解决的瓶颈 | 阅读实现时的检查点 |
+| --- | --- | --- |
+| [FA1](https://arxiv.org/abs/2205.14135) | 中间表反复往返显存 | 按片上存储容量分块，在线更新行统计量，完整分数表不落地 |
+| [FA2](https://arxiv.org/abs/2307.08691) | 非矩阵乘开销、线程块并行度不足、warp 间通信 | 沿查询序列增加工作块，把不同查询行分给不同 warp，尽量推迟除法 |
+| [FA3](https://arxiv.org/abs/2407.08608) | Hopper 上搬运、矩阵乘与指数归约相互等待 | 异步拷贝和矩阵乘，生产者与消费者分工，交叠不同块的计算，另有低精度研究 |
+| [FA4](https://arxiv.org/abs/2603.05451) | Blackwell 上矩阵吞吐增长快于部分片上带宽和指数计算能力 | 看片上数据如何流经多个流水阶段，哪些指数与缩放操作处于关键路径 |
 
-- 前置：Part 1、3、5；补充 GPU 编程。
-- 设备：GPU/专项。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+举个资源分配的例子。批量为 1、8 个头时，仅按请求和头并行只有 8 份工作。若有 4096 个查询，按 128 行一块拆出 32 份，每头能同时给出更多工作，合计 256 份。单 token 解码时这条轴又短回去了。即便来了更新的代际，长提示上的吞吐排名也不能直接预测单步时延。这里数的是逻辑任务，实际网格还受调度策略影响。
 
-## 正文安排
+## 2. 一次接入需要四层证据
 
-<!-- BEGIN lesson-plan -->
+![安装、后端、版本和调用四条独立证据](assets/dispatch.png)
 
-1. FA1/FA2/FA3/FA4：补充概念、推导、例子及实现边界。
-2. varlen：补充概念、推导、例子及实现边界。
-3. prefill/decode：补充概念、推导、例子及实现边界。
-4. 设备与 dtype 条件：补充概念、推导、例子及实现边界。
+[图 1 矢量源稿](assets/dispatch.svg) · 沿同一进程和目标层收集，切换进程后重新核对。
 
-<!-- END lesson-plan -->
+安装包的发布号使用自己的版本体系。某个包版本含有数字 3，既不能确定目标层会用 FA3，也不能确定工作进程导入的是这个包。固定版 vLLM 的 CUDA 版本探测会访问 `vllm.vllm_flash_attn.flash_attn_interface`。先记录服务进程、解释器、vLLM 构建及实际加载路径，再读支持探测。只抄开发机的包清单会遗漏镜像、动态库和编译目标的差异。
 
-## 代码与实验
+后端类负责检查输入约束，版本函数还要处理设备代际、扩展能力与模型特性。以本节限定的 CUDA、标准头宽 128、同宽 V、无 sinks、普通 KV、关闭批不变性为例，假设相应扩展都可用。[版本初选与 ALiBi 分支](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/attention/backends/fa_utils.py#L98-L137) 对计算能力主版本 9 优先考虑 3，对 10 优先考虑 4，其余从 2 开始。要求 ALiBi 时这里会把 3 或 4 改为 2。最后还要检查选中的实现可用。这个分支只在已经研究 FA 接入时有意义，不能据此认定 CUDA 自动后端总是 FA。
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+另分开记录 Q 的计算 dtype、KV 存储 dtype 与反量化尺度。[后端声明](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/attention/backends/flash_attn.py#L285-L306) 的计算类型含 FP16 和 BF16。KV 为 FP8 时还要看具体格式、架构和版本，不能从论文的 FP8 结果反推这里任何格式都可用。显示候选通过，也要在包含实际输入的调用上复核。
 
-## 练习与验收
+## 3. 变长批量如何标记一个查询能看哪些键
 
-<!-- BEGIN lesson-exercise -->
+把三条自回归序列合成一次调用。假设每条的本轮查询恰好对应 KV 的最后一段，KV 含本轮写入，使用普通因果掩码。无滑窗、前缀双向和跨序列可见性。
 
-目标产出：**区分算法版本、安装包与 vLLM 实际选择的后端**。
+| 请求 | 本轮 Q | 总 KV | 旧上下文 | 查询对应的逻辑位置 |
+| --- | ---: | ---: | ---: | --- |
+| A，完整预填充 | 3 | 3 | 0 | 0、1、2 |
+| B，单步解码 | 1 | 5 | 4 | 4 |
+| C，分块预填充 | 2 | 4 | 2 | 2、3 |
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+Q 在去除填充后形如 $[6,H_q,d]$，累计起点 `[0,3,4,6]` 最后一项是实际查询数。连续拼接的 K/V 有 12 行，起点 `[0,3,8,12]`。最大查询长 3，最大 KV 长 5。不能用总长代替最大单条长度，也不能用 Q 的边界直接切 K。在分页布局中，用每条序列有效长度和块表寻址，连续拼接只作为逻辑参照。
 
-<!-- END lesson-exercise -->
+![六个查询对应三段右下对齐的因果区域](assets/varlen.png)
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+[图 2 矢量源稿](assets/varlen.svg) · A、B、C 各自从本地键 0 起算，浅灰格属于其他请求。
 
-## 参考资料
+若某行本地编号为 $r$，本轮长 $m$、总长 $n$，其绝对位置为 $n-m+r$，允许 $0\le j\le n-m+r$。这就是本例非方阵因果掩码的右下对齐。B 的第一行能看见五个键。照搬方阵例子的 $j\le r$ 只剩一个键。A 的三行恰好不会出错，因此只测等长 prefill 会给出虚假的信心。
 
-- [Attention 后端注册表](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py)
-- [Attention Backend 支持矩阵](https://docs.vllm.ai/en/stable/design/attention_backends/)
-- [FlashAttention 官方实现与版本](https://github.com/Dao-AILab/flash-attention)
-- [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py)
-- [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/)
-- [Triton Fused Attention 教程](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
+令所有有效分数相同、V 等于连续拼接后的行号。B 的正确均值为 $(3+4+5+6+7)/5=5$，错误对齐得 3。C 的首行应读 8、9、10，输出 9。这个构造同时检查局部偏移和请求边界。换成全 1 的 V，即使读错请求也可能一样。
+
+## 4. 从数值问题回到版本选择
+
+如果仅有历史缓存时出错，先保存每行的起点、长度、当前位置和块号，逐请求解包重算。若单请求也错，再查 scale、头映射和掩码方向。若仅 FP8 失败，回到尺度形状、缓存写入与读取路径。只有这些一致后，版本切换前后的误差与延迟才有可比性。
+
+[实验](lab.md)给出可独立运行的变长参照和四条合成证据。[源码导读](source-walk.md)把每一步落到调用参数。正式报告保留目标层、请求阶段和一次实际追踪，尤其要区分预编译、图捕获和执行。

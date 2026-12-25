@@ -1,0 +1,121 @@
+{
+  "packed": {
+    "cu_q": [
+      0,
+      3,
+      4,
+      6
+    ],
+    "cu_k": [
+      0,
+      3,
+      8,
+      12
+    ],
+    "max_q": 3,
+    "max_k": 5,
+    "rows": [
+      {
+        "request": 0,
+        "q": 0,
+        "position": 0,
+        "keys": [
+          0,
+          1
+        ],
+        "output": 0,
+        "wrong_top_left": 0
+      },
+      {
+        "request": 0,
+        "q": 1,
+        "position": 1,
+        "keys": [
+          0,
+          2
+        ],
+        "output": 0.5,
+        "wrong_top_left": 0.5
+      },
+      {
+        "request": 0,
+        "q": 2,
+        "position": 2,
+        "keys": [
+          0,
+          3
+        ],
+        "output": 1,
+        "wrong_top_left": 1
+      },
+      {
+        "request": 1,
+        "q": 3,
+        "position": 4,
+        "keys": [
+          3,
+          8
+        ],
+        "output": 5,
+        "wrong_top_left": 3
+      },
+      {
+        "request": 2,
+        "q": 4,
+        "position": 2,
+        "keys": [
+          8,
+          11
+        ],
+        "output": 9,
+        "wrong_top_left": 8
+      },
+      {
+        "request": 2,
+        "q": 5,
+        "position": 3,
+        "keys": [
+          8,
+          12
+        ],
+        "output": 9.5,
+        "wrong_top_left": 8.5
+      }
+    ]
+  },
+  "synthetic": true,
+  "major": 9,
+  "alibi": false,
+  "dtype": "bf16",
+  "candidate": 3,
+  "evidence": [
+    {
+      "package": "installed",
+      "backend": null,
+      "version": null,
+      "observed_call": false,
+      "conclusion": "no_dispatch_evidence"
+    },
+    {
+      "package": "installed",
+      "backend": "TRITON_ATTN",
+      "version": null,
+      "observed_call": false,
+      "conclusion": "backend_only"
+    },
+    {
+      "package": "unknown",
+      "backend": "FLASH_ATTN",
+      "version": 2,
+      "observed_call": false,
+      "conclusion": "resolved_only"
+    },
+    {
+      "package": "unknown",
+      "backend": "FLASH_ATTN",
+      "version": 2,
+      "observed_call": true,
+      "conclusion": "observed_fa"
+    }
+  ]
+}

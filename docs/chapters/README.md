@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **75/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **76/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -167,7 +167,7 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
 | 7.1 | [FlashAttention 原理](part-07-attention/01-flashattention-principles/README.md) | 分块归约注意力并核对概率、输出与掩码 | Python 3.11+ 标准库，GPU 访存与误差待实测 | 🧩 |
-| 7.2 | [FlashAttention 版本与接入](part-07-attention/02-flashattention-versions-and-integration/README.md) | 区分算法版本、安装包与 vLLM 实际选择的后端 | GPU/专项 | 📋 |
+| 7.2 | [FlashAttention 版本与接入](part-07-attention/02-flashattention-versions-and-integration/README.md) | 校验变长因果边界并区分包、后端与内核证据 | Python 3.11+ 标准库，设备端 FA 版本与变长调用待实测 | 🧩 |
 | 7.3 | [注意力后端选择](part-07-attention/03-selecting-an-attention-backend/README.md) | 建立 head size、dtype、KV 格式、图执行的能力矩阵 | GPU/专项 | 🧩 |
 | 7.4 | [MLA 与稀疏 Attention](part-07-attention/04-mla-and-sparse-attention/README.md) | 分析压缩 KV、索引选择和 attention kernel 的分工 | 专项 | 📋 |
 | 7.5 | [Decode 与共享前缀注意力](part-07-attention/05-decode-and-shared-prefix-attention/README.md) | 比较短/长上下文和高/低 batch 下的算子时间 | GPU | 🧩 |

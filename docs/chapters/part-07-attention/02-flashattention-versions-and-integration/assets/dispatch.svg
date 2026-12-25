@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>一条“已安装”记录能解释到哪里？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">一条“已安装”记录能解释到哪里？</text>
+<rect x="50" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="194" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">环境</text>
+<rect x="345" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="489" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">后端</text>
+<rect x="640" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="784" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">版本</text>
+<rect x="935" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="1079" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">执行</text>
+<rect x="50" y="205" width="288" height="80" rx="14" fill="#e6eef9"/>
+<text x="194" y="253.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">扩展可导入</text>
+<rect x="345" y="205" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="489" y="253.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">FLASH_ATTN</text>
+<rect x="640" y="205" width="288" height="80" rx="14" fill="#ffebc4"/>
+<text x="784" y="253.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">修正后为 2</text>
+<rect x="935" y="205" width="288" height="80" rx="14" fill="#e8e3fb"/>
+<text x="1079" y="253.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">实际传参为 2</text>
+<rect x="50" y="310" width="288" height="150" rx="14" fill="#e6eef9"/>
+<text x="194" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">定位解释器</text>
+<text x="194" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">和扩展路径</text>
+<rect x="345" y="310" width="288" height="150" rx="14" fill="#e6eef9"/>
+<text x="489" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">定位模型层</text>
+<text x="489" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">和平台选择</text>
+<rect x="640" y="310" width="288" height="150" rx="14" fill="#e6eef9"/>
+<text x="784" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">记录设备</text>
+<text x="784" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">和特性检查</text>
+<rect x="935" y="310" width="288" height="150" rx="14" fill="#e6eef9"/>
+<text x="1079" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">保留请求阶段</text>
+<text x="1079" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">和调用轨迹</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">包版本号不能替代工作进程中的调用参数</text>
+</svg>
