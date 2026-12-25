@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>同一逻辑页号可能指向不同物理页</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">同一逻辑页号可能指向不同物理页</text>
+<rect x="50" y="100" width="229" height="80" rx="14" fill="#173352"/>
+<text x="164.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">请求</text>
+<rect x="286" y="100" width="229" height="80" rx="14" fill="#173352"/>
+<text x="400.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">逻辑页 0</text>
+<rect x="522" y="100" width="229" height="80" rx="14" fill="#173352"/>
+<text x="636.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">逻辑页 1</text>
+<rect x="758" y="100" width="229" height="80" rx="14" fill="#173352"/>
+<text x="872.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">逻辑页 2</text>
+<rect x="994" y="100" width="229" height="80" rx="14" fill="#173352"/>
+<text x="1108.5" y="148.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">逻辑页 3</text>
+<rect x="50" y="205" width="229" height="112" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">A  长 32</text>
+<rect x="286" y="205" width="229" height="112" rx="14" fill="#d1f4ef"/>
+<text x="400.5" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 17</text>
+<rect x="522" y="205" width="229" height="112" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 16</text>
+<rect x="758" y="205" width="229" height="112" rx="14" fill="#ffebc4"/>
+<text x="872.5" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 15</text>
+<rect x="994" y="205" width="229" height="112" rx="14" fill="#ffebc4"/>
+<text x="1108.5" y="250.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 14</text>
+<text x="1108.5" y="287.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">读 8 项</text>
+<rect x="50" y="340" width="229" height="112" rx="14" fill="#e6eef9"/>
+<text x="164.5" y="404.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">B  长 31</text>
+<rect x="286" y="340" width="229" height="112" rx="14" fill="#d1f4ef"/>
+<text x="400.5" y="404.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 17</text>
+<rect x="522" y="340" width="229" height="112" rx="14" fill="#d1f4ef"/>
+<text x="636.5" y="404.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 16</text>
+<rect x="758" y="340" width="229" height="112" rx="14" fill="#e8e3fb"/>
+<text x="872.5" y="404.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 13</text>
+<rect x="994" y="340" width="229" height="112" rx="14" fill="#e8e3fb"/>
+<text x="1108.5" y="385.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">物理页 12</text>
+<text x="1108.5" y="422.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">读 7 项</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">共享的是页 17、16 内的 K 和 V，每个查询独立计算分数</text>
+</svg>

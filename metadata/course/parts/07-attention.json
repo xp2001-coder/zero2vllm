@@ -57,12 +57,12 @@
       "id": "7.5",
       "title": "Decode 与共享前缀注意力",
       "topics": "分区归约、split-K、变长/分页、cascade attention、共享前缀",
-      "exercise": "比较短/长上下文和高/低 batch 下的算子时间",
-      "hardware": "GPU",
+      "exercise": "对照分页分区和共享前缀归约，扫描长度和批量",
+      "hardware": "Python 3.11+ 标准库，GPU 算子时延待实测",
       "status": "partial",
       "reading": "docs/chapters/part-07-attention/05-decode-and-shared-prefix-attention/README.md",
       "guide": "docs/chapters/part-07-attention/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.6",

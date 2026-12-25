@@ -1,0 +1,108 @@
+{
+  "page": 8,
+  "prefix": 16,
+  "splits": 4,
+  "repeats": 0,
+  "rows": [
+    {
+      "length": 32,
+      "batch": 1,
+      "pages": 4,
+      "direct_reads": 32,
+      "cascade_reads": 32,
+      "first_two_tables": [
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "direct": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      },
+      "split": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      },
+      "cascade": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      }
+    },
+    {
+      "length": 32,
+      "batch": 8,
+      "pages": 18,
+      "direct_reads": 244,
+      "cascade_reads": 132,
+      "first_two_tables": [
+        [
+          17,
+          16,
+          15,
+          14
+        ],
+        [
+          17,
+          16,
+          13,
+          12
+        ]
+      ],
+      "direct": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      },
+      "split": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      },
+      "cascade": {
+        "pass_1e_12": true,
+        "first_output": 1.301387951
+      }
+    },
+    {
+      "length": 1024,
+      "batch": 1,
+      "pages": 128,
+      "direct_reads": 1024,
+      "cascade_reads": 1024,
+      "first_two_tables": [],
+      "direct": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      },
+      "split": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      },
+      "cascade": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      }
+    },
+    {
+      "length": 1024,
+      "batch": 8,
+      "pages": 1010,
+      "direct_reads": 8180,
+      "cascade_reads": 8068,
+      "first_two_tables": [],
+      "direct": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      },
+      "split": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      },
+      "cascade": {
+        "pass_1e_12": true,
+        "first_output": -1.921248771
+      }
+    }
+  ]
+}

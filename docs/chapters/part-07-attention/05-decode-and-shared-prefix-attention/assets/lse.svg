@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>局部均值相差九，块质量相差一倍</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">局部均值相差九，块质量相差一倍</text>
+<rect x="50" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="194" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">键集合</text>
+<rect x="345" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="489" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">局部输出</text>
+<rect x="640" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="784" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">局部 LSE</text>
+<rect x="935" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="1079" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">相对质量</text>
+<rect x="50" y="210" width="288" height="102" rx="14" fill="#e6eef9"/>
+<text x="194" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">两项，值为 1</text>
+<rect x="345" y="210" width="288" height="102" rx="14" fill="#d1f4ef"/>
+<text x="489" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1</text>
+<rect x="640" y="210" width="288" height="102" rx="14" fill="#e6eef9"/>
+<text x="784" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1000 + ln 2</text>
+<rect x="935" y="210" width="288" height="102" rx="14" fill="#ffebc4"/>
+<text x="1079" y="269.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1</text>
+<rect x="50" y="336" width="288" height="102" rx="14" fill="#e6eef9"/>
+<text x="194" y="395.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">一项，值为 10</text>
+<rect x="345" y="336" width="288" height="102" rx="14" fill="#d1f4ef"/>
+<text x="489" y="395.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">10</text>
+<rect x="640" y="336" width="288" height="102" rx="14" fill="#e6eef9"/>
+<text x="784" y="395.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">1000</text>
+<rect x="935" y="336" width="288" height="102" rx="14" fill="#ffebc4"/>
+<text x="1079" y="395.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">0.5</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">(1 × 1 + 0.5 × 10) ÷ (1 + 0.5) = 4</text>
+</svg>
