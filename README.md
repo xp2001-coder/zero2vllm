@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 76/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 77/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -228,7 +228,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 4](docs/chapters/part-04-backends/README.md) | CUDA 与 MACA 单卡基线 | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 6/6 |
-| [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 2/7 |
+| [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 3/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
@@ -359,7 +359,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | --- | --- | --- |
 | 7.1 [FlashAttention 原理](docs/chapters/part-07-attention/01-flashattention-principles/README.md) | IO-aware tiling、online softmax、SRAM 复用、精确注意力 | ✅ 已发布 |
 | 7.2 [FlashAttention 版本与接入](docs/chapters/part-07-attention/02-flashattention-versions-and-integration/README.md) | FA1/FA2/FA3/FA4、varlen、prefill/decode、设备与 dtype 条件 | ✅ 已发布 |
-| 7.3 [注意力后端选择](docs/chapters/part-07-attention/03-selecting-an-attention-backend/README.md) | FlashInfer、Triton、SDPA/FlexAttention、CPU/ROCm/XPU、自动选择 | 🧩 |
+| 7.3 [注意力后端选择](docs/chapters/part-07-attention/03-selecting-an-attention-backend/README.md) | FlashInfer、Triton、SDPA/FlexAttention、CPU/ROCm/XPU、自动选择 | ✅ 已发布 |
 | 7.4 [MLA 与稀疏 Attention](docs/chapters/part-07-attention/04-mla-and-sparse-attention/README.md) | FlashMLA、CUTLASS MLA、FlashInfer MLA、DSA/MSA、模型专用后端 | 📋 |
 | 7.5 [Decode 与共享前缀注意力](docs/chapters/part-07-attention/05-decode-and-shared-prefix-attention/README.md) | 分区归约、split-K、变长/分页、cascade attention、共享前缀 | 🧩 |
 | 7.6 [线性层与融合算子](docs/chapters/part-07-attention/06-linear-layers-and-fused-kernels/README.md) | Triton vector add→reduction/Softmax→Matmul→Attention；GEMM/GEMV、RMSNorm、RoPE、SwiGLU、CUDA/CUTLASS/CuTeDSL | 🧩 |

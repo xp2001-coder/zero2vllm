@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 76/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 77/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -230,7 +230,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 4](docs/chapters/part-04-backends/README.md) | Single-GPU Baselines on CUDA and MACA | 3/3 |
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 6/6 |
-| [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 2/7 |
+| [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 3/7 |
 | [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 0/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
@@ -361,7 +361,7 @@ Sources and further reading: [Optimization and Tuning](https://docs.vllm.ai/en/s
 | --- | --- | --- |
 | 7.1 [FlashAttention principles](docs/chapters/part-07-attention/01-flashattention-principles/README.md) | IO-aware tiling, online softmax, SRAM reuse, and exact attention | ✅ Published |
 | 7.2 [FlashAttention versions and integration](docs/chapters/part-07-attention/02-flashattention-versions-and-integration/README.md) | FA1/FA2/FA3/FA4, varlen, prefill/decode, and device/dtype requirements | ✅ Published |
-| 7.3 [Selecting an attention backend](docs/chapters/part-07-attention/03-selecting-an-attention-backend/README.md) | FlashInfer, Triton, SDPA/FlexAttention, CPU/ROCm/XPU, and automatic selection | 🧩 |
+| 7.3 [Selecting an attention backend](docs/chapters/part-07-attention/03-selecting-an-attention-backend/README.md) | FlashInfer, Triton, SDPA/FlexAttention, CPU/ROCm/XPU, and automatic selection | ✅ Published |
 | 7.4 [MLA and sparse attention](docs/chapters/part-07-attention/04-mla-and-sparse-attention/README.md) | FlashMLA, CUTLASS MLA, FlashInfer MLA, DSA/MSA, and model-specific backends | 📋 |
 | 7.5 [Decode and shared-prefix attention](docs/chapters/part-07-attention/05-decode-and-shared-prefix-attention/README.md) | Partitioned reduction, split-K, variable-length/paged attention, cascade attention, and shared prefixes | 🧩 |
 | 7.6 [Linear layers and fused kernels](docs/chapters/part-07-attention/06-linear-layers-and-fused-kernels/README.md) | Triton vector add → reduction/softmax → matmul → attention; GEMM/GEMV, RMSNorm, RoPE, SwiGLU, CUDA/CUTLASS/CuTeDSL | 🧩 |

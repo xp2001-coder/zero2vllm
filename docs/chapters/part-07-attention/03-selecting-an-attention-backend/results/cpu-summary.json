@@ -1,0 +1,118 @@
+{
+  "synthetic": true,
+  "request": {
+    "head": 128,
+    "dtype": "bf16",
+    "kv": "plain",
+    "block": 16
+  },
+  "query_lengths": [
+    1,
+    3
+  ],
+  "force": "auto",
+  "rows": [
+    {
+      "capability": {
+        "name": "A",
+        "head": [
+          64,
+          128
+        ],
+        "dtype": [
+          "fp16",
+          "bf16"
+        ],
+        "kv": [
+          "plain"
+        ],
+        "block": [
+          16
+        ],
+        "graph": "single"
+      },
+      "rejected_by": [],
+      "graph_shape_ok": false,
+      "both": false
+    },
+    {
+      "capability": {
+        "name": "B",
+        "head": [
+          128,
+          192
+        ],
+        "dtype": [
+          "bf16"
+        ],
+        "kv": [
+          "plain",
+          "fp8"
+        ],
+        "block": [
+          16,
+          32
+        ],
+        "graph": "uniform"
+      },
+      "rejected_by": [],
+      "graph_shape_ok": false,
+      "both": false
+    },
+    {
+      "capability": {
+        "name": "C",
+        "head": [
+          64,
+          128,
+          192
+        ],
+        "dtype": [
+          "bf16",
+          "fp32"
+        ],
+        "kv": [
+          "plain"
+        ],
+        "block": [
+          16,
+          32
+        ],
+        "graph": "always"
+      },
+      "rejected_by": [],
+      "graph_shape_ok": true,
+      "both": true
+    },
+    {
+      "capability": {
+        "name": "D",
+        "head": [
+          64,
+          128
+        ],
+        "dtype": [
+          "fp32"
+        ],
+        "kv": [
+          "plain"
+        ],
+        "block": [
+          64
+        ],
+        "graph": "never"
+      },
+      "rejected_by": [
+        "dtype",
+        "block"
+      ],
+      "graph_shape_ok": false,
+      "both": false
+    }
+  ],
+  "selected": {
+    "name": "A",
+    "graph_shape_ok": false
+  },
+  "status": "accepted"
+}

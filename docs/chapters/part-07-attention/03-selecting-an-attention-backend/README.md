@@ -2,59 +2,60 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 7.2](../02-flashattention-versions-and-integration/README.md) · [下一节 7.4](../04-mla-and-sparse-attention/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[CPU 实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [默认结果](results/cpu-summary.json)
 
-## 学习目标
+把 KV 块大小从 16 改成 32，显存预算足够，模型也能启动，但日志里后端换了。把新后端强制换回去，却在初始化时报错。另一次什么配置都没改，只把两条解码改成一条解码加一条预填充，图执行又发生变化。怎样把这三件事分开验证？
 
-FlashInfer、Triton、SDPA/FlexAttention、CPU/ROCm/XPU、自动选择。
+## 1. 先定义参与选择的对象
 
-## 前置知识与设备
+数学上的缩放点积注意力给出 Q、K、V 到输出的映射。服务中的后端还要知道如何将多条请求拼在一起、如何读写分页 KV、如何构造掩码和调度元数据。一段能对连续张量执行注意力的函数，不一定实现了这些职责。
 
-- 前置：Part 1、3、5；补充 GPU 编程。
-- 设备：GPU/专项。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+| 名称 | 应追踪的内容 | 容易得出的错误结论 |
+| --- | --- | --- |
+| FlashInfer | 具体后端类、规划阶段、缓存布局、实际运行路径 | 某个库已安装，所以所有层都用它 |
+| Triton | 是哪一个使用 Triton 编写的后端和哪组编译参数 | 编译日志出现 Triton，就确定选了 `TRITON_ATTN` |
+| SDPA | 缩放点积接口、输入布局和掩码语义 | 看见框架内部用了 SDPA，就把它作为所有解码层的注册名 |
+| FlexAttention | 分数变换与可见块如何表达，是否满足当前后端的缓存和编译要求 | 能写一个特殊掩码，就等于分页和捕图均可用 |
 
-## 正文安排
+特别注意 [TORCH_SDPA 的枚举注释](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/v1/attention/backends/registry.py#L63-L74)。固定版把该标签用于 ViT。CPU 的 MLA 预填充内部也可以使用 SDPA，外层选择结果依然可能叫 `CPU_MLA`。读日志时先确认它谈的是模型层、服务后端还是后端内部原语。
 
-<!-- BEGIN lesson-plan -->
+## 2. 一行能力矩阵要写清哪些轴
 
-1. FlashInfer：补充概念、推导、例子及实现边界。
-2. Triton：补充概念、推导、例子及实现边界。
-3. SDPA/FlexAttention：补充概念、推导、例子及实现边界。
-4. CPU/ROCm/XPU：补充概念、推导、例子及实现边界。
-5. 自动选择：补充概念、推导、例子及实现边界。
+设查询有 32 头，KV 只有 8 头，每头 128 维。按组共享时每 4 个查询头对应一个 KV 头。常规等宽 K、V 用两字节时，每层每 token 需要 $2\times8\times128\times2=4096$ 字节。块大小从 16 到 32，一块的有效载荷从 64 KiB 到 128 KiB。对 17 个 token，两种块大小都分配 32 个槽，但访问元数据、内核对齐和候选集合可能不同。只看容量无法预测选择结果。
 
-<!-- END lesson-plan -->
+能力表至少保留设备架构、扩展是否可导入、注意力类型、Q 与 V 头宽、计算 dtype、KV 格式及尺度粒度、块大小、缓存轴顺序、滑窗与特殊掩码、图支持范围。HND 与 NHD 调换头轴和页内位置轴，元素总数完全相同。即使形状检查碰巧通过，错误的步长也会从相邻头读值。切换后端后要重新验证布局，特别是跨进程传 KV 时。
 
-## 代码与实验
+以下四行是**虚构适配器**，只用于推理约束如何相交。顺序就是实验优先级，`plain` 指未量化缓存，`fp8` 省略了真实系统必须注明的格式与尺度。
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+| 代号 | 头宽 | 计算类型 | KV | 页长 | 可捕获批形状 |
+| --- | --- | --- | --- | --- | --- |
+| A | 64、128 | FP16、BF16 | plain | 16 | 全部单 token |
+| B | 128、192 | BF16 | plain、fp8 | 16、32 | 查询等长 |
+| C | 64、128、192 | BF16、FP32 | plain | 16、32 | 任意 |
+| D | 64、128 | FP32 | plain | 64 | 无 |
 
-## 练习与验收
+## 3. 先筛选，再排优先级
 
-<!-- BEGIN lesson-exercise -->
+以 128、BF16、plain、16 为输入，A、B、C 都合格，自动选 A。只改成页长 32，A 被淘汰，B 胜出。显式指定 A 时，按实验约定应留下拒绝理由，不能静默跑 B 后把结果记在 A 名下。把 KV 改成 fp8 且计算类型改成 FP32，即使分别有人支持这两项，也找不到一行同时满足。
 
-目标产出：**建立 head size、dtype、KV 格式、图执行的能力矩阵**。
+![实验页长 32 时 A 和 D 被排除，B 排在 C 前](assets/filter.png)
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+[图 1 矢量源稿](assets/filter.svg) · 显式 A 与自动选择的输出不同。
 
-<!-- END lesson-exercise -->
+真实 [CUDA 非 MLA 候选次序](https://github.com/vllm-project/vllm/blob/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca/vllm/platforms/cuda.py#L153-L178) 还取决于设备、是否非因果、多模态前缀等条件。例如主版本 10 的普通因果路径会把 FlashInfer 放到 FlashAttention 前面，非因果分支顺序不同。排序只给出检查顺序。扩展不可用、组合不支持或块大小不符都能改变最终结果。它没有在本次请求上逐个跑秒表。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+## 4. 图执行需要再问一次形状
 
-## 已有材料
+固定同一算子配置，比较每条请求本轮查询长 `[1,1]`、`[2,2]`、`[1,3]`。后两组总查询数相同，只有第二组等长。A 仅满足第一组，B 满足前两组，C 都满足。即使 C 能捕获，默认策略仍可能为了其它原因选 A，再由执行层决定如何运行该批。实验不会为追求图执行擅自重选。
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+![相同查询总数的等长和混合批具有不同捕获条件](assets/graphs.png)
 
-## 参考资料
+[图 2 矢量源稿](assets/graphs.svg) · 这里只评估形状一项，未过滤其它约束。
 
-- [Attention 后端注册表](https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/backends/registry.py)
-- [Attention Backend 支持矩阵](https://docs.vllm.ai/en/stable/design/attention_backends/)
-- [FlashAttention 官方实现与版本](https://github.com/Dao-AILab/flash-attention)
-- [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py)
-- [CustomOp](https://docs.vllm.ai/en/stable/design/custom_op/)
-- [Triton Fused Attention 教程](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
+`graph_shape_ok` 只核对这一个后端声明的形状条件。模型含有多个后端时，还需取各层、其它算子与缓存更新的限制交集。形状合格后，预分配地址、捕获尺寸、填充和运行时图模式也会影响最终是否重放。报告中应保留实际执行证据，切勿把“允许”“已经捕获”和“本批命中”合为一栏。
+
+## 5. 跨平台怎样复核
+
+CPU、ROCm、XPU 各有平台入口。CPU 普通路径会检查本机缓存类型，ROCm 可因 AITER 状态、KV 传输连接器改变候选，XPU 在进入普通注意力前已有特殊缓存和稀疏分支。详见[源码导读](source-walk.md)。其它硬件插件需要按其自身版本补表。硬件未验证的格子标未知，与源码明确拒绝的格子分开。
+
+跑完[实验](lab.md)，先用同一输入比较自动与显式选择，再保持选择不变只改查询长度分布。把失败原因、输出误差、图重放和稳态耗时各存一列，才能回答开头的三个问题。

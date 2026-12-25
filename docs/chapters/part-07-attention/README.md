@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- |
 | 7.1 | [FlashAttention 原理](01-flashattention-principles/README.md) | 分块归约注意力并核对概率、输出与掩码 | 🧩 | 完整课程 |
 | 7.2 | [FlashAttention 版本与接入](02-flashattention-versions-and-integration/README.md) | 校验变长因果边界并区分包、后端与内核证据 | 🧩 | 完整课程 |
-| 7.3 | [注意力后端选择](03-selecting-an-attention-backend/README.md) | 建立 head size、dtype、KV 格式、图执行的能力矩阵 | 🧩 | 教学骨架 |
+| 7.3 | [注意力后端选择](03-selecting-an-attention-backend/README.md) | 构造能力矩阵并追踪自动选择与显式拒绝 | 🧩 | 完整课程 |
 | 7.4 | [MLA 与稀疏 Attention](04-mla-and-sparse-attention/README.md) | 分析压缩 KV、索引选择和 attention kernel 的分工 | 📋 | 教学骨架 |
 | 7.5 | [Decode 与共享前缀注意力](05-decode-and-shared-prefix-attention/README.md) | 比较短/长上下文和高/低 batch 下的算子时间 | 🧩 | 教学骨架 |
 | 7.6 | [线性层与融合算子](06-linear-layers-and-fused-kernels/README.md) | 逐级完成数值参考、mask/stride/尾块检查，再选择一个小算子做 microbenchmark | 🧩 | 教学骨架 |

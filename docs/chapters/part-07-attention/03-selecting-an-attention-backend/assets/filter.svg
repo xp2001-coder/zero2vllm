@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="612" viewBox="0 0 1280 612" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>改变一列约束会淘汰谁？</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#527186"/></marker></defs>
+<rect x="0" y="0" width="1280" height="612" rx="22" fill="#eff4f9"/>
+<text x="48" y="64" text-anchor="start" fill="#163651" font-size="36" font-weight="700">改变一列约束会淘汰谁？</text>
+<rect x="50" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="194" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">候选 A</text>
+<rect x="345" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="489" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">候选 B</text>
+<rect x="640" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="784" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">候选 C</text>
+<rect x="935" y="105" width="288" height="80" rx="14" fill="#173352"/>
+<text x="1079" y="153.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">候选 D</text>
+<rect x="50" y="200" width="288" height="80" rx="14" fill="#f9dce0"/>
+<text x="194" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">页长不合</text>
+<rect x="345" y="200" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="489" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">通过</text>
+<rect x="640" y="200" width="288" height="80" rx="14" fill="#d1f4ef"/>
+<text x="784" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">通过</text>
+<rect x="935" y="200" width="288" height="80" rx="14" fill="#f9dce0"/>
+<text x="1079" y="248.16" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">类型与页长不合</text>
+<rect x="50" y="310" width="583" height="150" rx="14" fill="#d1f4ef"/>
+<text x="341.5" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">自动选择</text>
+<text x="341.5" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">B 优先于 C</text>
+<rect x="640" y="310" width="583" height="150" rx="14" fill="#ffebc4"/>
+<text x="931.5" y="374.56" text-anchor="middle" fill="#173352" font-size="24" font-weight="700">显式指定 A</text>
+<text x="931.5" y="411.76000000000005" text-anchor="middle" fill="#173352" font-size="24" font-weight="400">拒绝并保留理由</text>
+<rect x="40" y="515" width="1200" height="70" rx="14" fill="#173352"/>
+<text x="640" y="560" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="400">固定头宽 128、BF16、普通缓存，页长从 16 调为 32</text>
+</svg>

@@ -36,12 +36,12 @@
       "id": "7.3",
       "title": "注意力后端选择",
       "topics": "FlashInfer、Triton、SDPA/FlexAttention、CPU/ROCm/XPU、自动选择",
-      "exercise": "建立 head size、dtype、KV 格式、图执行的能力矩阵",
-      "hardware": "GPU/专项",
+      "exercise": "构造能力矩阵并追踪自动选择与显式拒绝",
+      "hardware": "Python 3.11+ 标准库，多平台后端与图执行待实测",
       "status": "partial",
       "reading": "docs/chapters/part-07-attention/03-selecting-an-attention-backend/README.md",
       "guide": "docs/chapters/part-07-attention/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "7.4",
