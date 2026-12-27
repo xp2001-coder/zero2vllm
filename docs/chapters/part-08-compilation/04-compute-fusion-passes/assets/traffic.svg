@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">旁路还需要浮点结果时，写回不能省</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.4 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">旁路还需要浮点结果时，写回不能省</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="42" y="162" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">拆开</text>
+    <rect x="178" y="122" width="184" height="60" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="270" y="160.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">归一化</text>
+    <path d="M370 152L423 152" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="437" y="122" width="211" height="60" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="542.5" y="160.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">写 24，读 24</text>
+    <path d="M656 152L718 152" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="731" y="122" width="159" height="60" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="810.5" y="160.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">量化</text>
+    <rect x="929" y="122" width="224" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1041" y="160.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">参照</text>
+    <text x="42" y="264" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">融合</text>
+    <rect x="178" y="224" width="466" height="60" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="411" y="262.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">归一化并生成 q、scale</text>
+    <rect x="929" y="224" width="224" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1041" y="262.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">省 48 字节</text>
+    <text x="42" y="366" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">带旁路</text>
+    <rect x="178" y="326" width="466" height="60" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="411" y="364.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">归一化并生成 q、scale</text>
+    <path d="M654 356L716 356" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="731" y="326" width="159" height="60" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="810.5" y="364.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">另写 24</text>
+    <rect x="929" y="326" width="224" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1041" y="364.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">省 24 字节</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">只统计 12 个 FP16 中间值的一次写和一次读，未计缓存命中、额外规约或寄存器溢出。</text>
+  </g>
+</svg>

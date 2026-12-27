@@ -48,12 +48,12 @@
       "id": "8.4",
       "title": "计算融合 Pass",
       "topics": "Norm+Quant、Act+Quant、Attention+Quant、QK Norm+RoPE、RoPE+KV",
-      "exercise": "对照融合前后 kernel 数和误差，不只看开关值",
-      "hardware": "GPU",
+      "exercise": "核对融合前后的逐行 scale、INT8 结果与旁路写回",
+      "hardware": "Python 3.11+ 标准库，设备融合匹配、内核计数和误差待测",
       "status": "partial",
       "reading": "docs/chapters/part-08-compilation/04-compute-fusion-passes/README.md",
       "guide": "docs/chapters/part-08-compilation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.5",

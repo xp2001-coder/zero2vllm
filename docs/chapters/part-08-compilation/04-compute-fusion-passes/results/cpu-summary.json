@@ -1,0 +1,91 @@
+{
+  "kind": "CPU numerical contract and ideal FP16 temporary traffic, no GPU timing",
+  "input": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -2.0,
+      0.4,
+      1.0,
+      3.0
+    ],
+    [
+      0.001,
+      -0.001,
+      0.001,
+      -0.001
+    ]
+  ],
+  "eps": 1e-05,
+  "fault": "none",
+  "keep_normalized": false,
+  "split": {
+    "q": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -85,
+        17,
+        42,
+        127
+      ],
+      [
+        127,
+        -127,
+        127,
+        -127
+      ]
+    ],
+    "scale": [
+      1.0,
+      0.01255495872653337,
+      0.0023741050754154613
+    ],
+    "logical_stages": 2
+  },
+  "candidate": {
+    "q": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -85,
+        17,
+        42,
+        127
+      ],
+      [
+        127,
+        -127,
+        127,
+        -127
+      ]
+    ],
+    "scale": [
+      1.0,
+      0.01255495872653337,
+      0.0023741050754154613
+    ],
+    "logical_stages": 1,
+    "max_dq_errors": [
+      0.0,
+      0.0041849862421777795,
+      0.0
+    ]
+  },
+  "q_equal": true,
+  "scale_equal": true,
+  "eligible": true,
+  "intermediate_bytes_saved": 48
+}

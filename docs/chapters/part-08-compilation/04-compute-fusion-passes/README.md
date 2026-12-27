@@ -2,59 +2,48 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 8.3](../03-shape-specialization-and-compilation-caches/README.md) · [下一节 8.5](../05-communication-fusion-and-async-tp/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[动手实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [CPU 记录](results/cpu-summary.json)
 
-## 学习目标
+一次优化提交把归一化和量化写到了一起。图上少了一个框，候选结果的反量化误差也很小。现在可以合入吗？打开下游代码，发现它还要读取逐行 scale；另一个残差分支仍要用浮点输出。先把这两个消费者画出来，才能算清楚能省几次读写。
 
-Norm+Quant、Act+Quant、Attention+Quant、QK Norm+RoPE、RoPE+KV。
+## 1. 拆开计算，再谈合并
 
-## 前置知识与设备
+选三行、每行四个元素。省掉可学习权重，相当于所有权重为 1。归一化时固定 $\epsilon=10^{-5}$。对每一行独立计算
 
-- 前置：Part 3、6、7。
-- 设备：GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+$$
+u_j=\frac{x_j}{\sqrt{\sum_k x_k^2/4+\epsilon}},\quad
+s=\frac{\max_j|u_j|}{127},\quad
+q_j=\mathrm{clip}(\mathrm{round}(u_j/s),-127,127).
+$$
 
-## 正文安排
+本实验用对称 INT8，零点为 0，反量化是 $\hat u=s(q-0)$。使用最近偶数舍入，整行全零时约定 $s=1$。别把这个约定直接带进使用其他表示的算子。真实实现还要核对 scale 是正向系数还是倒数、输出存储 dtype 与饱和范围。
 
-<!-- BEGIN lesson-plan -->
+取第二行 `[-2,0.4,1,3]`。平方和为 14.16，均值为 3.54。逐行缩放后，除以 scale 的结果等于原输入分别乘 $127/3$，因为同一行共享的归一化因子在比值里消掉了。得到 `[-85,17,42,127]`，但不能因此省掉归一化。scale 仍然含有它，反量化和下游乘法会用到。
 
-1. Norm+Quant：补充概念、推导、例子及实现边界。
-2. Act+Quant：补充概念、推导、例子及实现边界。
-3. Attention+Quant：补充概念、推导、例子及实现边界。
-4. QK Norm+RoPE：补充概念、推导、例子及实现边界。
-5. RoPE+KV：补充概念、推导、例子及实现边界。
+![三行输入、逐行 scale 和 INT8 编码对照](assets/rows.png)
 
-<!-- END lesson-plan -->
+第三行只有 ±0.001。小数值让分母中的 epsilon 影响特别明显。用整张量的最大值替代逐行最大值，第二行可能仍然通过，小行却会丢失有效的整数刻度。只抽查最大值所在的行就漏掉了这个错误。
 
-## 代码与实验
+## 2. 能省几次访存
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+拆开时先把 12 个归一化值写回，再读出来求 scale 并编码。假定中间张量为 FP16，一来一回 $12\times2\times2=48$ 字节。如果归一化结果还有另一个消费者，融合实现仍得写出它，最多只消掉一次 24 字节的读。这里不计算原始输入、权重、编码输出和 scale，因为它们在两个版本里都存在。
 
-## 练习与验收
+![两个消费者改变融合后必须保留的浮点写出](assets/traffic.png)
 
-<!-- BEGIN lesson-exercise -->
+这笔账是逻辑流量上界。实际读可能命中缓存，融合也可能需要更大的寄存器占用、额外规约或溢出到局部内存。CPU 脚本使用 Python 浮点数核对公式，并未模拟每次 FP16 舍入，`logical_stages` 也不能当作设备 kernel 个数。
 
-目标产出：**对照融合前后 kernel 数和误差，不只看开关值**。
+## 3. 一张图上还有哪些融合机会
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+| 邻接计算 | 候选收益 | 最容易漏掉的检查 |
+| --- | --- | --- |
+| Norm + Quant | 复用归一化后的行 | epsilon、残差、量化轴与 scale 输出 |
+| Act + Quant | 门控乘积直接编码 | 哪一半做 SiLU、另一半布局、尾块 |
+| Attention + Quant | 复用注意力输出 | 头拼接顺序、输出缓冲区、后端是否接受量化目标 |
+| QK Norm + RoPE | 复用读入的 Q/K | Q 与 K 头数、旋转维、位置索引、配对约定 |
+| RoPE + KV 写入 | 少一次 K 中间写回 | 写前还是写后旋转、无效槽、页号与偏移、V 的处理 |
 
-<!-- END lesson-exercise -->
+例如 RoPE 与 KV 更新相邻时，若另一个节点需要旋转前的 K，就要保留原值或重新组织依赖。只按算子名称找相邻节点会漏掉别名和副作用。两个局部模式还可能争用同一段子图，先替换谁会影响另一个模式能否匹配。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+## 4. 如何证明真实融合有收益
 
-## 已有材料
-
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
-
-## 参考资料
-
-- [torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/)
-- [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)
-- [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/)
-- [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/)
-- [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/)
-- [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)
+先比较 q、scale、反量化输出和保留给旁路的值。再看 pass 匹配日志和变换后的图。最后在执行轨迹中按相同形状计数，记录读写、内存峰值与时延。若匹配数增加但内核数量没变，可能原本就由编译器融合，也可能替换实现内部仍调用多次。去掉 profiler 再测完整窗口，决定是否保留改动。

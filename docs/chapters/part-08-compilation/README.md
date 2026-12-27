@@ -13,7 +13,7 @@
 | 8.1 | [torch.compile 集成](01-torch-compile-integration/README.md) | 比较 guard 失效与断图，实测 CPU 上 FX 图的捕获次数 | 🧩 | 完整课程 |
 | 8.2 | [CUDA Graph 执行模式](02-cuda-graph-execution-modes/README.md) | 对照五种图模式，核算启动、输入占用和回退 | 🧩 | 完整课程 |
 | 8.3 | [形状特化与编译缓存](03-shape-specialization-and-compilation-caches/README.md) | 区分跨进程编译命中、重新捕获和稳态复用 | 🧩 | 完整课程 |
-| 8.4 | [计算融合 Pass](04-compute-fusion-passes/README.md) | 对照融合前后 kernel 数和误差，不只看开关值 | 🧩 | 教学骨架 |
+| 8.4 | [计算融合 Pass](04-compute-fusion-passes/README.md) | 核对融合前后的逐行 scale、INT8 结果与旁路写回 | 🧩 | 完整课程 |
 | 8.5 | [通信融合与 Async TP](05-communication-fusion-and-async-tp/README.md) | 画出依赖关系，测量通信隐藏比例 | 📋 | 教学骨架 |
 | 8.6 | [优化级别、CustomOp 与 vLLM IR](06-optimization-levels-customop-and-vllm-ir/README.md) | 追踪一个算子从模型代码到后端实现的过程 | 📋 | 教学骨架 |
 | 8.7 | [多模态图与编译排错](07-multimodal-graphs-and-compilation-debugging/README.md) | 对齐图执行结果并保存最小失败场景 | 📋 | 教学骨架 |

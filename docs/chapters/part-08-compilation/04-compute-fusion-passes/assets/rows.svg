@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">逐行量化，三行各自保留一个 scale</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.4 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">逐行量化，三行各自保留一个 scale</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="236" y="148" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">输入行</text>
+    <text x="605" y="148" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">scale（近似）</text>
+    <text x="956" y="148" font-size="23" fill="#142d48" font-weight="600" text-anchor="middle">编码 q</text>
+    <rect x="43" y="177" width="387" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="236.5" y="216.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">0，0，0，0</text>
+    <rect x="455" y="177" width="283" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="596.5" y="216.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="758" y="177" width="405" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="960.5" y="216.2" font-size="22" fill="#067465" font-weight="600" text-anchor="middle">0，0，0，0</text>
+    <rect x="43" y="262" width="387" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="236.5" y="301.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">−2，0.4，1，3</text>
+    <rect x="455" y="262" width="283" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="596.5" y="301.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">0.012555</text>
+    <rect x="758" y="262" width="405" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="960.5" y="301.2" font-size="22" fill="#067465" font-weight="600" text-anchor="middle">−85，17，42，127</text>
+    <rect x="43" y="347" width="387" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="236.5" y="386.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">±0.001 交替</text>
+    <rect x="455" y="347" width="283" height="63" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="596.5" y="386.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">0.002374</text>
+    <rect x="758" y="347" width="405" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="960.5" y="386.2" font-size="22" fill="#067465" font-weight="600" text-anchor="middle">127，−127，127，−127</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">全零行使用约定的比例 1。小幅度行能占满整数范围，因为它独立计算比例。</text>
+  </g>
+</svg>
