@@ -37,12 +37,12 @@
       "id": "8.3",
       "title": "形状特化与编译缓存",
       "topics": "capture sizes、padding、warmup、缓存键、recompile、启动成本",
-      "exercise": "比较冷启动与稳态，定位重复编译",
-      "hardware": "GPU",
+      "exercise": "区分跨进程编译命中、重新捕获和稳态复用",
+      "hardware": "Python 3.11+ 标准库，真实编译缓存和启动待测",
       "status": "partial",
       "reading": "docs/chapters/part-08-compilation/03-shape-specialization-and-compilation-caches/README.md",
       "guide": "docs/chapters/part-08-compilation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.4",

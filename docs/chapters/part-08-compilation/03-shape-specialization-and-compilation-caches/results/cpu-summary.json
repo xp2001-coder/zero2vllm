@@ -1,0 +1,190 @@
+{
+  "kind": "illustrative cost units and keys",
+  "change": "none",
+  "cold_process": {
+    "rows": [
+      {
+        "tokens": 3,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 1,
+        "compile": true,
+        "warm_and_capture": true,
+        "units": 57
+      },
+      {
+        "tokens": 4,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 0,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 5
+      },
+      {
+        "tokens": 5,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          8
+        ],
+        "bucket": 8,
+        "padding": 3,
+        "compile": true,
+        "warm_and_capture": true,
+        "units": 61
+      },
+      {
+        "tokens": 8,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          8
+        ],
+        "bucket": 8,
+        "padding": 0,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 9
+      },
+      {
+        "tokens": 3,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 1,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 5
+      },
+      {
+        "tokens": 9,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          "dynamic"
+        ],
+        "bucket": null,
+        "padding": 0,
+        "compile": true,
+        "warm_and_capture": false,
+        "units": 54
+      }
+    ],
+    "compiled": 3,
+    "captured": 2,
+    "padding": 5,
+    "units": 191
+  },
+  "new_process": {
+    "rows": [
+      {
+        "tokens": 3,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 1,
+        "compile": false,
+        "warm_and_capture": true,
+        "units": 17
+      },
+      {
+        "tokens": 4,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 0,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 5
+      },
+      {
+        "tokens": 5,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          8
+        ],
+        "bucket": 8,
+        "padding": 3,
+        "compile": false,
+        "warm_and_capture": true,
+        "units": 21
+      },
+      {
+        "tokens": 8,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          8
+        ],
+        "bucket": 8,
+        "padding": 0,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 9
+      },
+      {
+        "tokens": 3,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          4
+        ],
+        "bucket": 4,
+        "padding": 1,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 5
+      },
+      {
+        "tokens": 9,
+        "compile_key": [
+          "v1",
+          "fp16",
+          "row",
+          "dynamic"
+        ],
+        "bucket": null,
+        "padding": 0,
+        "compile": false,
+        "warm_and_capture": false,
+        "units": 14
+      }
+    ],
+    "compiled": 0,
+    "captured": 2,
+    "padding": 5,
+    "units": 71
+  },
+  "same_process_next_cycle": 47,
+  "persistent_entries": 3
+}

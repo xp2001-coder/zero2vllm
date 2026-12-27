@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">精确分桶要多跑几轮才收回准备成本？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.3 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">精确分桶要多跑几轮才收回准备成本？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="374" y="155" font-size="22" fill="#142d48" font-weight="600" text-anchor="middle">从空目录开始</text>
+    <rect x="278" y="201" width="192" height="66" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="374" y="242.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">144</text>
+    <rect x="278" y="307" width="192" height="66" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="374" y="348.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">260</text>
+    <text x="595" y="155" font-size="22" fill="#142d48" font-weight="600" text-anchor="middle">每轮成本</text>
+    <rect x="499" y="201" width="192" height="66" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="595" y="242.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">47</text>
+    <rect x="499" y="307" width="192" height="66" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="595" y="348.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">38</text>
+    <text x="816" y="155" font-size="22" fill="#142d48" font-weight="600" text-anchor="middle">累计 12 轮</text>
+    <rect x="720" y="201" width="192" height="66" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="816" y="242.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">708</text>
+    <rect x="720" y="307" width="192" height="66" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="816" y="348.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">716</text>
+    <text x="1037" y="155" font-size="22" fill="#142d48" font-weight="600" text-anchor="middle">累计 13 轮</text>
+    <rect x="941" y="201" width="192" height="66" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="1037" y="242.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">755</text>
+    <rect x="941" y="307" width="192" height="66" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1037" y="348.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">754</text>
+    <text x="56" y="242" font-size="25" fill="#1b5699" font-weight="500" text-anchor="start">两个桶</text>
+    <text x="56" y="349" font-size="25" fill="#067465" font-weight="500" text-anchor="start">五个桶</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">多付 116 单位的启动成本，每一轮节省 9 单位。五个桶的累计成本在第 13 轮首次更低。</text>
+  </g>
+</svg>

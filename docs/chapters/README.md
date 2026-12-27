@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **83/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **84/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -188,7 +188,7 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 | --- | --- | --- | --- | --- |
 | 8.1 | [torch.compile 集成](part-08-compilation/01-torch-compile-integration/README.md) | 比较 guard 失效与断图，实测 CPU 上 FX 图的捕获次数 | Python 3.11+ 标准库，PyTorch CPU 已核验，设备 lowering 与计时待测 | 🧩 |
 | 8.2 | [CUDA Graph 执行模式](part-08-compilation/02-cuda-graph-execution-modes/README.md) | 对照五种图模式，核算启动、输入占用和回退 | Python 3.11+ 标准库，设备捕获、显存与耗时待测 | 🧩 |
-| 8.3 | [形状特化与编译缓存](part-08-compilation/03-shape-specialization-and-compilation-caches/README.md) | 比较冷启动与稳态，定位重复编译 | GPU | 🧩 |
+| 8.3 | [形状特化与编译缓存](part-08-compilation/03-shape-specialization-and-compilation-caches/README.md) | 区分跨进程编译命中、重新捕获和稳态复用 | Python 3.11+ 标准库，真实编译缓存和启动待测 | 🧩 |
 | 8.4 | [计算融合 Pass](part-08-compilation/04-compute-fusion-passes/README.md) | 对照融合前后 kernel 数和误差，不只看开关值 | GPU | 🧩 |
 | 8.5 | [通信融合与 Async TP](part-08-compilation/05-communication-fusion-and-async-tp/README.md) | 画出依赖关系，测量通信隐藏比例 | 多卡 | 📋 |
 | 8.6 | [优化级别、CustomOp 与 vLLM IR](part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | 追踪一个算子从模型代码到后端实现的过程 | CPU/GPU | 📋 |
