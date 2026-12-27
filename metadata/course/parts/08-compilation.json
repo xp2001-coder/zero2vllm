@@ -26,12 +26,12 @@
       "id": "8.2",
       "title": "CUDA Graph 执行模式",
       "topics": "NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE",
-      "exercise": "分别记录 eager、分段图、完整图的启动开销与显存",
-      "hardware": "GPU",
+      "exercise": "对照五种图模式，核算启动、输入占用和回退",
+      "hardware": "Python 3.11+ 标准库，设备捕获、显存与耗时待测",
       "status": "partial",
       "reading": "docs/chapters/part-08-compilation/02-cuda-graph-execution-modes/README.md",
       "guide": "docs/chapters/part-08-compilation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.3",

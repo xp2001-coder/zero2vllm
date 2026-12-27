@@ -2,55 +2,44 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 8.1](../01-torch-compile-integration/README.md) · [下一节 8.3](../03-shape-specialization-and-compilation-caches/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[动手实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [CPU 记录](results/cpu-summary.json)
 
-## 学习目标
+一批有四个 token。可能是四个请求各解一码，也可能是一个请求解一码、另一个请求做三个位置的 prefill。总 token 数相同，注意力的查询长度和请求元数据却不同。把前者的图硬套给后者，风险从哪里来？
 
-NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE。
+## 1. 回放要求哪些东西保持稳定
 
-## 前置知识与设备
+每一步都由 CPU 逐个提交设备操作，短 kernel 多时，主机工作可能占据明显时间。CUDA Graph 把可捕获的设备工作和依赖先记录好，之后用更少的主机调用回放。它不会自动免掉矩阵乘，也不会替你更新下一批请求的页表。
 
-- 前置：Part 3、6、7。
-- 设备：GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+想象这里先分配一个能装 4 个位置的数组，捕获时设备工作引用这个地址。下次新到 3 个 ID，应该把数据写进该数组，更新有效长度、槽号和 mask，再回放。如果只是让 Python 变量指向一块新内存，旧图仍有可能读旧地址。如果写入与回放不在同一条流，还要保证写入完成的依赖。
 
-## 正文安排
+![同一个四槽缓冲区由旧数据更新为三个有效值和一个填充值，输出只取前三项](assets/storage.png)
 
-<!-- BEGIN lesson-plan -->
+本课算子是 $y=2x+1$。填充位置写 0 也会产生 1。输出必须只切出有效行。真实 Attention 若在规约前就混入无效位置，最后再切片已无法修正，这一点在 8.7 用反例验证。
 
-1. NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE：补充概念、推导、例子及实现边界。
+## 2. 配置时的五个选择
 
-<!-- END lesson-plan -->
+| 配置 | 满足条件的均匀 decode | 其他批次 |
+| --- | --- | --- |
+| NONE | NONE | NONE |
+| PIECEWISE | PIECEWISE | PIECEWISE |
+| FULL | FULL | FULL |
+| FULL_DECODE_ONLY | FULL | NONE |
+| FULL_AND_PIECEWISE | FULL | PIECEWISE |
 
-## 代码与实验
+这是 v0.34.0 配置枚举的意图。运行时只会选 NONE、PIECEWISE 或 FULL。NONE 表示这次不使用 CUDA Graph，仍可能调用已经编译的代码。PIECEWISE 把可稳定捕获的片段回放，在片段间处理需要灵活执行的工作。FULL 尝试把整段前向都放进图。后两个组合按批次挑一种执行方式。
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+引擎启动时还会查 Attention 后端和分段能力，有些组合会降级，有些会报错。运行时再根据 token 数、请求数、LoRA、微批及查询长度等约束挑兼容描述符。本节简化为单步 decode、无 LoRA、单微批，假定目标能力已具备。
 
-## 练习与验收
+## 3. 四批请求跑一遍
 
-<!-- BEGIN lesson-exercise -->
+用 `FULL_AND_PIECEWISE` 和容量 1、2、4、8。`[1,1,1]` 进完整图 4，`[1,3]` 进分段图 4，`[1,1]` 进完整图 2。最后 `[4,5]` 总计 9，超过上限，回到 NONE。同样是容量 4，完整图与分段图分别维护一份输入。
 
-目标产出：**分别记录 eager、分段图、完整图的启动开销与显存**。
+![四种查询长度组合映射到三份捕获记录和一次回退](assets/dispatch.png)
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+每槽存一个四字节标量，三个缓冲区共 $(4+4+2)\times4=40$ 字节。这个数只涵盖示例输入。实际还可能有输出、静态元数据、工作区、图私有池和共享分配，不能从单个输入推导显存峰值。
 
-<!-- END lesson-exercise -->
+## 4. 启动成本何时收回
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+规定每个用到的图键准备成本为 12，三种提交成本 FULL=1、PIECEWISE=3、NONE=5。只算提交，忽略真实设备计算。混合策略跑 $R$ 轮要 $36+10R$，NONE 需要 $20R$。三轮分别为 66 和 60，第四轮变成 76 和 80。短命进程可能来不及收回启动开销。若启动时预捕获从未用过的桶，真实盈亏点还会后移。
 
-## 已有材料
-
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
-
-## 参考资料
-
-- [torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/)
-- [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)
-- [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/)
-- [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/)
-- [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/)
-- [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)
+判断优化前，先用相同输入验证有效输出，再记录实际命中、捕获耗时、内存增量和无 profiler 的服务窗口。只看启动参数，连这四批到底选中了什么都不能确定。
