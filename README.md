@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 85/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 86/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -229,7 +229,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 6/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 7/7 |
-| [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 4/7 |
+| [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 5/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 10/10 |
@@ -378,7 +378,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 8.2 [CUDA Graph 执行模式](docs/chapters/part-08-compilation/02-cuda-graph-execution-modes/README.md) | NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE | ✅ 已发布 |
 | 8.3 [形状特化与编译缓存](docs/chapters/part-08-compilation/03-shape-specialization-and-compilation-caches/README.md) | capture sizes、padding、warmup、缓存键、recompile、启动成本 | ✅ 已发布 |
 | 8.4 [计算融合 Pass](docs/chapters/part-08-compilation/04-compute-fusion-passes/README.md) | Norm+Quant、Act+Quant、Attention+Quant、QK Norm+RoPE、RoPE+KV | ✅ 已发布 |
-| 8.5 [通信融合与 Async TP](docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md) | GEMM/collective overlap、all-reduce+RMSNorm、SP、对称内存 | 📋 |
+| 8.5 [通信融合与 Async TP](docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md) | GEMM/collective overlap、all-reduce+RMSNorm、SP、对称内存 | ✅ 已发布 |
 | 8.6 [优化级别、CustomOp 与 vLLM IR](docs/chapters/part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | 优化预设、pass 优先级、算子 dispatch/lowering、平台覆盖 | 📋 |
 | 8.7 [多模态图与编译排错](docs/chapters/part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md) | ViT CUDA Graph、encoder compile、动态输入、回退、DBO/Spec 组合 | 📋 |
 

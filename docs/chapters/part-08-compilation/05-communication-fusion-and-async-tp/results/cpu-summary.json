@@ -1,0 +1,58 @@
+{
+  "kind": "two independent lanes, synthetic microseconds",
+  "chunks": 4,
+  "barrier": false,
+  "tax_per_stage_per_tile": 2,
+  "timeline": [
+    {
+      "tile": 0,
+      "comm": [
+        0,
+        22
+      ],
+      "gemm": [
+        22,
+        54
+      ]
+    },
+    {
+      "tile": 1,
+      "comm": [
+        22,
+        44
+      ],
+      "gemm": [
+        54,
+        86
+      ]
+    },
+    {
+      "tile": 2,
+      "comm": [
+        44,
+        66
+      ],
+      "gemm": [
+        86,
+        118
+      ]
+    },
+    {
+      "tile": 3,
+      "comm": [
+        66,
+        88
+      ],
+      "gemm": [
+        118,
+        150
+      ]
+    }
+  ],
+  "bulk_us": 200,
+  "serialized_chunks_us": 216,
+  "pipeline_us": 150,
+  "overlap_us": 66,
+  "hidden_share_of_chunked_comm": 0.75,
+  "net_saving_us": 50
+}

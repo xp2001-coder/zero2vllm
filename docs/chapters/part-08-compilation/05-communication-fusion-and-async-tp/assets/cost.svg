@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">重叠 66 微秒，净省 50 微秒</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.5 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">重叠 66 微秒，净省 50 微秒</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="50" y="161" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">未分块</text>
+    <rect x="271" y="135" width="650" height="30" rx="9" fill="#1b5699" stroke="none"/>
+    <text x="935" y="160" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">200 μs</text>
+    <text x="50" y="236" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">分块加屏障</text>
+    <rect x="271" y="210" width="702" height="30" rx="9" fill="#4b5f72" stroke="none"/>
+    <text x="987" y="235" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">216 μs</text>
+    <text x="50" y="311" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">分块重叠</text>
+    <rect x="271" y="285" width="487.5" height="30" rx="9" fill="#067465" stroke="none"/>
+    <text x="772.5" y="310" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">150 μs</text>
+    <text x="50" y="386" font-size="23" fill="#142d48" font-weight="500" text-anchor="start">高开销重叠</text>
+    <rect x="271" y="360" width="780" height="30" rx="9" fill="#a64218" stroke="none"/>
+    <text x="1065" y="385" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">240 μs</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">分块加屏障与去屏障的差值估计隐藏量。与原始未分块执行比较，才得到净节省。</text>
+  </g>
+</svg>

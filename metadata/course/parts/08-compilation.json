@@ -59,11 +59,11 @@
       "id": "8.5",
       "title": "通信融合与 Async TP",
       "topics": "GEMM/collective overlap、all-reduce+RMSNorm、SP、对称内存",
-      "exercise": "画出依赖关系，测量通信隐藏比例",
-      "hardware": "多卡",
-      "status": "planned",
+      "exercise": "画出分块通信依赖，复算隐藏比例和净节省",
+      "hardware": "Python 3.11+ 标准库，多卡通信与计算重叠待测",
+      "status": "partial",
       "reading": "docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.6",

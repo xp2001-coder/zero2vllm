@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 85/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 86/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -231,7 +231,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache, Prefix Caching, and Long Contexts | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | Scheduling, Batching, and Overlapped Execution | 6/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention and High-Performance Kernels | 7/7 |
-| [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 4/7 |
+| [Part 8](docs/chapters/part-08-compilation/README.md) | Compilation, CUDA Graphs, and Execution Optimization | 5/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 10/10 |
@@ -380,7 +380,7 @@ Sources and further reading: [Attention Backend Registry](https://github.com/vll
 | 8.2 [CUDA Graph execution modes](docs/chapters/part-08-compilation/02-cuda-graph-execution-modes/README.md) | NONE/PIECEWISE/FULL/FULL_DECODE_ONLY/FULL_AND_PIECEWISE | ✅ Published |
 | 8.3 [Shape specialization and compilation caches](docs/chapters/part-08-compilation/03-shape-specialization-and-compilation-caches/README.md) | Capture sizes, padding, warmup, cache keys, recompilation, and startup cost | ✅ Published |
 | 8.4 [Compute fusion passes](docs/chapters/part-08-compilation/04-compute-fusion-passes/README.md) | Norm+Quant, Act+Quant, Attention+Quant, QK Norm+RoPE, and RoPE+KV | ✅ Published |
-| 8.5 [Communication fusion and Async TP](docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md) | GEMM/collective overlap, all-reduce+RMSNorm, SP, and symmetric memory | 📋 |
+| 8.5 [Communication fusion and Async TP](docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md) | GEMM/collective overlap, all-reduce+RMSNorm, SP, and symmetric memory | ✅ Published |
 | 8.6 [Optimization levels, CustomOp, and vLLM IR](docs/chapters/part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | Optimization presets, pass precedence, operator dispatch/lowering, and platform overrides | 📋 |
 | 8.7 [Multimodal graphs and compilation debugging](docs/chapters/part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md) | ViT CUDA Graphs, encoder compilation, dynamic inputs, fallbacks, and DBO/speculation combinations | 📋 |
 
