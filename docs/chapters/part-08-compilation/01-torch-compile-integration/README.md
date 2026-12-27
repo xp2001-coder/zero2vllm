@@ -2,59 +2,51 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 7.7](../../part-07-attention/07-kernel-selection-and-tuning/README.md) · [下一节 8.2](../02-cuda-graph-execution-modes/README.md)
 
-> 🧩 已有相关材料；本节正文与配套实验待完善。目录存在不表示内容已经完成。
+[动手实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [CPU 记录](results/cpu-summary.json)
 
-## 学习目标
+第一次请求慢，换一个长度又慢了一次。日志里看到 `graph`，究竟是 Python 又被追踪、某一段重新生成了代码，还是准备了一份新的设备回放图？先从只有两步计算的函数开始。
 
-Dynamo/FX/Inductor 与 Triton TTIR/TTGIR/目标代码；guards、断图、动态 shape、piecewise compile。
+```python
+def scale_add(x):
+    return x * 2 + 1
+```
 
-## 前置知识与设备
+让 `x` 依次为长度 2、5、2、9、5 的一维向量，每次内容从 0 递增。长度 5 时，输出就是 `[1,3,5,7,9]`，和为 25。一般地前 $n$ 个正奇数之和是 $n^2$。这个容易手算的恒等式让我们能同时查执行次数和结果，避免把“没算这个分支”也当成优化。
 
-- 前置：Part 3、6、7。
-- 设备：GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+## 1. 一个函数，几种不同的图
 
-## 正文安排
+![从模型调用到 FX 与 Inductor，下方展开可选的 Triton 编译路径](assets/layers.png)
 
-<!-- BEGIN lesson-plan -->
+Dynamo 在 Python 执行过程中识别张量计算，把捕获到的部分交给后端。FX 图里有占位输入、乘、加、返回。后端收到图和样例输入，需要提供一个能接替原计算的 callable。**后端接到三张图，不能据此断言 GPU 编译了三个 kernel。** 本节的真实后端甚至只把 `gm.forward` 原样交回去，CPU 就能分离出这一步。
 
-1. Dynamo/FX/Inductor 与 Triton TTIR/TTGIR/目标代码：补充概念、推导、例子及实现边界。
-2. guards：补充概念、推导、例子及实现边界。
-3. 断图：补充概念、推导、例子及实现边界。
-4. 动态 shape：补充概念、推导、例子及实现边界。
-5. piecewise compile：补充概念、推导、例子及实现边界。
+如果后端是 Inductor，它还要考虑布局、依赖、融合和已有库调用。假设其中一段生成了 Triton kernel，才继续追下一层。TTIR 描述块上的运算，TTGIR 引入 GPU 层面的布局等信息。NVIDIA 路径再看 LLVM IR、PTX 和目标二进制。模型里一个 Linear 也可能调用现成的矩阵乘库，搜索不到新 Triton 源码并不奇怪。C500 的编译器和产物要在对应环境确认。
 
-<!-- END lesson-plan -->
+## 2. 缓存里的代码能不能拿来再用
 
-## 代码与实验
+把每份已捕获代码想成带有适用条件的函数。例如要求 rank=1、dtype=float32、步长为 1、长度为 2。再来一条长度为 5 的向量，前三个条件仍然成立，最后一个不成立。这次检查失败后，先找是否有其他已缓存版本适用。没有可用版本时，才可能重新捕获或回退。
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+本节用三个明确的策略做纸上推演。每种策略只看长度，忽略 dtype 等其他 guard。区间规则是教学假设。
 
-## 练习与验收
+| 请求长度 | 每个长度一份 | 1～8 共用，超出单独建 | 同样的区间规则，乘与加分段 |
+| ---: | ---: | ---: | ---: |
+| 2 | 新增 1 | 新增 1 | 新增 2 |
+| 5 | 新增 1 | 复用 | 复用 |
+| 2 | 复用 | 复用 | 复用 |
+| 9 | 新增 1 | 新增 1 | 新增 2 |
+| 5 | 复用 | 复用 | 复用 |
 
-<!-- BEGIN lesson-exercise -->
+![教学静态与区间策略和真实动态捕获对照](assets/guards.png)
 
-目标产出：**区分两层编译链，追踪冷/热编译、specialization 和一个自定义算子的 lowering**。
+再看[真实 CPU 记录](results/fx-cpu.json)。`dynamic=False` 下三次新图，`dynamic=True` 下只有首次建图。动态记录中可找到额外的符号占位输入。对这段逐元素运算，9 没有越过真实图的适用范围。教学程序则人为画了一条 8 的界线。动手把上界改为 9，预测哪一列会变。记录来自 PyTorch 2.7.1+cpu 的独立探针，与下文阅读的 vLLM 环境分开。
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+## 3. guard 失败和断图分别发生在哪里
 
-<!-- END lesson-exercise -->
+guard 问“以前捕获的这段还能跑吗”。断图发生在追踪过程中，例如 Python 根据张量内容决定下一段控制流，而捕获器无法把这个分支表达进目标图。允许分段时，前后各部分可以分别被捕获。即使两段之后都命中缓存，每次调用仍须跨过中间的边界。默认分段练习里五次调用经过五次边界，执行十段图，只新建四份。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+vLLM 还会**主动分割已捕获的图**。例如 Dynamo 把 Attention 当成一个自定义算子节点，先保持模型图完整。后端再按配置把涉及 KV 写入和动态元数据的部分隔开，分别管理前后的图。看到多个子图，先查是追踪被打断，还是引擎刻意分割。
 
-## 已有材料
+## 4. 如何跟到真实算子
 
-先读[相关专题导读](../guide.md)。它覆盖多个小节，不能替代本节的完整实现和验收。
+拿 RMSNorm 做一遍源码追踪。模型层的调用给出算子语义。若图里保留了 vLLM IR 节点，后续 pass 会根据参数挑实现并用实现体替换节点，这一步称为 lowering。若模式融合先吃掉了原节点，后续就找不到它。日志里应同时找捕获图、变换后的图、选中的实现和运行时轨迹。8.4、8.6 会分别验证融合边界与实现选择。
 
-## 参考资料
-
-- [torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/)
-- [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)
-- [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/)
-- [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/)
-- [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/)
-- [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)
+本节只回答第一次慢在哪里发生过捕获。回答编译是否值得，还要看实际后端的代码生成、缓存、捕获和稳定收益。接下来两节把它们分开记账。

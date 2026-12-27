@@ -15,12 +15,12 @@
       "id": "8.1",
       "title": "torch.compile 集成",
       "topics": "Dynamo/FX/Inductor 与 Triton TTIR/TTGIR/目标代码；guards、断图、动态 shape、piecewise compile",
-      "exercise": "区分两层编译链，追踪冷/热编译、specialization 和一个自定义算子的 lowering",
-      "hardware": "GPU",
+      "exercise": "比较 guard 失效与断图，实测 CPU 上 FX 图的捕获次数",
+      "hardware": "Python 3.11+ 标准库，PyTorch CPU 已核验，设备 lowering 与计时待测",
       "status": "partial",
       "reading": "docs/chapters/part-08-compilation/01-torch-compile-integration/README.md",
       "guide": "docs/chapters/part-08-compilation/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.2",

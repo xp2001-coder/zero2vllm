@@ -10,7 +10,7 @@
 
 | 节 | 课程 | 验收产出 | 实验验收 | 正文 |
 | --- | --- | --- | --- | --- |
-| 8.1 | [torch.compile 集成](01-torch-compile-integration/README.md) | 区分两层编译链，追踪冷/热编译、specialization 和一个自定义算子的 lowering | 🧩 | 教学骨架 |
+| 8.1 | [torch.compile 集成](01-torch-compile-integration/README.md) | 比较 guard 失效与断图，实测 CPU 上 FX 图的捕获次数 | 🧩 | 完整课程 |
 | 8.2 | [CUDA Graph 执行模式](02-cuda-graph-execution-modes/README.md) | 分别记录 eager、分段图、完整图的启动开销与显存 | 🧩 | 教学骨架 |
 | 8.3 | [形状特化与编译缓存](03-shape-specialization-and-compilation-caches/README.md) | 比较冷启动与稳态，定位重复编译 | 🧩 | 教学骨架 |
 | 8.4 | [计算融合 Pass](04-compute-fusion-passes/README.md) | 对照融合前后 kernel 数和误差，不只看开关值 | 🧩 | 教学骨架 |

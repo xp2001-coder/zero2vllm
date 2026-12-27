@@ -1,0 +1,305 @@
+{
+  "kind": "teaching guards, no compiler timing",
+  "limit": 8,
+  "static": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "n=2",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "n=5",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "n=2",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "n=5",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      }
+    ],
+    "specializations": 3,
+    "break_visits": 0,
+    "graph_calls": 5
+  },
+  "bounded": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      }
+    ],
+    "specializations": 2,
+    "break_visits": 0,
+    "graph_calls": 5
+  },
+  "split": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [
+          "scale",
+          "add"
+        ],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale",
+          "add"
+        ],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 25
+      }
+    ],
+    "specializations": 4,
+    "break_visits": 5,
+    "graph_calls": 10
+  },
+  "torch_cpu_fx": [
+    {
+      "version": "2.7.1+cpu",
+      "dynamic": false,
+      "graphs": [
+        [
+          {
+            "op": "placeholder",
+            "target": "L_x_"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function mul>"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function add>"
+          },
+          {
+            "op": "output",
+            "target": "output"
+          }
+        ],
+        [
+          {
+            "op": "placeholder",
+            "target": "L_x_"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function mul>"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function add>"
+          },
+          {
+            "op": "output",
+            "target": "output"
+          }
+        ],
+        [
+          {
+            "op": "placeholder",
+            "target": "L_x_"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function mul>"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function add>"
+          },
+          {
+            "op": "output",
+            "target": "output"
+          }
+        ]
+      ],
+      "calls": [
+        {
+          "n": 2,
+          "new_graphs": 1,
+          "wall_ns": 302108900
+        },
+        {
+          "n": 5,
+          "new_graphs": 1,
+          "wall_ns": 126173400
+        },
+        {
+          "n": 2,
+          "new_graphs": 0,
+          "wall_ns": 116500
+        },
+        {
+          "n": 9,
+          "new_graphs": 1,
+          "wall_ns": 15243300
+        },
+        {
+          "n": 5,
+          "new_graphs": 0,
+          "wall_ns": 101400
+        }
+      ]
+    },
+    {
+      "version": "2.7.1+cpu",
+      "dynamic": true,
+      "graphs": [
+        [
+          {
+            "op": "placeholder",
+            "target": "s0"
+          },
+          {
+            "op": "placeholder",
+            "target": "L_x_"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function mul>"
+          },
+          {
+            "op": "call_function",
+            "target": "<built-in function add>"
+          },
+          {
+            "op": "output",
+            "target": "output"
+          }
+        ]
+      ],
+      "calls": [
+        {
+          "n": 2,
+          "new_graphs": 1,
+          "wall_ns": 681434800
+        },
+        {
+          "n": 5,
+          "new_graphs": 0,
+          "wall_ns": 247700
+        },
+        {
+          "n": 2,
+          "new_graphs": 0,
+          "wall_ns": 108300
+        },
+        {
+          "n": 9,
+          "new_graphs": 0,
+          "wall_ns": 87600
+        },
+        {
+          "n": 5,
+          "new_graphs": 0,
+          "wall_ns": 83900
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 对应 8.1—8.4、17.1—17.3、17.6。前置：请求链路、基本 kernel 概念。状态：**源码导读与实验方案已提供；GPU 测量待执行**。
 
-吸收 vLLM 第 9、17、18、20 讲，SGLang 第 11—13 讲与逐项测试手册。
+先从 [8.1 的真实 CPU 捕获记录](01-torch-compile-integration/results/fx-cpu.json) 开始，再对照[第 17 篇](../part-17-profiling/README.md)分析耗时。
 
 ## 1. 两层编译和图回放
 

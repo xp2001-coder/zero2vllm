@@ -1,0 +1,161 @@
+{
+  "kind": "teaching guards, no compiler timing",
+  "limit": 8,
+  "static": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "n=2",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "n=5",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "n=2",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "n=5",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      }
+    ],
+    "specializations": 3,
+    "break_visits": 0,
+    "graph_calls": 5
+  },
+  "bounded": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale_add"
+        ],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 1,
+        "breaks": 0,
+        "checksum": 25
+      }
+    ],
+    "specializations": 2,
+    "break_visits": 0,
+    "graph_calls": 5
+  },
+  "split": {
+    "calls": [
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [
+          "scale",
+          "add"
+        ],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 4
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 25
+      },
+      {
+        "n": 2,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 4
+      },
+      {
+        "n": 9,
+        "guard": "n=9",
+        "new_graphs": [
+          "scale",
+          "add"
+        ],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 81
+      },
+      {
+        "n": 5,
+        "guard": "range",
+        "new_graphs": [],
+        "graph_calls": 2,
+        "breaks": 1,
+        "checksum": 25
+      }
+    ],
+    "specializations": 4,
+    "break_visits": 5,
+    "graph_calls": 10
+  }
+}

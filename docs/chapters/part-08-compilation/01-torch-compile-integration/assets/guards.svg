@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">同一串长度，哪些调用需要新图？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.1 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">同一串长度，哪些调用需要新图？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="65" y="165" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">输入长度</text>
+    <rect x="327" y="125" width="142" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="398" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="491" y="125" width="142" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="562" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">5</text>
+    <rect x="655" y="125" width="142" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="726" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="819" y="125" width="142" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="890" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">9</text>
+    <rect x="983" y="125" width="142" height="55" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="1054" y="160.9" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">5</text>
+    <text x="65" y="241" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">静态捕获</text>
+    <rect x="327" y="201" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="398" y="236.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="491" y="201" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="562" y="236.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="655" y="201" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="726" y="236.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="819" y="201" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="890" y="236.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="983" y="201" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1054" y="236.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <text x="65" y="317" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">教学范围 1～8</text>
+    <rect x="327" y="277" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="398" y="312.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="491" y="277" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="562" y="312.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="655" y="277" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="726" y="312.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="819" y="277" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="890" y="312.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="983" y="277" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1054" y="312.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <text x="65" y="393" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">实测动态捕获</text>
+    <rect x="327" y="353" width="142" height="55" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="398" y="388.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">新建</text>
+    <rect x="491" y="353" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="562" y="388.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="655" y="353" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="726" y="388.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="819" y="353" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="890" y="388.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="983" y="353" width="142" height="55" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="1054" y="388.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">复用</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">长度 9 超出手工区间。PyTorch 2.7.1 CPU 的这次逐元素探针仍可复用动态形状图。</text>
+  </g>
+</svg>
