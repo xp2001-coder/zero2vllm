@@ -1,0 +1,44 @@
+{
+  "kind": "toy RMSNorm providers, no device dispatch",
+  "preset": 2,
+  "graph_default": "FULL_AND_PIECEWISE",
+  "explicit": null,
+  "before_platform_checks": "FULL_AND_PIECEWISE",
+  "priority": [
+    "demo4",
+    "native"
+  ],
+  "nodes": [
+    {
+      "width": 8,
+      "contiguous": true,
+      "selected": "demo4",
+      "skipped": [],
+      "max_error": 0.0
+    },
+    {
+      "width": 9,
+      "contiguous": true,
+      "selected": "native",
+      "skipped": [
+        {
+          "provider": "demo4",
+          "reason": "unaligned_width"
+        }
+      ],
+      "max_error": 0.0
+    },
+    {
+      "width": 8,
+      "contiguous": false,
+      "selected": "native",
+      "skipped": [
+        {
+          "provider": "demo4",
+          "reason": "stride"
+        }
+      ],
+      "max_error": 0.0
+    }
+  ]
+}

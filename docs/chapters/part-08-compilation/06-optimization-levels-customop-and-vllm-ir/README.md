@@ -2,54 +2,43 @@
 
 [本篇目录](../README.md) · [全部课程](../../README.md) · [上一节 8.5](../05-communication-fusion-and-async-tp/README.md) · [下一节 8.7](../07-multimodal-graphs-and-compilation-debugging/README.md)
 
-> 📋 教学骨架；正文与实验待编写。目录存在不表示内容已经完成。
+[动手实验](lab.md) · [源码导读](source-walk.md) · [练习与解答](exercises.md) · [CPU 记录](results/cpu-summary.json)
 
-## 学习目标
+把优化级别从 O1 改到 O2，模型代码仍然写着 `self.norm(x)`。打开源码，发现入口叫 `forward_cuda`，末尾却调用 `forward_native`。这能说明优化没生效吗？沿着实际参数走一遍，会看到这里仍有算子实现选择，之后还可能发生图替换。
 
-优化预设、pass 优先级、算子 dispatch/lowering、平台覆盖。
+## 1. 预设只回答哪些缺省项会被填上
 
-## 前置知识与设备
+本节固定 vLLM v0.34.0。先摘出与图有关的一列，其他字段请在源码导读中逐项看。
 
-- 前置：Part 3、6、7。
-- 设备：CPU/GPU。具体版本和执行命令随本节实验一起固定。
-- A100/C500 的支持情况以实机记录为准，未执行的路径保持待验证。
+| 预设 | 这一版的图模式默认值 | 读日志时还要确认 |
+| --- | --- | --- |
+| O0 | NONE | 是否有显式配置 |
+| O1 | PIECEWISE | 分段与 Attention 后端 |
+| O2 | FULL_AND_PIECEWISE | 哪些形状满足完整图条件 |
+| O3 | FULL_AND_PIECEWISE | 该版预设与 O2 相同，不能直接推断更快 |
 
-## 正文安排
+默认项只填尚未指定的字段。若用户在 O2 下显式填入 NONE，默认值就不该把它覆盖回组合模式。此后还会做平台和模型能力校验。一次运行至少保存三份信息，分别为命令行意图、补齐后的配置、最终实际分派。脚本的 `before_platform_checks` 刻意停在第二步。
 
-<!-- BEGIN lesson-plan -->
+## 2. 一个 RMSNorm，三个决策位置
 
-1. 优化预设：补充概念、推导、例子及实现边界。
-2. pass 优先级：补充概念、推导、例子及实现边界。
-3. 算子 dispatch/lowering：补充概念、推导、例子及实现边界。
-4. 平台覆盖：补充概念、推导、例子及实现边界。
+![预设填值、模块路径与 IR 实现选择三层，左侧写出各自的输入](assets/routes.png)
 
-<!-- END lesson-plan -->
+第一层是运行配置。预设中某些 pass 的值来自一个判断函数，例如会检查自定义算子启用情况和 IR 优先级。两份都写 O2 的配置，仍可能走不同路线。
 
-## 代码与实验
+第二层是模块。`RMSNorm` 继承 `CustomOp`，对应的方法选择与平台和启用状态有关。固定版本里，CUDA 方法在特定的批次不变性条件下走专用路径，其余情况可回到 `forward_native`。当没有残差时，后者又调用 `ir.ops.rms_norm`。有残差时，它调用的是允许原地更新的另一种算子。别在读到函数名时就结束追踪。
 
-- [ ] 确定最小输入、预期输出与张量/请求契约。
-- [ ] 补充可独立运行的实现、命令、参数解释和结果示例。
-- [ ] 覆盖正常输入、边界输入和失败排查。
-- [ ] 保存可复核结果；涉及性能时注明设备、版本、负载和计时范围。
+第三层是 IR 节点。中间表示把“这里要求做 RMSNorm”保留到合适的实现选择时机。假设某节点仍在图中，lowering pass 可以用假张量提供的形状、stride 和 dtype 选候选，再把实现体替换进图。若该节点先被融合，应该去追新的融合节点。
 
-## 练习与验收
+## 3. 一条优先级为何没让所有节点都走第一个候选
 
-<!-- BEGIN lesson-exercise -->
+试做一个教学习题。`demo4` 是自定义的四元素一组的归约，只支持连续、末维为 4 的倍数。`native` 可以逐元素处理。两者都用平方均值加 epsilon 实现同一公式。这里用 Python 列表计算，连续性是传给选择器的布尔元数据。
 
-目标产出：**追踪一个算子从模型代码到后端实现的过程**。
+![宽度为 8、9 以及非连续的三个节点分别走向向量和通用实现](assets/providers.png)
 
-- [ ] 提供输入、命令、结果与解释。
-- [ ] 补充参考答案和至少一个边界案例。
+第一个节点连续且宽度为 8，可以每次处理四个元素。第二个宽度 9，如果强行分两组，末尾的第九个元素就消失了。第三个宽度又回到 8，但 stride 不满足教学约定。让它们跳过第一个候选能保证正确性。调换优先级后，通用实现先满足条件，三个节点都不会再尝试 `demo4`。
 
-<!-- END lesson-exercise -->
+要区分两个失败层次。候选实现根本不可用，却被列进运行时优先级，是配置错误。实现可用，只是当前输入不满足参数约束，可以继续检查下一个。若清单末尾也无法覆盖当前输入，不能悄悄假装成功。
 
-完成正文、代码、命令和必要验证后，才能把课程数据中的状态改为已完成。填充方法见[章节模板](../../../maintenance/templates/lesson.md)。
+## 4. 平台移植时记录什么
 
-## 参考资料
-
-- [torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/)
-- [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py)
-- [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/)
-- [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/)
-- [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/)
-- [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)
+从一个真实层名出发，写下输入和残差形状、dtype、stride、是否允许原地写、CustomOp 路径、图替换前后的节点和 provider。最后用执行轨迹确认设备 kernel。两张卡都能 import 同一个 Python 类，不足以确认走了同一实现；两边 kernel 名不同，也不自动意味着数值不兼容。分别检查支持条件和数值，再讨论性能。

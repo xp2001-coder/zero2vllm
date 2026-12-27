@@ -15,7 +15,7 @@
 | 8.3 | [形状特化与编译缓存](03-shape-specialization-and-compilation-caches/README.md) | 区分跨进程编译命中、重新捕获和稳态复用 | 🧩 | 完整课程 |
 | 8.4 | [计算融合 Pass](04-compute-fusion-passes/README.md) | 核对融合前后的逐行 scale、INT8 结果与旁路写回 | 🧩 | 完整课程 |
 | 8.5 | [通信融合与 Async TP](05-communication-fusion-and-async-tp/README.md) | 画出分块通信依赖，复算隐藏比例和净节省 | 🧩 | 完整课程 |
-| 8.6 | [优化级别、CustomOp 与 vLLM IR](06-optimization-levels-customop-and-vllm-ir/README.md) | 追踪一个算子从模型代码到后端实现的过程 | 📋 | 教学骨架 |
+| 8.6 | [优化级别、CustomOp 与 vLLM IR](06-optimization-levels-customop-and-vllm-ir/README.md) | 沿 RMSNorm 追踪优化默认值、提供方与参数匹配 | 🧩 | 完整课程 |
 | 8.7 | [多模态图与编译排错](07-multimodal-graphs-and-compilation-debugging/README.md) | 对齐图执行结果并保存最小失败场景 | 📋 | 教学骨架 |
 
 <!-- END part-index -->

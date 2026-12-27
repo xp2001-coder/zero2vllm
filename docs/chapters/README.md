@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **86/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **87/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -191,7 +191,7 @@ CPU 上验证寻址、复用与状态管理。具体模型的缓存容量、命�
 | 8.3 | [形状特化与编译缓存](part-08-compilation/03-shape-specialization-and-compilation-caches/README.md) | 区分跨进程编译命中、重新捕获和稳态复用 | Python 3.11+ 标准库，真实编译缓存和启动待测 | 🧩 |
 | 8.4 | [计算融合 Pass](part-08-compilation/04-compute-fusion-passes/README.md) | 核对融合前后的逐行 scale、INT8 结果与旁路写回 | Python 3.11+ 标准库，设备融合匹配、内核计数和误差待测 | 🧩 |
 | 8.5 | [通信融合与 Async TP](part-08-compilation/05-communication-fusion-and-async-tp/README.md) | 画出分块通信依赖，复算隐藏比例和净节省 | Python 3.11+ 标准库，多卡通信与计算重叠待测 | 🧩 |
-| 8.6 | [优化级别、CustomOp 与 vLLM IR](part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | 追踪一个算子从模型代码到后端实现的过程 | CPU/GPU | 📋 |
+| 8.6 | [优化级别、CustomOp 与 vLLM IR](part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | 沿 RMSNorm 追踪优化默认值、提供方与参数匹配 | Python 3.11+ 标准库，平台实际分派与生成代码待核对 | 🧩 |
 | 8.7 | [多模态图与编译排错](part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md) | 对齐图执行结果并保存最小失败场景 | GPU/专项 | 📋 |
 
 源码与资料：[torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/) · [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py) · [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/) · [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/) · [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/) · [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)。

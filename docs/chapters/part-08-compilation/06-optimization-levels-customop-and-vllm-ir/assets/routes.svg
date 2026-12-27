@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">从优化等级到算子实现，逐层记录选择</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.6 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">从优化等级到算子实现，逐层记录选择</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="52" y="127" width="307" height="64" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="205.5" y="167.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">O2 和显式字段</text>
+    <path d="M372 159L442 159" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="455" y="127" width="263" height="64" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="586.5" y="167.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">补齐配置</text>
+    <path d="M733 159L804 159" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="822" y="127" width="322" height="64" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="983" y="167.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">图模式与候选 pass</text>
+    <rect x="52" y="229" width="307" height="64" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="205.5" y="269.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">平台与启用状态</text>
+    <path d="M372 261L442 261" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="455" y="229" width="263" height="64" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="586.5" y="269.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">CustomOp</text>
+    <path d="M733 261L804 261" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="822" y="229" width="322" height="64" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="983" y="269.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">模块的前向路径</text>
+    <rect x="52" y="331" width="307" height="64" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="205.5" y="371.4" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">参数与优先级</text>
+    <path d="M372 363L442 363" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="455" y="331" width="263" height="64" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="586.5" y="371.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">IR 分派</text>
+    <path d="M733 363L804 363" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="822" y="331" width="322" height="64" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="983" y="371.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">实现体或跳过原因</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">三行分别回答不同的问题。最后还要核对优化后的图和真实设备上执行的内核。</text>
+  </g>
+</svg>

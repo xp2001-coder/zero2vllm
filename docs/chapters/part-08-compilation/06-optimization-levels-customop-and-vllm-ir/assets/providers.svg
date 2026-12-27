@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">优先级相同，为什么只有一个节点命中？</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.6 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">优先级相同，为什么只有一个节点命中？</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="49" y="129" width="260" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="179" y="168.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">宽 8，连续</text>
+    <path d="M324 161L414 161" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="428" y="129" width="351" height="63" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="603.5" y="168.9" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">满足四元素一组</text>
+    <path d="M796 161L877 161" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="889" y="129" width="263" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1020.5" y="168.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">demo4</text>
+    <rect x="49" y="229" width="260" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="179" y="268.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">宽 9，连续</text>
+    <path d="M324 261L414 261" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="428" y="229" width="351" height="63" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="603.5" y="268.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">最后一组只有 1 项</text>
+    <path d="M796 261L877 261" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="889" y="229" width="263" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1020.5" y="268.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">native</text>
+    <rect x="49" y="329" width="260" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="179" y="368.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">宽 8，不连续</text>
+    <path d="M324 361L414 361" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="428" y="329" width="351" height="63" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="603.5" y="368.9" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">步长不满足约定</text>
+    <path d="M796 361L877 361" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="889" y="329" width="263" height="63" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="1020.5" y="368.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">native</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">教学实现先试 demo4，再试 native。候选可用但参数不匹配，可以继续查下一项。</text>
+  </g>
+</svg>

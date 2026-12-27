@@ -69,11 +69,11 @@
       "id": "8.6",
       "title": "优化级别、CustomOp 与 vLLM IR",
       "topics": "优化预设、pass 优先级、算子 dispatch/lowering、平台覆盖",
-      "exercise": "追踪一个算子从模型代码到后端实现的过程",
-      "hardware": "CPU/GPU",
-      "status": "planned",
+      "exercise": "沿 RMSNorm 追踪优化默认值、提供方与参数匹配",
+      "hardware": "Python 3.11+ 标准库，平台实际分派与生成代码待核对",
+      "status": "partial",
       "reading": "docs/chapters/part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "8.7",
