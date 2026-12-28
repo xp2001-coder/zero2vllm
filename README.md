@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 88/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 89/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -233,7 +233,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 10/10 |
-| [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 0/6 |
+| [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 1/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
 | [Part 15](docs/chapters/part-15-serving/README.md) | 服务接口与生成能力 | 0/7 |
@@ -458,7 +458,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 
 | 章节 | 主要内容 | 正文状态 |
 | --- | --- | --- |
-| 12.1 [MoE 计算链路](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Router、top-k、shared/routed experts、dispatch、专家计算、combine | 🧩 |
+| 12.1 [MoE 计算链路](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Router、top-k、shared/routed experts、dispatch、专家计算、combine | ✅ 已发布 |
 | 12.2 [Expert Parallelism](docs/chapters/part-12-moe/02-expert-parallelism/README.md) | EP、专家切分、Attention DP/TP 与专家组、placement、冗余专家 | 🧩 |
 | 12.3 [Fused MoE Kernel](docs/chapters/part-12-moe/03-fused-moe-kernels/README.md) | Modular Kernel、prepare/finalize、量化布局、batched/mega MoE | 📋 |
 | 12.4 [All-to-All 后端](docs/chapters/part-12-moe/04-all-to-all-backends/README.md) | allgather/reducescatter、DeepEP、MoRI、NIXL EP、FlashInfer NVLink | 📋 |

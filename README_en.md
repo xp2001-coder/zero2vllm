@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 88/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 89/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -235,7 +235,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 10/10 |
-| [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 0/6 |
+| [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 1/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
 | [Part 15](docs/chapters/part-15-serving/README.md) | Serving APIs and Generation Features | 0/7 |
@@ -460,7 +460,7 @@ Sources and further reading: [Parallelism and Scaling](https://docs.vllm.ai/en/s
 
 | Lesson | Topics | Lesson status |
 | --- | --- | --- |
-| 12.1 [The MoE computation path](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Routers, top-k, shared/routed experts, dispatch, expert computation, and combine | 🧩 |
+| 12.1 [The MoE computation path](docs/chapters/part-12-moe/01-the-moe-computation-path/README.md) | Routers, top-k, shared/routed experts, dispatch, expert computation, and combine | ✅ Published |
 | 12.2 [Expert Parallelism](docs/chapters/part-12-moe/02-expert-parallelism/README.md) | EP, expert partitioning, attention DP/TP and expert groups, placement, and redundant experts | 🧩 |
 | 12.3 [Fused MoE kernels](docs/chapters/part-12-moe/03-fused-moe-kernels/README.md) | Modular kernels, prepare/finalize, quantized layouts, and batched/mega MoE | 📋 |
 | 12.4 [All-to-all backends](docs/chapters/part-12-moe/04-all-to-all-backends/README.md) | All-gather/reduce-scatter, DeepEP, MoRI, NIXL EP, and FlashInfer NVLink | 📋 |

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">从 4 行分数读出 8 次选择</title><desc id="desc">左侧数字是取指数后的分数。每行取最大的两个，再除以这两个数的和。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">从 4 行分数读出 8 次选择</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">左侧数字是取指数后的分数。每行取最大的两个，再除以这两个数的和。</text>
+<text x="92" y="136" text-anchor="middle" font-size="20" fill="#526277">输入</text>
+<text x="208" y="136" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0</text>
+<text x="208" y="434" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">4 次</text>
+<text x="313" y="136" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">E1</text>
+<text x="313" y="434" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">1 次</text>
+<text x="418" y="136" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2</text>
+<text x="418" y="434" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">3 次</text>
+<text x="523" y="136" text-anchor="middle" font-size="21" fill="#526277" font-weight="700">E3</text>
+<text x="523" y="434" text-anchor="middle" font-size="21" fill="#526277" font-weight="700">0 次</text>
+<text x="733" y="136" text-anchor="middle" font-size="20" fill="#526277">槽 0</text>
+<text x="917" y="136" text-anchor="middle" font-size="20" fill="#526277">槽 1</text>
+<text x="92" y="188" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">t0</text>
+<rect x="161" y="156" width="94" height="49" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="208" y="188.32" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">9</text>
+<rect x="266" y="156" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="313" y="188.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<rect x="371" y="156" width="94" height="49" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="418" y="188.32" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">3</text>
+<rect x="476" y="156" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="523" y="188.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<text x="607" y="188" text-anchor="middle" font-size="29" fill="#526277">→</text>
+<rect x="649" y="156" width="168" height="49" rx="7" fill="#e1eeff"/>
+<text x="733" y="187.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0  ×  3/4</text>
+<rect x="833" y="156" width="168" height="49" rx="7" fill="#d8f5ed"/>
+<text x="917" y="187.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2  ×  1/4</text>
+<text x="92" y="248" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">t1</text>
+<rect x="161" y="216" width="94" height="49" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="208" y="248.32" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">9</text>
+<rect x="266" y="216" width="94" height="49" rx="7" fill="#ffeed8" stroke="#954408" stroke-width="2"/>
+<text x="313" y="248.32" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">9</text>
+<rect x="371" y="216" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="418" y="248.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<rect x="476" y="216" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="523" y="248.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<text x="607" y="248" text-anchor="middle" font-size="29" fill="#526277">→</text>
+<rect x="649" y="216" width="168" height="49" rx="7" fill="#e1eeff"/>
+<text x="733" y="247.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0  ×  1/2</text>
+<rect x="833" y="216" width="168" height="49" rx="7" fill="#ffeed8"/>
+<text x="917" y="247.64" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">E1  ×  1/2</text>
+<text x="92" y="308" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">t2</text>
+<rect x="161" y="276" width="94" height="49" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="208" y="308.32" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">3</text>
+<rect x="266" y="276" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="313" y="308.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<rect x="371" y="276" width="94" height="49" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="418" y="308.32" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">9</text>
+<rect x="476" y="276" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="523" y="308.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<text x="607" y="308" text-anchor="middle" font-size="29" fill="#526277">→</text>
+<rect x="649" y="276" width="168" height="49" rx="7" fill="#d8f5ed"/>
+<text x="733" y="307.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2  ×  3/4</text>
+<rect x="833" y="276" width="168" height="49" rx="7" fill="#e1eeff"/>
+<text x="917" y="307.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0  ×  1/4</text>
+<text x="92" y="368" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">t3</text>
+<rect x="161" y="336" width="94" height="49" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="208" y="368.32" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">9</text>
+<rect x="266" y="336" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="313" y="368.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<rect x="371" y="336" width="94" height="49" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="418" y="368.32" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">3</text>
+<rect x="476" y="336" width="94" height="49" rx="7" fill="#f4f8fc"/>
+<text x="523" y="368.32" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">1</text>
+<text x="607" y="368" text-anchor="middle" font-size="29" fill="#526277">→</text>
+<rect x="649" y="336" width="168" height="49" rx="7" fill="#e1eeff"/>
+<text x="733" y="367.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0  ×  3/4</text>
+<rect x="833" y="336" width="168" height="49" rx="7" fill="#d8f5ed"/>
+<text x="917" y="367.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2  ×  1/4</text>
+<text x="824" y="434" text-anchor="middle" font-size="20" fill="#526277">每行权重之和为 1</text>
+<rect x="32" y="469" width="976" height="62" rx="7" fill="#d8f5ed"/>
+<text x="520" y="506.8" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">t2 先选 E2，再选 E0。专家 E3 没有入选，仍占用参数空间。</text>
+</g>
+</svg>

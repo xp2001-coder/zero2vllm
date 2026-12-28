@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "scope": "CPU, toy linear experts, no capacity limit or dropping",
+  "params": {
+    "top_k": 2,
+    "renormalize": true,
+    "shared": true
+  },
+  "input": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      2
+    ]
+  ],
+  "routes": [
+    {
+      "token": 0,
+      "slot": 0,
+      "expert": 0,
+      "weight": 0.75
+    },
+    {
+      "token": 0,
+      "slot": 1,
+      "expert": 2,
+      "weight": 0.25
+    },
+    {
+      "token": 1,
+      "slot": 0,
+      "expert": 0,
+      "weight": 0.5
+    },
+    {
+      "token": 1,
+      "slot": 1,
+      "expert": 1,
+      "weight": 0.5
+    },
+    {
+      "token": 2,
+      "slot": 0,
+      "expert": 2,
+      "weight": 0.75
+    },
+    {
+      "token": 2,
+      "slot": 1,
+      "expert": 0,
+      "weight": 0.25
+    },
+    {
+      "token": 3,
+      "slot": 0,
+      "expert": 0,
+      "weight": 0.75
+    },
+    {
+      "token": 3,
+      "slot": 1,
+      "expert": 2,
+      "weight": 0.25
+    }
+  ],
+  "count_by_expert": [
+    4,
+    1,
+    3,
+    0
+  ],
+  "packed_to_flat": [
+    0,
+    2,
+    5,
+    6,
+    3,
+    1,
+    4,
+    7
+  ],
+  "packed_values": [
+    [
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      3,
+      0,
+      3,
+      6
+    ]
+  ],
+  "output": [
+    [
+      2.75,
+      0.0,
+      0.25,
+      0.0
+    ],
+    [
+      0.5,
+      2.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.0,
+      3.75,
+      0.0
+    ],
+    [
+      4.25,
+      0.0,
+      0.75,
+      4.0
+    ]
+  ],
+  "dense_max_error": 0.0,
+  "wrong_order_output": [
+    [
+      2.25,
+      0.25,
+      0.0,
+      0.0
+    ],
+    [
+      2.5,
+      0.5,
+      0.5,
+      1.0
+    ],
+    [
+      0.75,
+      2.25,
+      0.75,
+      0.0
+    ],
+    [
+      1.25,
+      0.0,
+      3.75,
+      2.5
+    ]
+  ],
+  "wrong_order_max_error": 3.0
+}

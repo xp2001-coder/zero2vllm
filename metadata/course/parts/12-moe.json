@@ -15,12 +15,12 @@
       "id": "12.1",
       "title": "MoE 计算链路",
       "topics": "Router、top-k、shared/routed experts、dispatch、专家计算、combine",
-      "exercise": "手算 token 路由并统计各专家负载",
-      "hardware": "CPU/GPU",
+      "exercise": "手算 top-k 权重，追踪分组下标并核对共享分支与逐行枚举",
+      "hardware": "CPU 数值对照，GPU 路由待实测",
       "status": "partial",
       "reading": "docs/chapters/part-12-moe/01-the-moe-computation-path/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "12.2",

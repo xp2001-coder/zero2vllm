@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **88/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **89/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -278,7 +278,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 
 | 编号 | 章节 | 验收练习或产出 | 设备 | 验收状态 |
 | --- | --- | --- | --- | --- |
-| 12.1 | [MoE 计算链路](part-12-moe/01-the-moe-computation-path/README.md) | 手算 token 路由并统计各专家负载 | CPU/GPU | 🧩 |
+| 12.1 | [MoE 计算链路](part-12-moe/01-the-moe-computation-path/README.md) | 手算 top-k 权重，追踪分组下标并核对共享分支与逐行枚举 | CPU 数值对照，GPU 路由待实测 | 🧩 |
 | 12.2 | [Expert Parallelism](part-12-moe/02-expert-parallelism/README.md) | 画出 token 到专家的分发和汇总 | CPU/多卡 | 🧩 |
 | 12.3 | [Fused MoE Kernel](part-12-moe/03-fused-moe-kernels/README.md) | 对照路由、通信和 GEMM 三类耗时 | GPU/多卡 | 📋 |
 | 12.4 | [All-to-All 后端](part-12-moe/04-all-to-all-backends/README.md) | 比较延迟/吞吐模式与拓扑条件，识别已移除后端 | 多卡/专项 | 📋 |

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">分组前后，怎样找到 t2 的第二条任务？</title><desc id="desc">每格上方是所在位置。格内的 j 是原任务编号，沿蓝色粗线跟踪 j5。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">分组前后，怎样找到 t2 的第二条任务？</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">每格上方是所在位置。格内的 j 是原任务编号，沿蓝色粗线跟踪 j5。</text>
+<path d="M226 209 C226 275.5 226 275.5 226 299" fill="none" stroke="#174f98" stroke-width="2" opacity="0.57"/>
+<path d="M334 209 C334 275.5 766 275.5 766 299" fill="none" stroke="#086757" stroke-width="2" opacity="0.57"/>
+<path d="M442 209 C442 275.5 334 275.5 334 299" fill="none" stroke="#174f98" stroke-width="2" opacity="0.57"/>
+<path d="M550 209 C550 275.5 658 275.5 658 299" fill="none" stroke="#954408" stroke-width="2" opacity="0.57"/>
+<path d="M658 209 C658 275.5 874 275.5 874 299" fill="none" stroke="#086757" stroke-width="2" opacity="0.57"/>
+<path d="M874 209 C874 275.5 550 275.5 550 299" fill="none" stroke="#174f98" stroke-width="2" opacity="0.57"/>
+<path d="M982 209 C982 275.5 982 275.5 982 299" fill="none" stroke="#086757" stroke-width="2" opacity="0.57"/>
+<path d="M766 209 C766 275.5 442 275.5 442 299" fill="none" stroke="#174f98" stroke-width="5" opacity="1"/>
+<text x="86" y="188" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">按输入行</text>
+<text x="86" y="376" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">按专家</text>
+<text x="226" y="143" text-anchor="middle" font-size="18" fill="#526277">t0 · 槽 0</text>
+<rect x="176" y="158" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="226" y="190.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j0</text>
+<rect x="176" y="342" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="226" y="374.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j0</text>
+<text x="226" y="328" text-anchor="middle" font-size="17" fill="#526277">0</text>
+<text x="226" y="425" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0</text>
+<text x="334" y="143" text-anchor="middle" font-size="18" fill="#526277">t0 · 槽 1</text>
+<rect x="284" y="158" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="334" y="190.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j1</text>
+<rect x="284" y="342" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="334" y="374.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j2</text>
+<text x="334" y="328" text-anchor="middle" font-size="17" fill="#526277">1</text>
+<text x="334" y="425" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0</text>
+<text x="442" y="143" text-anchor="middle" font-size="18" fill="#526277">t1 · 槽 0</text>
+<rect x="392" y="158" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="442" y="190.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j2</text>
+<rect x="392" y="342" width="100" height="51" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="442" y="374.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j5</text>
+<text x="442" y="328" text-anchor="middle" font-size="17" fill="#526277">2</text>
+<text x="442" y="425" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0</text>
+<text x="550" y="143" text-anchor="middle" font-size="18" fill="#526277">t1 · 槽 1</text>
+<rect x="500" y="158" width="100" height="51" rx="7" fill="#ffeed8"/>
+<text x="550" y="190.64" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">j3</text>
+<rect x="500" y="342" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="550" y="374.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j6</text>
+<text x="550" y="328" text-anchor="middle" font-size="17" fill="#526277">3</text>
+<text x="550" y="425" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">E0</text>
+<text x="658" y="143" text-anchor="middle" font-size="18" fill="#526277">t2 · 槽 0</text>
+<rect x="608" y="158" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="658" y="190.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j4</text>
+<rect x="608" y="342" width="100" height="51" rx="7" fill="#ffeed8"/>
+<text x="658" y="374.64" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">j3</text>
+<text x="658" y="328" text-anchor="middle" font-size="17" fill="#526277">4</text>
+<text x="658" y="425" text-anchor="middle" font-size="21" fill="#954408" font-weight="700">E1</text>
+<text x="766" y="143" text-anchor="middle" font-size="18" fill="#526277">t2 · 槽 1</text>
+<rect x="716" y="158" width="100" height="51" rx="7" fill="#e1eeff" stroke="#174f98" stroke-width="2"/>
+<text x="766" y="190.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j5</text>
+<rect x="716" y="342" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="766" y="374.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j1</text>
+<text x="766" y="328" text-anchor="middle" font-size="17" fill="#526277">5</text>
+<text x="766" y="425" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2</text>
+<text x="874" y="143" text-anchor="middle" font-size="18" fill="#526277">t3 · 槽 0</text>
+<rect x="824" y="158" width="100" height="51" rx="7" fill="#e1eeff"/>
+<text x="874" y="190.64" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">j6</text>
+<rect x="824" y="342" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="874" y="374.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j4</text>
+<text x="874" y="328" text-anchor="middle" font-size="17" fill="#526277">6</text>
+<text x="874" y="425" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2</text>
+<text x="982" y="143" text-anchor="middle" font-size="18" fill="#526277">t3 · 槽 1</text>
+<rect x="932" y="158" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="982" y="190.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j7</text>
+<rect x="932" y="342" width="100" height="51" rx="7" fill="#d8f5ed"/>
+<text x="982" y="374.64" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">j7</text>
+<text x="982" y="328" text-anchor="middle" font-size="17" fill="#526277">7</text>
+<text x="982" y="425" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">E2</text>
+<rect x="32" y="469" width="976" height="62" rx="7" fill="#e1eeff"/>
+<text x="520" y="507.14" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">位置 2 取出 j5   →   5 = 2 × 2 + 1   →   E0 的结果乘 1/4，累加到 t2</text>
+</g>
+</svg>
