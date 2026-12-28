@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">先查媒体项数，再查 token 预算</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.7 A</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">先查媒体项数，再查 token 预算</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <rect x="58" y="112" width="335" height="49" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="225.5" y="144.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">第 0 批　2 + 2</text>
+    <path d="M405 136L532 136" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="549" y="112" width="286" height="49" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="692" y="144.2" font-size="22" fill="#1b5699" font-weight="600" text-anchor="middle">桶 4</text>
+    <text x="878" y="144" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">写满四槽</text>
+    <rect x="58" y="175" width="335" height="49" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="225.5" y="207.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">第 1 批　5</text>
+    <path d="M405 199L532 199" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="549" y="175" width="286" height="49" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="692" y="207.2" font-size="22" fill="#067465" font-weight="600" text-anchor="middle">桶 8</text>
+    <text x="878" y="207" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">独立缓冲区</text>
+    <rect x="58" y="238" width="335" height="49" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="225.5" y="270.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">第 2 批　3</text>
+    <path d="M405 262L532 262" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="549" y="238" width="286" height="49" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="692" y="270.2" font-size="22" fill="#1b5699" font-weight="600" text-anchor="middle">桶 4</text>
+    <text x="878" y="270" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">只写前三槽</text>
+    <rect x="58" y="301" width="335" height="49" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="225.5" y="333.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">第 3 批　2 + 1 + 1</text>
+    <path d="M405 325L532 325" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="549" y="301" width="286" height="49" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="692" y="333.2" font-size="22" fill="#a64218" font-weight="600" text-anchor="middle">媒体项数超限</text>
+    <text x="878" y="333" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">3 项超过 2 项</text>
+    <rect x="58" y="364" width="335" height="49" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="225.5" y="396.9" font-size="24" fill="#142d48" font-weight="600" text-anchor="middle">第 4 批　9</text>
+    <path d="M405 388L532 388" fill="none" stroke="#7790a4" stroke-dasharray="none" stroke-width="2.7" marker-end="url(#tip)"/>
+    <rect x="549" y="364" width="286" height="49" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="692" y="396.2" font-size="22" fill="#a64218" font-weight="600" text-anchor="middle">位置数超限</text>
+    <text x="878" y="396" font-size="22" fill="#142d48" font-weight="500" text-anchor="start">9 超过 8</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">第 0 批和第 2 批复用同一个桶。中间的第 1 批没有覆盖桶 4 的数据。</text>
+  </g>
+</svg>

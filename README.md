@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 87/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 88/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -229,7 +229,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 5](docs/chapters/part-05-kv-cache/README.md) | KV Cache、Prefix Cache 与长上下文 | 9/9 |
 | [Part 6](docs/chapters/part-06-scheduling/README.md) | 调度、批处理与重叠执行 | 6/6 |
 | [Part 7](docs/chapters/part-07-attention/README.md) | Attention 与高性能算子 | 7/7 |
-| [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 6/7 |
+| [Part 8](docs/chapters/part-08-compilation/README.md) | 编译、CUDA Graph 与执行优化 | 7/7 |
 | [Part 9](docs/chapters/part-09-quantization/README.md) | 量化算法、格式、算子与推理系统 | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 10/10 |
@@ -380,7 +380,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | 8.4 [计算融合 Pass](docs/chapters/part-08-compilation/04-compute-fusion-passes/README.md) | Norm+Quant、Act+Quant、Attention+Quant、QK Norm+RoPE、RoPE+KV | ✅ 已发布 |
 | 8.5 [通信融合与 Async TP](docs/chapters/part-08-compilation/05-communication-fusion-and-async-tp/README.md) | GEMM/collective overlap、all-reduce+RMSNorm、SP、对称内存 | ✅ 已发布 |
 | 8.6 [优化级别、CustomOp 与 vLLM IR](docs/chapters/part-08-compilation/06-optimization-levels-customop-and-vllm-ir/README.md) | 优化预设、pass 优先级、算子 dispatch/lowering、平台覆盖 | ✅ 已发布 |
-| 8.7 [多模态图与编译排错](docs/chapters/part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md) | ViT CUDA Graph、encoder compile、动态输入、回退、DBO/Spec 组合 | 📋 |
+| 8.7 [多模态图与编译排错](docs/chapters/part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md) | ViT CUDA Graph、encoder compile、动态输入、回退、DBO/Spec 组合 | ✅ 已发布 |
 
 来源与阅读入口：[torch.compile 集成](https://docs.vllm.ai/en/stable/design/torch_compile/) · [编译模式与融合 Pass](https://github.com/vllm-project/vllm/blob/main/vllm/config/compilation.py) · [CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs/) · [Optimization Levels](https://docs.vllm.ai/en/stable/design/optimization_levels/) · [vLLM IR](https://docs.vllm.ai/en/stable/design/vllm_ir/) · [ViT CUDA Graphs](https://docs.vllm.ai/en/stable/design/cuda_graphs_multimodal/)。
 

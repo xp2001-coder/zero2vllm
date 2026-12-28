@@ -79,12 +79,13 @@
       "id": "8.7",
       "title": "多模态图与编译排错",
       "topics": "ViT CUDA Graph、encoder compile、动态输入、回退、DBO/Spec 组合",
-      "exercise": "对齐图执行结果并保存最小失败场景",
-      "hardware": "GPU/专项",
-      "status": "planned",
+      "exercise": "复现跨批旧值，缩减视觉编码器失败序列并校验修复",
+      "hardware": "Python 3.11+ 标准库，真实多模态模型与组合路径待验证",
+      "status": "partial",
       "reading": "docs/chapters/part-08-compilation/07-multimodal-graphs-and-compilation-debugging/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
-  "directory": "docs/chapters/part-08-compilation"
+  "directory": "docs/chapters/part-08-compilation",
+  "curriculum_note": "8.1 附 PyTorch 2.7.1 CPU 捕获记录。图回放、融合、跨卡通信和视觉编码器的设备结果仍待实测。"
 }

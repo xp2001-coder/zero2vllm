@@ -1,0 +1,107 @@
+{
+  "kind": "injected vision buffer fault on CPU, not an engine defect",
+  "budgets": [
+    4,
+    8
+  ],
+  "max_items": 2,
+  "fault": "stale",
+  "trace": [
+    {
+      "items": [
+        2,
+        2
+      ],
+      "route": "capture",
+      "budget": 4,
+      "valid": 4,
+      "tail": [],
+      "output": 6,
+      "reference": 6,
+      "match": true
+    },
+    {
+      "items": [
+        5
+      ],
+      "route": "capture",
+      "budget": 8,
+      "valid": 5,
+      "tail": [
+        0,
+        0,
+        0
+      ],
+      "output": 5,
+      "reference": 5,
+      "match": true
+    },
+    {
+      "items": [
+        3
+      ],
+      "route": "capture",
+      "budget": 4,
+      "valid": 3,
+      "tail": [
+        2
+      ],
+      "output": 5,
+      "reference": 3,
+      "match": false
+    },
+    {
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "route": "item_limit",
+      "match": true,
+      "reference": 7,
+      "output": 7
+    },
+    {
+      "items": [
+        9
+      ],
+      "route": "token_limit",
+      "match": true,
+      "reference": 9,
+      "output": 9
+    }
+  ],
+  "shortest_failing_indices": [
+    0,
+    2
+  ],
+  "reproducer": [
+    {
+      "items": [
+        2,
+        2
+      ],
+      "route": "capture",
+      "budget": 4,
+      "valid": 4,
+      "tail": [],
+      "output": 6,
+      "reference": 6,
+      "match": true
+    },
+    {
+      "items": [
+        3
+      ],
+      "route": "capture",
+      "budget": 4,
+      "valid": 3,
+      "tail": [
+        2
+      ],
+      "output": 5,
+      "reference": 3,
+      "match": false
+    }
+  ]
+}

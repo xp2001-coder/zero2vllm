@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="1200" height="520" viewBox="0 0 1200 520">
+  <title id="title">旧值还在，读取范围决定计算结果</title>
+  <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7790a4"/></marker></defs>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1200" height="520" rx="0" fill="white" stroke="none"/>
+    <rect x="32" y="25" width="115" height="48" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="89.5" y="57.05" font-size="23" fill="#1b5699" font-weight="600" text-anchor="middle">8.7 B</text>
+    <text x="170" y="61" font-size="32" fill="#142d48" font-weight="700" text-anchor="start">旧值还在，读取范围决定计算结果</text>
+    <rect x="32" y="93" width="1136" height="2" rx="0" fill="#e0e9f2" stroke="none"/>
+    <text x="53" y="166" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">第 0 批写完</text>
+    <rect x="273" y="125" width="102" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="324" y="164.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="389" y="125" width="102" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="440" y="164.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">1</text>
+    <rect x="505" y="125" width="102" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="556" y="164.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="621" y="125" width="102" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="672" y="164.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">2</text>
+    <rect x="786" y="125" width="345" height="62" rx="9" fill="#e4effe" stroke="none"/>
+    <text x="958.5" y="164.4" font-size="24" fill="#1b5699" font-weight="600" text-anchor="middle">全部有效，和为 6</text>
+    <text x="53" y="268" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">第 2 批写完</text>
+    <rect x="273" y="227" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="324" y="266.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="389" y="227" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="440" y="266.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="505" y="227" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="556" y="266.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="621" y="227" width="102" height="62" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="672" y="266.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">2</text>
+    <rect x="786" y="227" width="345" height="62" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="958.5" y="266.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">误读尾槽，和为 5</text>
+    <text x="53" y="370" font-size="24" fill="#142d48" font-weight="500" text-anchor="start">限制有效范围</text>
+    <rect x="273" y="329" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="324" y="368.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="389" y="329" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="440" y="368.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="505" y="329" width="102" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="556" y="368.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">1</text>
+    <rect x="621" y="329" width="102" height="62" rx="9" fill="#ffeddb" stroke="none"/>
+    <text x="672" y="368.4" font-size="24" fill="#a64218" font-weight="600" text-anchor="middle">2</text>
+    <rect x="786" y="329" width="345" height="62" rx="9" fill="#ddf6ef" stroke="none"/>
+    <text x="958.5" y="368.4" font-size="24" fill="#067465" font-weight="600" text-anchor="middle">只读前三槽，和为 3</text>
+    <rect x="32" y="441" width="1136" height="60" rx="9" fill="#f1f5f9" stroke="none"/>
+    <text x="53" y="479" font-size="22" fill="#4b5f72" font-weight="600" text-anchor="start">故障由课程脚本主动注入。只保存第 2 批，初始尾槽为 0，错误将无法重现。</text>
+  </g>
+</svg>
