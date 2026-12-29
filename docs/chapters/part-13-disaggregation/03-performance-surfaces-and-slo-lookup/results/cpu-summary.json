@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "workload": {
+    "input_tokens": 1024,
+    "output_tokens": 128,
+    "arrival": "fixed-gap",
+    "prefix": "cold"
+  },
+  "stage_contracts": {
+    "P": {
+      "phase": "prefill_first_token",
+      "identity": {
+        "model_revision": "toy-v1",
+        "tokenizer_revision": "toy-tok-v1",
+        "runtime_revision": "teaching-only",
+        "gpu": "synthetic",
+        "driver": "none",
+        "precision": "bf16",
+        "parallel_layout": "TP1 PP1",
+        "graph_mode": "off",
+        "prefix_cache": "disabled",
+        "kv_dtype": "bf16",
+        "attention_backend": "toy",
+        "generation_config": "greedy-fixed",
+        "dataset_revision": "fixed-1024"
+      },
+      "gpus_per_instance": 1,
+      "max_concurrency": 8
+    },
+    "D": {
+      "phase": "decode_fake",
+      "identity": {
+        "model_revision": "toy-v1",
+        "tokenizer_revision": "toy-tok-v1",
+        "runtime_revision": "teaching-only",
+        "gpu": "synthetic",
+        "driver": "none",
+        "precision": "bf16",
+        "parallel_layout": "TP1 PP1",
+        "graph_mode": "off",
+        "prefix_cache": "disabled",
+        "kv_dtype": "bf16",
+        "attention_backend": "toy",
+        "generation_config": "greedy-fixed",
+        "dataset_revision": "fixed-1024"
+      },
+      "gpus_per_instance": 1,
+      "max_concurrency": 8
+    }
+  },
+  "limits_ms": {
+    "first_ms": 80,
+    "step_ms": 2.5,
+    "stall_ms": 5
+  },
+  "input_sha256": "92d744149612b9cd9ffe20d0621a496abcecf0df763f40d084873297daa208ab",
+  "stages": {
+    "P": {
+      "points": [
+        {
+          "target_rps": 6,
+          "trials": [
+            {
+              "attempt_id": "P-6-1",
+              "qualified": 120,
+              "offered": 120,
+              "statuses": {
+                "completed": 120
+              },
+              "sent_rps": 6.0,
+              "completed_rps": 6.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 35.0,
+                  "p95": 35.0,
+                  "p99": 35.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-6-1",
+              "sha256": "7a7e5e3f40d0aad084065073dcf7e8e3bffebdc92bcf1ddf65dec5e6e5c46572"
+            },
+            {
+              "attempt_id": "P-6-2",
+              "qualified": 120,
+              "offered": 120,
+              "statuses": {
+                "completed": 120
+              },
+              "sent_rps": 6.0,
+              "completed_rps": 6.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 36.0,
+                  "p95": 36.0,
+                  "p99": 36.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-6-2",
+              "sha256": "9046120849c647117476910b57219a07b4db176876995dbde6bed09ccfd6fa2f"
+            },
+            {
+              "attempt_id": "P-6-3",
+              "qualified": 120,
+              "offered": 120,
+              "statuses": {
+                "completed": 120
+              },
+              "sent_rps": 6.0,
+              "completed_rps": 6.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 37.0,
+                  "p95": 37.0,
+                  "p99": 37.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-6-3",
+              "sha256": "5049cbdb01d24469eabeefd260fae948473a0f68c03ff7f82ab23413a40ed28f"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 6
+        },
+        {
+          "target_rps": 8,
+          "trials": [
+            {
+              "attempt_id": "P-8-1",
+              "qualified": 160,
+              "offered": 160,
+              "statuses": {
+                "completed": 160
+              },
+              "sent_rps": 8.0,
+              "completed_rps": 8.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 43.0,
+                  "p95": 43.0,
+                  "p99": 43.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-8-1",
+              "sha256": "8daecfb53dd4cc5a498f6c1102b874d95f556a6eccb99dc30b3d2844cb86ee22"
+            },
+            {
+              "attempt_id": "P-8-2",
+              "qualified": 160,
+              "offered": 160,
+              "statuses": {
+                "completed": 160
+              },
+              "sent_rps": 8.0,
+              "completed_rps": 8.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 44.0,
+                  "p95": 44.0,
+                  "p99": 44.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-8-2",
+              "sha256": "afef0985c229aea17e7fdcdd7b0df6a282c754a1ff198530188af5132b9c68b5"
+            },
+            {
+              "attempt_id": "P-8-3",
+              "qualified": 160,
+              "offered": 160,
+              "statuses": {
+                "completed": 160
+              },
+              "sent_rps": 8.0,
+              "completed_rps": 8.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 45.0,
+                  "p95": 45.0,
+                  "p99": 45.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-8-3",
+              "sha256": "ce46849be4e3b25e3fbb89991a09c1014f468bda8dba18dc11bb6148f6148295"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 8
+        },
+        {
+          "target_rps": 10,
+          "trials": [
+            {
+              "attempt_id": "P-10-1",
+              "qualified": 200,
+              "offered": 200,
+              "statuses": {
+                "completed": 200
+              },
+              "sent_rps": 10.0,
+              "completed_rps": 10.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 63.0,
+                  "p95": 63.0,
+                  "p99": 63.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-10-1",
+              "sha256": "c6d5f1580b211fdd842eb332fb79e0a722c06de479853eea1de90253fd2c3fd4"
+            },
+            {
+              "attempt_id": "P-10-2",
+              "qualified": 200,
+              "offered": 200,
+              "statuses": {
+                "completed": 200
+              },
+              "sent_rps": 10.0,
+              "completed_rps": 10.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 64.0,
+                  "p95": 64.0,
+                  "p99": 64.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-10-2",
+              "sha256": "c105f5a5f2a2e75c18fedad04c0a8e82a5828ab39e0f3e8b1eb2e7d14b92164e"
+            },
+            {
+              "attempt_id": "P-10-3",
+              "qualified": 200,
+              "offered": 200,
+              "statuses": {
+                "completed": 200
+              },
+              "sent_rps": 10.0,
+              "completed_rps": 10.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 65.0,
+                  "p95": 65.0,
+                  "p99": 65.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-10-3",
+              "sha256": "8ffff507aff571dd4da6985d15940a8162c33f418b58a6bde4d0717bed8755be"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 10
+        },
+        {
+          "target_rps": 12,
+          "trials": [
+            {
+              "attempt_id": "P-12-1",
+              "qualified": 240,
+              "offered": 240,
+              "statuses": {
+                "completed": 240
+              },
+              "sent_rps": 12.0,
+              "completed_rps": 12.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 75.0,
+                  "p95": 75.0,
+                  "p99": 75.00000000000045
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-12-1",
+              "sha256": "b490db8571334d2ea2dfa25b5206af78594e4d6b971d0b2bd4800a3e6d88c462"
+            },
+            {
+              "attempt_id": "P-12-2",
+              "qualified": 240,
+              "offered": 240,
+              "statuses": {
+                "completed": 240
+              },
+              "sent_rps": 12.0,
+              "completed_rps": 12.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 76.0,
+                  "p95": 76.0,
+                  "p99": 76.00000000000045
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/P-12-2",
+              "sha256": "f1d4ae1d477b98eea4290468972df4e9a325ae87dea3a0c38c448288ea676a78"
+            },
+            {
+              "attempt_id": "P-12-3",
+              "qualified": 216,
+              "offered": 240,
+              "statuses": {
+                "completed": 240
+              },
+              "sent_rps": 12.0,
+              "completed_rps": 12.0,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 77.0,
+                  "p95": 95.0,
+                  "p99": 95.0
+                }
+              },
+              "reasons": [
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/P-12-3",
+              "sha256": "0d4c2eb0c32a626cf78006f7d9aefd25c215d935aaf7a4c6fed2fdfacc20804d"
+            }
+          ],
+          "reasons": [
+            "joint_below_95pct"
+          ],
+          "usable_rps": null
+        },
+        {
+          "target_rps": 14,
+          "trials": [
+            {
+              "attempt_id": "P-14-1",
+              "qualified": 0,
+              "offered": 280,
+              "statuses": {
+                "completed": 280
+              },
+              "sent_rps": 14.0,
+              "completed_rps": 13.95,
+              "completed_latency_ms": {
+                "first_ms": {
+                  "p50": 94.0,
+                  "p95": 94.0,
+                  "p99": 94.00000000000006
+                }
+              },
+              "reasons": [
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/P-14-1",
+              "sha256": "e8c6c397a76ecaf1431c1bc5a1bb14830f4dbcc761d032a5fadc1ab8ef05aa3c"
+            }
+          ],
+          "reasons": [
+            "joint_below_95pct",
+            "too_few_repeats"
+          ],
+          "usable_rps": null
+        }
+      ],
+      "selected_target_rps": 10,
+      "capacity_rps": 10
+    },
+    "D": {
+      "points": [
+        {
+          "target_rps": 1,
+          "trials": [
+            {
+              "attempt_id": "D-1-1",
+              "qualified": 20,
+              "offered": 20,
+              "statuses": {
+                "completed": 20
+              },
+              "sent_rps": 1.0,
+              "completed_rps": 1.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                },
+                "stall_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1-1",
+              "sha256": "813ef33af5ebdc2a247e131072be54330e2ba2cfdd60f792f94f94e76d0e8ecd"
+            },
+            {
+              "attempt_id": "D-1-2",
+              "qualified": 20,
+              "offered": 20,
+              "statuses": {
+                "completed": 20
+              },
+              "sent_rps": 1.0,
+              "completed_rps": 1.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                },
+                "stall_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1-2",
+              "sha256": "3d1984a5819781c68c09c54f3b79edaede8adde172599a6923f37273f622b884"
+            },
+            {
+              "attempt_id": "D-1-3",
+              "qualified": 20,
+              "offered": 20,
+              "statuses": {
+                "completed": 20
+              },
+              "sent_rps": 1.0,
+              "completed_rps": 1.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                },
+                "stall_ms": {
+                  "p50": 1.0,
+                  "p95": 1.0,
+                  "p99": 1.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1-3",
+              "sha256": "03a9d6aac73788c002998425f41038758060d2a8b67f7593ccd2b117c7dd8340"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 1
+        },
+        {
+          "target_rps": 1.5,
+          "trials": [
+            {
+              "attempt_id": "D-1.5-1",
+              "qualified": 30,
+              "offered": 30,
+              "statuses": {
+                "completed": 30
+              },
+              "sent_rps": 1.5,
+              "completed_rps": 1.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                },
+                "stall_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1.5-1",
+              "sha256": "d331d700e39300746bfc1459293a07844bd956d944404e5dfe53246651f09c6c"
+            },
+            {
+              "attempt_id": "D-1.5-2",
+              "qualified": 30,
+              "offered": 30,
+              "statuses": {
+                "completed": 30
+              },
+              "sent_rps": 1.5,
+              "completed_rps": 1.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                },
+                "stall_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1.5-2",
+              "sha256": "28499fc8649d7f1244414264181a1fa6aae1c5d180a0e201ace788c404147e52"
+            },
+            {
+              "attempt_id": "D-1.5-3",
+              "qualified": 30,
+              "offered": 30,
+              "statuses": {
+                "completed": 30
+              },
+              "sent_rps": 1.5,
+              "completed_rps": 1.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                },
+                "stall_ms": {
+                  "p50": 1.5,
+                  "p95": 1.5,
+                  "p99": 1.5
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-1.5-3",
+              "sha256": "4bc385ea2d4fda321928c2349a00413649923057935e617360d1d6ab2d3c8f70"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 1.5
+        },
+        {
+          "target_rps": 2,
+          "trials": [
+            {
+              "attempt_id": "D-2-1",
+              "qualified": 40,
+              "offered": 40,
+              "statuses": {
+                "completed": 40
+              },
+              "sent_rps": 2.0,
+              "completed_rps": 2.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                },
+                "stall_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-2-1",
+              "sha256": "651b20ee0906c4a8e0ee66103c1ed0779f60806e73751f3a0e92e970f987f012"
+            },
+            {
+              "attempt_id": "D-2-2",
+              "qualified": 40,
+              "offered": 40,
+              "statuses": {
+                "completed": 40
+              },
+              "sent_rps": 2.0,
+              "completed_rps": 2.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                },
+                "stall_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-2-2",
+              "sha256": "d1f08e9890a1997236a92324ee0937823a155edb060a4d5260b568bfdd2057d8"
+            },
+            {
+              "attempt_id": "D-2-3",
+              "qualified": 40,
+              "offered": 40,
+              "statuses": {
+                "completed": 40
+              },
+              "sent_rps": 2.0,
+              "completed_rps": 2.0,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                },
+                "stall_ms": {
+                  "p50": 2.0,
+                  "p95": 2.0,
+                  "p99": 2.0
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-2-3",
+              "sha256": "80a9d19719895e02bbe538c620a9b000524799227d39116875a35812bdbb0f74"
+            }
+          ],
+          "reasons": [],
+          "usable_rps": 2
+        },
+        {
+          "target_rps": 2.5,
+          "trials": [
+            {
+              "attempt_id": "D-2.5-1",
+              "qualified": 50,
+              "offered": 50,
+              "statuses": {
+                "completed": 50
+              },
+              "sent_rps": 2.5,
+              "completed_rps": 2.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.25,
+                  "p95": 2.25,
+                  "p99": 2.25
+                },
+                "stall_ms": {
+                  "p50": 2.25,
+                  "p95": 2.25,
+                  "p99": 2.25
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-2.5-1",
+              "sha256": "9fd7f9163d6eaa0786395349e2ebccb510dcced59fd6be399b0a8cc03cc34208"
+            },
+            {
+              "attempt_id": "D-2.5-2",
+              "qualified": 50,
+              "offered": 50,
+              "statuses": {
+                "completed": 50
+              },
+              "sent_rps": 2.5,
+              "completed_rps": 2.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.25,
+                  "p95": 2.25,
+                  "p99": 2.25
+                },
+                "stall_ms": {
+                  "p50": 2.25,
+                  "p95": 2.25,
+                  "p99": 2.25
+                }
+              },
+              "reasons": [],
+              "evidence": "toy/D-2.5-2",
+              "sha256": "1d329a976eb965d803f2b87b7fceb95179c885c975d9f27677ddd0622887efd3"
+            },
+            {
+              "attempt_id": "D-2.5-3",
+              "qualified": 46,
+              "offered": 50,
+              "statuses": {
+                "completed": 50
+              },
+              "sent_rps": 2.5,
+              "completed_rps": 2.5,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 2.25,
+                  "p95": 2.2817460317460316,
+                  "p99": 3.0
+                },
+                "stall_ms": {
+                  "p50": 2.25,
+                  "p95": 3.0,
+                  "p99": 6.25
+                }
+              },
+              "reasons": [
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/D-2.5-3",
+              "sha256": "cbdee6229be9fdd69e4e36783f077c32572402a311b800c6f303e961291c7ebc"
+            }
+          ],
+          "reasons": [
+            "joint_below_95pct"
+          ],
+          "usable_rps": null
+        },
+        {
+          "target_rps": 3,
+          "trials": [
+            {
+              "attempt_id": "D-3-1",
+              "qualified": 0,
+              "offered": 60,
+              "statuses": {
+                "timeout": 1,
+                "rejected": 1,
+                "error": 1,
+                "completed": 57
+              },
+              "sent_rps": 3.0,
+              "completed_rps": 2.8,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.0000000000000147
+                },
+                "stall_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.000000000001819
+                }
+              },
+              "reasons": [
+                "completed_window_rps",
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/D-3-1",
+              "sha256": "d4dedfde1fcb62b7dd5cbc74b52e984dccc43eb5cc00009e4f17fa4dde619917"
+            },
+            {
+              "attempt_id": "D-3-2",
+              "qualified": 0,
+              "offered": 60,
+              "statuses": {
+                "timeout": 1,
+                "rejected": 1,
+                "error": 1,
+                "completed": 57
+              },
+              "sent_rps": 3.0,
+              "completed_rps": 2.8,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.0000000000000147
+                },
+                "stall_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.000000000001819
+                }
+              },
+              "reasons": [
+                "completed_window_rps",
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/D-3-2",
+              "sha256": "4d928d5aecb9c222138a9dcc3a708e946087d4fde478fec126d0273460b9e7d2"
+            },
+            {
+              "attempt_id": "D-3-3",
+              "qualified": 0,
+              "offered": 60,
+              "statuses": {
+                "timeout": 1,
+                "rejected": 1,
+                "error": 1,
+                "completed": 57
+              },
+              "sent_rps": 3.0,
+              "completed_rps": 2.8,
+              "completed_latency_ms": {
+                "step_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.0000000000000147
+                },
+                "stall_ms": {
+                  "p50": 3.0,
+                  "p95": 3.0,
+                  "p99": 3.000000000001819
+                }
+              },
+              "reasons": [
+                "completed_window_rps",
+                "joint_below_95pct"
+              ],
+              "evidence": "toy/D-3-3",
+              "sha256": "68255577eb86c807371dcceb5b5c5aaf13401b861cf68ad5bd8d4c4fb8e79329"
+            }
+          ],
+          "reasons": [
+            "completed_window_rps",
+            "joint_below_95pct"
+          ],
+          "usable_rps": null
+        }
+      ],
+      "selected_target_rps": 2,
+      "capacity_rps": 2
+    }
+  },
+  "scan_reference_rps": {
+    "P": 16,
+    "D": 4
+  },
+  "scope": "Stage screening only. No end-to-end SLO, service or hardware certification.",
+  "prefill_holdout_ms": {
+    "bounds": [
+      6,
+      10
+    ],
+    "prediction": 50.0,
+    "actual": 44.0,
+    "residual": -6.0
+  }
+}

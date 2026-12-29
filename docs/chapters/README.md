@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **94/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **95/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -299,7 +299,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | --- | --- | --- | --- | --- |
 | 13.1 | [PD 分离的收益、代价与适用边界](part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | 运行离线比较器、复算请求指标并完成9组练习，交付同预算方案评审；GPU/集群收益另行实测 | Python 3.11+标准库；离线分析已验证，GPU与真实KV传输待后续实测 | ✅ |
 | 13.2 | [P-only / D-only 测量与负载协议](part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | 复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验 | Python 3.11+标准库离线审计；A100/C500服务采集与真实KV传输待实机验证 | ✅ |
-| 13.3 | [性能曲线、SLO 查表与不确定性](part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | 规划可追溯性能表和 SLO 查询器，保留失败/超时/拒绝与所有复测，不把 q_ref 当合格容量 | 离线分析机与可追溯实测数据；平台 Profiler 另需其支持环境 | 📋 |
+| 13.3 | [性能曲线、SLO 查表与不确定性](part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | 从 28 次合成试验筛选容量，复算插值残差 | Python 3.11+ 标准库离线实验，设备曲线与 Profiler 数据待采集 | 🧩 |
 | 13.4 | [P/D 配比、卡数与集群容量规划](part-13-disaggregation/04-pd-ratios-and-capacity-planning/README.md) | 设计容量规划器：输出 P/D 实例、GPU/节点数、预算与不可行原因，标明忽略传输的初估边界 | 离线规划与目标集群资源清单；配置需真实集群复核 | 📋 |
 | 13.5 | [KV 字节预算、传输成本与关键路径](part-13-disaggregation/05-kv-volume-and-transfer-critical-path/README.md) | 手算 KV 流量和链路上限，设计测量表区分传输总时长与暴露在关键路径上的等待 | 双端设备和实际链路；单卡仅做字节预算与本地开销测量 | 📋 |
 | 13.6 | [vLLM KV Connector 协议与生命周期](part-13-disaggregation/06-the-kv-connector-protocol/README.md) | 追踪固定版本的生产/传输/消费时序，定位可复用时刻并设计假连接器故障案例 | 固定 vLLM/Connector 版本与双端部署；模拟仅验证协议 | 🧩 |

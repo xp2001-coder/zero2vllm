@@ -33,7 +33,7 @@ PD分离、分布式KV存储、缓存感知调度可以组合，但各有收益�
 | --- | --- | --- | --- | --- |
 | 13.1 | [PD 分离的收益、代价与适用边界](01-prefill-decode-disaggregation/README.md) | 运行离线比较器、复算请求指标并完成9组练习，交付同预算方案评审；GPU/集群收益另行实测 | ✅ | 完整课程 |
 | 13.2 | [P-only / D-only 测量与负载协议](02-isolated-measurement-and-workload-protocol/README.md) | 复算4种速率、首token与D工作量，运行8个协议案例并提交测量合同；实机证据、SLO与质量另验 | ✅ | 完整课程 |
-| 13.3 | [性能曲线、SLO 查表与不确定性](03-performance-surfaces-and-slo-lookup/README.md) | 规划可追溯性能表和 SLO 查询器，保留失败/超时/拒绝与所有复测，不把 q_ref 当合格容量 | 📋 | 教学骨架 |
+| 13.3 | [性能曲线、SLO 查表与不确定性](03-performance-surfaces-and-slo-lookup/README.md) | 从 28 次合成试验筛选容量，复算插值残差 | 🧩 | 完整课程 |
 | 13.4 | [P/D 配比、卡数与集群容量规划](04-pd-ratios-and-capacity-planning/README.md) | 设计容量规划器：输出 P/D 实例、GPU/节点数、预算与不可行原因，标明忽略传输的初估边界 | 📋 | 教学骨架 |
 | 13.5 | [KV 字节预算、传输成本与关键路径](05-kv-volume-and-transfer-critical-path/README.md) | 手算 KV 流量和链路上限，设计测量表区分传输总时长与暴露在关键路径上的等待 | 📋 | 教学骨架 |
 | 13.6 | [vLLM KV Connector 协议与生命周期](06-the-kv-connector-protocol/README.md) | 追踪固定版本的生产/传输/消费时序，定位可复用时刻并设计假连接器故障案例 | 🧩 | 教学骨架 |

@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 94/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 95/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -236,7 +236,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 10/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 6/6 |
-| [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
+| [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 3/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
 | [Part 15](docs/chapters/part-15-serving/README.md) | Serving APIs and Generation Features | 0/7 |
 | [Part 16](docs/chapters/part-16-weight-loading/README.md) | Weight Loading, Memory, and the RL Inference Lifecycle | 0/6 |
@@ -478,7 +478,7 @@ Sources and further reading: [Expert Parallel Deployment](https://docs.vllm.ai/e
 | --- | --- | --- |
 | 13.1 [When to disaggregate prefill and decode](docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | Equal-budget colocated/chunked-prefill/PD comparisons; KV costs and first-token ownership; joint per-request TTFT/TPOT/max-ITL SLOs; six synthetic trace audits and validity limits | ✅ Published |
 | 13.2 [Isolated P/D measurement and workload protocols](docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | One-output-token prefill and fake-decode boundaries; effective KV and first-query evidence; supplied versus newly decoded tokens; planned/sent/completed/drained windows; client-gate replay and eight protocol audits | ✅ Published |
-| 13.3 [Performance surfaces and SLO lookup](docs/chapters/part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | Optional scans and absolute-rate sweeps, frozen q_ref, latency percentiles, joint SLOs, repeated trials, interpolation limits and infeasible points; roofline bounds and held-out fit residuals; Dynamo Profiler inputs, measured versus estimated curves and applicability | 📋 |
+| 13.3 [Performance surfaces and SLO lookup](docs/chapters/part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | Optional scans and absolute-rate sweeps, frozen q_ref, latency percentiles, joint SLOs, repeated trials, interpolation limits and infeasible points; roofline bounds and held-out fit residuals; Dynamo Profiler inputs, measured versus estimated curves and applicability | ✅ Published |
 | 13.4 [P/D ratios and cluster capacity planning](docs/chapters/part-13-disaggregation/04-pd-ratios-and-capacity-planning/README.md) | SLO-feasible request capacities, token accounting, headroom, integer replicas, parallel resource groups, GPU/node counts and network/memory/cost constraints; offline sizing versus online planning and GPU budgets | 📋 |
 | 13.5 [KV volume and the transfer critical path](docs/chapters/part-13-disaggregation/05-kv-volume-and-transfer-critical-path/README.md) | Logical, per-rank and wire bytes; KV dtype/scales; memory registration, packing, networking and layout conversion; overlap and contention | 📋 |
 | 13.6 [The vLLM KV Connector protocol](docs/chapters/part-13-disaggregation/06-the-kv-connector-protocol/README.md) | Scheduler/worker roles, metadata/block mappings, async transfer and completion, readiness, ownership, release and KV events | 🧩 |

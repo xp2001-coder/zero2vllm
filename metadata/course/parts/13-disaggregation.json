@@ -45,11 +45,11 @@
       "id": "13.3",
       "title": "性能曲线、SLO 查表与不确定性",
       "topics": "长度/并发/速率性能表；可选 scan 与绝对速率 sweep；固定 q_ref；分位数与联合 SLO；重复测量；插值边界与不可行点；Roofline解释与实测拟合/留出残差；Dynamo Profiler 的测量/估算来源与适用范围",
-      "exercise": "规划可追溯性能表和 SLO 查询器，保留失败/超时/拒绝与所有复测，不把 q_ref 当合格容量",
-      "hardware": "离线分析机与可追溯实测数据；平台 Profiler 另需其支持环境",
-      "status": "planned",
+      "exercise": "从 28 次合成试验筛选容量，复算插值残差",
+      "hardware": "Python 3.11+ 标准库离线实验，设备曲线与 Profiler 数据待采集",
+      "status": "partial",
       "reading": "docs/chapters/part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "13.4",

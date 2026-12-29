@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">容量从通过复测的点中选</title><desc id="desc">每个方格对应一个目标速率。绿色为通过，红色为不通过，问号表示复测不足。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">容量从通过复测的点中选</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">每个方格对应一个目标速率。绿色为通过，红色为不通过，问号表示复测不足。</text>
+<text x="99" y="188" text-anchor="middle" font-size="21" fill="#182d47" font-weight="700">P 预填充</text>
+<path d="M214 181 C214 181 950 181 950 181" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="230" y="145" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">6</text>
+<rect x="213" y="164" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="230" y="188.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="230" y="239" text-anchor="middle" font-size="18" fill="#086757">三轮通过</text>
+<text x="404" y="145" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">8</text>
+<rect x="387" y="164" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="404" y="188.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="404" y="239" text-anchor="middle" font-size="18" fill="#086757">三轮通过</text>
+<text x="578" y="145" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">10</text>
+<rect x="561" y="164" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="578" y="188.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="578" y="239" text-anchor="middle" font-size="18" fill="#086757" font-weight="700">选作容量</text>
+<text x="752" y="145" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">12</text>
+<rect x="735" y="164" width="34" height="34" rx="7" fill="#ffe5ec" stroke="#9c354d" stroke-width="2"/>
+<text x="752" y="188.14" text-anchor="middle" font-size="21" fill="#9c354d" font-weight="700">×</text>
+<text x="752" y="239" text-anchor="middle" font-size="18" fill="#9c354d">一轮失守</text>
+<text x="926" y="145" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">14</text>
+<rect x="909" y="164" width="34" height="34" rx="7" fill="#ffe5ec" stroke="#9c354d" stroke-width="2"/>
+<text x="926" y="188.14" text-anchor="middle" font-size="21" fill="#9c354d" font-weight="700">?</text>
+<text x="926" y="239" text-anchor="middle" font-size="18" fill="#9c354d">仅一轮</text>
+<text x="99" y="350" text-anchor="middle" font-size="21" fill="#182d47" font-weight="700">D 解码</text>
+<path d="M214 343 C214 343 950 343 950 343" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="230" y="307" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">1</text>
+<rect x="213" y="326" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="230" y="350.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="230" y="401" text-anchor="middle" font-size="18" fill="#086757">三轮通过</text>
+<text x="404" y="307" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">1.5</text>
+<rect x="387" y="326" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="404" y="350.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="404" y="401" text-anchor="middle" font-size="18" fill="#086757">三轮通过</text>
+<text x="578" y="307" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">2</text>
+<rect x="561" y="326" width="34" height="34" rx="7" fill="#d8f5ed" stroke="#086757" stroke-width="2"/>
+<text x="578" y="350.14" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">✓</text>
+<text x="578" y="401" text-anchor="middle" font-size="18" fill="#086757" font-weight="700">选作容量</text>
+<text x="752" y="307" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">2.5</text>
+<rect x="735" y="326" width="34" height="34" rx="7" fill="#ffe5ec" stroke="#9c354d" stroke-width="2"/>
+<text x="752" y="350.14" text-anchor="middle" font-size="21" fill="#9c354d" font-weight="700">×</text>
+<text x="752" y="401" text-anchor="middle" font-size="18" fill="#9c354d">一轮失守</text>
+<text x="926" y="307" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">3</text>
+<rect x="909" y="326" width="34" height="34" rx="7" fill="#ffe5ec" stroke="#9c354d" stroke-width="2"/>
+<text x="926" y="350.14" text-anchor="middle" font-size="21" fill="#9c354d" font-weight="700">×</text>
+<text x="926" y="401" text-anchor="middle" font-size="18" fill="#9c354d">完成率低</text>
+<rect x="32" y="452" width="976" height="72" rx="7" fill="#e1eeff"/>
+<text x="520" y="495.14" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">单位为请求/秒。P 取 10，D 取 2。扫描参考值 16 和 4 不参与筛选。</text>
+</g>
+</svg>

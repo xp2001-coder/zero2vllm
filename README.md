@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 篇 · 正文 94/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
+**19 篇 · 正文 95/135 节**　[课程目录与实验验收](docs/chapters/README.md) · [学习路线](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -234,7 +234,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding 推测解码 | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | 并行切分与分布式执行 | 10/10 |
 | [Part 12](docs/chapters/part-12-moe/README.md) | MoE 与通信优化 | 6/6 |
-| [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 2/12 |
+| [Part 13](docs/chapters/part-13-disaggregation/README.md) | 分布式推理工程：PD 分离、KV 系统与集群调度 | 3/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | 模型类型、多模态与适配器 | 0/7 |
 | [Part 15](docs/chapters/part-15-serving/README.md) | 服务接口与生成能力 | 0/7 |
 | [Part 16](docs/chapters/part-16-weight-loading/README.md) | 权重加载、内存与 RL 推理生命周期 | 0/6 |
@@ -476,7 +476,7 @@ python -m zero2vllm profile configs/platforms/maca/c500.toml
 | --- | --- | --- |
 | 13.1 [PD 分离的收益、代价与适用边界](docs/chapters/part-13-disaggregation/01-prefill-decode-disaggregation/README.md) | 混部/Chunked Prefill/PD同预算对照；KV成本与首token归属；逐请求TTFT/TPOT/最大ITL联合SLO；6组合成轨迹审计与适用边界 | ✅ 已发布 |
 | 13.2 [P-only / D-only 测量与负载协议](docs/chapters/part-13-disaggregation/02-isolated-measurement-and-workload-protocol/README.md) | P输出1token与fake D边界；有效KV/首query位置证据；首token归属与D工作量；计划/发送/完成及排空窗口；并发门限回放与8组协议审计 | ✅ 已发布 |
-| 13.3 [性能曲线、SLO 查表与不确定性](docs/chapters/part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | 长度/并发/速率性能表；可选 scan 与绝对速率 sweep；固定 q_ref；分位数与联合 SLO；重复测量；插值边界与不可行点；Roofline解释与实测拟合/留出残差；Dynamo Profiler 的测量/估算来源与适用范围 | 📋 |
+| 13.3 [性能曲线、SLO 查表与不确定性](docs/chapters/part-13-disaggregation/03-performance-surfaces-and-slo-lookup/README.md) | 长度/并发/速率性能表；可选 scan 与绝对速率 sweep；固定 q_ref；分位数与联合 SLO；重复测量；插值边界与不可行点；Roofline解释与实测拟合/留出残差；Dynamo Profiler 的测量/估算来源与适用范围 | ✅ 已发布 |
 | 13.4 [P/D 配比、卡数与集群容量规划](docs/chapters/part-13-disaggregation/04-pd-ratios-and-capacity-planning/README.md) | req/s 与 token/s 换算；SLO 合格 qP/qD；目标流量与容量余量；整数实例数；TP/PP/EP/CP 资源组；网络/显存/成本约束；离线容量建议与在线 Planner 的分工及 GPU 预算 | 📋 |
 | 13.5 [KV 字节预算、传输成本与关键路径](docs/chapters/part-13-disaggregation/05-kv-volume-and-transfer-critical-path/README.md) | MHA/GQA 与模型专用状态；逻辑/分片/线上字节；KV dtype 与 scale；注册/打包/网络/重排；分层流水与重叠；网络争用 | 📋 |
 | 13.6 [vLLM KV Connector 协议与生命周期](docs/chapters/part-13-disaggregation/06-the-kv-connector-protocol/README.md) | scheduler/worker 职责；metadata 与物理 block 映射；异步存取/完成通知；可读状态；引用持有与释放；KV events | 🧩 |
