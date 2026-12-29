@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "scope": "Single-layer CPU replay. Synthetic microseconds and MiB. No GPU, distributed group, vLLM execution or fault recovery.",
+  "migration": {
+    "steps": 8,
+    "drift_after": 8,
+    "remote_us": 0,
+    "transfer_mib_ms": 16,
+    "hide_percent": 80,
+    "moved_mib": 16,
+    "transfer_us": 1000,
+    "switch_us": 200,
+    "exposed_us": 400,
+    "stable_saving_us_per_step": 100,
+    "drift_saving_us_per_step": -300,
+    "first_strict_win_if_stable": 5,
+    "stay_us": 4000,
+    "move_us": 3600,
+    "net_saved_us": 400,
+    "initial": {
+      "slot_experts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "visits_token_expert_slot": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "expert_load": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "slot_load": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "rank_load": [
+        5,
+        3
+      ],
+      "balancedness": 0.8,
+      "remote_pairs": 3,
+      "output": [
+        1.5,
+        3.0,
+        7.5,
+        6.0
+      ],
+      "reference": [
+        1.5,
+        3.0,
+        7.5,
+        6.0
+      ],
+      "correct": true
+    },
+    "rearranged": {
+      "slot_experts": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "visits_token_expert_slot": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "expert_load": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "slot_load": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "rank_load": [
+        4,
+        4
+      ],
+      "balancedness": 1.0,
+      "remote_pairs": 4,
+      "output": [
+        1.5,
+        3.0,
+        7.5,
+        6.0
+      ],
+      "reference": [
+        1.5,
+        3.0,
+        7.5,
+        6.0
+      ],
+      "correct": true
+    },
+    "drift_initial": {
+      "slot_experts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "visits_token_expert_slot": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expert_load": [
+        4,
+        0,
+        1,
+        3
+      ],
+      "slot_load": [
+        4,
+        0,
+        1,
+        3
+      ],
+      "rank_load": [
+        4,
+        4
+      ],
+      "balancedness": 1.0,
+      "remote_pairs": 4,
+      "output": [
+        1.75,
+        4.0,
+        9.75,
+        7.0
+      ],
+      "reference": [
+        1.75,
+        4.0,
+        9.75,
+        7.0
+      ],
+      "correct": true
+    },
+    "drift_rearranged": {
+      "slot_experts": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "visits_token_expert_slot": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "expert_load": [
+        4,
+        0,
+        1,
+        3
+      ],
+      "slot_load": [
+        4,
+        3,
+        1,
+        0
+      ],
+      "rank_load": [
+        7,
+        1
+      ],
+      "balancedness": 0.5714285714285714,
+      "remote_pairs": 5,
+      "output": [
+        1.75,
+        4.0,
+        9.75,
+        7.0
+      ],
+      "reference": [
+        1.75,
+        4.0,
+        9.75,
+        7.0
+      ],
+      "correct": true
+    },
+    "stale_weights": {
+      "slot_experts": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "visits_token_expert_slot": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "expert_load": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "slot_load": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "rank_load": [
+        4,
+        4
+      ],
+      "balancedness": 1.0,
+      "remote_pairs": 4,
+      "output": [
+        1.5,
+        5.0,
+        7.5,
+        6.0
+      ],
+      "reference": [
+        1.5,
+        3.0,
+        7.5,
+        6.0
+      ],
+      "correct": false
+    }
+  },
+  "replicated": {
+    "slot_experts": [
+      0,
+      3,
+      2,
+      2,
+      1,
+      0
+    ],
+    "visits_token_expert_slot": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        5
+      ],
+      [
+        3,
+        2,
+        3
+      ]
+    ],
+    "expert_load": [
+      4,
+      1,
+      3,
+      0
+    ],
+    "slot_load": [
+      2,
+      0,
+      2,
+      1,
+      1,
+      2
+    ],
+    "rank_load": [
+      4,
+      4
+    ],
+    "balancedness": 1.0,
+    "remote_pairs": 4,
+    "output": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ],
+    "reference": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ],
+    "correct": true
+  },
+  "swapped": {
+    "slot_experts": [
+      0,
+      3,
+      2,
+      2,
+      1,
+      0
+    ],
+    "visits_token_expert_slot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        5
+      ],
+      [
+        3,
+        2,
+        3
+      ]
+    ],
+    "expert_load": [
+      4,
+      1,
+      3,
+      0
+    ],
+    "slot_load": [
+      2,
+      0,
+      1,
+      2,
+      1,
+      2
+    ],
+    "rank_load": [
+      3,
+      5
+    ],
+    "balancedness": 0.8,
+    "remote_pairs": 5,
+    "output": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ],
+    "reference": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ],
+    "correct": true
+  },
+  "capacity_only": [
+    {
+      "ranks": 2,
+      "slots_per_rank": 3,
+      "slots": 6,
+      "margin": 2,
+      "fits": true,
+      "single_layer_mib": 48
+    },
+    {
+      "ranks": 3,
+      "slots_per_rank": 3,
+      "slots": 9,
+      "margin": 5,
+      "fits": true,
+      "single_layer_mib": 72
+    },
+    {
+      "ranks": 1,
+      "slots_per_rank": 3,
+      "slots": 3,
+      "margin": -1,
+      "fits": false,
+      "single_layer_mib": 24
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="487" viewBox="0 0 1040 487" role="img" aria-labelledby="title description">
+<title id="title">八个推理步，能赚回一次迁移的时间吗？</title>
+<desc id="description">迁移假设传输一千微秒，隐藏八百微秒，切换二百微秒。每步节省一百微秒，第四步抵平，第五步有净收益。</desc>
+<rect x="1" y="1" width="1038" height="485" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#1b324d">
+<text x="34" y="50" font-weight="700" font-size="28">八个推理步，能赚回一次迁移的时间吗？</text>
+<text x="34" y="90" font-size="20">假设热点一直不变，每步节省 100 微秒。上下两行分别按时间与步数标尺绘制。</text>
+<g text-anchor="middle" font-size="20" font-weight="600">
+<text x="90" y="172">迁移开销</text>
+<rect x="164" y="130" width="544" height="66" rx="6" fill="#dcedff"/>
+<rect x="708" y="130" width="136" height="66" rx="6" fill="#ffeacc"/>
+<rect x="844" y="130" width="136" height="66" rx="6" fill="#ffe2dd"/>
+<text x="436" y="171" fill="#134f97">与推理重叠的传输　800 微秒</text>
+<text x="776" y="157" fill="#98430e">剩余传输</text>
+<text x="776" y="184" fill="#98430e">200 微秒</text>
+<text x="912" y="157" fill="#963c31">切换</text>
+<text x="912" y="184" fill="#963c31">200 微秒</text>
+<path d="M708 205V216H980V205" fill="none" stroke="#b66024" stroke-width="2"/>
+<text x="844" y="245" fill="#98430e">需抵扣 400 微秒</text>
+<text x="90" y="308">切换后</text>
+<rect x="164" y="269" width="408" height="63" rx="6" fill="#ffeacc"/>
+<rect x="572" y="269" width="408" height="63" rx="6" fill="#cff4ed"/>
+<path d="M266 269V332M368 269V332M470 269V332M674 269V332M776 269V332M878 269V332" stroke="#fff" stroke-width="4"/>
+<path d="M572 255V348" stroke="#365878" stroke-dasharray="5 4" stroke-width="2"/>
+<g fill="#98430e">
+<text x="215" y="308">第 1 步</text>
+<text x="317" y="308">第 2 步</text>
+<text x="419" y="308">第 3 步</text>
+<text x="521" y="308">第 4 步</text>
+<text x="368" y="370">节省 400 微秒，刚好抵平</text>
+</g>
+<g fill="#08665a">
+<text x="623" y="308">第 5 步</text>
+<text x="725" y="308">第 6 步</text>
+<text x="827" y="308">第 7 步</text>
+<text x="929" y="308">第 8 步</text>
+<text x="776" y="370">再节省 400 微秒，计入净收益</text>
+</g>
+<rect x="30" y="399" width="980" height="62" rx="9" fill="#f0f5fa"/>
+<text x="520" y="437">以上均为合成时间。若第 4 步起热点改变，同一方案跑完八步反而多花 1,600 微秒。</text>
+</g>
+</g>
+</svg>

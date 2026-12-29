@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="505" viewBox="0 0 1040 505" role="img" aria-labelledby="title description">
+<title id="title">让两个 rank 同时结束，该搬哪两份权重？</title>
+<desc id="description">两个 rank 各有两个物理槽，交换 E1 和 E3 后总负载从 5 比 3 变为 4 比 4。新增一对跨 rank 路由。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0L7 4 0 8Z" fill="#a64d14"/>
+</marker>
+</defs>
+<rect x="1" y="1" width="1038" height="503" rx="18" fill="white" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#1b324d">
+<text x="34" y="51" font-weight="700" font-size="28">让两个 rank 同时结束，该搬哪两份权重？</text>
+<text x="34" y="91" font-size="20">每块内的数字是本批次的路由次数。两个 rank 各有两个槽，E3 虽然空闲也要保留。</text>
+<g text-anchor="middle" font-size="21" font-weight="600">
+<text x="287" y="148">重排前</text>
+<text x="784" y="148">交换 E1 和 E3 后</text>
+<rect x="123" y="169" width="122" height="72" rx="9" fill="#dcedff"/>
+<rect x="254" y="169" width="122" height="72" rx="9" fill="#ffead3" stroke="#ed9a54"/>
+<rect x="123" y="286" width="122" height="72" rx="9" fill="#cff4ed"/>
+<rect x="254" y="286" width="122" height="72" rx="9" fill="#f0f4f8" stroke="#ed9a54"/>
+<rect x="619" y="169" width="122" height="72" rx="9" fill="#dcedff"/>
+<rect x="750" y="169" width="122" height="72" rx="9" fill="#f0f4f8" stroke="#ed9a54"/>
+<rect x="619" y="286" width="122" height="72" rx="9" fill="#cff4ed"/>
+<rect x="750" y="286" width="122" height="72" rx="9" fill="#ffead3" stroke="#ed9a54"/>
+<path d="M315 241V251Q315 260 326 260H454L541 322H611M315 286V276Q315 268 326 268H454L541 205H611" stroke="#a64d14" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/>
+<path d="M611 322V370H811V361M611 205V157H811V166" stroke="#a64d14" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+<text x="69" y="213">rank 0</text>
+<text x="69" y="330">rank 1</text>
+<text x="184" y="213" fill="#134f97">E0 × 4</text>
+<text x="315" y="213" fill="#98430e">E1 × 1</text>
+<text x="184" y="330" fill="#08665a">E2 × 3</text>
+<text x="315" y="330" fill="#526881">E3 × 0</text>
+<text x="680" y="213" fill="#134f97">E0 × 4</text>
+<text x="811" y="213" fill="#526881">E3 × 0</text>
+<text x="680" y="330" fill="#08665a">E2 × 3</text>
+<text x="811" y="330" fill="#98430e">E1 × 1</text>
+<text x="428" y="213">共 5</text>
+<text x="428" y="330">共 3</text>
+<text x="927" y="213">共 4</text>
+<text x="927" y="330">共 4</text>
+<text x="287" y="405" fill="#365878">均衡度 0.8　跨 rank 3 对</text>
+<text x="784" y="405" fill="#365878">均衡度 1.0　跨 rank 4 对</text>
+<rect x="30" y="428" width="980" height="57" rx="9" fill="#f0f5fa"/>
+<text x="520" y="465" font-size="20">热点 E0 没有动。把 E1 移给较空闲的 rank 1，原来本地的第二行多了一次远程访问。</text>
+</g>
+</g>
+</svg>
