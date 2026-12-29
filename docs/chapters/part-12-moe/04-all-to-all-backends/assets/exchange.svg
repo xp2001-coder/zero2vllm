@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550" role="img" aria-labelledby="title desc">
+<title id="title">第 1 行不出远门，为什么还要给它留位置？</title>
+<desc id="desc">左图逐行合计两个 rank 的本地贡献。右图仅派发需要对方处理的行。第 1 行两个专家都在 rank 0，rank 1 在稠密布局必须保留零，在稀疏布局可以跳过该行。</desc>
+<defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2163b7"/></marker>
+  <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#06786a"/></marker>
+</defs>
+<rect x="1" y="1" width="1078" height="548" rx="16" fill="#fff" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#182d47">
+  <text x="32" y="47" font-weight="700" font-size="27">第 1 行不用发给对方，为什么还要给它留位置？</text>
+  <text x="32" y="83" fill="#465b73">连续放置专家。蓝色代表 rank 0，绿色代表 rank 1。两种通信方式得到相同的四行输出。</text>
+  <rect x="24" y="107" width="502" height="345" rx="12" fill="#f6f9fc"/>
+  <rect x="542" y="107" width="514" height="345" rx="12" fill="#f6f9fc"/>
+  <g text-anchor="middle">
+    <text x="275" y="148" font-size="22" font-weight="700">按位置求和 · 返回前保留四行</text>
+    <text x="799" y="148" font-size="22" font-weight="700">按目的地派发 · 只画跨卡输入</text>
+    <g font-size="18" fill="#465b73">
+      <text x="70" y="187">行号</text><text x="164" y="187">rank 0</text><text x="303" y="187">rank 1</text><text x="446" y="187">合计</text>
+      <text x="588" y="187">行号</text><text x="689" y="187">rank 0</text><text x="904" y="187">rank 1</text><text x="1001" y="187">回传值</text>
+    </g>
+    <g fill="#e3effe"><rect x="111" y="203" width="106" height="215" rx="8"/><rect x="392" y="203" width="108" height="104" rx="8"/></g>
+    <g fill="#d9f4ec"><rect x="250" y="203" width="106" height="215" rx="8"/><rect x="392" y="314" width="108" height="104" rx="8"/></g>
+    <rect x="254" y="261" width="98" height="44" rx="7" fill="#fff0d2" stroke="#cf810c" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="M44 310H506" stroke="#859ab2" stroke-dasharray="4 4"/>
+    <g fill="#43566c">
+      <text x="70" y="236">0</text><text x="70" y="290">1</text><text x="70" y="346">2</text><text x="70" y="400">3</text>
+      <text x="588" y="236">0</text><text x="588" y="290">1</text><text x="588" y="346">2</text><text x="588" y="400">3</text>
+      <text x="234" y="236">+</text><text x="234" y="290">+</text><text x="234" y="346">+</text><text x="234" y="400">+</text>
+      <text x="374" y="236">=</text><text x="374" y="290">=</text><text x="374" y="346">=</text><text x="374" y="400">=</text>
+    </g>
+    <g fill="#174e95">
+      <text x="164" y="236">0.75</text><text x="164" y="290">3</text><text x="164" y="346">0.75</text><text x="164" y="400">3</text>
+      <text x="446" y="236" font-weight="700">1.5</text><text x="446" y="290" font-weight="700">3</text>
+      <text x="689" y="236">输入 1</text><text x="689" y="346">专家 0</text><text x="689" y="400">专家 0</text>
+    </g>
+    <g fill="#066757">
+      <text x="303" y="236">0.75</text><text x="303" y="346">6.75</text><text x="303" y="400">3</text>
+      <text x="446" y="346" font-weight="700">7.5</text><text x="446" y="400" font-weight="700">6</text>
+      <text x="904" y="236">专家 2</text><text x="904" y="346">输入 3</text><text x="904" y="400">输入 4</text>
+    </g>
+    <path d="M740 229H855" fill="none" stroke="#2163b7" stroke-width="3" marker-end="url(#blue)"/>
+    <path d="M855 339H740" fill="none" stroke="#06786a" stroke-width="3" marker-end="url(#green)"/>
+    <path d="M855 393H740" fill="none" stroke="#06786a" stroke-width="3" marker-end="url(#green)"/>
+    <rect x="635" y="261" width="399" height="44" rx="7" fill="#fff0d2"/>
+    <text x="303" y="290" fill="#914607" font-weight="700">0</text>
+    <text x="834" y="290" fill="#914607">输入 2 留在本地，专家 0 和 1 都在这里</text>
+    <text x="1001" y="236">0.75</text><text x="1001" y="346">0.75</text><text x="1001" y="400">3</text>
+    <text x="275" y="489" font-weight="700">去掉零会把 6.75 错加给第 1 行</text>
+    <text x="799" y="489" font-weight="700">只发送 3 行，保留每行的来源</text>
+    <text x="275" y="522" font-size="18" fill="#465b73">求和之后，前两行归 rank 0，后两行归 rank 1</text>
+    <text x="799" y="522" font-size="18" fill="#465b73">返回时沿相反方向送回加权贡献</text>
+  </g>
+</g>
+</svg>

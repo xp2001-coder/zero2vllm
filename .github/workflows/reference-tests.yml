@@ -107,6 +107,7 @@ jobs:
       - run: python -m scripts.experiments.lesson1201
       - run: python -m scripts.experiments.lesson1202
       - run: python -m scripts.experiments.lesson1203
+      - run: python -m scripts.experiments.lesson1204
       - run: python -m scripts.experiments.lesson1301
       - run: python -m scripts.experiments.lesson1302
       - run: python docs/chapters/part-09-quantization/04-quantization-algorithms-and-error-control/examples/walk_rounding.py

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "scope": "CPU scalar replay. Inter-rank activation payload and optional scales only. Synthetic, full-duplex link model. No hardware measurements.",
+  "params": {
+    "placement": "linear",
+    "split": 2,
+    "copies": 1,
+    "hidden": 4096,
+    "dispatch": "fp16",
+    "cap_kib_us": 64
+  },
+  "one_batch": {
+    "direct": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ],
+    "partials": [
+      [
+        0.75,
+        3.0,
+        0.75,
+        3.0
+      ],
+      [
+        0.75,
+        0,
+        6.75,
+        3.0
+      ]
+    ],
+    "reduce_scatter": [
+      [
+        1.5,
+        3.0
+      ],
+      [
+        7.5,
+        6.0
+      ]
+    ],
+    "wrong_compaction": [
+      1.5,
+      9.75,
+      3.75,
+      3.0
+    ],
+    "remote_packets": [
+      {
+        "token": 0,
+        "src": 0,
+        "dst": 1,
+        "experts": [
+          2
+        ],
+        "return_value": 0.75
+      },
+      {
+        "token": 2,
+        "src": 1,
+        "dst": 0,
+        "experts": [
+          0
+        ],
+        "return_value": 0.75
+      },
+      {
+        "token": 3,
+        "src": 1,
+        "dst": 0,
+        "experts": [
+          0
+        ],
+        "return_value": 3.0
+      }
+    ],
+    "by_destination": [
+      1.5,
+      3.0,
+      7.5,
+      6.0
+    ]
+  },
+  "row_bytes": {
+    "dispatch": 8192,
+    "combine": 8192
+  },
+  "traffic": {
+    "ag_rs": {
+      "dispatch_rows": [
+        2,
+        2
+      ],
+      "dispatch_bytes": [
+        16384,
+        16384
+      ],
+      "combine_bytes": [
+        16384,
+        16384
+      ],
+      "total_bytes": 65536,
+      "peak_bytes_by_phase": [
+        16384,
+        16384
+      ]
+    },
+    "per_expert": {
+      "dispatch_rows": [
+        1,
+        2
+      ],
+      "dispatch_bytes": [
+        8192,
+        16384
+      ],
+      "combine_bytes": [
+        16384,
+        8192
+      ],
+      "total_bytes": 49152,
+      "peak_bytes_by_phase": [
+        16384,
+        16384
+      ]
+    },
+    "per_rank": {
+      "dispatch_rows": [
+        1,
+        2
+      ],
+      "dispatch_bytes": [
+        8192,
+        16384
+      ],
+      "combine_bytes": [
+        16384,
+        8192
+      ],
+      "total_bytes": 49152,
+      "peak_bytes_by_phase": [
+        16384,
+        16384
+      ]
+    }
+  },
+  "per_rank_model": {
+    "low_startup": {
+      "startup_us_per_phase": 2,
+      "effective_kib_us": 16,
+      "dispatch_us": 3.0,
+      "combine_us": 3.0,
+      "total_us": 6.0
+    },
+    "high_rate": {
+      "startup_us_per_phase": 8,
+      "effective_kib_us": 64,
+      "dispatch_us": 8.25,
+      "combine_us": 8.25,
+      "total_us": 16.5
+    }
+  }
+}

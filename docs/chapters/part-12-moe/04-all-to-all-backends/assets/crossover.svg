@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570" role="img" aria-labelledby="title desc">
+<title id="title">每个阶段最忙方向发 128 KiB 时，两条曲线相交</title>
+<desc id="desc">横轴表示单阶段最忙方向的发送量。纵轴为两阶段时间之和。低启动开销和高带宽两种假设方案在十六 KiB 时分别为六和十六点五微秒，在一百二十八 KiB 均为二十微秒，在二百五十六 KiB 分别为三十六和二十四微秒。</desc>
+<rect x="1" y="1" width="1078" height="568" rx="16" fill="#fff" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" fill="#182d47">
+  <text x="34" y="48" font-weight="700" font-size="27">多付的启动时间，要传多少数据才能赚回来？</text>
+  <text x="34" y="84" fill="#465b73">假设派发和回传等宽，两个方向可同时传。每条线是两次启动与两次传输的总和。</text>
+  <g font-size="18" fill="#465b73">
+    <text x="38" y="129">往返用时（μs）</text>
+    <path d="M88 154H728M88 234H728M88 314H728M88 394H728" stroke="#d5deea" fill="none"/>
+    <path d="M88 149V474H737" stroke="#73869d" stroke-width="2" fill="none"/>
+    <g text-anchor="end">
+      <text x="72" y="160">40</text><text x="72" y="240">30</text><text x="72" y="320">20</text><text x="72" y="400">10</text><text x="72" y="480">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="88" y="501">0</text><text x="128" y="501">16</text><text x="248" y="501">64</text>
+      <text x="408" y="501" font-weight="700">128</text><text x="568" y="501">192</text><text x="728" y="501">256</text>
+      <text x="408" y="540" font-size="20">每阶段最忙方向的发送量（KiB）</text>
+    </g>
+  </g>
+  <path d="M128 342V474M408 314V474M728 186V474" stroke="#8ba0b8" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <path d="M88 442L728 186" stroke="#215fb0" stroke-width="4"/>
+  <path d="M88 346L728 282" stroke="#087b68" stroke-width="4"/>
+  <g fill="#215fb0">
+    <circle cx="128" cy="426" r="6"/><circle cx="728" cy="186" r="6"/>
+    <text x="147" y="447">6</text><text x="692" y="176">36</text>
+  </g>
+  <g fill="#087b68">
+    <rect x="122" y="336" width="12" height="12"/><rect x="722" y="276" width="12" height="12"/>
+    <text x="105" y="324">16.5</text><text x="692" y="267">24</text>
+  </g>
+  <path d="M408 304V247" stroke="#af650c" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="408" cy="314" r="8" fill="#fff" stroke="#af650c" stroke-width="4"/>
+  <rect x="311" y="201" width="194" height="46" rx="8" fill="#fff0d2"/>
+  <text x="408" y="231" fill="#904507" text-anchor="middle" font-weight="700">8 份都用 20 μs</text>
+  <rect x="775" y="130" width="278" height="353" rx="12" fill="#f5f8fc"/>
+  <g font-size="19">
+    <text x="797" y="168" font-size="20" font-weight="700">每阶段的假设</text>
+    <circle cx="806" cy="208" r="6" fill="#215fb0"/>
+    <text x="824" y="215" fill="#215fb0" font-weight="700">低启动开销</text>
+    <text x="797" y="248">2 μs，16 KiB/μs</text>
+    <rect x="800" y="279" width="12" height="12" fill="#087b68"/>
+    <text x="824" y="292" fill="#087b68" font-weight="700">高带宽</text>
+    <text x="797" y="325">8 μs，64 KiB/μs</text>
+    <path d="M797 353H1031" stroke="#c7d2df"/>
+    <text x="797" y="390">左边启动时间影响更大</text>
+    <text x="797" y="423">右边传输速率影响更大</text>
+    <text x="797" y="461" fill="#8e470e">示意模型，未经实机计时</text>
+  </g>
+</g>
+</svg>
