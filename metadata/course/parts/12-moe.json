@@ -26,12 +26,12 @@
       "id": "12.2",
       "title": "Expert Parallelism",
       "topics": "EP、专家切分、Attention DP/TP 与专家组、placement、冗余专家",
-      "exercise": "画出 token 到专家的分发和汇总",
-      "hardware": "CPU/多卡",
+      "exercise": "画出两成员的分发矩阵，区分远程任务数和去重后的激活行数",
+      "hardware": "CPU 模拟 EP，多卡分发待实测",
       "status": "partial",
       "reading": "docs/chapters/part-12-moe/02-expert-parallelism/README.md",
       "guide": "docs/chapters/part-11-parallelism/guide.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "12.3",

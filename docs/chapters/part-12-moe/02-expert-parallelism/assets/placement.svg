@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">只换专家的位置，最忙的进程要算几条？</title><desc id="desc">每个方格是一条或多条任务的计数。横向读来源发给谁，纵向读目标收到多少。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">只换专家的位置，最忙的进程要算几条？</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">每个方格是一条或多条任务的计数。横向读来源发给谁，纵向读目标收到多少。</text>
+<rect x="23" y="112" width="322" height="334" rx="7" fill="#f4f8fc"/>
+<text x="184" y="151" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">连续放置 · 4 份</text>
+<text x="171" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r0</text>
+<text x="72" y="248" text-anchor="middle" font-size="19" fill="#526277">从 r0</text>
+<rect x="123" y="211" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="171" y="247.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">3</text>
+<rect x="228" y="211" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="276" y="247.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">1</text>
+<rect x="123" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="171" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">5</text>
+<text x="276" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r1</text>
+<text x="72" y="313" text-anchor="middle" font-size="19" fill="#526277">从 r1</text>
+<rect x="123" y="276" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="171" y="312.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">2</text>
+<rect x="228" y="276" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="276" y="312.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">2</text>
+<rect x="228" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="276" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">3</text>
+<text x="72" y="395" text-anchor="middle" font-size="19" fill="#086757" font-weight="700">负载</text>
+<rect x="358" y="112" width="322" height="334" rx="7" fill="#f4f8fc"/>
+<text x="519" y="151" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">轮转放置 · 4 份</text>
+<text x="506" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r0</text>
+<text x="407" y="248" text-anchor="middle" font-size="19" fill="#526277">从 r0</text>
+<rect x="458" y="211" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="506" y="247.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">3</text>
+<rect x="563" y="211" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="611" y="247.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">1</text>
+<rect x="458" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="506" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">7</text>
+<text x="611" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r1</text>
+<text x="407" y="313" text-anchor="middle" font-size="19" fill="#526277">从 r1</text>
+<rect x="458" y="276" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="506" y="312.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">4</text>
+<rect x="563" y="276" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="611" y="312.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">0</text>
+<rect x="563" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="611" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">1</text>
+<text x="407" y="395" text-anchor="middle" font-size="19" fill="#086757" font-weight="700">负载</text>
+<rect x="693" y="112" width="322" height="334" rx="7" fill="#f4f8fc"/>
+<text x="854" y="151" text-anchor="middle" font-size="22" fill="#182d47" font-weight="700">本地副本 · 6 份</text>
+<text x="841" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r0</text>
+<text x="742" y="248" text-anchor="middle" font-size="19" fill="#526277">从 r0</text>
+<rect x="793" y="211" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="841" y="247.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">4</text>
+<rect x="898" y="211" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="946" y="247.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">0</text>
+<rect x="793" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="841" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">4</text>
+<text x="946" y="198" text-anchor="middle" font-size="19" fill="#526277">到 r1</text>
+<text x="742" y="313" text-anchor="middle" font-size="19" fill="#526277">从 r1</text>
+<rect x="793" y="276" width="96" height="58" rx="7" fill="#ffeed8"/>
+<text x="841" y="312.82" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">0</text>
+<rect x="898" y="276" width="96" height="58" rx="7" fill="#e1eeff"/>
+<text x="946" y="312.82" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">4</text>
+<rect x="898" y="359" width="96" height="58" rx="7" fill="#d8f5ed"/>
+<text x="946" y="395.82" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">4</text>
+<text x="742" y="395" text-anchor="middle" font-size="19" fill="#086757" font-weight="700">负载</text>
+<rect x="23" y="468" width="992" height="60" rx="7" fill="#ffeed8"/>
+<text x="519" y="504.8" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">橙色格是跨进程任务。三种布局各有 3、5、0 条远程任务，计算总数始终是 8 条。</text>
+</g>
+</svg>

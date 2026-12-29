@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "scope": "CPU, simulated EP, equal input partitions, no wire timing",
+  "params": {
+    "ranks": 2,
+    "placement": "linear",
+    "top_k": 2
+  },
+  "local_to_logical": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "physical_slots": 4,
+  "packets": [
+    {
+      "source": 0,
+      "row": 0,
+      "slot": 0,
+      "dest": 0,
+      "local_expert": 0,
+      "weight": 0.75
+    },
+    {
+      "source": 0,
+      "row": 1,
+      "slot": 0,
+      "dest": 0,
+      "local_expert": 0,
+      "weight": 0.5
+    },
+    {
+      "source": 1,
+      "row": 0,
+      "slot": 1,
+      "dest": 0,
+      "local_expert": 0,
+      "weight": 0.25
+    },
+    {
+      "source": 1,
+      "row": 1,
+      "slot": 0,
+      "dest": 0,
+      "local_expert": 0,
+      "weight": 0.75
+    },
+    {
+      "source": 0,
+      "row": 1,
+      "slot": 1,
+      "dest": 0,
+      "local_expert": 1,
+      "weight": 0.5
+    },
+    {
+      "source": 0,
+      "row": 0,
+      "slot": 1,
+      "dest": 1,
+      "local_expert": 0,
+      "weight": 0.25
+    },
+    {
+      "source": 1,
+      "row": 0,
+      "slot": 0,
+      "dest": 1,
+      "local_expert": 0,
+      "weight": 0.75
+    },
+    {
+      "source": 1,
+      "row": 1,
+      "slot": 1,
+      "dest": 1,
+      "local_expert": 0,
+      "weight": 0.25
+    }
+  ],
+  "source_to_dest": [
+    [
+      3,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "jobs_per_rank": [
+    5,
+    3
+  ],
+  "remote_jobs": 3,
+  "remote_token_dest_pairs": 3,
+  "output": [
+    [
+      2.75,
+      0.0,
+      0.25,
+      0.0
+    ],
+    [
+      0.5,
+      2.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.0,
+      3.75,
+      0.0
+    ],
+    [
+      4.25,
+      0.0,
+      0.75,
+      4.0
+    ]
+  ],
+  "dense_max_error": 0.0
+}

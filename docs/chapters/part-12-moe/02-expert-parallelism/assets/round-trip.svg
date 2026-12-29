@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">跟踪 t2 的两条路线</title><desc id="desc">源进程先记好本地行和槽位。专家返回结果时，按这两个槽位各收一次。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">跟踪 t2 的两条路线</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">源进程先记好本地行和槽位。专家返回结果时，按这两个槽位各收一次。</text>
+<rect x="32" y="118" width="976" height="62" rx="7" fill="#f4f8fc"/>
+<text x="520" y="156.82" text-anchor="middle" font-size="23" fill="#182d47" font-weight="700">r1 第 0 行  ·  t2 = (0, 0, 1, 0)</text>
+<text x="273" y="220" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">↓   槽 0 留在本地</text>
+<text x="767" y="220" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">↓   槽 1 跨进程发送</text>
+<rect x="32" y="241" width="475" height="112" rx="7" fill="#d8f5ed"/>
+<rect x="533" y="241" width="475" height="112" rx="7" fill="#e1eeff"/>
+<text x="269" y="282" text-anchor="middle" font-size="23" fill="#086757" font-weight="700">r1 的专家槽 0  ·  E2</text>
+<text x="269" y="326" text-anchor="middle" font-size="22" fill="#086757">(0, 0, 4, 0)</text>
+<text x="269" y="398" text-anchor="middle" font-size="21" fill="#086757" font-weight="700">↓   在 r1 乘 3/4</text>
+<text x="770" y="282" text-anchor="middle" font-size="23" fill="#174f98" font-weight="700">r0 的专家槽 0  ·  E0</text>
+<text x="770" y="326" text-anchor="middle" font-size="22" fill="#174f98">(1, 0, 1, 0)</text>
+<text x="770" y="398" text-anchor="middle" font-size="21" fill="#174f98" font-weight="700">↓   返回 r1 后乘 1/4</text>
+<rect x="32" y="422" width="976" height="104" rx="7" fill="#ffeed8"/>
+<text x="520" y="464" text-anchor="middle" font-size="21" fill="#954408">r1 先合并两个槽，再加一次共享输出 (0, 0, 0.5, 0)</text>
+<text x="520" y="501" text-anchor="middle" font-size="23" fill="#954408" font-weight="700">t2  →  (0.25, 0, 3.75, 0)</text>
+</g>
+</svg>
