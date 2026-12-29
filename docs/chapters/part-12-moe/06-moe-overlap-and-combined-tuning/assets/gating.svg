@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">同样的 64 行，另一个副本有多少行？</title><desc id="desc">V2 路径示例。假定已开启 DBO，两个 DP 成员都同意拆分，均匀解码阈值为 32。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">同样的 64 行，另一个副本有多少行？</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">V2 路径示例。假定已开启 DBO，两个 DP 成员都同意拆分，均匀解码阈值为 32。</text>
+<text x="118" y="137" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">DP 行数</text>
+<text x="351" y="137" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">门槛检查</text>
+<text x="588" y="137" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">候选图行数</text>
+<text x="858" y="137" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">执行方式</text>
+<rect x="32" y="164" width="173" height="62" rx="7" fill="#f4f8fc"/>
+<text x="118.5" y="201.8" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">64 与 31</text>
+<text x="229" y="203" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="254" y="164" width="194" height="62" rx="7" fill="#ffeed8"/>
+<text x="351" y="201.8" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">31 小于 32</text>
+<text x="464" y="203" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="480" y="164" width="216" height="62" rx="7" fill="#eff3f8"/>
+<text x="588" y="201.8" text-anchor="middle" font-size="20" fill="#526277" font-weight="700">不进入匹配</text>
+<text x="714" y="203" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="732" y="164" width="252" height="62" rx="7" fill="#ffeed8"/>
+<text x="858" y="201.8" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">整批执行</text>
+<rect x="32" y="253" width="173" height="62" rx="7" fill="#f4f8fc"/>
+<text x="118.5" y="290.8" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">64 与 32</text>
+<text x="229" y="292" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="254" y="253" width="194" height="62" rx="7" fill="#d8f5ed"/>
+<text x="351" y="290.8" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">32 达到门槛</text>
+<text x="464" y="292" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="480" y="253" width="216" height="62" rx="7" fill="#eff3f8"/>
+<text x="588" y="290.8" text-anchor="middle" font-size="20" fill="#526277" font-weight="700">64  ≤  2 × 32</text>
+<text x="714" y="292" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="732" y="253" width="252" height="62" rx="7" fill="#d8f5ed"/>
+<text x="858" y="290.8" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">两批 · 用图</text>
+<rect x="32" y="342" width="173" height="62" rx="7" fill="#f4f8fc"/>
+<text x="118.5" y="379.8" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">64 与 32</text>
+<text x="229" y="381" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="254" y="342" width="194" height="62" rx="7" fill="#d8f5ed"/>
+<text x="351" y="379.8" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">32 达到门槛</text>
+<text x="464" y="381" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="480" y="342" width="216" height="62" rx="7" fill="#ffeed8"/>
+<text x="588" y="379.8" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">80  ＞  2 × 32</text>
+<text x="714" y="381" text-anchor="middle" font-size="21" fill="#526277">→</text>
+<rect x="732" y="342" width="252" height="62" rx="7" fill="#e1eeff"/>
+<text x="858" y="379.8" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">两批 · Eager</text>
+<rect x="32" y="445" width="952" height="85" rx="7" fill="#f4f8fc"/>
+<text x="508" y="478" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">最后一行只放弃过大的图。仍按 64 行拆成两批，较小的副本会补齐 32 行。</text>
+<text x="508" y="510" text-anchor="middle" font-size="19" fill="#526277">出现填充时，要同时查看有效行数、执行行数和实际回放方式。</text>
+</g>
+</svg>

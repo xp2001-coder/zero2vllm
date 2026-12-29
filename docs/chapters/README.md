@@ -2,7 +2,7 @@
 
 <!-- BEGIN course-summary -->
 
-本版共 19 篇、135 节，正文完成 **93/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
+本版共 19 篇、135 节，正文完成 **94/135**。与 [README](../../README.md#课程大纲) 和 [结构化目录](../../metadata/course/catalog.json) 同步。
 
 <!-- END course-summary -->
 
@@ -283,7 +283,7 @@ v1.0 基线固定四个 Module、14 节。以 Qwen3-8B W4A16 G128 贯穿，依�
 | 12.3 | [Fused MoE Kernel](part-12-moe/03-fused-moe-kernels/README.md) | 核对两种布局下的量化 SwiGLU 输出，复算路由、通信与矩阵乘时间 | CPU 正确性与区间分析，设备内核待实测 | 🧩 |
 | 12.4 | [All-to-All 后端](part-12-moe/04-all-to-all-backends/README.md) | 比较按目标合并与全收集，核算双向载荷、耗时交点和后端回退 | CPU 载荷与时延模型，多卡链路待实测 | 🧩 |
 | 12.5 | [EPLB 与弹性专家并行](part-12-moe/05-eplb-and-elastic-expert-parallelism/README.md) | 逐槽复算副本分流，比较热点漂移前后的迁移收益与缩容条件 | CPU 迁移模拟，多机扩缩容与恢复待实测 | 🧩 |
-| 12.6 | [MoE 重叠与综合调优](part-12-moe/06-moe-overlap-and-combined-tuning/README.md) | 建立算子时间线与消融矩阵，解释收益来源 | 多卡 | 📋 |
+| 12.6 | [MoE 重叠与综合调优](part-12-moe/06-moe-overlap-and-combined-tuning/README.md) | 对照 16 组时间线，解释微批、共享分支、融合和量化各自的收益与回退 | CPU 合成时间线，DBO 与服务性能待实测 | 🧩 |
 
 源码与资料：[Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/) · [并行配置与度数校验](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py) · [Fused MoE Modular Kernel](https://docs.vllm.ai/en/stable/design/fused_moe_modular_kernel/) · [MoE Kernel Features](https://docs.vllm.ai/en/stable/design/moe_kernel_features/) · [Linear/MoE Kernel 配置](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py) · [Dual Batch Overlap](https://docs.vllm.ai/en/stable/design/dbo/)。
 

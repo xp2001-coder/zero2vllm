@@ -33,7 +33,7 @@
 
 <!-- BEGIN lesson-count -->
 
-**19 parts · 93/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
+**19 parts · 94/135 lessons**　[Curriculum and lab validation](docs/chapters/README.md) · [Learning paths](docs/chapters/learning-paths.md)
 
 <!-- END lesson-count -->
 
@@ -235,7 +235,7 @@ This edition includes **19 parts and 135 lessons**. See the [detailed curriculum
 | [Part 9](docs/chapters/part-09-quantization/README.md) | Quantization Algorithms, Formats, Kernels, and Inference Systems | 14/14 |
 | [Part 10](docs/chapters/part-10-speculation/README.md) | Speculative Decoding | 9/9 |
 | [Part 11](docs/chapters/part-11-parallelism/README.md) | Parallelism and Distributed Execution | 10/10 |
-| [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 5/6 |
+| [Part 12](docs/chapters/part-12-moe/README.md) | MoE and Communication Optimization | 6/6 |
 | [Part 13](docs/chapters/part-13-disaggregation/README.md) | Distributed Inference Engineering: PD, KV Systems and Cluster Scheduling | 2/12 |
 | [Part 14](docs/chapters/part-14-model-types/README.md) | Model Types, Multimodality, and Adapters | 0/7 |
 | [Part 15](docs/chapters/part-15-serving/README.md) | Serving APIs and Generation Features | 0/7 |
@@ -465,7 +465,7 @@ Sources and further reading: [Parallelism and Scaling](https://docs.vllm.ai/en/s
 | 12.3 [Fused MoE kernels](docs/chapters/part-12-moe/03-fused-moe-kernels/README.md) | Modular kernels, prepare/finalize, quantized layouts, and batched/mega MoE | ✅ Published |
 | 12.4 [All-to-all backends](docs/chapters/part-12-moe/04-all-to-all-backends/README.md) | All-gather/reduce-scatter, DeepEP, MoRI, NIXL EP, and FlashInfer NVLink | ✅ Published |
 | 12.5 [EPLB and elastic expert parallelism](docs/chapters/part-12-moe/05-eplb-and-elastic-expert-parallelism/README.md) | EPLB, rearrangement/redundancy, async balancing, Elastic EP, scaling, and failure recovery | ✅ Published |
-| 12.6 [MoE overlap and combined tuning](docs/chapters/part-12-moe/06-moe-overlap-and-combined-tuning/README.md) | DBO, shared-expert overlap, communication fusion, quantization, and disaggregated serving combinations | 📋 |
+| 12.6 [MoE overlap and combined tuning](docs/chapters/part-12-moe/06-moe-overlap-and-combined-tuning/README.md) | DBO, shared-expert overlap, communication fusion, quantization, and disaggregated serving combinations | ✅ Published |
 
 Sources and further reading: [Expert Parallel Deployment](https://docs.vllm.ai/en/stable/serving/expert_parallel_deployment/) · [Parallel Configuration and Degree Validation](https://github.com/vllm-project/vllm/blob/main/vllm/config/parallel.py) · [Fused MoE Modular Kernel](https://docs.vllm.ai/en/stable/design/fused_moe_modular_kernel/) · [MoE Kernel Features](https://docs.vllm.ai/en/stable/design/moe_kernel_features/) · [Linear/MoE Kernel Configuration](https://github.com/vllm-project/vllm/blob/main/vllm/config/kernel.py) · [Dual Batch Overlap](https://docs.vllm.ai/en/stable/design/dbo/).
 

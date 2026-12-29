@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="554" viewBox="0 0 1040 554" role="img" aria-labelledby="title desc">
+<title id="title">通信多做了 2 拍，整层为什么反而少了 9 拍？</title><desc id="desc">横轴为合成时间。D 派发，G 路由专家，C 回传，S 共享专家。A 和 B 分别表示两个微批。</desc>
+<rect width="1040" height="554" rx="16" fill="#fff"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="27" fill="#182d47" font-weight="700">通信多做了 2 拍，整层为什么反而少了 9 拍？</text>
+<text x="32" y="84" text-anchor="start" font-size="19" fill="#526277">横轴为合成时间。D 派发，G 路由专家，C 回传，S 共享专家。A 和 B 分别表示两个微批。</text>
+<path d="M145 132 C145 278.5 145 278.5 145 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="145" y="120" text-anchor="middle" font-size="16" fill="#526277">0</text>
+<path d="M205 132 C205 278.5 205 278.5 205 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="205" y="120" text-anchor="middle" font-size="16" fill="#526277">2</text>
+<path d="M265 132 C265 278.5 265 278.5 265 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="265" y="120" text-anchor="middle" font-size="16" fill="#526277">4</text>
+<path d="M325 132 C325 278.5 325 278.5 325 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="325" y="120" text-anchor="middle" font-size="16" fill="#526277">6</text>
+<path d="M385 132 C385 278.5 385 278.5 385 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="385" y="120" text-anchor="middle" font-size="16" fill="#526277">8</text>
+<path d="M445 132 C445 278.5 445 278.5 445 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="445" y="120" text-anchor="middle" font-size="16" fill="#526277">10</text>
+<path d="M505 132 C505 278.5 505 278.5 505 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="505" y="120" text-anchor="middle" font-size="16" fill="#526277">12</text>
+<path d="M565 132 C565 278.5 565 278.5 565 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="565" y="120" text-anchor="middle" font-size="16" fill="#526277">14</text>
+<path d="M625 132 C625 278.5 625 278.5 625 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="625" y="120" text-anchor="middle" font-size="16" fill="#526277">16</text>
+<path d="M685 132 C685 278.5 685 278.5 685 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="685" y="120" text-anchor="middle" font-size="16" fill="#526277">18</text>
+<path d="M745 132 C745 278.5 745 278.5 745 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="745" y="120" text-anchor="middle" font-size="16" fill="#526277">20</text>
+<path d="M805 132 C805 278.5 805 278.5 805 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="805" y="120" text-anchor="middle" font-size="16" fill="#526277">22</text>
+<path d="M865 132 C865 278.5 865 278.5 865 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="865" y="120" text-anchor="middle" font-size="16" fill="#526277">24</text>
+<path d="M925 132 C925 278.5 925 278.5 925 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="925" y="120" text-anchor="middle" font-size="16" fill="#526277">26</text>
+<path d="M985 132 C985 278.5 985 278.5 985 425" fill="none" stroke="#526277" stroke-width="2" opacity="0.57"/>
+<text x="985" y="120" text-anchor="middle" font-size="16" fill="#526277">28</text>
+<text x="75" y="177" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">整批串行</text>
+<rect x="146" y="145" width="208" height="49" rx="7" fill="#e1eeff"/>
+<text x="250" y="176.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">D</text>
+<rect x="356" y="145" width="358" height="49" rx="7" fill="#d8f5ed"/>
+<text x="535" y="176.3" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">G</text>
+<rect x="716" y="145" width="118" height="49" rx="7" fill="#ffeed8"/>
+<text x="775" y="176.3" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">S</text>
+<rect x="836" y="145" width="148" height="49" rx="7" fill="#e1eeff"/>
+<text x="910" y="176.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">C</text>
+<text x="75" y="279" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">通信流</text>
+<rect x="146" y="247" width="118" height="49" rx="7" fill="#e1eeff"/>
+<text x="205" y="278.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">D A</text>
+<rect x="266" y="247" width="118" height="49" rx="7" fill="#e1eeff"/>
+<text x="325" y="278.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">D B</text>
+<rect x="446" y="247" width="88" height="49" rx="7" fill="#e1eeff"/>
+<text x="490" y="278.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">C A</text>
+<rect x="626" y="247" width="88" height="49" rx="7" fill="#e1eeff"/>
+<text x="670" y="278.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">C B</text>
+<text x="75" y="341" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">主计算流</text>
+<rect x="266" y="309" width="178" height="49" rx="7" fill="#d8f5ed"/>
+<text x="355" y="340.3" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">G A</text>
+<rect x="446" y="309" width="178" height="49" rx="7" fill="#d8f5ed"/>
+<text x="535" y="340.3" text-anchor="middle" font-size="20" fill="#086757" font-weight="700">G B</text>
+<text x="75" y="403" text-anchor="middle" font-size="20" fill="#182d47" font-weight="700">辅助流</text>
+<rect x="146" y="371" width="58" height="49" rx="7" fill="#ffeed8"/>
+<text x="175" y="402.3" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">S A</text>
+<rect x="206" y="371" width="58" height="49" rx="7" fill="#ffeed8"/>
+<text x="235" y="402.3" text-anchor="middle" font-size="20" fill="#954408" font-weight="700">S B</text>
+<rect x="748" y="241" width="262" height="180" rx="7" fill="#f4f8fc"/>
+<text x="879" y="277" text-anchor="middle" font-size="21" fill="#182d47" font-weight="700">重叠区间</text>
+<text x="879" y="312" text-anchor="middle" font-size="18" fill="#954408">0–4    共享计算与派发</text>
+<text x="879" y="349" text-anchor="middle" font-size="18" fill="#086757">4–8    专家计算与派发</text>
+<text x="879" y="386" text-anchor="middle" font-size="18" fill="#086757">10–13  专家计算与回传</text>
+<rect x="32" y="463" width="976" height="63" rx="7" fill="#e1eeff"/>
+<text x="520" y="501.3" text-anchor="middle" font-size="20" fill="#174f98" font-weight="700">双微批在第 19 拍完成。通信共 14 拍，其中 11 拍与计算重合，最后 3 拍仍需等待。</text>
+</g>
+</svg>

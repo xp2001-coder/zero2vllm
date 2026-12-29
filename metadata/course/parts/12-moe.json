@@ -68,11 +68,11 @@
       "id": "12.6",
       "title": "MoE 重叠与综合调优",
       "topics": "DBO、shared expert overlap、通信融合、量化、分离式部署组合",
-      "exercise": "建立算子时间线与消融矩阵，解释收益来源",
-      "hardware": "多卡",
-      "status": "planned",
+      "exercise": "对照 16 组时间线，解释微批、共享分支、融合和量化各自的收益与回退",
+      "hardware": "CPU 合成时间线，DBO 与服务性能待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-12-moe/06-moe-overlap-and-combined-tuning/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     }
   ],
   "directory": "docs/chapters/part-12-moe"

@@ -1,6 +1,6 @@
 # 并行、MoE 与分离式部署中的数据分工
 
-本导读串联 6.5、11.1—11.10、12.1—12.2、12.5、13.1、13.6、13.9 和 13.12。先掌握矩阵乘法，再结合缓存和调度理解模型的分工。
+本导读串联 6.5、11.1—11.10、[12.1—12.6](../part-12-moe/README.md)、13.1、13.6、13.9 和 13.12。先掌握矩阵乘法，再结合缓存和调度理解模型的分工。
 
 从 [11.1 的八进程布局](01-parallel-dimensions-and-communication-basics/README.md)开始，先在 [CPU 上推导组成员与通信量](01-parallel-dimensions-and-communication-basics/lab.md)，再[启动两个或四个 Gloo 进程](01-parallel-dimensions-and-communication-basics/distributed-lab.md)。A100 和 C500 各自作为单卡基线。跨卡通信性能需要在同一软件栈的多设备环境中另行验证。
 
@@ -67,7 +67,7 @@ EPLB 阅读重点：逻辑专家与物理副本映射、窗口统计、冗余副
 
 这些机制都可能讨论重叠，但需要说清楚重叠对象。异步调度常关注 CPU 准备与设备工作；vLLM DBO 的设计目标是 MoE 的通信与周围计算交错。
 
-当前官方 DBO 说明面向 DP+EP，并给出多 DP rank、DeepEP 后端和 token 阈值等运行条件。它不是当前两条单卡基线默认开启的开关。[DBO 设计](https://docs.vllm.ai/en/latest/design/dbo/)
+[12.6 源码导读](../part-12-moe/06-moe-overlap-and-combined-tuning/source-walk.md)按 vLLM v0.34.0 的 V2 Runner 区分了后端许可、DP 协调、微批拆分与整图回放。单卡学习可以先按[合成时间线](../part-12-moe/06-moe-overlap-and-combined-tuning/lab.md)计算通信区间和最后完成的分支。
 
 SGLang 的 TBO/SBO 留作机制对照；不把它们写成 vLLM 的同名配置。微批次时间线至少包含提交、通信等待、计算、同步、合并，确认真实覆盖的空隙而不是只看到两个线程。
 

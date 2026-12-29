@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "scope": "CPU scheduling model, synthetic ticks. DP predicates are separate examples.",
+  "params": {
+    "split_tax": 0,
+    "quant_cost": 1,
+    "shared_cost": 2
+  },
+  "decisions": {
+    "below": {
+      "threshold": 32,
+      "mode": "unsplit",
+      "ubatches": 1
+    },
+    "boundary": {
+      "threshold": 32,
+      "mode": "full",
+      "ubatches": 2,
+      "tokens_per_rank": 64,
+      "padding": [
+        0,
+        32
+      ]
+    },
+    "too_much_graph_padding": {
+      "threshold": 32,
+      "mode": "eager",
+      "ubatches": 2,
+      "tokens_per_rank": 64,
+      "padding": [
+        0,
+        32
+      ]
+    },
+    "mixed": {
+      "threshold": 512,
+      "mode": "unsplit",
+      "ubatches": 1
+    }
+  },
+  "cases": [
+    {
+      "dbo": false,
+      "shared_overlap": false,
+      "fusion": false,
+      "quant": false,
+      "ticks": 28,
+      "comm_ticks": 12,
+      "comm_compute_overlap": 0
+    },
+    {
+      "dbo": false,
+      "shared_overlap": false,
+      "fusion": false,
+      "quant": true,
+      "ticks": 24,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 0
+    },
+    {
+      "dbo": false,
+      "shared_overlap": false,
+      "fusion": true,
+      "quant": false,
+      "ticks": 26,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 0
+    },
+    {
+      "dbo": false,
+      "shared_overlap": false,
+      "fusion": true,
+      "quant": true,
+      "ticks": 22,
+      "comm_ticks": 8,
+      "comm_compute_overlap": 0
+    },
+    {
+      "dbo": false,
+      "shared_overlap": true,
+      "fusion": false,
+      "quant": false,
+      "ticks": 24,
+      "comm_ticks": 12,
+      "comm_compute_overlap": 4
+    },
+    {
+      "dbo": false,
+      "shared_overlap": true,
+      "fusion": false,
+      "quant": true,
+      "ticks": 20,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 2
+    },
+    {
+      "dbo": false,
+      "shared_overlap": true,
+      "fusion": true,
+      "quant": false,
+      "ticks": 22,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 4
+    },
+    {
+      "dbo": false,
+      "shared_overlap": true,
+      "fusion": true,
+      "quant": true,
+      "ticks": 18,
+      "comm_ticks": 8,
+      "comm_compute_overlap": 2
+    },
+    {
+      "dbo": true,
+      "shared_overlap": false,
+      "fusion": false,
+      "quant": false,
+      "ticks": 23,
+      "comm_ticks": 14,
+      "comm_compute_overlap": 7
+    },
+    {
+      "dbo": true,
+      "shared_overlap": false,
+      "fusion": false,
+      "quant": true,
+      "ticks": 19,
+      "comm_ticks": 12,
+      "comm_compute_overlap": 7
+    },
+    {
+      "dbo": true,
+      "shared_overlap": false,
+      "fusion": true,
+      "quant": false,
+      "ticks": 21,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 5
+    },
+    {
+      "dbo": true,
+      "shared_overlap": false,
+      "fusion": true,
+      "quant": true,
+      "ticks": 17,
+      "comm_ticks": 8,
+      "comm_compute_overlap": 5
+    },
+    {
+      "dbo": true,
+      "shared_overlap": true,
+      "fusion": false,
+      "quant": false,
+      "ticks": 19,
+      "comm_ticks": 14,
+      "comm_compute_overlap": 11
+    },
+    {
+      "dbo": true,
+      "shared_overlap": true,
+      "fusion": false,
+      "quant": true,
+      "ticks": 15,
+      "comm_ticks": 12,
+      "comm_compute_overlap": 9
+    },
+    {
+      "dbo": true,
+      "shared_overlap": true,
+      "fusion": true,
+      "quant": false,
+      "ticks": 17,
+      "comm_ticks": 10,
+      "comm_compute_overlap": 8
+    },
+    {
+      "dbo": true,
+      "shared_overlap": true,
+      "fusion": true,
+      "quant": true,
+      "ticks": 13,
+      "comm_ticks": 8,
+      "comm_compute_overlap": 6
+    }
+  ],
+  "traces": {
+    "serial": {
+      "ticks": 28,
+      "comm_ticks": 12,
+      "comm_compute_overlap": 0,
+      "lane_end": {
+        "main": 23,
+        "aux": 0,
+        "comm": 28
+      },
+      "events": [
+        {
+          "op": "D",
+          "batch": "AB",
+          "lane": "comm",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "op": "G",
+          "batch": "AB",
+          "lane": "main",
+          "start": 7,
+          "end": 19
+        },
+        {
+          "op": "S",
+          "batch": "AB",
+          "lane": "main",
+          "start": 19,
+          "end": 23
+        },
+        {
+          "op": "C",
+          "batch": "AB",
+          "lane": "comm",
+          "start": 23,
+          "end": 28
+        }
+      ]
+    },
+    "dbo": {
+      "ticks": 23,
+      "comm_ticks": 14,
+      "comm_compute_overlap": 7,
+      "lane_end": {
+        "main": 20,
+        "aux": 0,
+        "comm": 23
+      },
+      "events": [
+        {
+          "op": "D",
+          "batch": "A",
+          "lane": "comm",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "op": "D",
+          "batch": "B",
+          "lane": "comm",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "op": "G",
+          "batch": "A",
+          "lane": "main",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "op": "S",
+          "batch": "A",
+          "lane": "main",
+          "start": 10,
+          "end": 12
+        },
+        {
+          "op": "C",
+          "batch": "A",
+          "lane": "comm",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "op": "G",
+          "batch": "B",
+          "lane": "main",
+          "start": 12,
+          "end": 18
+        },
+        {
+          "op": "S",
+          "batch": "B",
+          "lane": "main",
+          "start": 18,
+          "end": 20
+        },
+        {
+          "op": "C",
+          "batch": "B",
+          "lane": "comm",
+          "start": 20,
+          "end": 23
+        }
+      ]
+    },
+    "both": {
+      "ticks": 19,
+      "comm_ticks": 14,
+      "comm_compute_overlap": 11,
+      "lane_end": {
+        "main": 16,
+        "aux": 4,
+        "comm": 19
+      },
+      "events": [
+        {
+          "op": "S",
+          "batch": "A",
+          "lane": "aux",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "op": "D",
+          "batch": "A",
+          "lane": "comm",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "op": "S",
+          "batch": "B",
+          "lane": "aux",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "op": "D",
+          "batch": "B",
+          "lane": "comm",
+          "start": 4,
+          "end": 8
+        },
+        {
+          "op": "G",
+          "batch": "A",
+          "lane": "main",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "op": "C",
+          "batch": "A",
+          "lane": "comm",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "op": "G",
+          "batch": "B",
+          "lane": "main",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "op": "C",
+          "batch": "B",
+          "lane": "comm",
+          "start": 16,
+          "end": 19
+        }
+      ]
+    },
+    "all": {
+      "ticks": 13,
+      "comm_ticks": 8,
+      "comm_compute_overlap": 6,
+      "lane_end": {
+        "main": 11,
+        "aux": 4,
+        "comm": 13
+      },
+      "events": [
+        {
+          "op": "S",
+          "batch": "A",
+          "lane": "aux",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "op": "Q",
+          "batch": "A",
+          "lane": "main",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "op": "D",
+          "batch": "A",
+          "lane": "comm",
+          "start": 1,
+          "end": 3
+        },
+        {
+          "op": "Q",
+          "batch": "B",
+          "lane": "main",
+          "start": 1,
+          "end": 2
+        },
+        {
+          "op": "S",
+          "batch": "B",
+          "lane": "aux",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "op": "D",
+          "batch": "B",
+          "lane": "comm",
+          "start": 3,
+          "end": 5
+        },
+        {
+          "op": "G",
+          "batch": "A",
+          "lane": "main",
+          "start": 3,
+          "end": 7
+        },
+        {
+          "op": "C",
+          "batch": "A",
+          "lane": "comm",
+          "start": 7,
+          "end": 9
+        },
+        {
+          "op": "G",
+          "batch": "B",
+          "lane": "main",
+          "start": 7,
+          "end": 11
+        },
+        {
+          "op": "C",
+          "batch": "B",
+          "lane": "comm",
+          "start": 11,
+          "end": 13
+        }
+      ]
+    }
+  }
+}
