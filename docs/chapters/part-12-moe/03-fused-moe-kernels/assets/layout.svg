@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" role="img" aria-labelledby="title desc">
+<title id="title">8 条路由，为什么能排成 10 格或 16 格？</title>
+<desc id="desc">每格标路由编号，按专家着色。蓝色 E0 有 4 条，金色 E1 有 1 条，青色 E2 有 3 条，E3 空。灰格无效。</desc>
+<rect x="1" y="1" width="1038" height="598" rx="18" fill="#fff" stroke="#c7d2df"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#182d47">
+  <text x="34" y="46" font-size="27" text-anchor="start" fill="#182d47" font-weight="700">8 条路由，为什么能排成 10 格或 16 格？</text>
+  <text x="34" y="83" font-size="20" text-anchor="start" fill="#182d47">每个 token 选两次。格内的 p 是路由编号，颜色代表专家，灰色的 8 是无效标记。</text>
+  <text x="156" y="126" font-size="19" text-anchor="middle" fill="#182d47">token 0</text>
+  <rect x="45" y="139" width="108" height="39" rx="6" fill="#dfedff"/>
+  <text x="99" y="165" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">p0 · E0</text>
+  <rect x="159" y="139" width="108" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="213" y="165" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">p1 · E2</text>
+  <text x="398" y="126" font-size="19" text-anchor="middle" fill="#182d47">token 1</text>
+  <rect x="287" y="139" width="108" height="39" rx="6" fill="#dfedff"/>
+  <text x="341" y="165" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">p2 · E0</text>
+  <rect x="401" y="139" width="108" height="39" rx="6" fill="#ffedd6"/>
+  <text x="455" y="165" font-size="20" text-anchor="middle" fill="#914508" font-weight="700">p3 · E1</text>
+  <text x="640" y="126" font-size="19" text-anchor="middle" fill="#182d47">token 2</text>
+  <rect x="529" y="139" width="108" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="583" y="165" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">p4 · E2</text>
+  <rect x="643" y="139" width="108" height="39" rx="6" fill="#dfedff" stroke="#1554a2" stroke-width="2"/>
+  <text x="697" y="165" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">p5 · E0</text>
+  <text x="882" y="126" font-size="19" text-anchor="middle" fill="#182d47">token 3</text>
+  <rect x="771" y="139" width="108" height="39" rx="6" fill="#dfedff"/>
+  <text x="825" y="165" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">p6 · E0</text>
+  <rect x="885" y="139" width="108" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="939" y="165" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">p7 · E2</text>
+  <rect x="24" y="204" width="485" height="296" rx="7" fill="#f6f9fd"/>
+  <rect x="529" y="204" width="486" height="296" rx="7" fill="#f6f9fd"/>
+  <text x="47" y="241" font-size="21" text-anchor="start" fill="#182d47" font-weight="700">按专家对齐，每块 2 行</text>
+  <text x="552" y="241" font-size="21" text-anchor="start" fill="#182d47" font-weight="700">按专家定容，每位 4 格</text>
+  <text x="64" y="284" font-size="20" text-anchor="start" fill="#1554a2" font-weight="700">E0</text>
+  <text x="565" y="284" font-size="20" text-anchor="start" fill="#1554a2" font-weight="700">E0</text>
+  <rect x="128" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="158" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">0</text>
+  <rect x="627" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="657" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">0</text>
+  <rect x="196" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="226" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">2</text>
+  <rect x="695" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="725" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">2</text>
+  <rect x="279" y="259" width="60" height="39" rx="6" fill="#dfedff" stroke="#1554a2" stroke-width="2"/>
+  <text x="309" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">5</text>
+  <rect x="763" y="259" width="60" height="39" rx="6" fill="#dfedff" stroke="#1554a2" stroke-width="2"/>
+  <text x="793" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">5</text>
+  <rect x="347" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="377" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">6</text>
+  <rect x="831" y="259" width="60" height="39" rx="6" fill="#dfedff"/>
+  <text x="861" y="285" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">6</text>
+  <text x="961" y="283" font-size="18" text-anchor="middle" fill="#182d47">4 行</text>
+  <text x="64" y="332" font-size="20" text-anchor="start" fill="#914508" font-weight="700">E1</text>
+  <text x="565" y="332" font-size="20" text-anchor="start" fill="#914508" font-weight="700">E1</text>
+  <rect x="128" y="307" width="60" height="39" rx="6" fill="#ffedd6"/>
+  <text x="158" y="333" font-size="20" text-anchor="middle" fill="#914508" font-weight="700">3</text>
+  <rect x="627" y="307" width="60" height="39" rx="6" fill="#ffedd6"/>
+  <text x="657" y="333" font-size="20" text-anchor="middle" fill="#914508" font-weight="700">3</text>
+  <rect x="196" y="307" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="226" y="333" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="695" y="307" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="725" y="333" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="763" y="307" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="793" y="333" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="831" y="307" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="861" y="333" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <text x="961" y="331" font-size="18" text-anchor="middle" fill="#182d47">1 行</text>
+  <text x="64" y="380" font-size="20" text-anchor="start" fill="#056152" font-weight="700">E2</text>
+  <text x="565" y="380" font-size="20" text-anchor="start" fill="#056152" font-weight="700">E2</text>
+  <rect x="128" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="158" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">1</text>
+  <rect x="627" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="657" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">1</text>
+  <rect x="196" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="226" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">4</text>
+  <rect x="695" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="725" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">4</text>
+  <rect x="279" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="309" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">7</text>
+  <rect x="763" y="355" width="60" height="39" rx="6" fill="#d4f4ea"/>
+  <text x="793" y="381" font-size="20" text-anchor="middle" fill="#056152" font-weight="700">7</text>
+  <rect x="347" y="355" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="377" y="381" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="831" y="355" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="861" y="381" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <text x="961" y="379" font-size="18" text-anchor="middle" fill="#182d47">3 行</text>
+  <text x="64" y="428" font-size="20" text-anchor="start" fill="#6b7786" font-weight="700">E3</text>
+  <text x="565" y="428" font-size="20" text-anchor="start" fill="#6b7786" font-weight="700">E3</text>
+  <rect x="627" y="403" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="657" y="429" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="695" y="403" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="725" y="429" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="763" y="403" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="793" y="429" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <rect x="831" y="403" width="60" height="39" rx="6" fill="#edf1f5"/>
+  <text x="861" y="429" font-size="20" text-anchor="middle" fill="#6b7786" font-weight="700">8</text>
+  <text x="961" y="427" font-size="18" text-anchor="middle" fill="#182d47">0 行</text>
+  <text x="128" y="428" font-size="18" text-anchor="start" fill="#667788">空专家不分块</text>
+  <text x="47" y="479" font-size="19" text-anchor="start" fill="#1554a2" font-weight="700">共 5 块，8 / 10 格有效</text>
+  <text x="552" y="479" font-size="19" text-anchor="start" fill="#056152" font-weight="700">共 4 组，8 / 16 格有效</text>
+  <rect x="24" y="516" width="991" height="60" rx="7" fill="#eff6ff"/>
+  <text x="520" y="554" font-size="20" text-anchor="middle" fill="#1554a2" font-weight="700">跟踪 p5   →   token 2的槽位 1   →   E0 的第 3 个有效格</text>
+</g>
+</svg>

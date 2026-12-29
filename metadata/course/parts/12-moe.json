@@ -37,11 +37,11 @@
       "id": "12.3",
       "title": "Fused MoE Kernel",
       "topics": "Modular Kernel、prepare/finalize、量化布局、batched/mega MoE",
-      "exercise": "对照路由、通信和 GEMM 三类耗时",
-      "hardware": "GPU/多卡",
-      "status": "planned",
+      "exercise": "核对两种布局下的量化 SwiGLU 输出，复算路由、通信与矩阵乘时间",
+      "hardware": "CPU 正确性与区间分析，设备内核待实测",
+      "status": "partial",
       "reading": "docs/chapters/part-12-moe/03-fused-moe-kernels/README.md",
-      "content": "scaffold"
+      "content": "lesson"
     },
     {
       "id": "12.4",
